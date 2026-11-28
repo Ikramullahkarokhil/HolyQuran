@@ -77,6 +77,7 @@ import {
   VerseItem,
   SurahAudioToolbar,
   getDownloadedAyahIds,
+  SURAH_DOWNLOAD_CONCURRENCY,
 } from "../../components/QuranVerseItem";
 import {
   LAST_PLAYED_AUDIO_KEY,
@@ -941,12 +942,17 @@ const SurahDetails = () => {
     completed: 0,
     failedCount: 0,
     activeDownloads: [],
+    downloadedBytes: 0,
   });
   const [readerDownloadedAudio, setReaderDownloadedAudio] = useState({
     key: null,
     ids: new Set(),
   });
-  const paraBulkControlRef = useRef({ paused: false, cancelled: false });
+  const paraBulkControlRef = useRef({
+    paused: false,
+    cancelled: false,
+    running: false,
+  });
   const [highlightedAyahId, setHighlightedAyahId] = useState(null);
   const [expandedTafseerIds, setExpandedTafseerIds] = useState(() => new Set());
 
@@ -1132,8 +1138,11 @@ const SurahDetails = () => {
       completed: 0,
       failedCount: 0,
       activeDownloads: [],
+      downloadedBytes: 0,
     });
-    paraBulkControlRef.current = { paused: false, cancelled: true };
+    paraBulkControlRef.current.cancelled = true;
+    paraBulkControlRef.current.paused = false;
+    paraBulkControlRef.current.running = false;
     if (lastReadDismissTimer.current)
       clearTimeout(lastReadDismissTimer.current);
     if (lastPlayedDismissTimer.current)
@@ -1274,6 +1283,7 @@ const SurahDetails = () => {
     totalBytesLabel,
     reciter,
     errorMsg,
+    downloadAudioFileForSurah,
     playVerse,
     pauseVerse,
     downloadAll,
@@ -1395,12 +1405,20 @@ const SurahDetails = () => {
       showAlert(t("Error"), t("Please select a reciter first"));
       return;
     }
+    if (paraBulkControlRef.current.running) return;
+    const control = {
+      paused: false,
+      cancelled: false,
+      running: true,
+    };
+    paraBulkControlRef.current = control;
 
     let downloadedIds;
     try {
       downloadedIds = await getDownloadedAyahIds(reciterId, verses);
       setReaderDownloadedAudio({ key: readerAudioKey, ids: downloadedIds });
     } catch (error) {
+      control.running = false;
       console.error("Failed to scan downloaded Para audio:", error);
       showAlert(t("Error"), t("Failed to check downloaded audio"));
       return;
@@ -1409,45 +1427,111 @@ const SurahDetails = () => {
     const pendingVerses = verses.filter(
       (verse) => !downloadedIds.has(verse.id),
     );
-    if (pendingVerses.length === 0) return;
+    if (pendingVerses.length === 0) {
+      control.running = false;
+      return;
+    }
 
-    paraBulkControlRef.current = { paused: false, cancelled: false };
+    const progressByVerse = new Map();
+    const bytesByVerse = new Map();
+    let completed = downloadedIds.size;
+    let failedCount = 0;
+    let completedBytes = 0;
+    let nextIndex = 0;
     setParaBulkDownload({
       isDownloading: true,
       isPaused: false,
-      progress: 0,
-      completed: 0,
+      progress: completed / verses.length,
+      completed,
       failedCount: 0,
       activeDownloads: [],
+      downloadedBytes: 0,
     });
 
-    let completed = 0;
-    let attempted = 0;
-    let failedCount = 0;
-    try {
-      for (const verse of pendingVerses) {
-        while (paraBulkControlRef.current.paused) {
-          if (paraBulkControlRef.current.cancelled) break;
+    const updateProgress = () => {
+      const activeProgress = Array.from(progressByVerse.values()).reduce(
+        (sum, value) => sum + value,
+        0,
+      );
+      const activeBytes = Array.from(bytesByVerse.values()).reduce(
+        (sum, value) => sum + value,
+        0,
+      );
+      setParaBulkDownload((current) => ({
+        ...current,
+        progress: Math.min(1, (completed + activeProgress) / verses.length),
+        activeDownloads: Array.from(progressByVerse, ([verseId, progress]) => {
+          const verse = verses.find((item) => item.id === verseId);
+          return { ayah: verse?.ayah ?? 0, progress };
+        }),
+        downloadedBytes: completedBytes + activeBytes,
+      }));
+    };
+
+    const worker = async () => {
+      while (!control.cancelled) {
+        while (
+          control.paused &&
+          !control.cancelled
+        ) {
           await new Promise((resolve) => setTimeout(resolve, 150));
         }
-        if (paraBulkControlRef.current.cancelled) break;
+        if (control.cancelled) return;
 
-        setParaBulkDownload((current) => ({
-          ...current,
-          activeDownloads: [{ ayah: verse.ayah, progress: 0 }],
-        }));
-        const downloaded = await downloadReaderVerse(verse.surah, verse.ayah);
-        if (downloaded === true) completed += 1;
-        else failedCount += 1;
-        attempted += 1;
+        const verse = pendingVerses[nextIndex];
+        if (!verse) return;
+        nextIndex += 1;
+        progressByVerse.set(verse.id, 0);
+        bytesByVerse.set(verse.id, 0);
+        updateProgress();
+
+        const downloaded = await downloadAudioFileForSurah(
+          verse.surah,
+          verse.ayah,
+          {
+            onProgress: (progress) => {
+              progressByVerse.set(verse.id, progress);
+              updateProgress();
+            },
+            onBytesProgress: ({ bytesWritten }) => {
+              bytesByVerse.set(verse.id, bytesWritten || 0);
+              updateProgress();
+            },
+          },
+        );
+
+        progressByVerse.delete(verse.id);
+        completedBytes += bytesByVerse.get(verse.id) || 0;
+        bytesByVerse.delete(verse.id);
+        if (downloaded) {
+          completed += 1;
+          setReaderDownloadedAudio((current) => {
+            const ids =
+              current.key === readerAudioKey ? current.ids : new Set();
+            if (ids.has(verse.id)) return current;
+            const next = new Set(ids);
+            next.add(verse.id);
+            return { key: readerAudioKey, ids: next };
+          });
+        } else {
+          failedCount += 1;
+        }
         setParaBulkDownload((current) => ({
           ...current,
           completed,
           failedCount,
-          progress: attempted / pendingVerses.length,
-          activeDownloads: [],
         }));
+        updateProgress();
       }
+    };
+
+    try {
+      await Promise.all(
+        Array.from(
+          { length: Math.min(SURAH_DOWNLOAD_CONCURRENCY, pendingVerses.length) },
+          () => worker(),
+        ),
+      );
     } finally {
       setParaBulkDownload((current) => ({
         ...current,
@@ -1455,11 +1539,12 @@ const SurahDetails = () => {
         isPaused: false,
         activeDownloads: [],
       }));
-      paraBulkControlRef.current.paused = false;
+      control.paused = false;
+      control.running = false;
     }
   }, [
+    downloadAudioFileForSurah,
     downloadAll,
-    downloadReaderVerse,
     para,
     paraBulkDownload.isDownloading,
     readerAudioKey,
@@ -2414,7 +2499,9 @@ const SurahDetails = () => {
           }
           singleProgress={downloadProgressMap.get(downloadingId) || 0}
           singleDownloadMetrics={singleDownloadMetrics}
-          bulkDownloadedBytes={para ? 0 : bulkDownloadedBytes}
+          bulkDownloadedBytes={
+            para ? paraBulkDownload.downloadedBytes : bulkDownloadedBytes
+          }
           bulkTotalBytes={para ? null : bulkTotalBytes}
           failedCount={para ? paraBulkDownload.failedCount : bulkFailedCount}
           totalBytesLabel={para ? null : totalBytesLabel}

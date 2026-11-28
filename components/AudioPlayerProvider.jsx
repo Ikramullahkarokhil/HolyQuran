@@ -129,6 +129,18 @@ export const AudioPlayerProvider = ({ children }) => {
       runAudioActionForSurah(targetSurahId, "downloadVerse", ayah),
     [runAudioActionForSurah],
   );
+  const downloadAudioFileForSurah = useCallback(
+    (targetSurahId, ayah, callbacks) => {
+      const download = registryRef.current?.downloadAudioFileForSurah;
+      if (typeof download !== "function") {
+        const error = new Error("Quran audio file downloader is unavailable");
+        console.error(error);
+        return Promise.resolve(false);
+      }
+      return download(targetSurahId, ayah, callbacks);
+    },
+    [],
+  );
   const playVerseForSurah = useCallback(
     (targetSurahId, ayah, options) =>
       runAudioActionForSurah(targetSurahId, "playVerse", ayah, options),
@@ -183,6 +195,7 @@ export const AudioPlayerProvider = ({ children }) => {
       isVisible,
       registerSurah,
       downloadVerseForSurah,
+      downloadAudioFileForSurah,
       playVerseForSurah,
       showPlayer,
       hidePlayer,
@@ -192,6 +205,7 @@ export const AudioPlayerProvider = ({ children }) => {
       activeSessionSurahId,
       activeAyah,
       downloadVerseForSurah,
+      downloadAudioFileForSurah,
       hidePlayer,
       isVisible,
       playVerseForSurah,

@@ -8,7 +8,6 @@ import React, {
 import {
   Stack,
   useGlobalSearchParams,
-  usePathname,
   useRootNavigationState,
   useRouter,
 } from "expo-router";
@@ -36,7 +35,6 @@ import {
 } from "../components/AudioPlayerProvider";
 import GlobalAudioPlayer from "../components/GlobalAudioPlayer";
 import { getSurahByIndex } from "../components/quranData";
-import AppStartupContext from "../components/AppStartupContext";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -56,7 +54,6 @@ const RootLayout = () => {
   const [appIsReady, setAppIsReady] = useState(false);
   const [error, setError] = useState(null);
   const [rootViewLaidOut, setRootViewLaidOut] = useState(false);
-  const [homeScreenReady, setHomeScreenReady] = useState(false);
   const [pendingNotificationResponse, setPendingNotificationResponse] =
     useState(() => Notifications.getLastNotificationResponse());
   const handledNotificationResponse = useRef(null);
@@ -76,7 +73,6 @@ const RootLayout = () => {
   );
 
   const { bookName } = useGlobalSearchParams();
-  const pathname = usePathname();
   const router = useRouter();
   const rootNavigationState = useRootNavigationState();
   const theme = isDarkTheme ? darkTheme : lightTheme;
@@ -185,9 +181,6 @@ const RootLayout = () => {
     if (
       !rootViewLaidOut ||
       !appIsReady ||
-      (!error &&
-        (pathname === "/" || pathname === "/home") &&
-        !homeScreenReady) ||
       (!error && (!rootNavigationState?.key || pendingNotificationResponse))
     ) {
       return;
@@ -199,9 +192,7 @@ const RootLayout = () => {
   }, [
     appIsReady,
     error,
-    homeScreenReady,
     pendingNotificationResponse,
-    pathname,
     rootNavigationState?.key,
     rootViewLaidOut,
   ]);
@@ -244,9 +235,7 @@ const RootLayout = () => {
                 <AppAlertProvider>
                   <StatusBar style={isDarkTheme ? "light" : "dark"} />
                   <GlobalAudioDock />
-                  <AppStartupContext.Provider value={setHomeScreenReady}>
-                    <AppStack bookName={bookName} />
-                  </AppStartupContext.Provider>
+                  <AppStack bookName={bookName} />
                 </AppAlertProvider>
               </AudioPlayerProvider>
             </I18nextProvider>

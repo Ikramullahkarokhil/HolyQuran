@@ -22,6 +22,7 @@ import { createAudioPlayer } from "expo-audio";
 import { File, Directory, Paths } from "expo-file-system";
 import { useTranslation } from "react-i18next";
 import {
+  AYAH_COUNT,
   RECITERS,
   getAyahAudioUrl,
   getAyahCountForSurah,
@@ -135,7 +136,7 @@ const hasCompleteAyahSizeIndex = (sizes) => {
   return true;
 };
 
-const fetchReciterAudioSizes = async (reciterId) => {
+const fetchReciterAudioSizes = async (reciterId, signal) => {
   const cacheKey = `quran_audio_size_index_v1_${reciterId}`;
   try {
     const cached = await AsyncStorage.getItem(cacheKey);
@@ -155,11 +156,23 @@ const fetchReciterAudioSizes = async (reciterId) => {
   } catch {}
 
   const sampleUrl = getAyahAudioUrl(reciterId, 1, 1);
-  if (!sampleUrl) return null;
+  if (!sampleUrl || signal?.aborted) return null;
   const directoryUrl = sampleUrl.slice(0, sampleUrl.lastIndexOf("/") + 1);
-  const response = await fetch(directoryUrl, {
-    signal: AbortSignal.timeout(10000),
-  });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  const abortFromSignal = () => controller.abort();
+  if (signal?.aborted) {
+    controller.abort();
+  } else {
+    signal?.addEventListener("abort", abortFromSignal, { once: true });
+  }
+  let response;
+  try {
+    response = await fetch(directoryUrl, { signal: controller.signal });
+  } finally {
+    clearTimeout(timeout);
+    signal?.removeEventListener("abort", abortFromSignal);
+  }
   if (!response.ok) throw new Error("Audio size index unavailable");
 
   const html = await response.text();
@@ -184,13 +197,13 @@ const fetchReciterAudioSizes = async (reciterId) => {
   return sizes;
 };
 
-const prepareReciterDownloads = async (reciterId, onProgress) => {
-  const total = Array.from({ length: 114 }, (_, index) =>
-    getAyahCountForSurah(index + 1),
-  ).reduce((sum, count) => sum + count, 0);
+const prepareReciterDownloads = async (reciterId, onProgress, signal) => {
+  const total = AYAH_COUNT.reduce((sum, count) => sum + count, 0);
   const tasks = [];
   const localFiles = new Map();
-  const sizesPromise = fetchReciterAudioSizes(reciterId).catch(() => null);
+  const sizesPromise = fetchReciterAudioSizes(reciterId, signal).catch(
+    () => null,
+  );
   let existingCount = 0;
   let existingBytes = 0;
   let scanned = 0;
@@ -200,6 +213,7 @@ const prepareReciterDownloads = async (reciterId, onProgress) => {
     String(reciterId),
   );
   const surahDirectories = new Map();
+  if (signal?.aborted) return null;
   if (reciterDirectory.exists) {
     for (const entry of reciterDirectory.list()) {
       if (entry instanceof Directory) {
@@ -209,6 +223,7 @@ const prepareReciterDownloads = async (reciterId, onProgress) => {
   }
 
   for (let surah = 1; surah <= 114; surah += 1) {
+    if (signal?.aborted) return null;
     const surahKey = String(surah).padStart(3, "0");
     const directory = surahDirectories.get(surahKey);
     if (directory) {
@@ -240,7 +255,7 @@ const prepareReciterDownloads = async (reciterId, onProgress) => {
       }
       scanned += 1;
     }
-    if (surah % 8 === 0 || surah === 114) {
+    if (surah % 2 === 0 || surah === 114) {
       onProgress?.({
         stage: "scanning",
         scanned,
@@ -252,6 +267,7 @@ const prepareReciterDownloads = async (reciterId, onProgress) => {
     }
   }
 
+  if (signal?.aborted) return null;
   onProgress?.({
     stage: "loadingSizes",
     scanned: total,
@@ -260,12 +276,14 @@ const prepareReciterDownloads = async (reciterId, onProgress) => {
     existingBytes,
   });
   const sizes = await sizesPromise;
+  if (signal?.aborted) return null;
 
   if (sizes) {
     tasks.length = 0;
     existingCount = 0;
     existingBytes = 0;
     for (let surah = 1; surah <= 114; surah += 1) {
+      if (signal?.aborted) return null;
       for (let ayah = 1; ayah <= getAyahCountForSurah(surah); ayah += 1) {
         const key = `${surah}:${ayah}`;
         const localFile = localFiles.get(key);
@@ -288,6 +306,9 @@ const prepareReciterDownloads = async (reciterId, onProgress) => {
           tasks.push({ surah, ayah });
         }
       }
+      if (surah % 2 === 0 || surah === 114) {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      }
     }
   }
 
@@ -295,8 +316,12 @@ const prepareReciterDownloads = async (reciterId, onProgress) => {
   let isTotalBytesKnown = hasCompleteAyahSizeIndex(sizes);
   if (isTotalBytesKnown) {
     for (let surah = 1; surah <= 114; surah += 1) {
+      if (signal?.aborted) return null;
       for (let ayah = 1; ayah <= getAyahCountForSurah(surah); ayah += 1) {
         totalBytes += sizes.get(getAyahFileName(surah, ayah));
+      }
+      if (surah % 2 === 0 || surah === 114) {
+        await new Promise((resolve) => setTimeout(resolve, 0));
       }
     }
   }
@@ -647,7 +672,7 @@ const ReciterSelectScreen = ({ navigation }) => {
   });
   const [downloadEstimate, setDownloadEstimate] = useState({
     reciterId,
-    status: "scanning",
+    status: "idle",
     scanned: 0,
     total: 0,
     remaining: 0,
@@ -656,7 +681,6 @@ const ReciterSelectScreen = ({ navigation }) => {
     totalBytes: null,
   });
   const [activeDownloads, setActiveDownloads] = useState([]);
-  const [preflightAttempt, setPreflightAttempt] = useState(0);
 
   const playerRef = useRef(null);
   const listenerRef = useRef(null);
@@ -675,6 +699,7 @@ const ReciterSelectScreen = ({ navigation }) => {
   const isScreenMountedRef = useRef(true);
   const preflightRef = useRef(null);
   const preflightRunRef = useRef(0);
+  const preflightAbortRef = useRef(null);
 
   const flexDir = getFlexDirection(language);
   const textAlign = getTextAlignment(language);
@@ -826,6 +851,8 @@ const ReciterSelectScreen = ({ navigation }) => {
     return () => {
       isScreenMountedRef.current = false;
       downloadControl.cancelled = true;
+      preflightRunRef.current += 1;
+      preflightAbortRef.current?.abort();
       for (const controller of downloadControllers.values()) {
         controller.abort();
       }
@@ -833,94 +860,124 @@ const ReciterSelectScreen = ({ navigation }) => {
     };
   }, [stopAudio]);
 
-  useEffect(() => {
+  const prepareDownloads = useCallback(async () => {
+    if (preflightAbortRef.current || !isScreenMountedRef.current) return null;
     const runId = ++preflightRunRef.current;
+    const controller = new AbortController();
+    preflightAbortRef.current = controller;
     preflightRef.current = null;
+    const total = AYAH_COUNT.reduce((sum, count) => sum + count, 0);
 
-    const idleTask = requestIdleCallback(() => {
-      prepareReciterDownloads(reciterId, (progress) => {
-        if (
-          runId !== preflightRunRef.current ||
-          !isScreenMountedRef.current
-        ) {
-          return;
-        }
-        setDownloadEstimate({
-          reciterId,
-          status: progress.stage,
-          scanned: progress.scanned,
-          total: progress.total,
-          remaining: progress.total - progress.existingCount,
-          existingCount: progress.existingCount,
-          existingBytes: progress.existingBytes,
-          totalBytes: null,
-        });
-        if (progress.stage === "loadingSizes") {
-          downloadBytesRef.current = progress.existingBytes;
-          sessionBytesRef.current = 0;
-          setBulkDownload({
-            status: "idle",
-            total: progress.total,
-            completed: progress.existingCount,
-            failed: 0,
-            transferredBytes: progress.existingBytes,
-            totalBytes: null,
-            speed: 0,
-          });
-        }
-      })
-        .then((prepared) => {
+    setDownloadEstimate({
+      reciterId,
+      status: "scanning",
+      scanned: 0,
+      total,
+      remaining: total,
+      existingCount: 0,
+      existingBytes: 0,
+      totalBytes: null,
+    });
+    setBulkDownload((current) => ({
+      ...current,
+      status: "preparing",
+      total,
+      completed: 0,
+      failed: 0,
+      transferredBytes: 0,
+      totalBytes: null,
+      speed: 0,
+    }));
+
+    try {
+      const prepared = await prepareReciterDownloads(
+        reciterId,
+        (progress) => {
           if (
             runId !== preflightRunRef.current ||
             !isScreenMountedRef.current
           ) {
             return;
           }
-          preflightRef.current = prepared;
-          downloadBytesRef.current = prepared.existingBytes;
-          sessionBytesRef.current = 0;
           setDownloadEstimate({
             reciterId,
-            status: "ready",
-            scanned: prepared.total,
-            total: prepared.total,
-            remaining: prepared.tasks.length,
-            existingCount: prepared.existingCount,
-            existingBytes: prepared.existingBytes,
-            totalBytes: prepared.totalBytes,
+            status: progress.stage,
+            scanned: progress.scanned,
+            total: progress.total,
+            remaining: progress.total - progress.existingCount,
+            existingCount: progress.existingCount,
+            existingBytes: progress.existingBytes,
+            totalBytes: null,
           });
-          setBulkDownload({
-            status: prepared.tasks.length ? "idle" : "complete",
-            total: prepared.total,
-            completed: prepared.existingCount,
-            failed: 0,
-            transferredBytes: prepared.existingBytes,
-            totalBytes: prepared.totalBytes,
-            speed: 0,
-          });
-        })
-        .catch((error) => {
-          if (
-            runId !== preflightRunRef.current ||
-            !isScreenMountedRef.current
-          ) {
-            return;
+          if (progress.stage === "loadingSizes") {
+            downloadBytesRef.current = progress.existingBytes;
+            sessionBytesRef.current = 0;
+            setBulkDownload((current) => ({
+              ...current,
+              status: "preparing",
+              total: progress.total,
+              completed: progress.existingCount,
+              transferredBytes: progress.existingBytes,
+              totalBytes: null,
+              speed: 0,
+            }));
           }
-          console.error("Unable to prepare reciter downloads:", error);
-          setDownloadEstimate((current) => ({
-            ...current,
-            reciterId,
-            status: "error",
-          }));
-          setBulkDownload((current) => ({ ...current, status: "idle" }));
-        });
-    }, { timeout: 700 });
+        },
+        controller.signal,
+      );
+      if (
+        !prepared ||
+        runId !== preflightRunRef.current ||
+        !isScreenMountedRef.current
+      ) {
+        return null;
+      }
 
-    return () => {
-      cancelIdleCallback(idleTask);
-      if (preflightRunRef.current === runId) preflightRunRef.current += 1;
-    };
-  }, [preflightAttempt, reciterId]);
+      preflightRef.current = prepared;
+      downloadBytesRef.current = prepared.existingBytes;
+      sessionBytesRef.current = 0;
+      setDownloadEstimate({
+        reciterId,
+        status: "ready",
+        scanned: prepared.total,
+        total: prepared.total,
+        remaining: prepared.tasks.length,
+        existingCount: prepared.existingCount,
+        existingBytes: prepared.existingBytes,
+        totalBytes: prepared.totalBytes,
+      });
+      setBulkDownload({
+        status: prepared.tasks.length ? "idle" : "complete",
+        total: prepared.total,
+        completed: prepared.existingCount,
+        failed: 0,
+        transferredBytes: prepared.existingBytes,
+        totalBytes: prepared.totalBytes,
+        speed: 0,
+      });
+      return prepared;
+    } catch (error) {
+      if (
+        runId !== preflightRunRef.current ||
+        !isScreenMountedRef.current ||
+        controller.signal.aborted
+      ) {
+        return null;
+      }
+      console.error("Unable to prepare reciter downloads:", error);
+      setDownloadEstimate((current) => ({
+        ...current,
+        reciterId,
+        status: "error",
+      }));
+      setBulkDownload((current) => ({ ...current, status: "idle" }));
+      return null;
+    } finally {
+      if (preflightAbortRef.current === controller) {
+        preflightAbortRef.current = null;
+      }
+    }
+  }, [reciterId]);
 
   const updateDownloadProgress = useCallback(
     (task, bytesWritten, totalBytes, forceRender = false) => {
@@ -1140,8 +1197,17 @@ const ReciterSelectScreen = ({ navigation }) => {
     }
     if (bulkDownload.status === "preparing") return;
 
-    const prepared = preflightRef.current;
-    if (!prepared || prepared.reciterId !== reciterId) return;
+    let prepared = preflightRef.current;
+    if (!prepared || prepared.reciterId !== reciterId) {
+      prepared = await prepareDownloads();
+    }
+    if (
+      !prepared ||
+      prepared.reciterId !== reciterId ||
+      !isScreenMountedRef.current
+    ) {
+      return;
+    }
 
     setBulkDownload((current) => ({
       ...current,
@@ -1170,7 +1236,7 @@ const ReciterSelectScreen = ({ navigation }) => {
       speed: 0,
     });
     if (prepared.tasks.length) await runBulkDownloads();
-  }, [bulkDownload.status, reciterId, runBulkDownloads]);
+  }, [bulkDownload.status, prepareDownloads, reciterId, runBulkDownloads]);
 
   const pauseBulkDownload = useCallback(() => {
     downloadControlRef.current.paused = true;
@@ -1325,7 +1391,7 @@ const ReciterSelectScreen = ({ navigation }) => {
       ? downloadEstimate
       : {
           reciterId: null,
-          status: "scanning",
+          status: "idle",
           remaining: 0,
           existingBytes: 0,
           totalBytes: null,
@@ -1610,12 +1676,15 @@ const ReciterSelectScreen = ({ navigation }) => {
                         : visibleDownloadEstimate.status === "error"
                           ? t("Unable to prepare downloads") ||
                             "Unable to prepare downloads"
-                          : `${visibleDownloadEstimate.remaining} ${t("ayahs") || "ayahs"} ${t("remaining") || "remaining"}`}
+                          : visibleDownloadEstimate.status === "idle"
+                            ? t("Tap download to check existing audio") ||
+                              "Tap download to check existing audio"
+                            : `${visibleDownloadEstimate.remaining} ${t("ayahs") || "ayahs"} ${t("remaining") || "remaining"}`}
                   </Text>
                   {visibleDownloadEstimate.status === "error" && (
                     <Pressable
                       onPress={() =>
-                        setPreflightAttempt((attempt) => attempt + 1)
+                        startBulkDownload()
                       }
                       accessibilityRole="button"
                     >
@@ -1873,13 +1942,19 @@ const ReciterSelectScreen = ({ navigation }) => {
                 ) : (
                   <Pressable
                     onPress={startBulkDownload}
-                    disabled={visibleDownloadEstimate.status !== "ready"}
+                    disabled={
+                      visibleDownloadEstimate.status === "scanning" ||
+                      visibleDownloadEstimate.status === "loadingSizes" ||
+                      bulkDownload.status === "preparing"
+                    }
                     accessibilityRole="button"
                     style={({ pressed }) => [
                       styles.downloadAction,
                       styles.downloadActionWide,
                       { backgroundColor: themeColors.progressColor },
-                      visibleDownloadEstimate.status !== "ready" &&
+                      (visibleDownloadEstimate.status === "scanning" ||
+                        visibleDownloadEstimate.status === "loadingSizes" ||
+                        bulkDownload.status === "preparing") &&
                         styles.downloadActionDisabled,
                       pressed && styles.pressedOpacity,
                     ]}

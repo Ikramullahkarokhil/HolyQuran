@@ -3,7 +3,6 @@ import React, {
   useEffect,
   useMemo,
   useCallback,
-  useContext,
   useRef,
   memo,
 } from "react";
@@ -36,7 +35,6 @@ import { useTranslation } from "react-i18next";
 import useThemeStore from "../../../components/store/useThemeStore";
 import { darkTheme, lightTheme } from "../../../components/Theme";
 import { isRTL } from "../../../components/utils/rtlUtils";
-import AppStartupContext from "../../../components/AppStartupContext";
 import {
   LAST_PLAYED_AUDIO_KEY,
   useAudioPlayer,
@@ -766,7 +764,6 @@ const Home = () => {
   const theme = isDarkTheme ? darkTheme : lightTheme;
   const { t, i18n } = useTranslation();
   const router = useRouter();
-  const setHomeScreenReady = useContext(AppStartupContext);
 
   const isRtl = true;
   const searchInputIsRtl = isRTL(i18n.language);
@@ -958,10 +955,6 @@ const Home = () => {
     router.push("/Bookmarks");
   }, [router]);
 
-  const handleHomeContentLayout = useCallback(() => {
-    setHomeScreenReady?.(true);
-  }, [setHomeScreenReady]);
-
   const renderItem = useCallback(
     ({ item }) =>
       viewMode === "surah" ? (
@@ -1051,7 +1044,6 @@ const Home = () => {
     >
       <Animated.View
         style={animatedContainerStyle}
-        onLayout={handleHomeContentLayout}
       >
         <LegendList
           ref={listRef}

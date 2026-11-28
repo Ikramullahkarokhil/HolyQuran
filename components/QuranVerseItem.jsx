@@ -131,7 +131,7 @@ export const getDownloadedAyahIds = async (reciterId, verses) => {
   return downloadedIds;
 };
 
-const SURAH_DOWNLOAD_CONCURRENCY = 4;
+export const SURAH_DOWNLOAD_CONCURRENCY = 4;
 let lockScreenArtworkUri;
 let lockScreenArtworkPromise;
 
@@ -883,32 +883,34 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
   }, [reciterId, surahId]);
 
   const markDownloaded = useCallback(
-    async (ayah, durationSec, byteSize) => {
-      setDownloadedSet((prev) => {
-        if (prev.has(ayah)) return prev;
-        const n = new Set(prev);
-        n.add(ayah);
-        return n;
-      });
-      if (durationSec > 0) {
-        setDurationMap((prev) => {
-          if (prev.get(ayah) === durationSec) return prev;
-          const n = new Map(prev);
-          n.set(ayah, durationSec);
+    async (ayah, durationSec, byteSize, targetSurahId = surahId) => {
+      if (targetSurahId === surahId) {
+        setDownloadedSet((prev) => {
+          if (prev.has(ayah)) return prev;
+          const n = new Set(prev);
+          n.add(ayah);
           return n;
         });
-      }
-      if (byteSize > 0) {
-        setSizeMap((prev) => {
-          if (prev.get(ayah) === byteSize) return prev;
-          const n = new Map(prev);
-          n.set(ayah, byteSize);
-          return n;
-        });
+        if (durationSec > 0) {
+          setDurationMap((prev) => {
+            if (prev.get(ayah) === durationSec) return prev;
+            const n = new Map(prev);
+            n.set(ayah, durationSec);
+            return n;
+          });
+        }
+        if (byteSize > 0) {
+          setSizeMap((prev) => {
+            if (prev.get(ayah) === byteSize) return prev;
+            const n = new Map(prev);
+            n.set(ayah, byteSize);
+            return n;
+          });
+        }
       }
       try {
         await AsyncStorage.setItem(
-          storageKey(reciterId, surahId, ayah),
+          storageKey(reciterId, targetSurahId, ayah),
           JSON.stringify({ duration: durationSec || 0, size: byteSize || 0 }),
         );
       } catch {}
@@ -917,30 +919,40 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
   );
 
   const downloadOne = useCallback(
-    async (ayah, { onProgress, onBytesProgress, silent } = {}) => {
-      const url = getAyahAudioUrl(reciterId, surahId, ayah);
+    async (
+      ayah,
+      {
+        onProgress,
+        onBytesProgress,
+        silent,
+        targetSurahId = surahId,
+      } = {},
+    ) => {
+      const url = getAyahAudioUrl(reciterId, targetSurahId, ayah);
       if (!url) throw new Error("Invalid reciter / ayah");
 
-      const downloadKey = `${reciterId}:${surahId}:${ayah}`;
+      const downloadKey = `${reciterId}:${targetSurahId}:${ayah}`;
       const pending = activeDownloadsRef.current.get(downloadKey);
       if (pending) return pending;
 
       const downloadTask = (async () => {
-        const dir = ayahDirFor(reciterId, surahId);
+        const dir = ayahDirFor(reciterId, targetSurahId);
         ensureDir(dir);
 
-        const destFile = ayahFileFor(reciterId, surahId, ayah);
+        const destFile = ayahFileFor(reciterId, targetSurahId, ayah);
 
         if (destFile.exists && (destFile.size ?? 0) >= 512) {
           await markDownloaded(
             ayah,
-            durationMap.get(ayah) || 0,
+            targetSurahId === surahId ? durationMap.get(ayah) || 0 : 0,
             destFile.size ?? 0,
+            targetSurahId,
           );
           return destFile.uri;
         }
 
-        const remoteSize = sizeMap.get(ayah) || 0;
+        const remoteSize =
+          targetSurahId === surahId ? sizeMap.get(ayah) || 0 : 0;
         if (isMounted.current && !silent) {
           setDownloadProgressMap((prev) => {
             const n = new Map(prev);
@@ -954,7 +966,10 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
           });
         }
 
-        const tmpFile = new File(dir, `${getAyahFileName(surahId, ayah)}.tmp`);
+        const tmpFile = new File(
+          dir,
+          `${getAyahFileName(targetSurahId, ayah)}.tmp`,
+        );
         if (tmpFile.exists) {
           try {
             tmpFile.delete();
@@ -1058,7 +1073,7 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
         }
 
         const finalSize = destFile.size ?? 0;
-        await markDownloaded(ayah, 0, finalSize);
+        await markDownloaded(ayah, 0, finalSize, targetSurahId);
         if (isMounted.current && !silent) {
           setDownloadProgressMap((prev) => {
             const n = new Map(prev);
@@ -1213,6 +1228,42 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
       }
     },
     [downloadOne, reciterId, surahId],
+  );
+
+  const downloadAudioFileForSurah = useCallback(
+    async (targetSurahId, ayah, callbacks = {}) => {
+      const target = Number(targetSurahId);
+      const targetAyah = Number(ayah);
+      if (
+        !Number.isInteger(target) ||
+        target < 1 ||
+        target > 114 ||
+        !Number.isInteger(targetAyah) ||
+        targetAyah < 1 ||
+        targetAyah > getAyahCountForSurah(target)
+      ) {
+        return false;
+      }
+
+      try {
+        await downloadOne(targetAyah, {
+          ...callbacks,
+          silent: true,
+          targetSurahId: target,
+        });
+        return true;
+      } catch (error) {
+        if (isMounted.current) {
+          setErrorMsg(
+            isNetworkFailure(error)
+              ? OFFLINE_ERROR
+              : error?.message || "Download failed",
+          );
+        }
+        return false;
+      }
+    },
+    [downloadOne],
   );
 
   const playVerse = useCallback(
@@ -1748,6 +1799,7 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
     totalBytesLabel: formatBytes(totalKnownBytes),
     reciter: getReciterById(reciterId),
     downloadVerse,
+    downloadAudioFileForSurah,
     playVerse,
     pauseVerse,
     seekTo,
