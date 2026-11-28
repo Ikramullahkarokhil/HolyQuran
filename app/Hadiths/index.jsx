@@ -976,13 +976,15 @@ const HadithsScreen = () => {
   const goToHadithPin = useCallback((pin) => {
     const list = listRef.current;
     if (list) {
-      void list.scrollToIndex({
-        index: pin.index,
-        animated: true,
-        viewPosition: 0.28,
-      }).catch((error) =>
-        console.warn("[Hadiths] Could not scroll to pinned hadith:", error),
-      );
+      void list
+        .scrollToIndex({
+          index: pin.index,
+          animated: true,
+          viewPosition: 0.28,
+        })
+        .catch((error) =>
+          console.warn("[Hadiths] Could not scroll to pinned hadith:", error),
+        );
     }
     setPinsVisible(false);
   }, []);
@@ -1288,15 +1290,14 @@ const HadithsScreen = () => {
             renderItem={renderItem}
             keyExtractor={keyExtractor}
             recycleItems
-            estimatedItemSize={118}
-            drawDistance={480}
+            estimatedItemSize={220}
+            drawDistance={1200}
             showsVerticalScrollIndicator={false}
             onScroll={onScroll}
             scrollEventThrottle={16}
             onViewableItemsChanged={handleViewableItemsChanged}
             viewabilityConfig={viewabilityConfig}
             contentContainerStyle={listContentContainerStyle}
-            removeClippedSubviews={Platform.OS === "android"}
             maintainVisibleContentPosition
             sharedValues={listSharedValues}
           />

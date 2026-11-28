@@ -65,7 +65,7 @@ import {
   useNavigation,
   useRouter,
 } from "expo-router";
-import { Icon, Menu, useTheme } from "react-native-paper";
+import { ActivityIndicator, Icon, Menu, useTheme } from "react-native-paper";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import FloatingLanguagePickerModal from "../../components/FloatingLanguagePickerModal";
@@ -73,7 +73,11 @@ import GeneralModal from "../../components/GeneralModal";
 import { useAppAlert } from "../../components/AppAlertProvider";
 import { getPashtoTafseerForSurah } from "../../components/tafseerData";
 import { isRTL } from "../../components/utils/rtlUtils";
-import { VerseItem, SurahAudioToolbar } from "../../components/QuranVerseItem";
+import {
+  VerseItem,
+  SurahAudioToolbar,
+  getDownloadedAyahIds,
+} from "../../components/QuranVerseItem";
 import { useAudioPlayer } from "../../components/AudioPlayerProvider";
 
 // ─── Utils ──────────────────────────────────────────────────────────────────
@@ -125,7 +129,10 @@ const formatBytes = (bytes) => {
 };
 
 const SURAH_LIST = getSurahNames();
+const PARA_LIST = require("../../assets/QuranData/QuranMetaData/juz.json");
 const getTranslationData = (language) => getQuranVerses(language);
+const compareReference = (verse, reference) =>
+  verse.surah - reference.surah || verse.ayah - reference.ayah;
 
 const HEADER_EXPANDED = 56;
 const AUDIO_FOCUS_VIEW_POSITION = 0.55;
@@ -848,7 +855,23 @@ FloatingPillHeader.displayName = "FloatingPillHeader";
 
 const SurahDetails = () => {
   const params = useLocalSearchParams();
-  const { surahId: paramSurahId, surahName, ayahId, verseId } = params;
+  const {
+    surahId: paramSurahId,
+    surahName,
+    ayahId,
+    verseId,
+    paraId: rawParaId,
+  } = params;
+  const normalizedParaId = Number(
+    Array.isArray(rawParaId) ? rawParaId[0] : rawParaId,
+  );
+  const para = useMemo(
+    () =>
+      Number.isInteger(normalizedParaId)
+        ? PARA_LIST.find((item) => item.juz === normalizedParaId) || null
+        : null,
+    [normalizedParaId],
+  );
 
   const navigation = useNavigation();
   const router = useRouter();
@@ -869,24 +892,34 @@ const SurahDetails = () => {
   const scrollRetryTimer = useRef(null);
   const lastReadDismissTimer = useRef(null);
   const lastPlayedDismissTimer = useRef(null);
+  const lastAudioSectionRef = useRef(null);
 
   const scrollY = useSharedValue(0);
 
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [showTajweed, setShowTajweed] = useState(true);
+  const [showTajweed, setShowTajweed] = useState(false);
+  const [tajweedPreferenceLoaded, setTajweedPreferenceLoaded] = useState(false);
   const [tajweedGuideExpanded, setTajweedGuideExpanded] = useState(false);
   const [selectedTajweedRule, setSelectedTajweedRule] = useState(null);
 
   useEffect(() => {
     let active = true;
-    AsyncStorage.getItem("surah_details_tajweed_visibility")
-      .then((stored) => {
-        if (!active) return;
-        if (stored !== null) {
-          setShowTajweed(stored === "true");
+    const loadTajweedPreference = async () => {
+      try {
+        const stored = await AsyncStorage.getItem(
+          "surah_details_tajweed_visibility",
+        );
+        if (active) {
+          setShowTajweed(stored === null || stored === "true");
         }
-      })
-      .catch(() => {});
+      } catch (error) {
+        console.warn("Failed to load Tajweed visibility preference:", error);
+        if (active) setShowTajweed(true);
+      } finally {
+        if (active) setTajweedPreferenceLoaded(true);
+      }
+    };
+    loadTajweedPreference();
 
     return () => {
       active = false;
@@ -898,18 +931,45 @@ const SurahDetails = () => {
   const [actionIsBookmarked, setActionIsBookmarked] = useState(false);
   const [pins, setPins] = useState([]);
   const [pinsVisible, setPinsVisible] = useState(false);
+  const [paraBulkDownload, setParaBulkDownload] = useState({
+    isDownloading: false,
+    isPaused: false,
+    progress: 0,
+    completed: 0,
+    failedCount: 0,
+    activeDownloads: [],
+  });
+  const [readerDownloadedAudio, setReaderDownloadedAudio] = useState({
+    key: null,
+    ids: new Set(),
+  });
+  const paraBulkControlRef = useRef({ paused: false, cancelled: false });
   const [highlightedAyahId, setHighlightedAyahId] = useState(null);
   const [expandedTafseerIds, setExpandedTafseerIds] = useState(() => new Set());
 
   const [lastReadIndex, setLastReadIndex] = useState(null);
   const [lastReadAyah, setLastReadAyah] = useState(null);
+  const [lastReadVerseId, setLastReadVerseId] = useState(null);
   const [showLastReadBtn, setShowLastReadBtn] = useState(false);
   const [lastPlayedAyah, setLastPlayedAyah] = useState(null);
+  const [lastPlayedSurah, setLastPlayedSurah] = useState(null);
   const [showLastPlayedBtn, setShowLastPlayedBtn] = useState(false);
 
   const highlightProgress = useSharedValue(0);
 
   const surah = useMemo(() => {
+    if (rawParaId != null) {
+      if (!para) return null;
+      const startSurah = getSurahByIndex(para.start.surah);
+      if (!startSurah) return null;
+      return {
+        ...startSurah,
+        index: para.juz,
+        name: para.name_ar,
+        tname: para.name_en,
+      };
+    }
+
     const id = Number(
       Array.isArray(paramSurahId) ? paramSurahId[0] : paramSurahId,
     );
@@ -933,9 +993,10 @@ const SurahDetails = () => {
       return SURAH_LIST.find((s) => s.name === name) || null;
     }
     return null;
-  }, [paramSurahId, surahName]);
+  }, [paramSurahId, surahName, rawParaId, para]);
 
-  const surahId = surah?.index ?? -1;
+  const surahId = para?.start.surah ?? surah?.index ?? -1;
+  const readerKey = para ? `para_${para.juz}` : `surah_${surahId}`;
 
   const targetAyahId = useMemo(() => {
     const rawValue = Array.isArray(ayahId) ? ayahId[0] : ayahId;
@@ -944,6 +1005,13 @@ const SurahDetails = () => {
     const parsed = Number(sourceValue);
     return Number.isFinite(parsed) ? parsed : null;
   }, [ayahId, verseId]);
+  const targetSurahId = useMemo(() => {
+    const rawValue = Array.isArray(paramSurahId)
+      ? paramSurahId[0]
+      : paramSurahId;
+    const parsed = Number(rawValue);
+    return Number.isInteger(parsed) ? parsed : para?.start.surah ?? null;
+  }, [paramSurahId, para]);
 
   const colors = useMemo(
     () => ({
@@ -969,8 +1037,8 @@ const SurahDetails = () => {
   const labels = useMemo(
     () => ({
       back: t("Back"),
-      prev: t("Previous Surah"),
-      next: t("Next Surah"),
+      prev: t(para ? "Previous Para" : "Previous Surah"),
+      next: t(para ? "Next Para" : "Next Surah"),
       pins: t("Pinned locations"),
       translate: t("Translation language"),
       menu: t("More options") || "More options",
@@ -980,8 +1048,12 @@ const SurahDetails = () => {
       meccan: t("Meccan") || "Meccan",
       medinan: t("Medinan") || "Medinan",
       verses: t("verses") || "verses",
-      downloadAll: t("Download full surah") || "Download full surah",
-      downloadingAll: t("Downloading surah…") || "Downloading surah…",
+      downloadAll: t(
+        para ? "Download full para" : "Download full surah",
+      ),
+      downloadingAll: t(
+        para ? "Downloading para…" : "Downloading surah…",
+      ),
       allDownloaded: t("All ayahs downloaded") || "All ayahs downloaded",
       download: t("Download") || "Download",
       done: t("Done") || "Done",
@@ -1000,23 +1072,29 @@ const SurahDetails = () => {
       pauseAudioForAyah: t("Pause audio for Ayah"),
       downloadAudioForAyah: t("Download audio for Ayah"),
     }),
-    [t],
+    [para, t],
   );
 
   const getScrollStorageKey = useCallback(() => {
     if (surahId <= 0) return null;
-    return `surah_details_scroll_${surahId}`;
-  }, [surahId]);
+    return para
+      ? `quran_reader_scroll_${readerKey}`
+      : `surah_details_scroll_${surahId}`;
+  }, [para, readerKey, surahId]);
 
   const getPinsStorageKey = useCallback(() => {
     if (surahId <= 0) return null;
-    return `surah_details_pins_${surahId}`;
-  }, [surahId]);
+    return para
+      ? `quran_reader_pins_${readerKey}`
+      : `surah_details_pins_${surahId}`;
+  }, [para, readerKey, surahId]);
 
   useEffect(() => {
     isMounted.current = true;
     return () => {
       isMounted.current = false;
+      paraBulkControlRef.current.cancelled = true;
+      paraBulkControlRef.current.paused = false;
       if (indexSaveTimer.current) clearTimeout(indexSaveTimer.current);
       if (scrollRetryTimer.current) clearTimeout(scrollRetryTimer.current);
       if (lastReadDismissTimer.current)
@@ -1039,9 +1117,20 @@ const SurahDetails = () => {
     hasUserScrolledRef.current = false;
     setLastReadIndex(null);
     setLastReadAyah(null);
+    setLastReadVerseId(null);
     setShowLastReadBtn(false);
     setLastPlayedAyah(null);
+    setLastPlayedSurah(null);
     setShowLastPlayedBtn(false);
+    setParaBulkDownload({
+      isDownloading: false,
+      isPaused: false,
+      progress: 0,
+      completed: 0,
+      failedCount: 0,
+      activeDownloads: [],
+    });
+    paraBulkControlRef.current = { paused: false, cancelled: true };
     if (lastReadDismissTimer.current)
       clearTimeout(lastReadDismissTimer.current);
     if (lastPlayedDismissTimer.current)
@@ -1058,10 +1147,31 @@ const SurahDetails = () => {
         if (!raw) return;
         const parsed = JSON.parse(raw);
         const idx = Number(parsed?.index);
-        if (active && isMounted.current && Number.isFinite(idx) && idx > 2) {
+        const storedVerseId = Number(parsed?.verseId);
+        const allArabicVerses = getQuranVerses("arabic");
+        const storedVerse = allArabicVerses.find(
+          (verse) => verse.id === storedVerseId,
+        );
+        const readerVerses = para
+          ? allArabicVerses.filter(
+              (verse) =>
+                compareReference(verse, para.start) >= 0 &&
+                compareReference(verse, para.end) <= 0,
+            )
+          : getArabicVersesForSurah(surahId);
+        const savedIndex = storedVerse
+          ? readerVerses.findIndex((verse) => verse.id === storedVerse.id)
+          : idx;
+        if (
+          active &&
+          isMounted.current &&
+          Number.isFinite(savedIndex) &&
+          savedIndex > 2
+        ) {
           const ayah = Number(parsed?.ayah);
-          setLastReadIndex(idx);
-          setLastReadAyah(Number.isFinite(ayah) ? ayah : null);
+          setLastReadIndex(savedIndex);
+          setLastReadAyah(storedVerse?.ayah ?? (Number.isFinite(ayah) ? ayah : null));
+          setLastReadVerseId(storedVerse?.id ?? null);
           setShowLastReadBtn(true);
           lastReadDismissTimer.current = setTimeout(
             () => setShowLastReadBtn(false),
@@ -1075,7 +1185,14 @@ const SurahDetails = () => {
     return () => {
       active = false;
     };
-  }, [surahId, getScrollStorageKey, scrollY, highlightProgress]);
+  }, [
+    readerKey,
+    surahId,
+    para,
+    getScrollStorageKey,
+    scrollY,
+    highlightProgress,
+  ]);
 
   useEffect(() => {
     let active = true;
@@ -1106,8 +1223,15 @@ const SurahDetails = () => {
 
   const verses = useMemo(() => {
     if (surahId <= 0) return [];
+    if (para) {
+      return getQuranVerses("arabic").filter(
+        (verse) =>
+          compareReference(verse, para.start) >= 0 &&
+          compareReference(verse, para.end) <= 0,
+      );
+    }
     return getArabicVersesForSurah(surahId);
-  }, [surahId]);
+  }, [para, surahId]);
 
   const scrollToVerse = useCallback(
     (index, viewPosition = AUDIO_FOCUS_VIEW_POSITION, animated = true) => {
@@ -1129,7 +1253,6 @@ const SurahDetails = () => {
   // ─── Audio registry ───────────────────────────────────────────────────────
   const audioPlayer = useAudioPlayer();
   const {
-    downloadedSet,
     durationMap,
     sizeMap,
     downloadingId,
@@ -1145,11 +1268,9 @@ const SurahDetails = () => {
     bulkDownloadedBytes,
     bulkTotalBytes,
     bulkFailedCount,
-    downloadedCount,
     totalBytesLabel,
     reciter,
     errorMsg,
-    downloadVerse,
     playVerse,
     pauseVerse,
     downloadAll,
@@ -1157,33 +1278,243 @@ const SurahDetails = () => {
     resumeDownloadAll,
     cancelDownloadAll,
   } = audioPlayer;
+  const reciterId = reciter?.id;
+  const readerAudioKey = `${readerKey}:${reciterId ?? "none"}`;
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      if (!reciterId) {
+        setReaderDownloadedAudio({ key: readerAudioKey, ids: new Set() });
+        return () => {
+          active = false;
+        };
+      }
+
+      const scanDownloads = async () => {
+        try {
+          const downloadedIds = await getDownloadedAyahIds(reciterId, verses);
+          if (active) {
+            setReaderDownloadedAudio({ key: readerAudioKey, ids: downloadedIds });
+          }
+        } catch (error) {
+          console.error("Failed to scan downloaded reader audio:", error);
+          if (active) {
+            showAlert(
+              t("Error"),
+              t("Failed to check downloaded audio"),
+            );
+          }
+        }
+      };
+
+      scanDownloads();
+      return () => {
+        active = false;
+      };
+    }, [readerAudioKey, reciterId, showAlert, t, verses]),
+  );
+  const readerDownloadedIds =
+    readerDownloadedAudio.key === readerAudioKey
+      ? readerDownloadedAudio.ids
+      : null;
+  const readerDownloadedCount = readerDownloadedIds?.size ?? 0;
+
   const activeAudioAyah = audioPlayer.activeAyah;
+  const activeAudioSurahId = para
+    ? audioPlayer.registeredSurahId
+    : surahId;
   const isPlayingInThisSurah =
-    playingSurahId === surahId &&
+    playingSurahId === activeAudioSurahId &&
     playingId != null &&
-    playingId <= verses.length;
+    (para
+      ? verses.some(
+          (verse) =>
+            verse.surah === playingSurahId && verse.ayah === playingId,
+        )
+      : playingId <= verses.length);
   const audioPlayerVisible = Boolean(
     audioPlayer.isVisible && activeAudioAyah != null,
   );
   const { registerSurah } = audioPlayer;
+  const registeredReaderRef = useRef(null);
 
   useEffect(() => {
+    if (registeredReaderRef.current === readerKey) return;
+    registeredReaderRef.current = readerKey;
+    lastAudioSectionRef.current = surahId;
     registerSurah(surahId);
-  }, [registerSurah, surahId]);
+  }, [readerKey, registerSurah, surahId]);
 
-  const reciterId = reciter?.id;
+  const downloadReaderVerse = useCallback(
+    async (verseSurahId, ayah) => {
+      const downloaded = await audioPlayer.downloadVerseForSurah(
+        verseSurahId,
+        ayah,
+      );
+      if (downloaded === true) {
+        const verse = verses.find(
+          (item) => item.surah === verseSurahId && item.ayah === ayah,
+        );
+        if (verse) {
+          setReaderDownloadedAudio((current) => {
+            const ids =
+              current.key === readerAudioKey ? current.ids : new Set();
+            if (ids.has(verse.id)) return current;
+            const next = new Set(ids);
+            next.add(verse.id);
+            return { key: readerAudioKey, ids: next };
+          });
+        }
+      }
+      return downloaded;
+    },
+    [audioPlayer, readerAudioKey, verses],
+  );
+
+  const downloadAllForReader = useCallback(async () => {
+    if (!para) {
+      await downloadAll();
+      try {
+        const downloadedIds = await getDownloadedAyahIds(reciterId, verses);
+        setReaderDownloadedAudio({ key: readerAudioKey, ids: downloadedIds });
+      } catch (error) {
+        console.error("Failed to refresh downloaded Surah audio:", error);
+        showAlert(t("Error"), t("Failed to check downloaded audio"));
+      }
+      return;
+    }
+    if (paraBulkDownload.isDownloading) return;
+
+    if (!reciterId) {
+      showAlert(t("Error"), t("Please select a reciter first"));
+      return;
+    }
+
+    let downloadedIds;
+    try {
+      downloadedIds = await getDownloadedAyahIds(reciterId, verses);
+      setReaderDownloadedAudio({ key: readerAudioKey, ids: downloadedIds });
+    } catch (error) {
+      console.error("Failed to scan downloaded Para audio:", error);
+      showAlert(t("Error"), t("Failed to check downloaded audio"));
+      return;
+    }
+
+    const pendingVerses = verses.filter(
+      (verse) => !downloadedIds.has(verse.id),
+    );
+    if (pendingVerses.length === 0) return;
+
+    paraBulkControlRef.current = { paused: false, cancelled: false };
+    setParaBulkDownload({
+      isDownloading: true,
+      isPaused: false,
+      progress: 0,
+      completed: 0,
+      failedCount: 0,
+      activeDownloads: [],
+    });
+
+    let completed = 0;
+    let attempted = 0;
+    let failedCount = 0;
+    try {
+      for (const verse of pendingVerses) {
+        while (paraBulkControlRef.current.paused) {
+          if (paraBulkControlRef.current.cancelled) break;
+          await new Promise((resolve) => setTimeout(resolve, 150));
+        }
+        if (paraBulkControlRef.current.cancelled) break;
+
+        setParaBulkDownload((current) => ({
+          ...current,
+          activeDownloads: [{ ayah: verse.ayah, progress: 0 }],
+        }));
+        const downloaded = await downloadReaderVerse(verse.surah, verse.ayah);
+        if (downloaded === true) completed += 1;
+        else failedCount += 1;
+        attempted += 1;
+        setParaBulkDownload((current) => ({
+          ...current,
+          completed,
+          failedCount,
+          progress: attempted / pendingVerses.length,
+          activeDownloads: [],
+        }));
+      }
+    } finally {
+      setParaBulkDownload((current) => ({
+        ...current,
+        isDownloading: false,
+        isPaused: false,
+        activeDownloads: [],
+      }));
+      paraBulkControlRef.current.paused = false;
+    }
+  }, [
+    downloadAll,
+    downloadReaderVerse,
+    para,
+    paraBulkDownload.isDownloading,
+    readerAudioKey,
+    reciterId,
+    showAlert,
+    t,
+    verses,
+  ]);
+
+  const pauseReaderDownloadAll = useCallback(() => {
+    if (!para) return pauseDownloadAll();
+    paraBulkControlRef.current.paused = true;
+    setParaBulkDownload((current) => ({ ...current, isPaused: true }));
+  }, [para, pauseDownloadAll]);
+
+  const resumeReaderDownloadAll = useCallback(() => {
+    if (!para) return resumeDownloadAll();
+    paraBulkControlRef.current.paused = false;
+    setParaBulkDownload((current) => ({ ...current, isPaused: false }));
+  }, [para, resumeDownloadAll]);
+
+  const cancelReaderDownloadAll = useCallback(() => {
+    if (!para) return cancelDownloadAll();
+    paraBulkControlRef.current.cancelled = true;
+    paraBulkControlRef.current.paused = false;
+    setParaBulkDownload((current) => ({
+      ...current,
+      isPaused: false,
+    }));
+  }, [cancelDownloadAll, para]);
+
   const audioResumeKey = useMemo(
     () =>
       surahId > 0 && reciterId != null
-        ? `surah_audio_last_${reciterId}_${surahId}`
+        ? para
+          ? `para_audio_last_${reciterId}_${para.juz}`
+          : `surah_audio_last_${reciterId}_${surahId}`
         : null,
-    [reciterId, surahId],
+    [para, reciterId, surahId],
   );
 
   useEffect(() => {
-    if (!audioResumeKey || playingId == null) return;
-    AsyncStorage.setItem(audioResumeKey, String(playingId)).catch(() => {});
-  }, [audioResumeKey, playingId]);
+    if (
+      !audioResumeKey ||
+      playingId == null ||
+      (para && (!isPlayingInThisSurah || playingSurahId == null))
+    ) {
+      return;
+    }
+    const stored = para
+      ? JSON.stringify({ surah: playingSurahId, ayah: playingId })
+      : String(playingId);
+    AsyncStorage.setItem(audioResumeKey, stored).catch(() => {});
+  }, [
+    audioResumeKey,
+    isPlayingInThisSurah,
+    para,
+    playingId,
+    playingSurahId,
+  ]);
 
   useFocusEffect(
     useCallback(() => {
@@ -1191,13 +1522,23 @@ const SurahDetails = () => {
       const loadLastPlayedAyah = async () => {
         if (!audioResumeKey) return;
         try {
-          const stored = Number(await AsyncStorage.getItem(audioResumeKey));
+          const raw = await AsyncStorage.getItem(audioResumeKey);
+          const parsed = para ? JSON.parse(raw || "{}") : null;
+          const storedAyah = para ? Number(parsed?.ayah) : Number(raw);
+          const storedSurah = para
+            ? Number(parsed?.surah)
+            : surahId;
           if (
             active &&
-            Number.isFinite(stored) &&
-            verses.some((verse) => verse.ayah === stored)
+            Number.isFinite(storedAyah) &&
+            verses.some(
+              (verse) =>
+                verse.ayah === storedAyah &&
+                (!para || verse.surah === storedSurah),
+            )
           ) {
-            setLastPlayedAyah(stored);
+            setLastPlayedAyah(storedAyah);
+            setLastPlayedSurah(storedSurah);
             setShowLastPlayedBtn(true);
             lastPlayedDismissTimer.current = setTimeout(
               () => setShowLastPlayedBtn(false),
@@ -1212,19 +1553,35 @@ const SurahDetails = () => {
         if (lastPlayedDismissTimer.current)
           clearTimeout(lastPlayedDismissTimer.current);
       };
-    }, [audioResumeKey, verses]),
+    }, [audioResumeKey, para, surahId, verses]),
   );
 
   // Auto scroll to verse when playingId changes
   useEffect(() => {
     if (!isPlayingInThisSurah || targetAyahId != null) return;
-    const idx = verses.findIndex((v) => v.ayah === playingId);
+    const idx = verses.findIndex(
+      (verse) =>
+        verse.ayah === playingId &&
+        (!para || verse.surah === playingSurahId),
+    );
     scrollToVerse(idx);
-  }, [isPlayingInThisSurah, playingId, scrollToVerse, targetAyahId, verses]);
+  }, [
+    isPlayingInThisSurah,
+    para,
+    playingId,
+    playingSurahId,
+    scrollToVerse,
+    targetAyahId,
+    verses,
+  ]);
 
   const restoreAudioPosition = useCallback(() => {
     if (!isPlayingInThisSurah || targetAyahId != null) return undefined;
-    const index = verses.findIndex((verse) => verse.ayah === playingId);
+    const index = verses.findIndex(
+      (verse) =>
+        verse.ayah === playingId &&
+        (!para || verse.surah === playingSurahId),
+    );
     if (index < 0) return undefined;
 
     const firstRetry = setTimeout(
@@ -1239,7 +1596,15 @@ const SurahDetails = () => {
       clearTimeout(firstRetry);
       clearTimeout(secondRetry);
     };
-  }, [isPlayingInThisSurah, playingId, scrollToVerse, targetAyahId, verses]);
+  }, [
+    isPlayingInThisSurah,
+    para,
+    playingId,
+    playingSurahId,
+    scrollToVerse,
+    targetAyahId,
+    verses,
+  ]);
 
   useFocusEffect(
     useCallback(() => restoreAudioPosition(), [restoreAudioPosition]),
@@ -1275,8 +1640,12 @@ const SurahDetails = () => {
 
   const targetAyahIndex = useMemo(() => {
     if (targetAyahId === null) return -1;
-    return verses.findIndex((v) => v.ayah === targetAyahId);
-  }, [targetAyahId, verses]);
+    return verses.findIndex(
+      (verse) =>
+        verse.ayah === targetAyahId &&
+        (!para || verse.surah === targetSurahId),
+    );
+  }, [para, targetAyahId, targetSurahId, verses]);
 
   const clearHighlight = useCallback(() => {
     if (isMounted.current) setHighlightedAyahId(null);
@@ -1326,10 +1695,10 @@ const SurahDetails = () => {
     if (surahId <= 0) return map;
     const data = getTranslationData(translationLanguage);
     for (const v of data) {
-      if (v.surah === surahId) map.set(v.id, v.verse);
+      if (para || v.surah === surahId) map.set(v.id, v.verse);
     }
     return map;
-  }, [surahId, translationLanguage]);
+  }, [para, surahId, translationLanguage]);
 
   const isPashtoTranslation =
     translationLanguage === "pashto" || translationLanguage === "pa";
@@ -1340,9 +1709,18 @@ const SurahDetails = () => {
 
   const tafseerByAyah = useMemo(() => {
     if (!isPashtoTranslation || surahId <= 0) return new Map();
-    const list = getPashtoTafseerForSurah(surahId) || [];
-    return new Map(list.map((item) => [item.ayah, item.text]));
-  }, [isPashtoTranslation, surahId]);
+    const surahIds = para
+      ? [...new Set(verses.map((verse) => verse.surah))]
+      : [surahId];
+    return new Map(
+      surahIds.flatMap((id) =>
+        (getPashtoTafseerForSurah(id) || []).map((item) => [
+          `${id}:${item.ayah}`,
+          item.text,
+        ]),
+      ),
+    );
+  }, [isPashtoTranslation, para, surahId, verses]);
 
   const toggleTafseer = useCallback((verseId) => {
     setExpandedTafseerIds((prev) => {
@@ -1362,14 +1740,31 @@ const SurahDetails = () => {
     [t],
   );
 
-  const currentIndex = surahId > 0 ? surahId - 1 : -1;
+  const currentIndex = para
+    ? para.juz - 1
+    : surahId > 0
+      ? surahId - 1
+      : -1;
   const canGoPrev = currentIndex > 0;
-  const canGoNext = currentIndex >= 0 && currentIndex < SURAH_LIST.length - 1;
+  const canGoNext = para
+    ? currentIndex < PARA_LIST.length - 1
+    : currentIndex >= 0 && currentIndex < SURAH_LIST.length - 1;
 
   const goToSurah = useCallback(
     (index) => {
-      const target = SURAH_LIST[index];
+      const target = para ? PARA_LIST[index] : SURAH_LIST[index];
       if (!target) return;
+      if (para) {
+        if (!getSurahByIndex(target.start.surah)) return;
+        navigation.setParams({
+          paraId: String(target.juz),
+          surahId: undefined,
+          surahName: undefined,
+          ayahId: undefined,
+          verseId: undefined,
+        });
+        return;
+      }
       navigation.setParams({
         surahId: String(target.index),
         surahName: target.name,
@@ -1379,7 +1774,7 @@ const SurahDetails = () => {
         ayahId: undefined,
       });
     },
-    [navigation],
+    [navigation, para],
   );
 
   const handlePrev = useCallback(() => {
@@ -1455,10 +1850,11 @@ const SurahDetails = () => {
         const isBookmarked = existing.some((b) => b.id === verse.id);
         if (!isMounted.current) return;
         safeHaptic(() => Haptics.selectionAsync());
+        const actionSurah = getSurahByIndex(verse.surah);
         setActionVerse({
           ...verse,
-          surahName: surah?.name,
-          surahTname: surah?.tname,
+          surahName: actionSurah?.name || surah?.name,
+          surahTname: actionSurah?.tname || surah?.tname,
         });
         setActionIsBookmarked(isBookmarked);
       } catch {
@@ -1484,7 +1880,10 @@ const SurahDetails = () => {
       const isPinned = pins.some((p) => p.id === verse.id);
       const next = isPinned
         ? pins.filter((p) => p.id !== verse.id)
-        : [...pins, { id: verse.id, index, ayah: verse.ayah }];
+        : [
+            ...pins,
+            { id: verse.id, index, ayah: verse.ayah, surah: verse.surah },
+          ];
       savePins(next);
     },
     [pins, savePins],
@@ -1492,11 +1891,15 @@ const SurahDetails = () => {
 
   const goToVersePin = useCallback(
     (pin) => {
-      const index = verses.findIndex((verse) => verse.ayah === pin.ayah);
+      const index = verses.findIndex(
+        (verse) =>
+          verse.id === pin.id ||
+          (!para && verse.ayah === pin.ayah),
+      );
       if (index >= 0) scrollToVerse(index, 0.28, true);
       setPinsVisible(false);
     },
-    [scrollToVerse, verses],
+    [para, scrollToVerse, verses],
   );
 
   const pinnedVerseIds = useMemo(() => new Set(pins.map((p) => p.id)), [pins]);
@@ -1506,7 +1909,7 @@ const SurahDetails = () => {
   const pinOptions = useMemo(
     () =>
       pins.map((pin) => ({
-        label: `${t("Ayah")} ${pin.ayah}`,
+        label: `${para ? `${getSurahByIndex(pin.surah)?.tname || ""} ` : ""}${t("Ayah")} ${pin.ayah}`,
         value: String(pin.id),
         icon: "pin",
         onPress: () => goToVersePin(pin),
@@ -1516,7 +1919,7 @@ const SurahDetails = () => {
           onPress: () => savePins(pins.filter((item) => item.id !== pin.id)),
         },
       })),
-    [goToVersePin, pins, savePins, t],
+    [goToVersePin, para, pins, savePins, t],
   );
 
   const verseActionOptions = useMemo(() => {
@@ -1617,43 +2020,86 @@ const SurahDetails = () => {
       const rawTranslation = translationMap.get(item.id);
       const translationVerse = rawTranslation || translationFallback;
       const isFallbackTranslation = !rawTranslation;
-      const sizeBytes = sizeMap.get(item.ayah);
-      const dlProgress = downloadProgressMap.get(item.ayah);
+      const rowAudioIsActive =
+        !para || audioPlayer.registeredSurahId === item.surah;
+      const isItemPlaying =
+        playingSurahId === item.surah && playingId === item.ayah;
+      const isItemDownloaded =
+        Boolean(readerDownloadedIds?.has(item.id));
+      const sizeBytes = rowAudioIsActive ? sizeMap.get(item.ayah) : null;
+      const dlProgress = rowAudioIsActive
+        ? downloadProgressMap.get(item.ayah)
+        : null;
+      const downloadItem = (ayah) =>
+        downloadReaderVerse(item.surah, ayah);
+      const playItem = para
+        ? (ayah) => audioPlayer.playVerseForSurah(item.surah, ayah)
+        : playVerse;
 
       return (
-        <VerseItem
-          item={item}
-          index={index}
-          translationVerse={translationVerse}
-          isFallbackTranslation={isFallbackTranslation}
-          tafseerText={tafseerByAyah.get(item.ayah)}
-          isPashtoTranslation={isPashtoTranslation}
-          isRtlText={isRtlTranslationLanguage}
-          isTafseerExpanded={expandedTafseerIds.has(item.id)}
-          onToggleTafseer={toggleTafseer}
-          isHighlighted={highlightedAyahId === item.id}
-          isPinned={pinnedVerseIds.has(item.id)}
-          highlightProgress={highlightProgress}
-          colors={colors}
-          showTajweed={showTajweed}
-          pinnedLabel={pinnedLabel}
-          onLongPress={handleLongPress}
-          onRulePress={openTajweedRuleInfo}
-          translationLanguage={translationLanguage}
-          surahId={surahId}
-          isAudioDownloaded={downloadedSet.has(item.ayah)}
-          isAudioPlaying={isPlayingInThisSurah && playingId === item.ayah}
-          isAudioDownloading={downloadingId === item.ayah}
-          audioDurationSec={durationMap.get(item.ayah) || 0}
-          audioSizeLabel={sizeBytes ? formatBytes(sizeBytes) : null}
-          audioDownloadProgress={
-            typeof dlProgress === "number" ? dlProgress : 0
-          }
-          audioAccessibilityLabel={`${isPlayingInThisSurah && playingId === item.ayah ? labels.pauseAudioForAyah : downloadedSet.has(item.ayah) ? labels.playAudioForAyah : labels.downloadAudioForAyah} ${item.ayah}`}
-          onAudioDownload={downloadVerse}
-          onAudioPlay={playVerse}
-          onAudioPause={pauseVerse}
-        />
+        <>
+          {para &&
+          (index === 0 || verses[index - 1]?.surah !== item.surah) ? (
+            <View
+              style={[
+                styles.paraSurahDivider,
+                {
+                  backgroundColor: colors.surface,
+                  borderColor: colors.border,
+                },
+              ]}
+            >
+              <Text style={[styles.paraSurahArabic, { color: colors.text }]}>
+                {getSurahByIndex(item.surah)?.name}
+              </Text>
+              <Text
+                style={[
+                  styles.paraSurahTransliteration,
+                  { color: colors.secondary },
+                ]}
+              >
+                {getSurahByIndex(item.surah)?.tname}
+              </Text>
+            </View>
+          ) : null}
+          <VerseItem
+            item={item}
+            index={index}
+            translationVerse={translationVerse}
+            isFallbackTranslation={isFallbackTranslation}
+            tafseerText={tafseerByAyah.get(`${item.surah}:${item.ayah}`)}
+            isPashtoTranslation={isPashtoTranslation}
+            isRtlText={isRtlTranslationLanguage}
+            isTafseerExpanded={expandedTafseerIds.has(item.id)}
+            onToggleTafseer={toggleTafseer}
+            isHighlighted={highlightedAyahId === item.id}
+            isPinned={pinnedVerseIds.has(item.id)}
+            highlightProgress={highlightProgress}
+            colors={colors}
+            showTajweed={showTajweed}
+            pinnedLabel={pinnedLabel}
+            onLongPress={handleLongPress}
+            onRulePress={openTajweedRuleInfo}
+            translationLanguage={translationLanguage}
+            surahId={item.surah}
+            isAudioDownloaded={isItemDownloaded}
+            isAudioPlaying={isItemPlaying}
+            isAudioDownloading={
+              rowAudioIsActive && downloadingId === item.ayah
+            }
+            audioDurationSec={
+              rowAudioIsActive ? durationMap.get(item.ayah) || 0 : 0
+            }
+            audioSizeLabel={sizeBytes ? formatBytes(sizeBytes) : null}
+            audioDownloadProgress={
+              typeof dlProgress === "number" ? dlProgress : 0
+            }
+            audioAccessibilityLabel={`${isItemPlaying ? labels.pauseAudioForAyah : isItemDownloaded ? labels.playAudioForAyah : labels.downloadAudioForAyah} ${item.ayah}`}
+            onAudioDownload={downloadItem}
+            onAudioPlay={playItem}
+            onAudioPause={pauseVerse}
+          />
+        </>
       );
     },
     [
@@ -1673,15 +2119,17 @@ const SurahDetails = () => {
       isRtlTranslationLanguage,
       expandedTafseerIds,
       toggleTafseer,
-      surahId,
-      downloadedSet,
-      isPlayingInThisSurah,
+      para,
+      audioPlayer,
+      downloadReaderVerse,
+      readerDownloadedIds,
       playingId,
+      playingSurahId,
       downloadingId,
+      verses,
       durationMap,
       sizeMap,
       downloadProgressMap,
-      downloadVerse,
       playVerse,
       pauseVerse,
       openTajweedRuleInfo,
@@ -1728,9 +2176,18 @@ const SurahDetails = () => {
       if (!Number.isFinite(topIndex)) return;
 
       currentTopIndexRef.current = topIndex;
+      const topVerse = verses[topIndex];
+      if (
+        para &&
+        topVerse &&
+        lastAudioSectionRef.current !== topVerse.surah
+      ) {
+        lastAudioSectionRef.current = topVerse.surah;
+        registerSurah(topVerse.surah);
+      }
 
       // Initial list measurement starts at the top. Do not overwrite a saved
-      // reading position until the user has actually scrolled this surah.
+      // reading position until the user has actually scrolled this reader.
       if (!hasUserScrolledRef.current && topIndex <= 2) return;
 
       const key = getScrollStorageKey();
@@ -1741,15 +2198,16 @@ const SurahDetails = () => {
       indexSaveTimer.current = setTimeout(async () => {
         lastSavedIndexRef.current = topIndex;
         try {
-          const ayah = verses[topIndex]?.ayah ?? null;
+          const verse = verses[topIndex];
+          const ayah = verse?.ayah ?? null;
           await AsyncStorage.setItem(
             key,
-            JSON.stringify({ index: topIndex, ayah }),
+            JSON.stringify({ index: topIndex, ayah, verseId: verse?.id }),
           );
         } catch {}
       }, 450);
     },
-    [getScrollStorageKey, verses],
+    [getScrollStorageKey, para, registerSurah, verses],
   );
 
   const scrollToTop = useCallback(() => {
@@ -1759,7 +2217,11 @@ const SurahDetails = () => {
 
   const goToLastRead = useCallback(() => {
     const savedAyahIndex = verses.findIndex(
-      (verse) => verse.ayah === lastReadAyah,
+      (verse) =>
+        (lastReadVerseId != null && verse.id === lastReadVerseId) ||
+        (lastReadVerseId == null &&
+          verse.ayah === lastReadAyah &&
+          (!para || verse.surah === surahId)),
     );
     const targetIndex = savedAyahIndex >= 0 ? savedAyahIndex : lastReadIndex;
     if (targetIndex == null) return;
@@ -1770,17 +2232,38 @@ const SurahDetails = () => {
     safeHaptic(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
     scrollToVerse(targetIndex, 0.12, true);
     setShowLastReadBtn(false);
-  }, [lastReadAyah, lastReadIndex, scrollToVerse, verses]);
+  }, [
+    lastReadAyah,
+    lastReadIndex,
+    lastReadVerseId,
+    para,
+    scrollToVerse,
+    surahId,
+    verses,
+  ]);
 
   const currentPlayingAyah = isPlayingInThisSurah ? playingId : null;
   const displayedLastPlayedAyah = currentPlayingAyah ?? lastPlayedAyah;
+  const displayedLastPlayedSurah = isPlayingInThisSurah
+    ? playingSurahId
+    : lastPlayedSurah;
 
   const playLastPlayedAyah = useCallback(() => {
     const ayahToPlay = displayedLastPlayedAyah;
     if (ayahToPlay == null) return;
     safeHaptic(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
-    playVerse(ayahToPlay);
-  }, [displayedLastPlayedAyah, playVerse]);
+    if (para && displayedLastPlayedSurah != null) {
+      audioPlayer.playVerseForSurah(displayedLastPlayedSurah, ayahToPlay);
+    } else {
+      playVerse(ayahToPlay);
+    }
+  }, [
+    audioPlayer,
+    displayedLastPlayedAyah,
+    displayedLastPlayedSurah,
+    para,
+    playVerse,
+  ]);
 
   const listTopPadding = insets.top + 8 + HEADER_EXPANDED + 14;
   const listContentContainerStyle = useMemo(
@@ -1800,13 +2283,16 @@ const SurahDetails = () => {
 
   const listExtraData = useMemo(
     () =>
-      `${translationLanguage}|${highlightedAyahId ?? ""}|${pins.length}|${expandedTafseerIds.size}|${downloadedCount}|${playingId ?? ""}|${expandedId ?? ""}|${downloadingId ?? ""}|${bulkProgress.toFixed(2)}|${singleDownloadMetrics?.bytesWritten ?? ""}|${bulkDownloadedBytes}|${showTajweed ? 1 : 0}`,
+      `${readerKey}|${audioPlayer.registeredSurahId}|${paraBulkDownload.progress.toFixed(2)}|${translationLanguage}|${highlightedAyahId ?? ""}|${pins.length}|${expandedTafseerIds.size}|${readerDownloadedCount}|${playingId ?? ""}|${expandedId ?? ""}|${downloadingId ?? ""}|${bulkProgress.toFixed(2)}|${singleDownloadMetrics?.bytesWritten ?? ""}|${bulkDownloadedBytes}|${showTajweed ? 1 : 0}`,
     [
+      readerKey,
+      audioPlayer.registeredSurahId,
+      paraBulkDownload.progress,
       translationLanguage,
       highlightedAyahId,
       pins.length,
       expandedTafseerIds.size,
-      downloadedCount,
+      readerDownloadedCount,
       playingId,
       expandedId,
       downloadingId,
@@ -1840,7 +2326,7 @@ const SurahDetails = () => {
       }
     }
 
-    return Array.from(deduped.values());
+    return Array.from(deduped.values()    );
   }, [colors, showTajweed, translationLanguage, verses]);
 
   const activeTajweedRuleMeta = useMemo(() => {
@@ -1869,6 +2355,21 @@ const SurahDetails = () => {
   const ListHeader = useMemo(
     () => (
       <>
+        {para ? (
+          <View
+            style={[
+              styles.paraRangeBanner,
+              {
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              },
+            ]}
+          >
+            <Text style={[styles.paraRangeText, { color: colors.secondary }]}>
+              {`${getSurahByIndex(para.start.surah)?.tname} ${para.start.ayah}  –  ${getSurahByIndex(para.end.surah)?.tname} ${para.end.ayah}`}
+            </Text>
+          </View>
+        ) : null}
         <TajweedGuide
           colors={colors}
           rules={surahTajweedRules}
@@ -1881,29 +2382,35 @@ const SurahDetails = () => {
         />
         <SurahAudioToolbar
           totalVerses={verses.length}
-          downloadedCount={downloadedCount}
-          isDownloadingAll={isDownloadingAll}
-          isPausedDownloadAll={bulkPaused}
-          progress={bulkProgress}
-          activeDownloads={bulkActiveDownloads}
+          downloadedCount={readerDownloadedCount}
+          isDownloadingAll={
+            para ? paraBulkDownload.isDownloading : isDownloadingAll
+          }
+          isPausedDownloadAll={
+            para ? paraBulkDownload.isPaused : bulkPaused
+          }
+          progress={para ? paraBulkDownload.progress : bulkProgress}
+          activeDownloads={
+            para ? paraBulkDownload.activeDownloads : bulkActiveDownloads
+          }
           singleProgress={downloadProgressMap.get(downloadingId) || 0}
           singleDownloadMetrics={singleDownloadMetrics}
-          bulkDownloadedBytes={bulkDownloadedBytes}
-          bulkTotalBytes={bulkTotalBytes}
-          failedCount={bulkFailedCount}
-          totalBytesLabel={totalBytesLabel}
+          bulkDownloadedBytes={para ? 0 : bulkDownloadedBytes}
+          bulkTotalBytes={para ? null : bulkTotalBytes}
+          failedCount={para ? paraBulkDownload.failedCount : bulkFailedCount}
+          totalBytesLabel={para ? null : totalBytesLabel}
           colors={colors}
           labels={labels}
-          onDownloadAll={downloadAll}
-          onPauseDownloadAll={pauseDownloadAll}
-          onResumeDownloadAll={resumeDownloadAll}
-          onCancelDownloadAll={cancelDownloadAll}
+          onDownloadAll={downloadAllForReader}
+          onPauseDownloadAll={pauseReaderDownloadAll}
+          onResumeDownloadAll={resumeReaderDownloadAll}
+          onCancelDownloadAll={cancelReaderDownloadAll}
         />
       </>
     ),
     [
       verses.length,
-      downloadedCount,
+      readerDownloadedCount,
       isDownloadingAll,
       bulkPaused,
       bulkProgress,
@@ -1922,21 +2429,31 @@ const SurahDetails = () => {
       toggleTajweedGuide,
       openTajweedRuleInfo,
       t,
-      downloadAll,
+      para,
+      downloadAllForReader,
+      pauseReaderDownloadAll,
+      resumeReaderDownloadAll,
+      cancelReaderDownloadAll,
+      paraBulkDownload,
       downloadProgressMap,
-      pauseDownloadAll,
-      resumeDownloadAll,
-      cancelDownloadAll,
       downloadingId,
     ],
   );
+
+  if (!tajweedPreferenceLoaded) {
+    return (
+      <View style={[styles.centered, { backgroundColor: colors.background }]}>
+        <ActivityIndicator color={colors.accent} />
+      </View>
+    );
+  }
 
   if (!surah) {
     return (
       <View style={[styles.centered, { backgroundColor: colors.background }]}>
         <Icon source="alert-circle-outline" size={40} color={colors.error} />
         <Text style={[styles.errorText, { color: colors.error }]}>
-          {t("Invalid Surah")}
+          {t(rawParaId != null ? "No verses found" : "Invalid Surah")}
         </Text>
         <Pressable
           onPress={handleBack}
@@ -2002,7 +2519,7 @@ const SurahDetails = () => {
         >
           <View style={styles.listFlex}>
             <AnimatedLegendList
-              key={surahId}
+              key={readerKey}
               ref={listRef}
               extraData={listExtraData}
               data={verses}
@@ -2010,15 +2527,14 @@ const SurahDetails = () => {
               keyExtractor={keyExtractor}
               ListHeaderComponent={ListHeader}
               recycleItems
-              estimatedItemSize={220}
-              drawDistance={480}
+              estimatedItemSize={300}
+              drawDistance={1200}
               showsVerticalScrollIndicator={false}
               onScroll={onScroll}
               scrollEventThrottle={32}
               onViewableItemsChanged={handleViewableItemsChanged}
               viewabilityConfig={viewabilityConfig}
               contentContainerStyle={listContentContainerStyle}
-              removeClippedSubviews={Platform.OS === "android"}
               maintainVisibleContentPosition
               sharedValues={listSharedValues}
             />
@@ -2557,6 +3073,38 @@ const styles = StyleSheet.create({
   },
   listContent: {
     paddingHorizontal: 12,
+  },
+  paraRangeBanner: {
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    marginBottom: 8,
+    borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  paraRangeText: {
+    fontSize: 12,
+    fontWeight: "600",
+    textAlign: "center",
+  },
+  paraSurahDivider: {
+    alignItems: "center",
+    marginTop: 10,
+    marginBottom: 8,
+    paddingVertical: 9,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
+  paraSurahArabic: {
+    fontSize: 20,
+    fontFamily: "Amiri-Regular",
+    writingDirection: "rtl",
+    textAlign: "center",
+  },
+  paraSurahTransliteration: {
+    fontSize: 12,
+    fontWeight: "600",
+    marginTop: 2,
   },
 
   scrollTopWrapper: {

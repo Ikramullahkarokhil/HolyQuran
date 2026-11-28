@@ -3,63 +3,63 @@
     "index": 1,
     "ayas": 7,
     "name": "الفاتحة",
-    "tname": "Al-Faatiha",
+    "tname": "Al-Fatihah",
     "type": "Meccan"
   },
   {
     "index": 2,
     "ayas": 286,
     "name": "البقرة",
-    "tname": "Al-Baqara",
+    "tname": "Al-Baqarah",
     "type": "Medinan"
   },
   {
     "index": 3,
     "ayas": 200,
     "name": "آل عمران",
-    "tname": "Aal-i-Imraan",
+    "tname": "Ali 'Imran",
     "type": "Medinan"
   },
   {
     "index": 4,
     "ayas": 176,
     "name": "النساء",
-    "tname": "An-Nisaa",
+    "tname": "An-Nisa",
     "type": "Medinan"
   },
   {
     "index": 5,
     "ayas": 120,
     "name": "المائدة",
-    "tname": "Al-Maaida",
+    "tname": "Al-Ma'idah",
     "type": "Medinan"
   },
   {
     "index": 6,
     "ayas": 165,
     "name": "الأنعام",
-    "tname": "Al-An'aam",
+    "tname": "Al-An'am",
     "type": "Meccan"
   },
   {
     "index": 7,
     "ayas": 206,
     "name": "الأعراف",
-    "tname": "Al-A'raaf",
+    "tname": "Al-A'raf",
     "type": "Meccan"
   },
   {
     "index": 8,
     "ayas": 75,
     "name": "الأنفال",
-    "tname": "Al-Anfaal",
+    "tname": "Al-Anfal",
     "type": "Medinan"
   },
   {
     "index": 9,
     "ayas": 129,
     "name": "التوبة",
-    "tname": "At-Tawba",
+    "tname": "At-Tawbah",
     "type": "Medinan"
   },
   {
@@ -93,7 +93,7 @@
   {
     "index": 14,
     "ayas": 52,
-    "name": "ابراهيم",
+    "name": "إبراهيم",
     "tname": "Ibrahim",
     "type": "Meccan"
   },
@@ -115,7 +115,7 @@
     "index": 17,
     "ayas": 111,
     "name": "الإسراء",
-    "tname": "Al-Israa",
+    "tname": "Al-Isra",
     "type": "Meccan"
   },
   {
@@ -136,14 +136,14 @@
     "index": 20,
     "ayas": 135,
     "name": "طه",
-    "tname": "Taa-Haa",
+    "tname": "Taha",
     "type": "Meccan"
   },
   {
     "index": 21,
     "ayas": 112,
     "name": "الأنبياء",
-    "tname": "Al-Anbiyaa",
+    "tname": "Al-Anbiya",
     "type": "Meccan"
   },
   {
@@ -157,28 +157,28 @@
     "index": 23,
     "ayas": 118,
     "name": "المؤمنون",
-    "tname": "Al-Muminoon",
+    "tname": "Al-Mu'minun",
     "type": "Meccan"
   },
   {
     "index": 24,
     "ayas": 64,
     "name": "النور",
-    "tname": "An-Noor",
+    "tname": "An-Nur",
     "type": "Medinan"
   },
   {
     "index": 25,
     "ayas": 77,
     "name": "الفرقان",
-    "tname": "Al-Furqaan",
+    "tname": "Al-Furqan",
     "type": "Meccan"
   },
   {
     "index": 26,
     "ayas": 227,
     "name": "الشعراء",
-    "tname": "Ash-Shu'araa",
+    "tname": "Ash-Shu'ara",
     "type": "Meccan"
   },
   {
@@ -199,14 +199,14 @@
     "index": 29,
     "ayas": 69,
     "name": "العنكبوت",
-    "tname": "Al-Ankaboot",
+    "tname": "Al-'Ankabut",
     "type": "Meccan"
   },
   {
     "index": 30,
     "ayas": 60,
     "name": "الروم",
-    "tname": "Ar-Room",
+    "tname": "Ar-Rum",
     "type": "Meccan"
   },
   {
@@ -220,14 +220,14 @@
     "index": 32,
     "ayas": 30,
     "name": "السجدة",
-    "tname": "As-Sajda",
+    "tname": "As-Sajdah",
     "type": "Meccan"
   },
   {
     "index": 33,
     "ayas": 73,
     "name": "الأحزاب",
-    "tname": "Al-Ahzaab",
+    "tname": "Al-Ahzab",
     "type": "Medinan"
   },
   {
@@ -241,28 +241,28 @@
     "index": 35,
     "ayas": 45,
     "name": "فاطر",
-    "tname": "Faatir",
+    "tname": "Fatir",
     "type": "Meccan"
   },
   {
     "index": 36,
     "ayas": 83,
     "name": "يس",
-    "tname": "Yaseen",
+    "tname": "Ya-Sin",
     "type": "Meccan"
   },
   {
     "index": 37,
     "ayas": 182,
     "name": "الصافات",
-    "tname": "As-Saaffaat",
+    "tname": "As-Saffat",
     "type": "Meccan"
   },
   {
     "index": 38,
     "ayas": 88,
     "name": "ص",
-    "tname": "Saad",
+    "tname": "Sad",
     "type": "Meccan"
   },
   {
@@ -276,7 +276,7 @@
     "index": 40,
     "ayas": 85,
     "name": "غافر",
-    "tname": "Al-Ghaafir",
+    "tname": "Ghafir",
     "type": "Meccan"
   },
   {
@@ -304,14 +304,14 @@
     "index": 44,
     "ayas": 59,
     "name": "الدخان",
-    "tname": "Ad-Dukhaan",
+    "tname": "Ad-Dukhan",
     "type": "Meccan"
   },
   {
     "index": 45,
     "ayas": 37,
     "name": "الجاثية",
-    "tname": "Al-Jaathiya",
+    "tname": "Al-Jathiyah",
     "type": "Meccan"
   },
   {
@@ -339,21 +339,21 @@
     "index": 49,
     "ayas": 18,
     "name": "الحجرات",
-    "tname": "Al-Hujuraat",
+    "tname": "Al-Hujurat",
     "type": "Medinan"
   },
   {
     "index": 50,
     "ayas": 45,
     "name": "ق",
-    "tname": "Qaaf",
+    "tname": "Qaf",
     "type": "Meccan"
   },
   {
     "index": 51,
     "ayas": 60,
     "name": "الذاريات",
-    "tname": "Adh-Dhaariyat",
+    "tname": "Adh-Dhariyat",
     "type": "Meccan"
   },
   {
@@ -381,14 +381,14 @@
     "index": 55,
     "ayas": 78,
     "name": "الرحمن",
-    "tname": "Ar-Rahmaan",
+    "tname": "Ar-Rahman",
     "type": "Medinan"
   },
   {
     "index": 56,
     "ayas": 96,
     "name": "الواقعة",
-    "tname": "Al-Waaqia",
+    "tname": "Al-Waqi'ah",
     "type": "Meccan"
   },
   {
@@ -402,7 +402,7 @@
     "index": 58,
     "ayas": 22,
     "name": "المجادلة",
-    "tname": "Al-Mujaadila",
+    "tname": "Al-Mujadila",
     "type": "Medinan"
   },
   {
@@ -416,42 +416,42 @@
     "index": 60,
     "ayas": 13,
     "name": "الممتحنة",
-    "tname": "Al-Mumtahana",
+    "tname": "Al-Mumtahanah",
     "type": "Medinan"
   },
   {
     "index": 61,
     "ayas": 14,
     "name": "الصف",
-    "tname": "As-Saff",
+    "tname": "As-Saf",
     "type": "Medinan"
   },
   {
     "index": 62,
     "ayas": 11,
     "name": "الجمعة",
-    "tname": "Al-Jumu'a",
+    "tname": "Al-Jumu'ah",
     "type": "Medinan"
   },
   {
     "index": 63,
     "ayas": 11,
     "name": "المنافقون",
-    "tname": "Al-Munaafiqoon",
+    "tname": "Al-Munafiqun",
     "type": "Medinan"
   },
   {
     "index": 64,
     "ayas": 18,
     "name": "التغابن",
-    "tname": "At-Taghaabun",
+    "tname": "At-Taghabun",
     "type": "Medinan"
   },
   {
     "index": 65,
     "ayas": 12,
     "name": "الطلاق",
-    "tname": "At-Talaaq",
+    "tname": "At-Talaq",
     "type": "Medinan"
   },
   {
@@ -479,21 +479,21 @@
     "index": 69,
     "ayas": 52,
     "name": "الحاقة",
-    "tname": "Al-Haaqqa",
+    "tname": "Al-Haqqah",
     "type": "Meccan"
   },
   {
     "index": 70,
     "ayas": 44,
     "name": "المعارج",
-    "tname": "Al-Ma'aarij",
+    "tname": "Al-Ma'arij",
     "type": "Meccan"
   },
   {
     "index": 71,
     "ayas": 28,
     "name": "نوح",
-    "tname": "Nooh",
+    "tname": "Nuh",
     "type": "Meccan"
   },
   {
@@ -521,27 +521,27 @@
     "index": 75,
     "ayas": 40,
     "name": "القيامة",
-    "tname": "Al-Qiyaama",
+    "tname": "Al-Qiyamah",
     "type": "Meccan"
   },
   {
     "index": 76,
     "ayas": 31,
-    "name": "الانسان",
-    "tname": "Al-Insaan",
+    "name": "الإنسان",
+    "tname": "Al-Insan",
     "type": "Medinan"
   },
   {
     "index": 77,
     "ayas": 50,
     "name": "المرسلات",
-    "tname": "Al-Mursalaat",
+    "tname": "Al-Mursalat",
     "type": "Meccan"
   },
   {
     "index": 78,
     "ayas": 40,
-    "name": "النبإ",
+    "name": "النبأ",
     "tname": "An-Naba",
     "type": "Meccan"
   },
@@ -549,7 +549,7 @@
     "index": 79,
     "ayas": 46,
     "name": "النازعات",
-    "tname": "An-Naazi'aat",
+    "tname": "An-Nazi'at",
     "type": "Meccan"
   },
   {
@@ -569,8 +569,8 @@
   {
     "index": 82,
     "ayas": 19,
-    "name": "الإنفطار",
-    "tname": "Al-Infitaar",
+    "name": "الانفطار",
+    "tname": "Al-Infitar",
     "type": "Meccan"
   },
   {
@@ -583,36 +583,36 @@
   {
     "index": 84,
     "ayas": 25,
-    "name": "الإنشقاق",
-    "tname": "Al-Inshiqaaq",
+    "name": "الانشقاق",
+    "tname": "Al-Inshiqaq",
     "type": "Meccan"
   },
   {
     "index": 85,
     "ayas": 22,
     "name": "البروج",
-    "tname": "Al-Burooj",
+    "tname": "Al-Buruj",
     "type": "Meccan"
   },
   {
     "index": 86,
     "ayas": 17,
     "name": "الطارق",
-    "tname": "At-Taariq",
+    "tname": "At-Tariq",
     "type": "Meccan"
   },
   {
     "index": 87,
     "ayas": 19,
     "name": "الأعلى",
-    "tname": "Al-A'laa",
+    "tname": "Al-A'la",
     "type": "Meccan"
   },
   {
     "index": 88,
     "ayas": 26,
     "name": "الغاشية",
-    "tname": "Al-Ghaashiya",
+    "tname": "Al-Ghashiyah",
     "type": "Meccan"
   },
   {
@@ -640,14 +640,14 @@
     "index": 92,
     "ayas": 21,
     "name": "الليل",
-    "tname": "Al-Lail",
+    "tname": "Al-Layl",
     "type": "Meccan"
   },
   {
     "index": 93,
     "ayas": 11,
     "name": "الضحى",
-    "tname": "Ad-Dhuhaa",
+    "tname": "Ad-Duha",
     "type": "Meccan"
   },
   {
@@ -668,7 +668,7 @@
     "index": 96,
     "ayas": 19,
     "name": "العلق",
-    "tname": "Al-Alaq",
+    "tname": "Al-'Alaq",
     "type": "Meccan"
   },
   {
@@ -682,49 +682,49 @@
     "index": 98,
     "ayas": 8,
     "name": "البينة",
-    "tname": "Al-Bayyina",
+    "tname": "Al-Bayyinah",
     "type": "Medinan"
   },
   {
     "index": 99,
     "ayas": 8,
     "name": "الزلزلة",
-    "tname": "Az-Zalzala",
+    "tname": "Az-Zalzalah",
     "type": "Medinan"
   },
   {
     "index": 100,
     "ayas": 11,
     "name": "العاديات",
-    "tname": "Al-Aadiyaat",
+    "tname": "Al-'Adiyat",
     "type": "Meccan"
   },
   {
     "index": 101,
     "ayas": 11,
     "name": "القارعة",
-    "tname": "Al-Qaari'a",
+    "tname": "Al-Qari'ah",
     "type": "Meccan"
   },
   {
     "index": 102,
     "ayas": 8,
     "name": "التكاثر",
-    "tname": "At-Takaathur",
+    "tname": "At-Takathur",
     "type": "Meccan"
   },
   {
     "index": 103,
     "ayas": 3,
     "name": "العصر",
-    "tname": "Al-Asr",
+    "tname": "Al-'Asr",
     "type": "Meccan"
   },
   {
     "index": 104,
     "ayas": 9,
     "name": "الهمزة",
-    "tname": "Al-Humaza",
+    "tname": "Al-Humazah",
     "type": "Meccan"
   },
   {
@@ -738,14 +738,14 @@
     "index": 106,
     "ayas": 4,
     "name": "قريش",
-    "tname": "Quraish",
+    "tname": "Quraysh",
     "type": "Meccan"
   },
   {
     "index": 107,
     "ayas": 7,
     "name": "الماعون",
-    "tname": "Al-Maa'un",
+    "tname": "Al-Ma'un",
     "type": "Meccan"
   },
   {
@@ -759,7 +759,7 @@
     "index": 109,
     "ayas": 6,
     "name": "الكافرون",
-    "tname": "Al-Kaafiroon",
+    "tname": "Al-Kafirun",
     "type": "Meccan"
   },
   {
@@ -780,7 +780,7 @@
     "index": 112,
     "ayas": 4,
     "name": "الإخلاص",
-    "tname": "Al-Ikhlaas",
+    "tname": "Al-Ikhlas",
     "type": "Meccan"
   },
   {
@@ -794,7 +794,7 @@
     "index": 114,
     "ayas": 6,
     "name": "الناس",
-    "tname": "An-Naas",
+    "tname": "An-Nas",
     "type": "Meccan"
   }
 ]

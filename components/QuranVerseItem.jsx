@@ -21,6 +21,7 @@ import { Icon } from "react-native-paper";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
 import { setAudioModeAsync, createAudioPlayer } from "expo-audio";
+import { Asset } from "expo-asset";
 import { File, Directory, Paths } from "expo-file-system";
 import {
   getAyahAudioUrl,
@@ -94,7 +95,67 @@ function ensureDir(dir) {
 const storageKey = (reciterId, surahId, ayah) =>
   `quran_audio_v2_${reciterId}_${surahId}_${ayah}`;
 
+export const getDownloadedAyahIds = async (reciterId, verses) => {
+  const downloadedIds = new Set();
+  if (!reciterId || !Array.isArray(verses) || verses.length === 0) {
+    return downloadedIds;
+  }
+
+  const versesBySurah = new Map();
+  for (const verse of verses) {
+    const surahVerses = versesBySurah.get(verse.surah) || [];
+    surahVerses.push(verse);
+    versesBySurah.set(verse.surah, surahVerses);
+  }
+
+  const reciterDir = new Directory(audioRootDir(), String(reciterId));
+  if (!reciterDir.exists) return downloadedIds;
+
+  for (const [surahId, surahVerses] of versesBySurah) {
+    const directory = new Directory(reciterDir, padFolder(surahId));
+    if (!directory.exists) continue;
+
+    const filesByName = new Map(
+      directory
+        .list()
+        .filter((entry) => entry instanceof File)
+        .map((file) => [file.name, file]),
+    );
+
+    for (const verse of surahVerses) {
+      const file = filesByName.get(getAyahFileName(surahId, verse.ayah));
+      if (file && file.size >= 512) downloadedIds.add(verse.id);
+    }
+  }
+
+  return downloadedIds;
+};
+
 const SURAH_DOWNLOAD_CONCURRENCY = 4;
+let lockScreenArtworkUri;
+let lockScreenArtworkPromise;
+
+const getLockScreenArtworkUri = () => {
+  if (lockScreenArtworkUri) return Promise.resolve(lockScreenArtworkUri);
+  if (!lockScreenArtworkPromise) {
+    lockScreenArtworkPromise = Asset.fromModule(
+      require("../assets/images/app-icon.png"),
+    )
+      .downloadAsync()
+      .then((asset) => {
+        if (!asset.localUri) {
+          throw new Error("Quran player artwork is unavailable locally");
+        }
+        lockScreenArtworkUri = asset.localUri;
+        return lockScreenArtworkUri;
+      })
+      .catch((error) => {
+        lockScreenArtworkPromise = null;
+        throw error;
+      });
+  }
+  return lockScreenArtworkPromise;
+};
 
 const formatTime = (seconds) => {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -786,6 +847,9 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
       title: `${surahName} - Ayah ${ayah}`,
       artist: getReciterById(reciterId)?.name || "Quran Audio",
       albumTitle: "Quran Audio",
+      ...(lockScreenArtworkUri
+        ? { artworkUrl: lockScreenArtworkUri }
+        : {}),
     };
 
     try {
@@ -798,11 +862,24 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
         });
         lockScreenPlayerRef.current = player;
       }
-      return true;
     } catch (error) {
       console.warn("Failed to activate Quran audio media controls:", error);
       return false;
     }
+
+    if (!lockScreenArtworkUri) {
+      getLockScreenArtworkUri()
+        .then((artworkUrl) => {
+          if (playerRef.current === player && playingAyahRef.current === ayah) {
+            player.updateLockScreenMetadata({ ...metadata, artworkUrl });
+          }
+        })
+        .catch((error) => {
+          console.warn("Failed to load Quran player notification artwork:", error);
+        });
+    }
+
+    return true;
   }, [reciterId, surahId]);
 
   const markDownloaded = useCallback(
@@ -1101,7 +1178,7 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
   const downloadVerse = useCallback(
     async (ayah) => {
       const downloadKey = `${reciterId}:${surahId}:${ayah}`;
-      if (activeDownloadsRef.current.has(downloadKey)) return;
+      if (activeDownloadsRef.current.has(downloadKey)) return false;
       setErrorMsg(null);
       setDownloadingId(ayah);
       setExpandedId(ayah);
@@ -1110,6 +1187,7 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
         safeHaptic(() =>
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success),
         );
+        return true;
       } catch (e) {
         if (isMounted.current) {
           setErrorMsg(
@@ -1121,6 +1199,7 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
         safeHaptic(() =>
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error),
         );
+        return false;
       } finally {
         if (isMounted.current) {
           setDownloadingId(null);

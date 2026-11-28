@@ -1075,6 +1075,8 @@ const Search = () => {
     let active = true;
 
     (async () => {
+      const corpusPromise = buildSearchCorpus();
+
       // 1. Embedder + persisted model state
       try {
         const embedder = createEmbedder();
@@ -1130,7 +1132,7 @@ const Search = () => {
 
       // 2. Build the full search corpus in the background
       try {
-        const corpus = await buildSearchCorpus();
+        const corpus = await corpusPromise;
         if (!active) return;
         corpusRef.current = corpus;
         setCorpusReady(true);
@@ -1158,9 +1160,9 @@ const Search = () => {
     };
   }, []);
 
-  // Build (or load) the embedding index once the model + corpus are ready
+  // Load the persisted embedding index as soon as the corpus is available.
   useEffect(() => {
-    if (!modelReady || !corpusReady) return;
+    if (!corpusReady) return;
 
     let active = true;
     const timer = setTimeout(() => {
@@ -1195,7 +1197,7 @@ const Search = () => {
       active = false;
       clearTimeout(timer);
     };
-  }, [modelReady, corpusReady, indexRetry]);
+  }, [corpusReady, indexRetry]);
 
   // Debounce query
   useEffect(() => {

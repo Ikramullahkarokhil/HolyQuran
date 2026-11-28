@@ -8,6 +8,7 @@ import React, {
 import {
   Stack,
   useGlobalSearchParams,
+  usePathname,
   useRootNavigationState,
   useRouter,
 } from "expo-router";
@@ -35,6 +36,7 @@ import {
 } from "../components/AudioPlayerProvider";
 import GlobalAudioPlayer from "../components/GlobalAudioPlayer";
 import { getSurahByIndex } from "../components/quranData";
+import AppStartupContext from "../components/AppStartupContext";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -53,6 +55,8 @@ SplashScreen.preventAutoHideAsync().catch(() => {
 const RootLayout = () => {
   const [appIsReady, setAppIsReady] = useState(false);
   const [error, setError] = useState(null);
+  const [rootViewLaidOut, setRootViewLaidOut] = useState(false);
+  const [homeScreenReady, setHomeScreenReady] = useState(false);
   const [pendingNotificationResponse, setPendingNotificationResponse] =
     useState(() => Notifications.getLastNotificationResponse());
   const handledNotificationResponse = useRef(null);
@@ -72,6 +76,7 @@ const RootLayout = () => {
   );
 
   const { bookName } = useGlobalSearchParams();
+  const pathname = usePathname();
   const router = useRouter();
   const rootNavigationState = useRootNavigationState();
   const theme = isDarkTheme ? darkTheme : lightTheme;
@@ -172,15 +177,34 @@ const RootLayout = () => {
     router,
   ]);
 
-  const onLayoutRootView = useCallback(async () => {
-    if (appIsReady) {
-      try {
-        await SplashScreen.hideAsync();
-      } catch {
-        // already hidden
-      }
+  const onLayoutRootView = useCallback(() => {
+    setRootViewLaidOut(true);
+  }, []);
+
+  useEffect(() => {
+    if (
+      !rootViewLaidOut ||
+      !appIsReady ||
+      (!error &&
+        (pathname === "/" || pathname === "/home") &&
+        !homeScreenReady) ||
+      (!error && (!rootNavigationState?.key || pendingNotificationResponse))
+    ) {
+      return;
     }
-  }, [appIsReady]);
+
+    SplashScreen.hideAsync().catch(() => {
+      // The splash screen may already be hidden.
+    });
+  }, [
+    appIsReady,
+    error,
+    homeScreenReady,
+    pendingNotificationResponse,
+    pathname,
+    rootNavigationState?.key,
+    rootViewLaidOut,
+  ]);
 
   // Still loading
   if (!appIsReady) {
@@ -195,6 +219,7 @@ const RootLayout = () => {
     return (
       <View
         style={[styles.container, { backgroundColor: theme.colors.background }]}
+        onLayout={onLayoutRootView}
       >
         <Text style={[styles.errorText, { color: theme.colors.textColor }]}>
           Error initializing app: {message}
@@ -219,7 +244,9 @@ const RootLayout = () => {
                 <AppAlertProvider>
                   <StatusBar style={isDarkTheme ? "light" : "dark"} />
                   <GlobalAudioDock />
-                  <AppStack bookName={bookName} />
+                  <AppStartupContext.Provider value={setHomeScreenReady}>
+                    <AppStack bookName={bookName} />
+                  </AppStartupContext.Provider>
                 </AppAlertProvider>
               </AudioPlayerProvider>
             </I18nextProvider>
@@ -343,6 +370,7 @@ const AppStack = React.memo(({ bookName }) => {
         fontSize: 20,
       },
       headerTintColor: theme.colors.onSurface || theme.colors.textColor,
+      headerShown: false,
     }),
     [theme],
   );
@@ -369,22 +397,23 @@ const AppStack = React.memo(({ bookName }) => {
       <Stack.Screen name="(tabs)" options={tabsOptions} />
       <Stack.Screen
         name="HadithCollections/index"
-        options={{ headerTitle: t("Hadith") }}
+        options={{ headerTitle: t("Hadith"), headerShown: true }}
       />
       <Stack.Screen
         name="HadithBooks/index"
-        options={{ headerTitle: t("Sahih Bukhari Hadiths") }}
+        options={{ headerTitle: t("Sahih Bukhari Hadiths"), headerShown: true }}
       />
       <Stack.Screen
         name="JawamiAlKalim/index"
         options={{ headerTitle: t("Jawami al-Kalim") }}
       />
-      <Stack.Screen name="Hadiths/index" options={{ headerTitle: bookName }} />
+      <Stack.Screen name="Hadiths/index" />
       <Stack.Screen
         name="Bookmarks/index"
         options={{
           headerTitle: t("Bookmarks"),
           headerShadowVisible: false,
+          headerShown: true,
         }}
       />
       <Stack.Screen
@@ -392,6 +421,7 @@ const AppStack = React.memo(({ bookName }) => {
         options={{
           headerTitle: "",
           headerTitleStyle: { color: theme.colors.textColor },
+          headerShown: true,
         }}
       />
       <Stack.Screen
@@ -399,20 +429,11 @@ const AppStack = React.memo(({ bookName }) => {
         options={{
           headerTitle: "Reciter Selection",
           headerTitleStyle: { color: theme.colors.textColor },
+          headerShown: true,
         }}
       />
-      <Stack.Screen
-        name="IslamicHistory/index"
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="QuranicDuas/index"
-        options={{
-          headerShown: false,
-        }}
-      />
+      <Stack.Screen name="IslamicHistory/index" />
+      <Stack.Screen name="QuranicDuas/index" />
     </Stack>
   );
 });

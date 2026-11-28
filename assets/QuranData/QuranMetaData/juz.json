@@ -1,0 +1,212 @@
+[
+  {
+    "juz": 1,
+    "name_en": "Alif Lam Meem",
+    "name_ar": "الم",
+    "start": { "surah": 1, "ayah": 1 },
+    "end": { "surah": 2, "ayah": 141 }
+  },
+  {
+    "juz": 2,
+    "name_en": "Sayaqool",
+    "name_ar": "سَيَقُولُ",
+    "start": { "surah": 2, "ayah": 142 },
+    "end": { "surah": 2, "ayah": 252 }
+  },
+  {
+    "juz": 3,
+    "name_en": "Tilkar Rusul",
+    "name_ar": "تِلْكَ الرُّسُلُ",
+    "start": { "surah": 2, "ayah": 253 },
+    "end": { "surah": 3, "ayah": 92 }
+  },
+  {
+    "juz": 4,
+    "name_en": "Lan Tanaalu",
+    "name_ar": "لَن تَنَالُوا",
+    "start": { "surah": 3, "ayah": 93 },
+    "end": { "surah": 4, "ayah": 23 }
+  },
+  {
+    "juz": 5,
+    "name_en": "Wal Mohsanat",
+    "name_ar": "وَالْمُحْصَنَاتُ",
+    "start": { "surah": 4, "ayah": 24 },
+    "end": { "surah": 4, "ayah": 147 }
+  },
+  {
+    "juz": 6,
+    "name_en": "La Yuhibbullah",
+    "name_ar": "لَا يُحِبُّ اللَّهُ",
+    "start": { "surah": 4, "ayah": 148 },
+    "end": { "surah": 5, "ayah": 81 }
+  },
+  {
+    "juz": 7,
+    "name_en": "Wa Iza Samiu",
+    "name_ar": "وَإِذَا سَمِعُوا",
+    "start": { "surah": 5, "ayah": 82 },
+    "end": { "surah": 6, "ayah": 110 }
+  },
+  {
+    "juz": 8,
+    "name_en": "Wa Lau Annana",
+    "name_ar": "وَلَوْ أَنَّنَا",
+    "start": { "surah": 6, "ayah": 111 },
+    "end": { "surah": 7, "ayah": 87 }
+  },
+  {
+    "juz": 9,
+    "name_en": "Qalal Malao",
+    "name_ar": "قَالَ الْمَلَأُ",
+    "start": { "surah": 7, "ayah": 88 },
+    "end": { "surah": 8, "ayah": 40 }
+  },
+  {
+    "juz": 10,
+    "name_en": "Wa A'lamu",
+    "name_ar": "وَاعْلَمُوا",
+    "start": { "surah": 8, "ayah": 41 },
+    "end": { "surah": 9, "ayah": 92 }
+  },
+  {
+    "juz": 11,
+    "name_en": "Yatazeroon",
+    "name_ar": "يَعْتَذِرُونَ",
+    "start": { "surah": 9, "ayah": 93 },
+    "end": { "surah": 11, "ayah": 5 }
+  },
+  {
+    "juz": 12,
+    "name_en": "Wa Mamin Da'abatin",
+    "name_ar": "وَمَا مِن دَابَّةٍ",
+    "start": { "surah": 11, "ayah": 6 },
+    "end": { "surah": 12, "ayah": 52 }
+  },
+  {
+    "juz": 13,
+    "name_en": "Wa Ma Ubrioo",
+    "name_ar": "وَمَا أُبَرِّئُ",
+    "start": { "surah": 12, "ayah": 53 },
+    "end": { "surah": 14, "ayah": 52 }
+  },
+  {
+    "juz": 14,
+    "name_en": "Rubama",
+    "name_ar": "رُبَمَا",
+    "start": { "surah": 15, "ayah": 1 },
+    "end": { "surah": 16, "ayah": 128 }
+  },
+  {
+    "juz": 15,
+    "name_en": "Subhanallazi",
+    "name_ar": "سُبْحَانَ الَّذِي",
+    "start": { "surah": 17, "ayah": 1 },
+    "end": { "surah": 18, "ayah": 74 }
+  },
+  {
+    "juz": 16,
+    "name_en": "Qal Alam",
+    "name_ar": "قَالَ أَلَمْ",
+    "start": { "surah": 18, "ayah": 75 },
+    "end": { "surah": 20, "ayah": 135 }
+  },
+  {
+    "juz": 17,
+    "name_en": "Aqtarabo",
+    "name_ar": "اقْتَرَبَ",
+    "start": { "surah": 21, "ayah": 1 },
+    "end": { "surah": 22, "ayah": 78 }
+  },
+  {
+    "juz": 18,
+    "name_en": "Qad Aflaha",
+    "name_ar": "قَدْ أَفْلَحَ",
+    "start": { "surah": 23, "ayah": 1 },
+    "end": { "surah": 25, "ayah": 20 }
+  },
+  {
+    "juz": 19,
+    "name_en": "Wa Qalallazina",
+    "name_ar": "وَقَالَ الَّذِينَ",
+    "start": { "surah": 25, "ayah": 21 },
+    "end": { "surah": 27, "ayah": 55 }
+  },
+  {
+    "juz": 20,
+    "name_en": "A'man Khalaq",
+    "name_ar": "أَمَّنْ خَلَقَ",
+    "start": { "surah": 27, "ayah": 56 },
+    "end": { "surah": 29, "ayah": 45 }
+  },
+  {
+    "juz": 21,
+    "name_en": "Utlu Ma Oohi",
+    "name_ar": "اتْلُ مَا أُوحِيَ",
+    "start": { "surah": 29, "ayah": 46 },
+    "end": { "surah": 33, "ayah": 30 }
+  },
+  {
+    "juz": 22,
+    "name_en": "Wa Manyaqnut",
+    "name_ar": "وَمَن يَقْنُتْ",
+    "start": { "surah": 33, "ayah": 31 },
+    "end": { "surah": 36, "ayah": 27 }
+  },
+  {
+    "juz": 23,
+    "name_en": "Wa Mali",
+    "name_ar": "وَمَا لِيَ",
+    "start": { "surah": 36, "ayah": 28 },
+    "end": { "surah": 39, "ayah": 31 }
+  },
+  {
+    "juz": 24,
+    "name_en": "Faman Azlam",
+    "name_ar": "فَمَنْ أَظْلَمُ",
+    "start": { "surah": 39, "ayah": 32 },
+    "end": { "surah": 41, "ayah": 46 }
+  },
+  {
+    "juz": 25,
+    "name_en": "Elahe Yuruddo",
+    "name_ar": "إِلَيْهِ يُرَدُّ",
+    "start": { "surah": 41, "ayah": 47 },
+    "end": { "surah": 45, "ayah": 37 }
+  },
+  {
+    "juz": 26,
+    "name_en": "Ha Meem",
+    "name_ar": "حم",
+    "start": { "surah": 46, "ayah": 1 },
+    "end": { "surah": 51, "ayah": 30 }
+  },
+  {
+    "juz": 27,
+    "name_en": "Qala Fama Khatbukum",
+    "name_ar": "قَالَ فَمَا خَطْبُكُمْ",
+    "start": { "surah": 51, "ayah": 31 },
+    "end": { "surah": 57, "ayah": 29 }
+  },
+  {
+    "juz": 28,
+    "name_en": "Qadd Sami Allah",
+    "name_ar": "قَدْ سَمِعَ اللَّهُ",
+    "start": { "surah": 58, "ayah": 1 },
+    "end": { "surah": 66, "ayah": 12 }
+  },
+  {
+    "juz": 29,
+    "name_en": "Tabarakallazi",
+    "name_ar": "تَبَارَكَ الَّذِي",
+    "start": { "surah": 67, "ayah": 1 },
+    "end": { "surah": 77, "ayah": 50 }
+  },
+  {
+    "juz": 30,
+    "name_en": "Amma Yatasa'aloon",
+    "name_ar": "عَمَّ",
+    "start": { "surah": 78, "ayah": 1 },
+    "end": { "surah": 114, "ayah": 6 }
+  }
+]

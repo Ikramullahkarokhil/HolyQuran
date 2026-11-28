@@ -350,7 +350,7 @@ const HadithsScreen = () => {
           keyExtractor={keyExtractor}
           recycleItems
           estimatedItemSize={88}
-          drawDistance={280}
+          drawDistance={600}
           contentContainerStyle={styles.listContainer}
           showsVerticalScrollIndicator={false}
           ListEmptyComponent={ListEmptyComponent}

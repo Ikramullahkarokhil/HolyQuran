@@ -23,10 +23,12 @@ export const AudioPlayerProvider = ({ children }) => {
   const activeSessionSurahId = sessionSurahId || routeSurahId;
   const registry = useSurahAudioRegistry(activeSessionSurahId, ayahList);
   const registryRef = useRef(registry);
+  const activeSessionSurahIdRef = useRef(activeSessionSurahId);
 
   useLayoutEffect(() => {
     registryRef.current = registry;
-  }, [registry]);
+    activeSessionSurahIdRef.current = activeSessionSurahId;
+  }, [activeSessionSurahId, registry]);
 
   useEffect(() => {
     setAudioModeAsync({
@@ -66,6 +68,69 @@ export const AudioPlayerProvider = ({ children }) => {
       updateAyahListForSurah(id);
     },
     [registry.playingSurahId, updateAyahListForSurah],
+  );
+
+  const runAudioActionForSurah = useCallback(
+    (targetSurahId, actionName, ...args) => {
+      const id = Number(targetSurahId);
+      if (!Number.isInteger(id) || id < 1 || id > 114) {
+        return Promise.resolve(false);
+      }
+
+      setRouteSurahId(id);
+      setSessionSurahId(id);
+      updateAyahListForSurah(id);
+      if (actionName === "playVerse") setIsVisible(true);
+
+      return new Promise((resolve) => {
+        const deadline = Date.now() + 2000;
+        const dispatch = () => {
+          if (activeSessionSurahIdRef.current === id) {
+            const action = registryRef.current?.[actionName];
+            if (typeof action !== "function") {
+              const error = new Error(
+                `Quran audio action is unavailable: ${actionName}`,
+              );
+              console.error(error);
+              resolve(false);
+              return;
+            }
+
+            Promise.resolve(action(...args))
+              .then(resolve)
+              .catch((error) => {
+                console.error("Failed to run Quran audio action:", error);
+                resolve(false);
+              });
+            return;
+          }
+
+          if (Date.now() >= deadline) {
+            const error = new Error(
+              "Timed out switching Surah for Quran audio.",
+            );
+            console.error(error);
+            resolve(false);
+            return;
+          }
+
+          requestAnimationFrame(dispatch);
+        };
+
+        requestAnimationFrame(dispatch);
+      });
+    },
+    [updateAyahListForSurah],
+  );
+  const downloadVerseForSurah = useCallback(
+    (targetSurahId, ayah) =>
+      runAudioActionForSurah(targetSurahId, "downloadVerse", ayah),
+    [runAudioActionForSurah],
+  );
+  const playVerseForSurah = useCallback(
+    (targetSurahId, ayah, options) =>
+      runAudioActionForSurah(targetSurahId, "playVerse", ayah, options),
+    [runAudioActionForSurah],
   );
 
   const showPlayer = useCallback(() => setIsVisible(true), []);
@@ -109,19 +174,25 @@ export const AudioPlayerProvider = ({ children }) => {
     () => ({
       ...registry,
       surahId: routeSurahId,
+      registeredSurahId: activeSessionSurahId,
       playbackSurahId,
       activeAyah,
       activeSurahId: playbackSurahId,
       isVisible,
       registerSurah,
+      downloadVerseForSurah,
+      playVerseForSurah,
       showPlayer,
       hidePlayer,
       playVerse,
     }),
     [
+      activeSessionSurahId,
       activeAyah,
+      downloadVerseForSurah,
       hidePlayer,
       isVisible,
+      playVerseForSurah,
       playVerse,
       playbackSurahId,
       registerSurah,

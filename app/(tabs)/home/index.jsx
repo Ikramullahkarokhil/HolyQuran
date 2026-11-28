@@ -1,4 +1,12 @@
-import React, { useState, useEffect, useMemo, useCallback, memo } from "react";
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+  useContext,
+  useRef,
+  memo,
+} from "react";
 import {
   StyleSheet,
   Text,
@@ -6,6 +14,7 @@ import {
   Pressable,
   Platform,
   TextInput,
+  FlatList,
 } from "react-native";
 import Animated, {
   useSharedValue,
@@ -15,14 +24,18 @@ import Animated, {
   withRepeat,
   Easing,
 } from "react-native-reanimated";
-import { LegendList } from "@legendapp/list/react-native";
 import { Icon } from "react-native-paper";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getSurahNames } from "../../../components/quranData";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import useThemeStore from "../../../components/store/useThemeStore";
 import { darkTheme, lightTheme } from "../../../components/Theme";
 import { isRTL } from "../../../components/utils/rtlUtils";
+import AppStartupContext from "../../../components/AppStartupContext";
+
+const JUZ_LIST = require("../../../assets/QuranData/QuranMetaData/juz.json");
+const HOME_VIEW_MODE_KEY = "home_quran_list_view_mode";
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -270,13 +283,109 @@ const SurahItem = memo(
 );
 SurahItem.displayName = "SurahItem";
 
+const JuzItem = memo(
+  ({ juz, colors, onSelect, rtl, textAlign, writingDirection }) => {
+    const scale = useSharedValue(1);
+    const animatedCardStyle = useAnimatedStyle(() => ({
+      transform: [{ scale: scale.value }],
+    }));
+
+    return (
+      <Animated.View style={[styles.cardWrapper, animatedCardStyle]}>
+        <Pressable
+          onPressIn={() => {
+            // eslint-disable-next-line react-hooks/immutability
+            scale.value = withSpring(0.98, { damping: 15, stiffness: 300 });
+          }}
+          onPressOut={() => {
+            // eslint-disable-next-line react-hooks/immutability
+            scale.value = withSpring(1, { damping: 15, stiffness: 300 });
+          }}
+          onPress={() => onSelect(juz)}
+          android_ripple={{
+            color: colors.ripple,
+            borderless: false,
+            foreground: true,
+          }}
+          style={[
+            styles.card,
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              flexDirection: rtl ? "row-reverse" : "row",
+            },
+          ]}
+          accessibilityRole="button"
+          accessibilityLabel={`Para ${juz.juz}, ${juz.name_en}`}
+        >
+          <View style={styles.content}>
+            <Text
+              style={[
+                styles.arabicName,
+                {
+                  color: colors.text,
+                  textAlign: "right",
+                  writingDirection: "rtl",
+                },
+              ]}
+              numberOfLines={1}
+            >
+              {juz.name_ar}
+            </Text>
+            <Text
+              style={[
+                styles.transliterated,
+                { color: colors.secondary, textAlign, writingDirection },
+              ]}
+              numberOfLines={1}
+            >
+              {juz.name_en}
+            </Text>
+            <Text
+              style={[
+                styles.verseCount,
+                { color: colors.secondary, textAlign, writingDirection },
+              ]}
+            >
+              {`${juz.start.surah}:${juz.start.ayah} – ${juz.end.surah}:${juz.end.ayah}`}
+            </Text>
+          </View>
+          <View
+            style={[
+              styles.numberBadge,
+              {
+                backgroundColor: colors.badgeBg,
+                borderColor: colors.badgeBorder,
+                marginLeft: rtl ? 6 : 0,
+                marginRight: rtl ? 0 : 6,
+              },
+            ]}
+          >
+            <Text style={[styles.numberText, { color: colors.accent }]}>
+              {juz.juz}
+            </Text>
+          </View>
+          <View style={styles.chevronWrap}>
+            <Icon
+              source={rtl ? "chevron-left" : "chevron-right"}
+              size={20}
+              color={colors.secondary}
+            />
+          </View>
+        </Pressable>
+      </Animated.View>
+    );
+  },
+);
+JuzItem.displayName = "JuzItem";
+
 // ─── Empty Search State ─────────────────────────────────────────────────────
 
-const EmptyState = memo(({ colors, onClear, t }) => (
+const EmptyState = memo(({ colors, onClear, t, title }) => (
   <View style={styles.emptyContainer}>
     <Icon source="magnify-remove-outline" size={48} color={colors.secondary} />
     <Text style={[styles.emptyTitle, { color: colors.text }]}>
-      {t("No Surahs Found") || "No Surahs Found"}
+      {title}
     </Text>
     <Text style={[styles.emptySubtitle, { color: colors.secondary }]}>
       {t("Try searching by another name or index number") ||
@@ -368,13 +477,19 @@ LoadingState.displayName = "LoadingState";
 
 const Home = () => {
   const [surahs, setSurahs] = useState([]);
+  const [viewMode, setViewMode] = useState("surah");
   const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(true);
+  const listRef = useRef(null);
+  const scrollOffsets = useRef({ surah: 0, juz: 0 });
+  const currentScrollOffset = useRef(0);
+  const pendingScrollRestore = useRef(false);
 
   const isDarkTheme = useThemeStore((s) => s.isDarkTheme);
   const theme = isDarkTheme ? darkTheme : lightTheme;
   const { t, i18n } = useTranslation();
   const router = useRouter();
+  const setHomeScreenReady = useContext(AppStartupContext);
 
   const isRtl = true;
   const searchInputIsRtl = isRTL(i18n.language);
@@ -434,6 +549,14 @@ const Home = () => {
         if (!cancelled && Array.isArray(data)) {
           setSurahs(data);
         }
+        try {
+          const storedMode = await AsyncStorage.getItem(HOME_VIEW_MODE_KEY);
+          if (!cancelled && (storedMode === "surah" || storedMode === "juz")) {
+            setViewMode(storedMode);
+          }
+        } catch (error) {
+          console.error("Failed to load Quran list view preference:", error);
+        }
       } catch (e) {
         console.error("Failed to load surah list:", e);
       } finally {
@@ -453,17 +576,58 @@ const Home = () => {
     };
   }, [opacity]);
 
-  // Search Filter Optimization
-  const filteredSurahs = useMemo(() => {
-    if (!searchQuery.trim()) return surahs;
-    const q = searchQuery.trim().toLowerCase();
-    return surahs.filter((s) => {
-      const matchIndex = String(s.index) === q;
-      const matchName = s.name && s.name.toLowerCase().includes(q);
-      const matchTName = s.tname && s.tname.toLowerCase().includes(q);
-      return matchIndex || matchName || matchTName;
+  const handleViewModeChange = useCallback(
+    (mode) => {
+      if (mode === viewMode) return;
+      scrollOffsets.current[viewMode] = currentScrollOffset.current;
+      pendingScrollRestore.current = true;
+      setViewMode(mode);
+      AsyncStorage.setItem(HOME_VIEW_MODE_KEY, mode).catch((error) => {
+        console.error("Failed to save Quran list view preference:", error);
+      });
+    },
+    [viewMode],
+  );
+
+  useEffect(() => {
+    const offset = scrollOffsets.current[viewMode];
+    requestAnimationFrame(() => {
+      listRef.current?.scrollToOffset({
+        offset,
+        animated: false,
+      });
+      currentScrollOffset.current = offset;
+      pendingScrollRestore.current = false;
     });
-  }, [surahs, searchQuery]);
+  }, [viewMode]);
+
+  const handleListScroll = useCallback(
+    (event) => {
+      if (pendingScrollRestore.current) return;
+      const offset = event.nativeEvent.contentOffset.y;
+      currentScrollOffset.current = offset;
+      scrollOffsets.current[viewMode] = offset;
+    },
+    [viewMode],
+  );
+
+  // Search Filter Optimization
+  const filteredItems = useMemo(() => {
+    const items = viewMode === "surah" ? surahs : JUZ_LIST;
+    if (!searchQuery.trim()) return items;
+    const q = searchQuery.trim().toLowerCase();
+    return items.filter((item) => {
+      const number = viewMode === "surah" ? item.index : item.juz;
+      const names =
+        viewMode === "surah"
+          ? [item.name, item.tname]
+          : [item.name_en, item.name_ar];
+      return (
+        String(number) === q ||
+        names.some((name) => name && name.toLowerCase().includes(q))
+      );
+    });
+  }, [surahs, searchQuery, viewMode]);
 
   // Single Stable Navigation Handler
   const handleSelectSurah = useCallback(
@@ -482,41 +646,109 @@ const Home = () => {
     [router],
   );
 
+  const handleSelectJuz = useCallback(
+    (juz) => {
+      router.push({
+        pathname: "/ParaDetails",
+        params: {
+          paraId: String(juz.juz),
+        },
+      });
+    },
+    [router],
+  );
+
   const handleBookmarks = useCallback(() => {
     router.push("/Bookmarks");
   }, [router]);
 
+  const handleHomeContentLayout = useCallback(() => {
+    setHomeScreenReady?.(true);
+  }, [setHomeScreenReady]);
+
   const renderItem = useCallback(
-    ({ item }) => (
-      <SurahItem
-        surah={item}
-        labels={labels}
-        colors={colors}
-        onSelect={handleSelectSurah}
-        rtl={isRtl}
-        textAlign={isRtl ? "right" : "left"}
-        writingDirection={isRtl ? "rtl" : "ltr"}
-      />
-    ),
-    [labels, colors, handleSelectSurah, isRtl],
+    ({ item }) =>
+      viewMode === "surah" ? (
+        <SurahItem
+          surah={item}
+          labels={labels}
+          colors={colors}
+          onSelect={handleSelectSurah}
+          rtl={isRtl}
+          textAlign={isRtl ? "right" : "left"}
+          writingDirection={isRtl ? "rtl" : "ltr"}
+        />
+      ) : (
+        <JuzItem
+          juz={item}
+          colors={colors}
+          onSelect={handleSelectJuz}
+          rtl={isRtl}
+          textAlign={isRtl ? "right" : "left"}
+          writingDirection={isRtl ? "rtl" : "ltr"}
+        />
+      ),
+    [viewMode, labels, colors, handleSelectSurah, handleSelectJuz, isRtl],
   );
 
-  const keyExtractor = useCallback((item) => String(item.index), []);
+  const keyExtractor = useCallback(
+    (item) => String(viewMode === "surah" ? item.index : item.juz),
+    [viewMode],
+  );
 
   const ListHeader = useMemo(
     () => (
       <View style={styles.headerContainer}>
+        <View
+          style={[
+            styles.viewToggle,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+          accessibilityRole="tablist"
+        >
+          {[
+            { key: "surah", label: t("Surah view", { defaultValue: "Surah" }) },
+            { key: "juz", label: t("Para view", { defaultValue: "Para" }) },
+          ].map((option) => {
+            const selected = viewMode === option.key;
+            return (
+              <Pressable
+                key={option.key}
+                onPress={() => handleViewModeChange(option.key)}
+                style={[
+                  styles.viewToggleOption,
+                  selected && { backgroundColor: colors.accent },
+                ]}
+                accessibilityRole="tab"
+                accessibilityState={{ selected }}
+              >
+                <Text
+                  style={[
+                    styles.viewToggleText,
+                    { color: selected ? "#FFFFFF" : colors.secondary },
+                  ]}
+                >
+                  {option.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
         <SearchBar
           value={searchQuery}
           onChangeText={setSearchQuery}
           colors={colors}
-          placeholder={t("Search Surahs...") || "Search Surahs..."}
+          placeholder={
+            viewMode === "surah"
+              ? t("Search Surahs...") || "Search Surahs..."
+              : t("Search Paras...") || "Search Paras..."
+          }
           isRtl={searchInputIsRtl}
           t={t}
         />
       </View>
     ),
-    [colors, searchInputIsRtl, searchQuery, t],
+    [colors, handleViewModeChange, searchInputIsRtl, searchQuery, t, viewMode],
   );
 
   if (loading) {
@@ -533,25 +765,38 @@ const Home = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <Animated.View style={animatedContainerStyle}>
-        <LegendList
-          data={filteredSurahs}
-          extraData={isDarkTheme ? "dark" : "light"}
+      <Animated.View
+        style={animatedContainerStyle}
+        onLayout={handleHomeContentLayout}
+      >
+        <FlatList
+          ref={listRef}
+          data={filteredItems}
+          extraData={`${isDarkTheme ? "dark" : "light"}-${viewMode}`}
           renderItem={renderItem}
           keyExtractor={keyExtractor}
-          recycleItems
-          estimatedItemSize={92}
-          drawDistance={400}
+          initialNumToRender={10}
+          maxToRenderPerBatch={12}
+          updateCellsBatchingPeriod={16}
+          windowSize={9}
+          removeClippedSubviews={false}
           ListHeaderComponent={ListHeader}
           ListEmptyComponent={
             <EmptyState
               colors={colors}
               onClear={searchQuery ? () => setSearchQuery("") : null}
               t={t}
+              title={
+                viewMode === "surah"
+                  ? t("No Surahs Found") || "No Surahs Found"
+                  : t("No Paras Found") || "No Paras Found"
+              }
             />
           }
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
+          onScroll={handleListScroll}
+          scrollEventThrottle={16}
         />
       </Animated.View>
 
@@ -596,6 +841,24 @@ const styles = StyleSheet.create({
   headerContainer: {
     marginBottom: 14,
     paddingTop: 4,
+  },
+  viewToggle: {
+    flexDirection: "row",
+    padding: 4,
+    marginBottom: 12,
+    borderRadius: 14,
+    borderWidth: 1,
+  },
+  viewToggleOption: {
+    flex: 1,
+    minHeight: 40,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 11,
+  },
+  viewToggleText: {
+    fontSize: 14,
+    fontWeight: "700",
   },
   headerTitleRow: {
     flexDirection: "row-reverse",
