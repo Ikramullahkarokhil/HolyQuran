@@ -1228,7 +1228,7 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
         targetAyah > getAyahCountForSurah(surahId)
       ) {
         setErrorMsg("Invalid surah or ayah");
-        return;
+        return false;
       }
       const activeSession = ++sessionIdRef.current;
       setErrorMsg(null);
@@ -1259,7 +1259,7 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
             );
           }
         }
-        if (activeSession !== sessionIdRef.current) return;
+        if (activeSession !== sessionIdRef.current) return false;
 
         const file = ayahFileFor(reciterId, surahId, targetAyah);
         let uri = file.uri;
@@ -1271,11 +1271,11 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
           } else {
             setDownloadingId(targetAyah);
             uri = await downloadOne(targetAyah);
-            if (activeSession !== sessionIdRef.current) return;
+            if (activeSession !== sessionIdRef.current) return false;
             if (isMounted.current) setDownloadingId(null);
           }
         }
-        if (activeSession !== sessionIdRef.current) return;
+        if (activeSession !== sessionIdRef.current) return false;
 
         if (statusIntervalRef.current) {
           clearInterval(statusIntervalRef.current);
@@ -1404,8 +1404,9 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light),
           );
         }
+        return true;
       } catch (e) {
-        if (activeSession !== sessionIdRef.current) return;
+        if (activeSession !== sessionIdRef.current) return false;
         if (isMounted.current) {
           if (statusIntervalRef.current) {
             clearInterval(statusIntervalRef.current);
@@ -1428,6 +1429,7 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
         safeHaptic(() =>
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error),
         );
+        return false;
       }
     },
     [

@@ -12,6 +12,8 @@ import { getArabicVersesForSurah } from "./quranData";
 import { useSurahAudioRegistry } from "./QuranVerseItem";
 import { setAudioModeAsync } from "expo-audio";
 
+export const LAST_PLAYED_AUDIO_KEY = "quran_audio_last_played";
+
 const AudioPlayerContext = createContext(null);
 
 export const AudioPlayerProvider = ({ children }) => {

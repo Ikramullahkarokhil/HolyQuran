@@ -14,11 +14,12 @@ import {
   Pressable,
   Platform,
   TextInput,
-  FlatList,
 } from "react-native";
+import { LegendList } from "@legendapp/list/react-native";
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
+  interpolateColor,
   withTiming,
   withSpring,
   withRepeat,
@@ -26,16 +27,60 @@ import Animated, {
 } from "react-native-reanimated";
 import { Icon } from "react-native-paper";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getSurahNames } from "../../../components/quranData";
-import { useRouter } from "expo-router";
+import {
+  getSurahByIndex,
+  getSurahNames,
+} from "../../../components/quranData";
+import { useFocusEffect, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import useThemeStore from "../../../components/store/useThemeStore";
 import { darkTheme, lightTheme } from "../../../components/Theme";
 import { isRTL } from "../../../components/utils/rtlUtils";
 import AppStartupContext from "../../../components/AppStartupContext";
+import {
+  LAST_PLAYED_AUDIO_KEY,
+  useAudioPlayer,
+} from "../../../components/AudioPlayerProvider";
 
 const JUZ_LIST = require("../../../assets/QuranData/QuranMetaData/juz.json");
 const HOME_VIEW_MODE_KEY = "home_quran_list_view_mode";
+
+const parseLastPlayedAudio = (raw) => {
+  if (!raw) return null;
+
+  let saved;
+  try {
+    saved = JSON.parse(raw);
+  } catch (error) {
+    console.warn("Failed to parse the last played Quran audio:", error);
+    return null;
+  }
+
+  const surahId = Number(saved?.surahId);
+  const ayah = Number(saved?.ayah);
+  const surah = getSurahByIndex(surahId);
+  if (!surah || !Number.isInteger(ayah) || ayah < 1 || ayah > surah.ayas) {
+    return null;
+  }
+
+  if (saved.type === "surah") {
+    return { type: "surah", surahId, ayah };
+  }
+  if (saved.type !== "para") return null;
+
+  const paraId = Number(saved.paraId);
+  const para = JUZ_LIST.find((item) => item.juz === paraId);
+  if (!para) return null;
+  const beforeStart =
+    surahId < para.start.surah ||
+    (surahId === para.start.surah && ayah < para.start.ayah);
+  const afterEnd =
+    surahId > para.end.surah ||
+    (surahId === para.end.surah && ayah > para.end.ayah);
+  if (beforeStart || afterEnd) return null;
+
+  return { type: "para", paraId, surahId, ayah };
+};
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -123,6 +168,93 @@ const SearchBar = memo(
   },
 );
 SearchBar.displayName = "SearchBar";
+
+const ViewModeToggleOption = memo(({ label, selected, onPress, colors }) => {
+  const labelProgress = useSharedValue(selected ? 1 : 0);
+
+  useEffect(() => {
+    labelProgress.value = withTiming(selected ? 1 : 0, {
+      duration: 160,
+      easing: Easing.out(Easing.cubic),
+    });
+  }, [labelProgress, selected]);
+
+  const labelStyle = useAnimatedStyle(() => ({
+    color: interpolateColor(
+      labelProgress.value,
+      [0, 1],
+      [colors.secondary, "#FFFFFF"],
+    ),
+  }));
+
+  return (
+    <Pressable
+      onPress={onPress}
+      style={styles.viewToggleOption}
+      accessibilityRole="tab"
+      accessibilityState={{ selected }}
+    >
+      <Animated.Text style={[styles.viewToggleText, labelStyle]}>
+        {label}
+      </Animated.Text>
+    </Pressable>
+  );
+});
+ViewModeToggleOption.displayName = "ViewModeToggleOption";
+
+const ViewModeToggle = memo(({ viewMode, onChange, colors, t }) => {
+  const [toggleWidth, setToggleWidth] = useState(0);
+  const indicatorProgress = useSharedValue(viewMode === "juz" ? 1 : 0);
+
+  useEffect(() => {
+    indicatorProgress.value = withSpring(viewMode === "juz" ? 1 : 0, {
+      damping: 20,
+      stiffness: 250,
+      mass: 0.7,
+    });
+  }, [indicatorProgress, viewMode]);
+
+  const indicatorStyle = useAnimatedStyle(() => {
+    const optionWidth = Math.max(0, (toggleWidth - 8) / 2);
+    return {
+      width: optionWidth,
+      transform: [{ translateX: optionWidth * indicatorProgress.value }],
+    };
+  }, [toggleWidth]);
+
+  return (
+    <View
+      style={[
+        styles.viewToggle,
+        { backgroundColor: colors.surface, borderColor: colors.border },
+      ]}
+      onLayout={(event) => setToggleWidth(event.nativeEvent.layout.width)}
+      accessibilityRole="tablist"
+    >
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          styles.viewToggleIndicator,
+          { backgroundColor: colors.accent },
+          indicatorStyle,
+        ]}
+      />
+      {[
+        { key: "surah", label: t("Surah view", { defaultValue: "Surah" }) },
+        { key: "juz", label: t("Para view", { defaultValue: "Para" }) },
+      ].map((option) => (
+        <ViewModeToggleOption
+          key={option.key}
+          label={option.label}
+          selected={viewMode === option.key}
+          onPress={() => onChange(option.key)}
+          colors={colors}
+        />
+      ))}
+    </View>
+  );
+});
+ViewModeToggle.displayName = "ViewModeToggle";
 
 // ─── Memoized Surah Card ────────────────────────────────────────────────────
 
@@ -473,6 +605,150 @@ const LoadingState = memo(({ colors, rtl }) => {
 });
 LoadingState.displayName = "LoadingState";
 
+const LastPlayedCard = memo(({ lastPlayed, colors, isRtl, t }) => {
+  const router = useRouter();
+  const { playVerseForSurah } = useAudioPlayer();
+
+  const playLastPlayed = useCallback(() => {
+    playVerseForSurah(lastPlayed.surahId, lastPlayed.ayah)
+      .then((played) => {
+        if (!played) {
+          console.error("Could not resume the last played Quran audio.");
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to resume the last played Quran audio:", error);
+      });
+  }, [lastPlayed, playVerseForSurah]);
+
+  const handleOpenAndPlay = useCallback(() => {
+    const isPara = lastPlayed.type === "para";
+    router.push({
+      pathname: isPara ? "/ParaDetails" : "/SurahDetails",
+      params: {
+        surahId: String(lastPlayed.surahId),
+        ayahId: String(lastPlayed.ayah),
+        ...(isPara ? { paraId: String(lastPlayed.paraId) } : {}),
+      },
+    });
+    playLastPlayed();
+  }, [lastPlayed, playLastPlayed, router]);
+
+  const paraName =
+    lastPlayed.type === "para"
+      ? JUZ_LIST.find((item) => item.juz === lastPlayed.paraId)?.name_en
+      : null;
+  const surahName = getSurahByIndex(lastPlayed.surahId)?.tname;
+  const itemName = paraName || surahName;
+  const itemTypeLabel =
+    lastPlayed.type === "para"
+      ? `${t("Para view")} ${lastPlayed.paraId}`
+      : t("Surah view");
+  const locationLabel =
+    lastPlayed.type === "para"
+      ? `${surahName} · ${t("Ayah")} ${lastPlayed.ayah}`
+      : `${t("Ayah")} ${lastPlayed.ayah}`;
+
+  return (
+    <View
+      style={[
+        styles.lastPlayedCard,
+        {
+          backgroundColor: colors.surface,
+          borderColor: colors.border,
+          flexDirection: isRtl ? "row-reverse" : "row",
+        },
+      ]}
+    >
+      <Pressable
+        onPress={playLastPlayed}
+        style={({ pressed }) => [
+          styles.lastPlayedPlayButton,
+          {
+            backgroundColor: colors.accent,
+            marginLeft: isRtl ? 12 : 0,
+            marginRight: isRtl ? 0 : 12,
+          },
+          pressed && styles.lastPlayedPlayButtonPressed,
+        ]}
+        android_ripple={{ color: colors.ripple, borderless: false }}
+        accessibilityRole="button"
+        accessibilityLabel={`${t("Resume")} ${t("Ayah")} ${lastPlayed.ayah}`}
+      >
+        <Icon source="play" size={22} color="#FFFFFF" />
+      </Pressable>
+      <Pressable
+        onPress={handleOpenAndPlay}
+        style={({ pressed }) => [
+          styles.lastPlayedOpen,
+          { flexDirection: isRtl ? "row-reverse" : "row" },
+          pressed && { opacity: 0.72 },
+        ]}
+        accessibilityRole="button"
+        accessibilityLabel={`${t("Resume")}: ${itemTypeLabel} ${itemName}, ${locationLabel}`}
+      >
+        <View style={styles.lastPlayedDetails}>
+          <View
+            style={[
+              styles.lastPlayedTopline,
+              { flexDirection: isRtl ? "row-reverse" : "row" },
+            ]}
+          >
+            <Icon source="history" size={14} color={colors.accent} />
+            <Text style={[styles.lastPlayedEyebrow, { color: colors.accent }]}>
+              {t("Resume")}
+            </Text>
+            <View
+              style={[
+                styles.lastPlayedBadge,
+                { backgroundColor: colors.badgeBg },
+              ]}
+            >
+              <Text
+                style={[styles.lastPlayedBadgeText, { color: colors.accent }]}
+              >
+                {itemTypeLabel}
+              </Text>
+            </View>
+          </View>
+          <Text
+            style={[
+              styles.lastPlayedTitle,
+              {
+                color: colors.text,
+                textAlign: isRtl ? "right" : "left",
+                writingDirection: isRtl ? "rtl" : "ltr",
+              },
+            ]}
+            numberOfLines={1}
+          >
+            {itemName}
+          </Text>
+          <Text
+            style={[
+              styles.lastPlayedSubtitle,
+              {
+                color: colors.secondary,
+                textAlign: isRtl ? "right" : "left",
+                writingDirection: isRtl ? "rtl" : "ltr",
+              },
+            ]}
+            numberOfLines={1}
+          >
+            {locationLabel}
+          </Text>
+        </View>
+        <Icon
+          source={isRtl ? "chevron-left" : "chevron-right"}
+          size={22}
+          color={colors.secondary}
+        />
+      </Pressable>
+    </View>
+  );
+});
+LastPlayedCard.displayName = "LastPlayedCard";
+
 // ─── Main Home Screen ───────────────────────────────────────────────────────
 
 const Home = () => {
@@ -480,6 +756,7 @@ const Home = () => {
   const [viewMode, setViewMode] = useState("surah");
   const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(true);
+  const [lastPlayed, setLastPlayed] = useState(null);
   const listRef = useRef(null);
   const scrollOffsets = useRef({ surah: 0, juz: 0 });
   const currentScrollOffset = useRef(0);
@@ -536,6 +813,25 @@ const Home = () => {
       verseLabel: t("آيات") || "آيات",
     }),
     [t],
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      const loadLastPlayed = async () => {
+        try {
+          const stored = await AsyncStorage.getItem(LAST_PLAYED_AUDIO_KEY);
+          if (active) setLastPlayed(parseLastPlayedAudio(stored));
+        } catch (error) {
+          console.warn("Failed to load the last played Quran audio:", error);
+        }
+      };
+
+      loadLastPlayed();
+      return () => {
+        active = false;
+      };
+    }, []),
   );
 
   // Fetch Surahs Data
@@ -699,41 +995,20 @@ const Home = () => {
   const ListHeader = useMemo(
     () => (
       <View style={styles.headerContainer}>
-        <View
-          style={[
-            styles.viewToggle,
-            { backgroundColor: colors.surface, borderColor: colors.border },
-          ]}
-          accessibilityRole="tablist"
-        >
-          {[
-            { key: "surah", label: t("Surah view", { defaultValue: "Surah" }) },
-            { key: "juz", label: t("Para view", { defaultValue: "Para" }) },
-          ].map((option) => {
-            const selected = viewMode === option.key;
-            return (
-              <Pressable
-                key={option.key}
-                onPress={() => handleViewModeChange(option.key)}
-                style={[
-                  styles.viewToggleOption,
-                  selected && { backgroundColor: colors.accent },
-                ]}
-                accessibilityRole="tab"
-                accessibilityState={{ selected }}
-              >
-                <Text
-                  style={[
-                    styles.viewToggleText,
-                    { color: selected ? "#FFFFFF" : colors.secondary },
-                  ]}
-                >
-                  {option.label}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
+        {lastPlayed ? (
+          <LastPlayedCard
+            lastPlayed={lastPlayed}
+            colors={colors}
+            isRtl={isRtl}
+            t={t}
+          />
+        ) : null}
+        <ViewModeToggle
+          viewMode={viewMode}
+          onChange={handleViewModeChange}
+          colors={colors}
+          t={t}
+        />
         <SearchBar
           value={searchQuery}
           onChangeText={setSearchQuery}
@@ -748,7 +1023,16 @@ const Home = () => {
         />
       </View>
     ),
-    [colors, handleViewModeChange, searchInputIsRtl, searchQuery, t, viewMode],
+    [
+      colors,
+      handleViewModeChange,
+      isRtl,
+      lastPlayed,
+      searchInputIsRtl,
+      searchQuery,
+      t,
+      viewMode,
+    ],
   );
 
   if (loading) {
@@ -769,17 +1053,16 @@ const Home = () => {
         style={animatedContainerStyle}
         onLayout={handleHomeContentLayout}
       >
-        <FlatList
+        <LegendList
           ref={listRef}
           data={filteredItems}
           extraData={`${isDarkTheme ? "dark" : "light"}-${viewMode}`}
           renderItem={renderItem}
           keyExtractor={keyExtractor}
-          initialNumToRender={10}
-          maxToRenderPerBatch={12}
-          updateCellsBatchingPeriod={16}
-          windowSize={9}
-          removeClippedSubviews={false}
+          getItemType={() => viewMode}
+          estimatedItemSize={100}
+          drawDistance={300}
+          recycleItems
           ListHeaderComponent={ListHeader}
           ListEmptyComponent={
             <EmptyState
@@ -842,12 +1125,86 @@ const styles = StyleSheet.create({
     marginBottom: 14,
     paddingTop: 4,
   },
+  lastPlayedCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    minHeight: 88,
+    padding: 12,
+    marginBottom: 14,
+    borderRadius: 18,
+    borderWidth: 1,
+    shadowColor: "#000000",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    elevation: 1,
+  },
+  lastPlayedPlayButton: {
+    width: 48,
+    height: 48,
+    borderRadius: 15,
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
+  },
+  lastPlayedPlayButtonPressed: {
+    opacity: 0.86,
+    transform: [{ scale: 0.94 }],
+  },
+  lastPlayedDetails: {
+    flex: 1,
+    minWidth: 0,
+  },
+  lastPlayedOpen: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    minHeight: 64,
+    borderRadius: 12,
+    gap: 6,
+  },
+  lastPlayedTopline: {
+    alignItems: "center",
+    gap: 5,
+    marginBottom: 3,
+  },
+  lastPlayedEyebrow: {
+    fontSize: 11,
+    fontWeight: "700",
+    letterSpacing: 0.3,
+  },
+  lastPlayedBadge: {
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: 8,
+    marginHorizontal: 3,
+  },
+  lastPlayedBadgeText: {
+    fontSize: 10,
+    fontWeight: "700",
+  },
+  lastPlayedTitle: {
+    fontSize: 16,
+    fontWeight: "700",
+    lineHeight: 21,
+  },
+  lastPlayedSubtitle: {
+    fontSize: 12,
+    marginTop: 2,
+  },
   viewToggle: {
     flexDirection: "row",
     padding: 4,
     marginBottom: 12,
     borderRadius: 14,
     borderWidth: 1,
+  },
+  viewToggleIndicator: {
+    position: "absolute",
+    left: 4,
+    top: 4,
+    bottom: 4,
+    borderRadius: 11,
   },
   viewToggleOption: {
     flex: 1,

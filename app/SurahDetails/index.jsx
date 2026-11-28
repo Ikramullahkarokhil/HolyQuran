@@ -78,7 +78,10 @@ import {
   SurahAudioToolbar,
   getDownloadedAyahIds,
 } from "../../components/QuranVerseItem";
-import { useAudioPlayer } from "../../components/AudioPlayerProvider";
+import {
+  LAST_PLAYED_AUDIO_KEY,
+  useAudioPlayer,
+} from "../../components/AudioPlayerProvider";
 
 // ─── Utils ──────────────────────────────────────────────────────────────────
 
@@ -1338,13 +1341,15 @@ const SurahDetails = () => {
   );
   const { registerSurah } = audioPlayer;
   const registeredReaderRef = useRef(null);
+  const registrationSurahId = targetSurahId ?? surahId;
+  const registrationKey = `${readerKey}_${registrationSurahId}`;
 
   useEffect(() => {
-    if (registeredReaderRef.current === readerKey) return;
-    registeredReaderRef.current = readerKey;
-    lastAudioSectionRef.current = surahId;
-    registerSurah(surahId);
-  }, [readerKey, registerSurah, surahId]);
+    if (registeredReaderRef.current === registrationKey) return;
+    registeredReaderRef.current = registrationKey;
+    lastAudioSectionRef.current = registrationSurahId;
+    registerSurah(registrationSurahId);
+  }, [registerSurah, registrationKey, registrationSurahId]);
 
   const downloadReaderVerse = useCallback(
     async (verseSurahId, ayah) => {
@@ -1500,14 +1505,28 @@ const SurahDetails = () => {
     if (
       !audioResumeKey ||
       playingId == null ||
-      (para && (!isPlayingInThisSurah || playingSurahId == null))
+      !isPlayingInThisSurah ||
+      playingSurahId == null
     ) {
       return;
     }
     const stored = para
       ? JSON.stringify({ surah: playingSurahId, ayah: playingId })
       : String(playingId);
-    AsyncStorage.setItem(audioResumeKey, stored).catch(() => {});
+    AsyncStorage.setItem(audioResumeKey, stored).catch((error) => {
+      console.warn("Failed to save Quran audio resume position:", error);
+    });
+    AsyncStorage.setItem(
+      LAST_PLAYED_AUDIO_KEY,
+      JSON.stringify({
+        type: para ? "para" : "surah",
+        paraId: para?.juz ?? null,
+        surahId: playingSurahId,
+        ayah: playingId,
+      }),
+    ).catch((error) => {
+      console.warn("Failed to save the last played Quran audio:", error);
+    });
   }, [
     audioResumeKey,
     isPlayingInThisSurah,
