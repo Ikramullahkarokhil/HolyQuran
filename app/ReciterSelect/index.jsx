@@ -837,73 +837,87 @@ const ReciterSelectScreen = ({ navigation }) => {
     const runId = ++preflightRunRef.current;
     preflightRef.current = null;
 
-    prepareReciterDownloads(reciterId, (progress) => {
-      if (runId !== preflightRunRef.current || !isScreenMountedRef.current) {
-        return;
-      }
-      setDownloadEstimate({
-        reciterId,
-        status: progress.stage,
-        scanned: progress.scanned,
-        total: progress.total,
-        remaining: progress.total - progress.existingCount,
-        existingCount: progress.existingCount,
-        existingBytes: progress.existingBytes,
-        totalBytes: null,
-      });
-      if (progress.stage === "loadingSizes") {
-        downloadBytesRef.current = progress.existingBytes;
-        sessionBytesRef.current = 0;
-        setBulkDownload({
-          status: "idle",
+    const idleTask = requestIdleCallback(() => {
+      prepareReciterDownloads(reciterId, (progress) => {
+        if (
+          runId !== preflightRunRef.current ||
+          !isScreenMountedRef.current
+        ) {
+          return;
+        }
+        setDownloadEstimate({
+          reciterId,
+          status: progress.stage,
+          scanned: progress.scanned,
           total: progress.total,
-          completed: progress.existingCount,
-          failed: 0,
-          transferredBytes: progress.existingBytes,
+          remaining: progress.total - progress.existingCount,
+          existingCount: progress.existingCount,
+          existingBytes: progress.existingBytes,
           totalBytes: null,
-          speed: 0,
         });
-      }
-    }).then((prepared) => {
-      if (runId !== preflightRunRef.current || !isScreenMountedRef.current) {
-        return;
-      }
-      preflightRef.current = prepared;
-      downloadBytesRef.current = prepared.existingBytes;
-      sessionBytesRef.current = 0;
-      setDownloadEstimate({
-        reciterId,
-        status: "ready",
-        scanned: prepared.total,
-        total: prepared.total,
-        remaining: prepared.tasks.length,
-        existingCount: prepared.existingCount,
-        existingBytes: prepared.existingBytes,
-        totalBytes: prepared.totalBytes,
-      });
-      setBulkDownload({
-        status: prepared.tasks.length ? "idle" : "complete",
-        total: prepared.total,
-        completed: prepared.existingCount,
-        failed: 0,
-        transferredBytes: prepared.existingBytes,
-        totalBytes: prepared.totalBytes,
-        speed: 0,
-      });
-    }).catch((error) => {
-      if (runId !== preflightRunRef.current || !isScreenMountedRef.current) {
-        return;
-      }
-      console.error("Unable to prepare reciter downloads:", error);
-      setDownloadEstimate((current) => ({
-        ...current,
-        reciterId,
-        status: "error",
-      }));
-      setBulkDownload((current) => ({ ...current, status: "idle" }));
-    });
+        if (progress.stage === "loadingSizes") {
+          downloadBytesRef.current = progress.existingBytes;
+          sessionBytesRef.current = 0;
+          setBulkDownload({
+            status: "idle",
+            total: progress.total,
+            completed: progress.existingCount,
+            failed: 0,
+            transferredBytes: progress.existingBytes,
+            totalBytes: null,
+            speed: 0,
+          });
+        }
+      })
+        .then((prepared) => {
+          if (
+            runId !== preflightRunRef.current ||
+            !isScreenMountedRef.current
+          ) {
+            return;
+          }
+          preflightRef.current = prepared;
+          downloadBytesRef.current = prepared.existingBytes;
+          sessionBytesRef.current = 0;
+          setDownloadEstimate({
+            reciterId,
+            status: "ready",
+            scanned: prepared.total,
+            total: prepared.total,
+            remaining: prepared.tasks.length,
+            existingCount: prepared.existingCount,
+            existingBytes: prepared.existingBytes,
+            totalBytes: prepared.totalBytes,
+          });
+          setBulkDownload({
+            status: prepared.tasks.length ? "idle" : "complete",
+            total: prepared.total,
+            completed: prepared.existingCount,
+            failed: 0,
+            transferredBytes: prepared.existingBytes,
+            totalBytes: prepared.totalBytes,
+            speed: 0,
+          });
+        })
+        .catch((error) => {
+          if (
+            runId !== preflightRunRef.current ||
+            !isScreenMountedRef.current
+          ) {
+            return;
+          }
+          console.error("Unable to prepare reciter downloads:", error);
+          setDownloadEstimate((current) => ({
+            ...current,
+            reciterId,
+            status: "error",
+          }));
+          setBulkDownload((current) => ({ ...current, status: "idle" }));
+        });
+    }, { timeout: 700 });
 
     return () => {
+      cancelIdleCallback(idleTask);
       if (preflightRunRef.current === runId) preflightRunRef.current += 1;
     };
   }, [preflightAttempt, reciterId]);

@@ -913,11 +913,11 @@ const SurahDetails = () => {
           "surah_details_tajweed_visibility",
         );
         if (active) {
-          setShowTajweed(stored === null || stored === "true");
+          setShowTajweed(stored === "true");
         }
       } catch (error) {
         console.warn("Failed to load Tajweed visibility preference:", error);
-        if (active) setShowTajweed(true);
+        if (active) setShowTajweed(false);
       } finally {
         if (active) setTajweedPreferenceLoaded(true);
       }

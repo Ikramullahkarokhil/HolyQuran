@@ -419,17 +419,26 @@ const Settings = () => {
           title={t("Default Reciter")}
           {...sharedCardProps}
         >
-          {/* <Link href={"/ReciterSelect"} asChild accessibilityRole="button"> */}
           <Pressable
-            onPress={() => router.navigate("/ReciterSelect")}
+            onPress={() => router.push("/ReciterSelect")}
+            android_ripple={{
+              color: withAlpha(progressColor, 0.16),
+              borderless: false,
+            }}
             style={({ pressed }) => [
               styles.navRow,
               {
                 flexDirection: flexDir,
                 backgroundColor: withAlpha(outlineColor || "#000", 0.06),
               },
-              pressed && { opacity: 0.8 },
+              pressed && {
+                opacity: 0.78,
+                transform: [{ scale: 0.985 }],
+                backgroundColor: withAlpha(progressColor, 0.1),
+              },
             ]}
+            accessibilityRole="button"
+            accessibilityLabel={`${t("Default Reciter")}: ${currentReciter?.name || "Alafasy"}`}
           >
             <View style={styles.navRowContent}>
               <Text
@@ -465,7 +474,6 @@ const Settings = () => {
               color={withAlpha(textColor, 0.5)}
             />
           </Pressable>
-          {/* </Link> */}
         </SettingCard>
       </View>
 

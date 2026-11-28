@@ -25,5 +25,5 @@ export const getReciterById = (id) =>
 export const getAyahCountForSurah = (surah) =>
   AYAH_COUNT[Number(surah) - 1] ?? 0;
 
-/** Popular Arabic murattal defaults for picker */
-export const DEFAULT_RECITER_ID = 15; // Alafasy 128kbps
+/** Default reciter for Quran audio playback */
+export const DEFAULT_RECITER_ID = 67; // Yasser Ad-Dussary 128kbps
