@@ -408,7 +408,7 @@ const HadithItem = memo(
     });
 
     const cardBg = isHighlighted
-      ? withAlpha(colors.accent, 0.09)
+      ? withAlpha(colors.accent, 0.18)
       : colors.surface;
 
     const handleLongPressState = useCallback(
@@ -429,7 +429,7 @@ const HadithItem = memo(
           style={[
             styles.hadithOuter,
             {
-              backgroundColor: cardBg,
+              backgroundColor: colors.surface,
               borderColor: isHighlighted
                 ? withAlpha(colors.accent, 0.42)
                 : colors.border,
@@ -444,6 +444,7 @@ const HadithItem = memo(
             }}
             style={({ pressed }) => [
               styles.hadithContainer,
+              isHighlighted && { backgroundColor: cardBg },
               isHighlighted && {
                 borderLeftColor: colors.accent,
                 borderLeftWidth: 3,

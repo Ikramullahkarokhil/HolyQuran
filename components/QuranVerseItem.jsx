@@ -1888,7 +1888,7 @@ export const VerseItem = memo(
     });
 
     const cardBg = isHighlighted
-      ? withAlpha(colors.accent, 0.09)
+      ? withAlpha(colors.accent, 0.18)
       : colors.surface;
 
     const handleLongPressState = useCallback(
@@ -1951,7 +1951,7 @@ export const VerseItem = memo(
           style={[
             styles.verseOuter,
             {
-              backgroundColor: cardBg,
+              backgroundColor: colors.surface,
               borderColor: isHighlighted
                 ? withAlpha(colors.accent, 0.42)
                 : colors.border,
@@ -1966,6 +1966,7 @@ export const VerseItem = memo(
             }}
             style={({ pressed }) => [
               styles.verseContainer,
+              isHighlighted && { backgroundColor: cardBg },
               isHighlighted && {
                 borderLeftColor: colors.accent,
                 borderLeftWidth: 3,
