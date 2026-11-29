@@ -632,12 +632,16 @@ const LastPlayedCard = memo(({ lastPlayed, colors, isRtl, t }) => {
     playLastPlayed();
   }, [lastPlayed, playLastPlayed, router]);
 
-  const paraName =
-    lastPlayed.type === "para"
-      ? JUZ_LIST.find((item) => item.juz === lastPlayed.paraId)?.name_en
-      : null;
-  const surahName = getSurahByIndex(lastPlayed.surahId)?.tname;
-  const itemName = paraName || surahName;
+  const para = lastPlayed.type === "para"
+    ? JUZ_LIST.find((item) => item.juz === lastPlayed.paraId)
+    : null;
+  const surah = getSurahByIndex(lastPlayed.surahId);
+  const arabicName = para?.name_ar || surah?.name;
+  const englishName = para?.name_en || surah?.tname;
+  const itemName = arabicName && englishName
+    ? `${arabicName} — ${englishName}`
+    : arabicName || englishName;
+  const surahName = surah?.tname;
   const itemTypeLabel =
     lastPlayed.type === "para"
       ? `${t("Para view")} ${lastPlayed.paraId}`
@@ -709,19 +713,38 @@ const LastPlayedCard = memo(({ lastPlayed, colors, isRtl, t }) => {
               </Text>
             </View>
           </View>
-          <Text
-            style={[
-              styles.lastPlayedTitle,
-              {
-                color: colors.text,
-                textAlign: isRtl ? "right" : "left",
-                writingDirection: isRtl ? "rtl" : "ltr",
-              },
-            ]}
-            numberOfLines={1}
-          >
-            {itemName}
-          </Text>
+          <View style={styles.lastPlayedTitleGroup}>
+            {arabicName ? (
+              <Text
+                style={[
+                  styles.lastPlayedArabicTitle,
+                  {
+                    color: colors.text,
+                    textAlign: isRtl ? "right" : "left",
+                    writingDirection: "rtl",
+                  },
+                ]}
+                numberOfLines={1}
+              >
+                {arabicName}
+              </Text>
+            ) : null}
+            {englishName ? (
+              <Text
+                style={[
+                  styles.lastPlayedEnglishTitle,
+                  {
+                    color: colors.secondary,
+                    textAlign: isRtl ? "right" : "left",
+                    writingDirection: "ltr",
+                  },
+                ]}
+                numberOfLines={1}
+              >
+                {englishName}
+              </Text>
+            ) : null}
+          </View>
           <Text
             style={[
               styles.lastPlayedSubtitle,
@@ -1120,10 +1143,10 @@ const styles = StyleSheet.create({
   lastPlayedCard: {
     flexDirection: "row",
     alignItems: "center",
-    minHeight: 88,
-    padding: 12,
+    minHeight: 78,
+    padding: 10,
     marginBottom: 14,
-    borderRadius: 18,
+    borderRadius: 16,
     borderWidth: 1,
     shadowColor: "#000000",
     shadowOffset: { width: 0, height: 3 },
@@ -1132,9 +1155,9 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
   lastPlayedPlayButton: {
-    width: 48,
-    height: 48,
-    borderRadius: 15,
+    width: 44,
+    height: 44,
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
     overflow: "hidden",
@@ -1151,7 +1174,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
-    minHeight: 64,
+    minHeight: 58,
     borderRadius: 12,
     gap: 6,
   },
@@ -1175,10 +1198,19 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: "700",
   },
-  lastPlayedTitle: {
-    fontSize: 16,
+  lastPlayedTitleGroup: {
+    minWidth: 0,
+  },
+  lastPlayedArabicTitle: {
+    fontSize: 15,
     fontWeight: "700",
-    lineHeight: 21,
+    lineHeight: 18,
+  },
+  lastPlayedEnglishTitle: {
+    fontSize: 11,
+    fontWeight: "600",
+    lineHeight: 14,
+    marginTop: 1,
   },
   lastPlayedSubtitle: {
     fontSize: 12,
