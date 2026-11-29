@@ -42,6 +42,15 @@ const getCardData = (t) => [
     accentBackground: "rgba(22, 163, 74, 0.12)",
   },
   {
+    id: "ashara",
+    title: t("Ten Promised Companions"),
+    description: t("Learn the stories of the ten companions promised Paradise."),
+    icon: "account-group-outline",
+    href: { pathname: "AsharaMubashara" },
+    accent: "#b7791f",
+    accentBackground: "rgba(183, 121, 31, 0.12)",
+  },
+  {
     id: "duas",
     title: t("Islamic duas"),
     description: t("Explore supplications from the Quran and Hadith"),

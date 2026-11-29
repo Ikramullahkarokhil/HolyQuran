@@ -50,7 +50,10 @@ import {
   GestureHandlerRootView,
 } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useHadithTranslationStore } from "../../components/store/store";
+import {
+  useAppLanguageStore,
+  useHadithTranslationStore,
+} from "../../components/store/store";
 import FloatingLanguagePickerModal from "../../components/FloatingLanguagePickerModal";
 import GeneralModal from "../../components/GeneralModal";
 import { useAppAlert } from "../../components/AppAlertProvider";
@@ -540,6 +543,7 @@ const HadithsScreen = () => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { showAlert, showToast } = useAppAlert();
+  const appLanguage = useAppLanguageStore((state) => state.language);
   const {
     bookNumber: bookNumberParam,
     bookName: bookNameParam,
@@ -856,6 +860,10 @@ const HadithsScreen = () => {
 
   const handlePins = useCallback(() => setPinsVisible(true), []);
   const handleTranslate = useCallback(() => setPickerVisible(true), []);
+  const handleClassification = useCallback(
+    () => router.push("/HadithClassification"),
+    [router],
+  );
 
   const headerTitle = useMemo(() => {
     if (resolvedBookName) return resolvedBookName;
@@ -864,6 +872,64 @@ const HadithsScreen = () => {
     }
     return t("Hadith");
   }, [resolvedBookName, targetHadithNumber, t]);
+
+  const classificationBanner = useMemo(() => {
+    const rtl = appLanguage === "pa" || appLanguage === "da";
+    return (
+      <Pressable
+        onPress={handleClassification}
+        accessibilityRole="button"
+        accessibilityLabel={`${t("Hadith classification")}. ${t(
+          "Explore Hadith grades and what they mean.",
+        )}`}
+        android_ripple={{
+          color: withAlpha(colors.accent, 0.1),
+          borderless: false,
+        }}
+        style={({ pressed }) => [
+          styles.classificationBanner,
+          {
+            backgroundColor: colors.surface,
+            borderColor: colors.border,
+            flexDirection: rtl ? "row-reverse" : "row",
+            opacity: pressed ? 0.86 : 1,
+          },
+        ]}
+      >
+        <View
+          style={[
+            styles.classificationIcon,
+            { backgroundColor: withAlpha(colors.accent, 0.12) },
+          ]}
+        >
+          <Icon source="book-check-outline" size={21} color={colors.accent} />
+        </View>
+        <View style={styles.classificationCopy}>
+          <Text
+            style={[
+              styles.classificationTitle,
+              { color: colors.text, textAlign: rtl ? "right" : "left" },
+            ]}
+          >
+            {t("Hadith classification")}
+          </Text>
+          <Text
+            style={[
+              styles.classificationSubtitle,
+              { color: colors.secondary, textAlign: rtl ? "right" : "left" },
+            ]}
+          >
+            {t("Explore Hadith grades and what they mean.")}
+          </Text>
+        </View>
+        <Icon
+          source={rtl ? "arrow-left" : "arrow-right"}
+          size={19}
+          color={colors.secondary}
+        />
+      </Pressable>
+    );
+  }, [appLanguage, colors, handleClassification, t]);
 
   const handleBookmark = useCallback(
     async (item) => {
@@ -1289,6 +1355,7 @@ const HadithsScreen = () => {
             extraData={listExtraData}
             data={hadiths}
             renderItem={renderItem}
+            ListHeaderComponent={classificationBanner}
             keyExtractor={keyExtractor}
             recycleItems
             estimatedItemSize={220}
@@ -1491,6 +1558,38 @@ const styles = StyleSheet.create({
 
   listContent: {
     paddingHorizontal: 12,
+  },
+  classificationBanner: {
+    alignItems: "center",
+    gap: 11,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 17,
+    padding: 12,
+    marginBottom: 10,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.08,
+    shadowRadius: 7,
+    elevation: 2,
+  },
+  classificationIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  classificationCopy: {
+    flex: 1,
+    gap: 3,
+  },
+  classificationTitle: {
+    fontSize: 14,
+    fontWeight: "800",
+  },
+  classificationSubtitle: {
+    fontSize: 11,
+    lineHeight: 16,
   },
 
   hadithOuter: {

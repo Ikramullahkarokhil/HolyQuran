@@ -1,0 +1,330 @@
+{
+  "ashara_mubashara": [
+    {
+      "id": 1,
+      "name": {
+        "arabic": "أبو بكر الصديق رضي الله عنه",
+        "english": "Abu Bakr as-Siddiq (RA)",
+        "pashto": "ابوبکر صدیق رضي الله عنه",
+        "dari": "ابوبکر صدیق رضی الله عنه"
+      },
+      "full_name": {
+        "arabic": "عبد الله بن أبي قحافة التيمي القرشي",
+        "english": "Abdullah ibn Abi Quhafah al-Taymi al-Qurashi",
+        "pashto": "عبدالله بن ابي قحافه التيمي القرشي",
+        "dari": "عبدالله بن ابی قحافه التیمی القرشی"
+      },
+      "title": {
+        "arabic": "الصديق",
+        "english": "As-Siddiq (The Truthful)",
+        "pashto": "الصديق (ریښتینی)",
+        "dari": "الصديق (راستگو)"
+      },
+      "info": {
+        "arabic": "أول من أسلم من الرجال، وأقرب أصحاب النبي صلى الله عليه وسلم، ورفيقه في الهجرة، وأول الخلفاء الراشدين. توفي سنة 13 هـ.",
+        "english": "The first adult man to accept Islam, the closest companion of the Prophet ﷺ, his companion in the Hijrah (Cave of Thawr), and the first of the Rightly Guided Caliphs. He died in 13 AH (634 CE).",
+        "pashto": "د نارینه و څخه لومړی مسلمان، د نبي صلی الله علیه وسلم تر ټولو نږدې صحابي، د هجرت ملګری، او لومړی خلیفه راشد. په ۱۳ هجري کال کې وفات شو.",
+        "dari": "اولین مردی که اسلام آورد، نزدیک‌ترین یار پیامبر صلی الله علیه وسلم، همراه او در هجرت، و اولین خلیفه راشدین. در سال ۱۳ هجری وفات یافت."
+      },
+      "sources": [
+        "Jami' at-Tirmidhi 3747",
+        "Sahih al-Bukhari (multiple narrations about his virtues)",
+        "Classical biographies: Ibn Sa'd, Ibn Ishaq"
+      ]
+    },
+    {
+      "id": 2,
+      "name": {
+        "arabic": "عمر بن الخطاب رضي الله عنه",
+        "english": "Umar ibn al-Khattab (RA)",
+        "pashto": "عمر بن الخطاب رضي الله عنه",
+        "dari": "عمر بن الخطاب رضی الله عنه"
+      },
+      "full_name": {
+        "arabic": "عمر بن الخطاب بن نفيل العدوي القرشي",
+        "english": "Umar ibn al-Khattab ibn Nufayl al-Adawi al-Qurashi",
+        "pashto": "عمر بن الخطاب بن نفيل العدوي القرشي",
+        "dari": "عمر بن الخطاب بن نفیل العدوی القرشی"
+      },
+      "title": {
+        "arabic": "الفاروق",
+        "english": "Al-Faruq (The Distinguisher between right and wrong)",
+        "pashto": "الفاروق (د حق او باطل توپیر کوونکی)",
+        "dari": "الفاروق (جداکننده حق از باطل)"
+      },
+      "info": {
+        "arabic": "ثاني الخلفاء الراشدين، الذي عز الله به الإسلام. فتح الشام ومصر والعراق وفارس في عهده. استشهد سنة 23 هـ.",
+        "english": "The second of the Rightly Guided Caliphs. Allah strengthened Islam through him. During his caliphate, Syria, Egypt, Iraq and Persia were conquered. He was martyred in 23 AH (644 CE).",
+        "pashto": "دویم خلیفه راشد، چې الله په هغه سره اسلام قوی کړ. په ده د خلافت په دوره کې شام، مصر، عراق او فارس فتح شول. په ۲۳ هجري کال کې شهید شو.",
+        "dari": "دومین خلیفه راشدین. خداوند به وسیله او اسلام را عزت بخشید. در دوران خلافت او شام، مصر، عراق و فارس فتح شد. در سال ۲۳ هجری به شهادت رسید."
+      },
+      "sources": [
+        "Jami' at-Tirmidhi 3747",
+        "Sahih al-Bukhari 3683 and others",
+        "Classical sources: Ibn Sa'd, Tarikh al-Tabari"
+      ]
+    },
+    {
+      "id": 3,
+      "name": {
+        "arabic": "عثمان بن عفان رضي الله عنه",
+        "english": "Uthman ibn Affan (RA)",
+        "pashto": "عثمان بن عفان رضي الله عنه",
+        "dari": "عثمان بن عفان رضی الله عنه"
+      },
+      "full_name": {
+        "arabic": "عثمان بن عفان بن أبي العاص الأموي القرشي",
+        "english": "Uthman ibn Affan ibn Abi al-As al-Umawi al-Qurashi",
+        "pashto": "عثمان بن عفان بن ابي العاص الاموي القرشي",
+        "dari": "عثمان بن عفان بن ابی العاص الاموی القرشی"
+      },
+      "title": {
+        "arabic": "ذو النورين",
+        "english": "Dhun-Nurayn (Possessor of Two Lights)",
+        "pashto": "ذو النورين (د دوو رڼاګانو خاوند)",
+        "dari": "ذو النورین (صاحب دو نور)"
+      },
+      "info": {
+        "arabic": "ثالث الخلفاء الراشدين، زوج بنتي النبي صلى الله عليه وسلم (رقية ثم أم كلثوم). جمع القرآن في مصحف واحد. استشهد سنة 35 هـ.",
+        "english": "The third of the Rightly Guided Caliphs. He married two daughters of the Prophet ﷺ (Ruqayyah then Umm Kulthum). He compiled the Quran into a single standardized mushaf. He was martyred in 35 AH (656 CE).",
+        "pashto": "دریم خلیفه راشد، د نبي صلی الله علیه وسلم د دوو لورګانو خاوند (رقیه بیا ام کلثوم). قرآن یې په یوه مصحف کې راټول کړ. په ۳۵ هجري کال کې شهید شو.",
+        "dari": "سومین خلیفه راشدین. با دو دختر پیامبر صلی الله علیه وسلم ازدواج کرد (رقیه سپس ام کلثوم). قرآن را در یک مصحف واحد جمع کرد. در سال ۳۵ هجری به شهادت رسید."
+      },
+      "sources": [
+        "Jami' at-Tirmidhi 3747",
+        "Sahih al-Bukhari (narrations about the compilation of the Quran)",
+        "Classical biographies: Ibn Sa'd, Ibn Kathir"
+      ]
+    },
+    {
+      "id": 4,
+      "name": {
+        "arabic": "علي بن أبي طالب رضي الله عنه",
+        "english": "Ali ibn Abi Talib (RA)",
+        "pashto": "علي بن أبي طالب رضي الله عنه",
+        "dari": "علی بن ابی طالب رضی الله عنه"
+      },
+      "full_name": {
+        "arabic": "علي بن أبي طالب بن عبد المطلب الهاشمي القرشي",
+        "english": "Ali ibn Abi Talib ibn Abd al-Muttalib al-Hashimi al-Qurashi",
+        "pashto": "علي بن ابي طالب بن عبد المطلب الهاشمي القرشي",
+        "dari": "علی بن ابی طالب بن عبدالمطلب الهاشمی القرشی"
+      },
+      "title": {
+        "arabic": "أبو تراب، أمير المؤمنين",
+        "english": "Abu Turab, Amir al-Mu'minin",
+        "pashto": "ابو تراب، امیر المؤمنین",
+        "dari": "ابو تراب، امیر المؤمنین"
+      },
+      "info": {
+        "arabic": "رابع الخلفاء الراشدين، ابن عم النبي صلى الله عليه وسلم وزوج فاطمة رضي الله عنها. أول من أسلم من الصبيان. استشهد سنة 40 هـ.",
+        "english": "The fourth of the Rightly Guided Caliphs, cousin of the Prophet ﷺ and husband of Fatimah (RA). The first child to accept Islam. He was martyred in 40 AH (661 CE).",
+        "pashto": "څلورم خلیفه راشد، د نبي صلی الله علیه وسلم د تره زوی او د فاطمې رضي الله عنها خاوند. د ماشومانو څخه لومړی مسلمان. په ۴۰ هجري کال کې شهید شو.",
+        "dari": "چهارمین خلیفه راشدین، پسر عموی پیامبر صلی الله علیه وسلم و شوهر فاطمه رضی الله عنها. اولین کودک مسلمان. در سال ۴۰ هجری به شهادت رسید."
+      },
+      "sources": [
+        "Jami' at-Tirmidhi 3747",
+        "Sahih al-Bukhari and Sahih Muslim (many virtues)",
+        "Classical sources: Ibn Ishaq, Ibn Sa'd, Tarikh al-Tabari"
+      ]
+    },
+    {
+      "id": 5,
+      "name": {
+        "arabic": "طلحة بن عبيد الله رضي الله عنه",
+        "english": "Talhah ibn Ubaydullah (RA)",
+        "pashto": "طلحة بن عبيد الله رضي الله عنه",
+        "dari": "طلحه بن عبیدالله رضی الله عنه"
+      },
+      "full_name": {
+        "arabic": "طلحة بن عبيد الله بن عثمان التيمي القرشي",
+        "english": "Talhah ibn Ubaydullah ibn Uthman al-Taymi al-Qurashi",
+        "pashto": "طلحة بن عبيد الله بن عثمان التيمي القرشي",
+        "dari": "طلحه بن عبیدالله بن عثمان التیمی القرشی"
+      },
+      "title": {
+        "arabic": "طلحة الخير، الشهيد الحي",
+        "english": "Talhah al-Khayr (The Living Martyr)",
+        "pashto": "طلحة الخير (ژوندی شهید)",
+        "dari": "طلحه الخیر (شهید زنده)"
+      },
+      "info": {
+        "arabic": "من السابقين الأولين، شارك في بدر وأحد. دافع عن النبي صلى الله عليه وسلم بجسده يوم أحد حتى شلت يده. استشهد يوم الجمل سنة 36 هـ.",
+        "english": "One of the earliest converts. He fought at Badr and Uhud. At Uhud he protected the Prophet ﷺ with his own body until his hand was paralyzed. He was martyred at the Battle of the Camel in 36 AH.",
+        "pashto": "د لومړنیو مسلمانانو څخه، د بدر او احد په جګړو کې برخه اخیستې. د احد په ورځ یې د نبي صلی الله علیه وسلم ساتنه وکړه تر څو لاس یې فلج شو. په ۳۶ هجري کال کې د جمل په جګړه کې شهید شو.",
+        "dari": "از اولین مسلمانان. در بدر و احد شرکت کرد. در احد با بدن خود از پیامبر صلی الله علیه وسلم دفاع کرد تا دستش فلج شد. در سال ۳۶ هجری در جنگ جمل به شهادت رسید."
+      },
+      "sources": [
+        "Jami' at-Tirmidhi 3747",
+        "Sahih al-Bukhari (Battle of Uhud narrations)",
+        "Ibn Sa'd - Tabaqat"
+      ]
+    },
+    {
+      "id": 6,
+      "name": {
+        "arabic": "الزبير بن العوام رضي الله عنه",
+        "english": "Az-Zubayr ibn al-Awwam (RA)",
+        "pashto": "زبير بن العوام رضي الله عنه",
+        "dari": "زبیر بن العوام رضی الله عنه"
+      },
+      "full_name": {
+        "arabic": "الزبير بن العوام بن خويلد الأسدي القرشي",
+        "english": "Az-Zubayr ibn al-Awwam ibn Khuwaylid al-Asadi al-Qurashi",
+        "pashto": "زبير بن العوام بن خويلد الاسدي القرشي",
+        "dari": "زبیر بن العوام بن خویلد الاسدی القرشی"
+      },
+      "title": {
+        "arabic": "حواري رسول الله",
+        "english": "Hawari of the Messenger of Allah (Disciple of the Prophet)",
+        "pashto": "د رسول الله حواري",
+        "dari": "حواری رسول الله"
+      },
+      "info": {
+        "arabic": "ابن عمة النبي صلى الله عليه وسلم (صفية). أول من سل سيفاً في سبيل الله. شارك في جميع الغزوات. استشهد يوم الجمل سنة 36 هـ.",
+        "english": "Son of the Prophet’s ﷺ paternal aunt (Safiyyah). The first to unsheathe a sword in the path of Allah. He participated in all the battles. He was martyred at the Battle of the Camel in 36 AH.",
+        "pashto": "د نبي صلی الله علیه وسلم د تره لور زوی (صفیه). لومړی کس چې د الله په لاره کې توره وباسله. په ټولو غزاګانو کې برخه اخیستې. په ۳۶ هجري کال کې د جمل په جګړه کې شهید شو.",
+        "dari": "پسر عمه پیامبر صلی الله علیه وسلم (صفیه). اولین کسی که در راه خدا شمشیر کشید. در تمام غزوات شرکت کرد. در سال ۳۶ هجری در جنگ جمل به شهادت رسید."
+      },
+      "sources": [
+        "Jami' at-Tirmidhi 3747",
+        "Sahih al-Bukhari and Muslim",
+        "Ibn Sa'd - Tabaqat"
+      ]
+    },
+    {
+      "id": 7,
+      "name": {
+        "arabic": "عبد الرحمن بن عوف رضي الله عنه",
+        "english": "Abdur-Rahman ibn Awf (RA)",
+        "pashto": "عبدالرحمن بن عوف رضي الله عنه",
+        "dari": "عبدالرحمن بن عوف رضی الله عنه"
+      },
+      "full_name": {
+        "arabic": "عبد الرحمن بن عوف بن عبد عوف الزهري القرشي",
+        "english": "Abdur-Rahman ibn Awf ibn Abd Awf al-Zuhri al-Qurashi",
+        "pashto": "عبدالرحمن بن عوف بن عبد عوف الزهري القرشي",
+        "dari": "عبدالرحمن بن عوف بن عبد عوف الزهری القرشی"
+      },
+      "title": {
+        "arabic": "أحد العشرة المبشرين",
+        "english": "One of the Ten Promised Paradise",
+        "pashto": "د عشره مبشره څخه یو",
+        "dari": "یکی از عشره مبشره"
+      },
+      "info": {
+        "arabic": "من السابقين الأولين وأحد الأغنياء الذين أنفقوا أموالهم في سبيل الله. شارك في بدر وأحد. كان تاجراً ناجحاً جداً. توفي سنة 32 هـ.",
+        "english": "One of the earliest converts and one of the wealthy companions who spent freely in the path of Allah. He fought at Badr and Uhud. He was a highly successful merchant. He died in 32 AH.",
+        "pashto": "د لومړنیو مسلمانانو او شتمنو صحابه و څخه چې مالونه یې د الله په لاره کې مصرف کړل. د بدر او احد په جګړو کې برخه اخیستې. بریالی سوداګر و. په ۳۲ هجري کال کې وفات شو.",
+        "dari": "از اولین مسلمانان و یکی از ثروتمندانی که اموالش را در راه خدا خرج کرد. در بدر و احد شرکت کرد. تاجر بسیار موفقی بود. در سال ۳۲ هجری وفات یافت."
+      },
+      "sources": [
+        "Jami' at-Tirmidhi 3747 (he is the narrator of the hadith of the Ten)",
+        "Sahih al-Bukhari",
+        "Ibn Sa'd - Tabaqat"
+      ]
+    },
+    {
+      "id": 8,
+      "name": {
+        "arabic": "سعد بن أبي وقاص رضي الله عنه",
+        "english": "Sa'd ibn Abi Waqqas (RA)",
+        "pashto": "سعد بن أبي وقاص رضي الله عنه",
+        "dari": "سعد بن ابی وقاص رضی الله عنه"
+      },
+      "full_name": {
+        "arabic": "سعد بن مالك بن أهيب الزهري القرشي",
+        "english": "Sa'd ibn Malik ibn Uhayb al-Zuhri al-Qurashi",
+        "pashto": "سعد بن مالك بن أهيب الزهري القرشي",
+        "dari": "سعد بن مالک بن اهیب الزهری القرشی"
+      },
+      "title": {
+        "arabic": "فارس الإسلام، فاتح العراق",
+        "english": "The Knight of Islam, Conqueror of Iraq",
+        "pashto": "د اسلام اتل، د عراق فاتح",
+        "dari": "سوارکار اسلام، فاتح عراق"
+      },
+      "info": {
+        "arabic": "من السابقين الأولين، أول من رمى بسهم في سبيل الله. قائد جيش المسلمين في معركة القادسية وفتح العراق. توفي سنة 55 هـ تقريباً.",
+        "english": "One of the earliest converts and the first to shoot an arrow in the path of Allah. Commander of the Muslim army at the Battle of Qadisiyyah and the conquest of Iraq. He died around 55 AH.",
+        "pashto": "د لومړنیو مسلمانانو څخه، لومړی کس چې د الله په لاره کې غشی ویشتلی. د قادسیه په جګړه او د عراق په فتح کې د مسلمانانو د لښکر قوماندان. نږدې ۵۵ هجري کال کې وفات شو.",
+        "dari": "از اولین مسلمانان و اولین کسی که در راه خدا تیر انداخت. فرمانده سپاه مسلمانان در نبرد قادسیه و فتح عراق. حدود سال ۵۵ هجری وفات یافت."
+      },
+      "sources": [
+        "Jami' at-Tirmidhi 3747",
+        "Sahih al-Bukhari and Muslim",
+        "Tarikh al-Tabari, Ibn Sa'd"
+      ]
+    },
+    {
+      "id": 9,
+      "name": {
+        "arabic": "سعيد بن زيد رضي الله عنه",
+        "english": "Sa'id ibn Zayd (RA)",
+        "pashto": "سعيد بن زيد رضي الله عنه",
+        "dari": "سعید بن زید رضی الله عنه"
+      },
+      "full_name": {
+        "arabic": "سعيد بن زيد بن عمرو بن نفيل العدوي القرشي",
+        "english": "Sa'id ibn Zayd ibn Amr ibn Nufayl al-Adawi al-Qurashi",
+        "pashto": "سعيد بن زيد بن عمرو بن نفيل العدوي القرشي",
+        "dari": "سعید بن زید بن عمرو بن نفیل العدوی القرشی"
+      },
+      "title": {
+        "arabic": "أحد العشرة المبشرين",
+        "english": "One of the Ten Promised Paradise",
+        "pashto": "د عشره مبشره څخه یو",
+        "dari": "یکی از عشره مبشره"
+      },
+      "info": {
+        "arabic": "من السابقين الأولين، ابن عم عمر بن الخطاب. أسلم مبكراً مع زوجته فاطمة بنت الخطاب. شهد المشاهد كلها إلا بدراً. توفي سنة 50 أو 51 هـ.",
+        "english": "One of the earliest converts and cousin of Umar ibn al-Khattab. He accepted Islam early together with his wife Fatimah bint al-Khattab. He participated in all major battles except Badr. He died in 50 or 51 AH.",
+        "pashto": "د لومړنیو مسلمانانو څخه، د عمر بن الخطاب د تره زوی. له خپلې میرمن فاطمې بنت الخطاب سره یې ژر اسلام قبول کړ. په ټولو جګړو کې برخه اخیستې پرته له بدر څخه. په ۵۰ یا ۵۱ هجري کال کې وفات شو.",
+        "dari": "از اولین مسلمانان و پسر عموی عمر بن الخطاب. زود همراه همسرش فاطمه بنت الخطاب اسلام آورد. در همه نبردها به جز بدر شرکت کرد. در سال ۵۰ یا ۵۱ هجری وفات یافت."
+      },
+      "sources": [
+        "Jami' at-Tirmidhi 3747",
+        "Sunan Abi Dawud 4649 (he narrated a version of the Ten)",
+        "Ibn Sa'd - Tabaqat"
+      ]
+    },
+    {
+      "id": 10,
+      "name": {
+        "arabic": "أبو عبيدة بن الجراح رضي الله عنه",
+        "english": "Abu Ubaydah ibn al-Jarrah (RA)",
+        "pashto": "ابو عبيدة بن الجراح رضي الله عنه",
+        "dari": "ابو عبیده بن الجراح رضی الله عنه"
+      },
+      "full_name": {
+        "arabic": "عامر بن عبد الله بن الجراح الفهري القرشي",
+        "english": "Amir ibn Abdullah ibn al-Jarrah al-Fihri al-Qurashi",
+        "pashto": "عامر بن عبدالله بن الجراح الفهري القرشي",
+        "dari": "عامر بن عبدالله بن الجراح الفهری القرشی"
+      },
+      "title": {
+        "arabic": "أمين هذه الأمة",
+        "english": "Amin of this Ummah (The Trustworthy of this Nation)",
+        "pashto": "د دې امت امین",
+        "dari": "امین این امت"
+      },
+      "info": {
+        "arabic": "من السابقين الأولين، لقبه النبي صلى الله عليه وسلم بـ«أمين هذه الأمة». قائد جيوش الشام في عهد عمر. توفي في طاعون عمواس سنة 18 هـ.",
+        "english": "One of the earliest converts. The Prophet ﷺ called him “the Trustworthy of this Ummah”. He was the commander of the armies in Syria during the caliphate of Umar. He died in the Plague of Amwas in 18 AH.",
+        "pashto": "د لومړنیو مسلمانانو څخه، نبي صلی الله علیه وسلم هغه ته «د دې امت امین» وویل. د عمر په خلافت کې د شام د لښکرو قوماندان و. په ۱۸ هجري کال کې د عمواس په طاعون کې وفات شو.",
+        "dari": "از اولین مسلمانان. پیامبر صلی الله علیه وسلم او را «امین این امت» نامید. فرمانده سپاه‌های شام در دوران خلافت عمر بود. در سال ۱۸ هجری در طاعون عمواس وفات یافت."
+      },
+      "sources": [
+        "Jami' at-Tirmidhi 3747",
+        "Sahih al-Bukhari 3744 (Amin of this Ummah)",
+        "Ibn Sa'd, Tarikh al-Tabari"
+      ]
+    }
+  ],
+  "main_hadith_reference": {
+    "arabic": "جامع الترمذي ٣٧٤٧، سنن أبي داود ٤٦٤٩",
+    "english": "Jami' at-Tirmidhi 3747, Sunan Abi Dawud 4649 (both graded Sahih)",
+    "pashto": "جامع الترمذي ٣٧٤٧، سنن ابي داود ٤٦٤٩ (دواړه صحیح دي)",
+    "dari": "جامع الترمذی ۳۷۴۷، سنن ابی داود ۴۶۴۹ (هر دو صحیح هستند)"
+  }
+}

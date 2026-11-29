@@ -1,0 +1,293 @@
+{
+  "title": {
+    "arabic": "تصنيف الحديث: الصحيح وغير الصحيح",
+    "english": "Hadith Classification: Sahih and Non-Sahih",
+    "pashto": "د حدیث طبقه بندي: صحیح او غیر صحیح",
+    "dari": "طبقه‌بندی حدیث: صحیح و غیرصحیح"
+  },
+  "introduction": {
+    "arabic": "الحديث هو ما أُضيف إلى النبي صلى الله عليه وسلم من قول أو فعل أو تقرير أو صفة. وهو المصدر الثاني للتشريع بعد القرآن الكريم. يصنف العلماء الأحاديث حسب صحة الإسناد ومتن الحديث.",
+    "english": "A Hadith is a report of the sayings, actions, approvals, or descriptions of Prophet Muhammad ﷺ. It is the second primary source of Islamic guidance after the Quran. Scholars classify Hadith based on the authenticity of their chain of narrators (isnad) and the reliability of the text (matn).",
+    "pashto": "حدیث د نبي کریم صلی الله علیه وسلم قول، فعل، تقریر یا صفت ته ویل کیږي. دا د قرآن وروسته د اسلام دوهم اصلي سرچینه ده. علماء حدیثونه د راویانو د سلسلې (اسناد) او متن د صحت پر بنسټ طبقه بندي کوي.",
+    "dari": "حدیث گزارش گفتار، کردار، تأیید یا توصیف پیامبر اکرم صلی الله علیه وسلم است. این منبع دوم هدایت اسلامی پس از قرآن کریم است. علماء حدیث را بر اساس صحت سلسله راویان (اسناد) و اعتبار متن طبقه‌بندی می‌کنند."
+  },
+  "classifications": [
+    {
+      "grade": "Sahih",
+      "arabic": "صحيح",
+      "english": "Sahih (Authentic)",
+      "pashto": "صحیح (اصیل / معتبر)",
+      "dari": "صحیح (اصیل / معتبر)",
+      "meaning": {
+        "arabic": "صحيح",
+        "english": "Authentic / Sound",
+        "pashto": "اصیل / صحیح",
+        "dari": "اصیل / صحیح"
+      },
+      "description": {
+        "arabic": "أعلى درجات الحديث. جميع الرواة ثقات ضابطون، والإسناد متصل، وخالٍ من الشذوذ والعلة.",
+        "english": "The highest grade of Hadith. All narrators in the chain are trustworthy, have excellent memory, the chain is fully connected, and there are no contradictions or hidden defects.",
+        "pashto": "د حدیث تر ټولو لوړه درجه. ټول راویان باوري او قوي حافظه لري، سلسله بشپړه نښلول شوې ده، او هیڅ تضاد یا پټ عیب نه لري.",
+        "dari": "بالاترین درجه حدیث. همه راویان مورد اعتماد و دارای حافظه قوی هستند، سلسله کاملاً متصل است و هیچ تضاد یا عیب پنهانی ندارد."
+      },
+      "criteria": {
+        "english": [
+          "Continuous chain of narrators (Ittisal al-Sanad)",
+          "All narrators are upright and trustworthy (Adalah)",
+          "All narrators have precise and strong memory (Dabt)",
+          "Free from irregularities or contradictions (Shudhudh)",
+          "Free from hidden defects (Illah)"
+        ],
+        "arabic": [
+          "اتصال السند",
+          "عدالة الرواة",
+          "ضبط الرواة",
+          "انتفاء الشذوذ",
+          "انتفاء العلة"
+        ],
+        "pashto": [
+          "د راویانو سلسله بشپړه وي",
+          "ټول راویان عادل او باوري وي",
+          "ټول راویان قوي حافظه ولري",
+          "له تضاد او بې نظمۍ څخه پاک وي",
+          "له پټو عیبونو څخه پاک وي"
+        ],
+        "dari": [
+          "سلسله راویان پیوسته باشد",
+          "همه راویان عادل و مورد اعتماد باشند",
+          "همه راویان حافظه دقیق و قوی داشته باشند",
+          "از بی‌نظمی و تضاد آزاد باشد",
+          "از عیوب پنهان آزاد باشد"
+        ]
+      },
+      "usage": {
+        "arabic": "مقبول تماماً ويُحتج به في العقيدة والفقه وجميع الأحكام.",
+        "english": "Fully accepted as evidence in Islamic law (Aqidah, Fiqh, and all rulings).",
+        "pashto": "په بشپړه توګه منل کیږي او په عقیده، فقه او ټولو احکامو کې دلیل ګڼل کیږي.",
+        "dari": "کاملاً پذیرفته می‌شود و در عقیده، فقه و همه احکام به آن استناد می‌شود."
+      },
+      "famous_collections": [
+        "Sahih al-Bukhari",
+        "Sahih Muslim",
+        "Many narrations in the other books of Kutub al-Sittah"
+      ]
+    },
+    {
+      "grade": "Hasan",
+      "arabic": "حسن",
+      "english": "Hasan (Good)",
+      "pashto": "حسن (ښه)",
+      "dari": "حسن (خوب)",
+      "meaning": {
+        "arabic": "حسن",
+        "english": "Good",
+        "pashto": "ښه / حسن",
+        "dari": "خوب / حسن"
+      },
+      "description": {
+        "arabic": "أقل من الصحيح قليلاً. الرواة ثقات لكن ضبطهم أخف من رواة الصحيح. ومع ذلك فهو مقبول.",
+        "english": "Slightly lower than Sahih. The narrators are trustworthy but may have slightly weaker memory compared to Sahih narrators. Still considered reliable.",
+        "pashto": "د صحیح څخه لږ ټیټ. راویان باوري دي مګر حافظه یې د صحیح راویانو په پرتله لږ کمزورې وي. بیا هم معتبر ګڼل کیږي.",
+        "dari": "اندکی پایین‌تر از صحیح. راویان مورد اعتماد هستند اما حافظه‌شان نسبت به راویان صحیح کمی ضعیف‌تر است. با این حال معتبر شمرده می‌شود."
+      },
+      "usage": {
+        "arabic": "يُحتج به في الأحكام الشرعية، وإن كان أقل رتبة من الصحيح.",
+        "english": "Accepted as evidence in Islamic rulings, though slightly lower in rank than Sahih.",
+        "pashto": "په شرعي احکامو کې دلیل ګڼل کیږي، که څه هم د صحیح څخه لږ ټیټ دی.",
+        "dari": "در احکام شرعی به آن استناد می‌شود، هرچند رتبه آن اندکی پایین‌تر از صحیح است."
+      },
+      "famous_collections": [
+        "Sunan al-Tirmidhi",
+        "Sunan Abi Dawud",
+        "Sunan al-Nasa'i",
+        "Sunan Ibn Majah"
+      ]
+    },
+    {
+      "grade": "Da'if",
+      "arabic": "ضعيف",
+      "english": "Da'if (Weak)",
+      "pashto": "ضعیف (کمزوری)",
+      "dari": "ضعیف (ضعیف)",
+      "meaning": {
+        "arabic": "ضعيف",
+        "english": "Weak",
+        "pashto": "کمزوری / ضعیف",
+        "dari": "ضعیف"
+      },
+      "description": {
+        "arabic": "فيه ضعف في الإسناد، مثل راوٍ سيء الحفظ أو مجهول أو انقطاع في السلسلة.",
+        "english": "Has one or more weaknesses in the chain, such as a narrator with poor memory, an unknown narrator, or a break in the chain.",
+        "pashto": "په اسناد کې کمزوري لري، لکه یو راوی چې خراب حافظه لري، نامعلوم راوی، یا په سلسله کې وقفه.",
+        "dari": "در اسناد ضعف دارد، مانند راوی با حافظه ضعیف، راوی ناشناس، یا گسست در سلسله."
+      },
+      "usage": {
+        "arabic": "لا يُحتج به في الأحكام. أجازه بعض العلماء في فضائل الأعمال بشروط، ويجب بيان ضعفه.",
+        "english": "Not used as primary evidence for Islamic rulings. Some scholars allow it only for virtues of deeds (Fada'il al-A'mal) under strict conditions, and it must be clearly labeled as weak.",
+        "pashto": "په احکامو کې اصلي دلیل نه ګڼل کیږي. ځینو علماوو یوازې د عملونو فضیلتونو لپاره اجازه ورکړې ده، او باید د هغه ضعف څرګند شي.",
+        "dari": "به عنوان دلیل اصلی در احکام استفاده نمی‌شود. برخی علما آن را فقط برای فضایل اعمال با شرایط سخت مجاز دانسته‌اند و باید ضعف آن بیان شود."
+      }
+    },
+    {
+      "grade": "Mawdu'",
+      "arabic": "موضوع",
+      "english": "Mawdu' (Fabricated)",
+      "pashto": "موضوع (جعلي)",
+      "dari": "موضوع (ساخته‌شده)",
+      "meaning": {
+        "arabic": "موضوع",
+        "english": "Fabricated / Forged",
+        "pashto": "جعلي / جوړ شوی",
+        "dari": "ساخته‌شده / جعلی"
+      },
+      "description": {
+        "arabic": "حديث مختلق ومكذوب على النبي صلى الله عليه وسلم، لا أصل له.",
+        "english": "Completely invented and falsely attributed to the Prophet ﷺ. It has no basis in reality.",
+        "pashto": "په بشپړه توګه جوړ شوی او په دروغو سره د نبي صلی الله علیه وسلم ته منسوب شوی. هیڅ اصل نه لري.",
+        "dari": "کاملاً ساخته‌شده و به دروغ به پیامبر صلی الله علیه وسلم نسبت داده شده است. هیچ اصلی ندارد."
+      },
+      "usage": {
+        "arabic": "يَحرم روايته ونسبته إلى النبي صلى الله عليه وسلم. وقد ألف العلماء كتباً لكشف الأحاديث الموضوعة.",
+        "english": "Strictly forbidden to narrate or attribute to the Prophet ﷺ. Scholars have written books to identify and warn against fabricated Hadith.",
+        "pashto": "د هغه روایت او د نبي صلی الله علیه وسلم ته نسبت کول سخت حرام دي. علماوو د جعلي حدیثونو د پیژندلو لپاره کتابونه لیکلي دي.",
+        "dari": "روایت و نسبت دادن آن به پیامبر صلی الله علیه وسلم حرام است. علما برای شناسایی احادیث جعلی کتاب‌هایی نوشته‌اند."
+      }
+    }
+  ],
+  "summary_table": [
+    {
+      "grade": "Sahih",
+      "reliability": {
+        "english": "Highest",
+        "pashto": "تر ټولو لوړ",
+        "dari": "بالاترین"
+      },
+      "used_for_rulings": true,
+      "notes": {
+        "english": "Fully authentic and accepted",
+        "pashto": "بشپړ معتبر او منل شوی",
+        "dari": "کاملاً معتبر و پذیرفته‌شده"
+      }
+    },
+    {
+      "grade": "Hasan",
+      "reliability": {
+        "english": "Good",
+        "pashto": "ښه",
+        "dari": "خوب"
+      },
+      "used_for_rulings": true,
+      "notes": {
+        "english": "Acceptable as evidence",
+        "pashto": "د دلیل په توګه منل کیږي",
+        "dari": "به عنوان دلیل قابل قبول است"
+      }
+    },
+    {
+      "grade": "Da'if",
+      "reliability": {
+        "english": "Weak",
+        "pashto": "کمزوری",
+        "dari": "ضعیف"
+      },
+      "used_for_rulings": false,
+      "notes": {
+        "english": "Not primary evidence",
+        "pashto": "اصلي دلیل نه دی",
+        "dari": "دلیل اصلی نیست"
+      }
+    },
+    {
+      "grade": "Mawdu'",
+      "reliability": {
+        "english": "Fabricated",
+        "pashto": "جعلي",
+        "dari": "جعلی"
+      },
+      "used_for_rulings": false,
+      "notes": {
+        "english": "Completely rejected",
+        "pashto": "په بشپړه توګه رد شوی",
+        "dari": "کاملاً رد شده"
+      }
+    }
+  ],
+  "important_notes": {
+    "english": [
+      "Only Sahih and Hasan Hadith are used as primary evidence in Islamic law.",
+      "A weak (Da'if) Hadith should never be presented as if it is authentic.",
+      "Fabricated (Mawdu') Hadith must be completely avoided.",
+      "The two most authentic books after the Quran are Sahih al-Bukhari and Sahih Muslim.",
+      "Scholars such as Imam al-Bukhari, Imam Muslim, Imam al-Tirmidhi, and later scholars like al-Albani spent their lives verifying the authenticity of Hadith."
+    ],
+    "arabic": [
+      "يُحتج بالحديث الصحيح والحسن فقط في الأحكام الشرعية.",
+      "لا يجوز عرض الحديث الضعيف وكأنه صحيح.",
+      "الحديث الموضوع يجب اجتنابه تماماً.",
+      "أصح الكتب بعد القرآن صحيح البخاري وصحيح مسلم.",
+      "بذل العلماء كالبخاري ومسلم والترمذي والألباني جهوداً عظيمة في تمحيص الأحاديث."
+    ],
+    "pashto": [
+      "یوازې صحیح او حسن حدیثونه په شرعي احکامو کې اصلي دلیل ګڼل کیږي.",
+      "ضعیف حدیث باید هیڅکله داسې ونه ښودل شي لکه چې صحیح وي.",
+      "جعلي (موضوع) حدیث باید په بشپړه توګه ډډه وشي.",
+      "د قرآن وروسته دوه تر ټولو صحیح کتابونه صحیح البخاري او صحیح مسلم دي.",
+      "علماو لکه امام البخاري، امام مسلم، امام ترمذي او وروسته الباني خپل ژوند د حدیثونو د صحت په تایید کې تیر کړی دی."
+    ],
+    "dari": [
+      "فقط حدیث صحیح و حسن به عنوان دلیل اصلی در احکام شرعی استفاده می‌شود.",
+      "حدیث ضعیف هرگز نباید به گونه‌ای ارائه شود که گویی صحیح است.",
+      "حدیث موضوع (جعلی) باید کاملاً اجتناب شود.",
+      "دو کتاب صحیح‌ترین پس از قرآن، صحیح بخاری و صحیح مسلم هستند.",
+      "علمایی مانند امام بخاری، امام مسلم، امام ترمذی و بعدها البانی عمر خود را صرف بررسی صحت احادیث کرده‌اند."
+    ]
+  },
+  "main_sources": {
+    "english": [
+      "Sahih al-Bukhari",
+      "Sahih Muslim",
+      "Jami' at-Tirmidhi",
+      "Sunan Abi Dawud",
+      "Sunan al-Nasa'i",
+      "Sunan Ibn Majah",
+      "Works of Hadith authentication by scholars such as Ibn Hajar al-Asqalani, al-Dhahabi, and Shaykh al-Albani"
+    ],
+    "arabic": [
+      "صحيح البخاري",
+      "صحيح مسلم",
+      "جامع الترمذي",
+      "سنن أبي داود",
+      "سنن النسائي",
+      "سنن ابن ماجه",
+      "كتب تخريج الحديث لابن حجر والذهبي والألباني"
+    ],
+    "pashto": [
+      "صحیح البخاري",
+      "صحیح مسلم",
+      "جامع الترمذي",
+      "سنن ابي داود",
+      "سنن النسائي",
+      "سنن ابن ماجه",
+      "د ابن حجر، ذهبي او الباني د حدیث تایید کتابونه"
+    ],
+    "dari": [
+      "صحیح بخاری",
+      "صحیح مسلم",
+      "جامع ترمذی",
+      "سنن ابی داود",
+      "سنن نسائی",
+      "سنن ابن ماجه",
+      "کتاب‌های بررسی حدیث ابن حجر، ذهبی و البانی"
+    ]
+  },
+  "references": [
+    {
+      "source": "Sahih al-Bukhari & Sahih Muslim",
+      "note": "The two most authentic Hadith collections after the Quran."
+    },
+    {
+      "source": "Classical Hadith sciences",
+      "note": "Based on the methodology of Imam al-Bukhari, Imam Muslim, Ibn al-Salah, Ibn Hajar, and later authenticators such as al-Albani."
+    }
+  ]
+}

@@ -398,6 +398,10 @@ const AppStack = React.memo(({ bookName }) => {
       />
       <Stack.Screen name="Hadiths/index" />
       <Stack.Screen
+        name="HadithClassification/index"
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
         name="Bookmarks/index"
         options={{
           headerTitle: t("Bookmarks"),

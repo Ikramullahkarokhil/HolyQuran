@@ -3,6 +3,11 @@ import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Surface, Text, useTheme } from "react-native-paper";
+import Animated, {
+  FadeInDown,
+  FadeInUp,
+  Layout,
+} from "react-native-reanimated";
 import { useTranslation } from "react-i18next";
 import { useAppLanguageStore } from "../../components/store/store";
 import {
@@ -243,6 +248,11 @@ const HadithCollections = () => {
     [router],
   );
 
+  const handleNavigateClassification = useCallback(
+    () => router.push("/HadithClassification"),
+    [router],
+  );
+
   // Pre-compute stats once
   const bukhariStats = useMemo(() => getHadithCollectionStats("bukhari"), []);
   const muslimStats = useMemo(() => getHadithCollectionStats("muslim"), []);
@@ -349,63 +359,152 @@ const HadithCollections = () => {
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
     >
-      {/* Intro Card */}
-      <Surface
-        elevation={0}
+      <Animated.View entering={FadeInDown.duration(320)}>
+        <Surface
+          elevation={0}
+          style={[
+            styles.introCard,
+            {
+              backgroundColor: colors.surface,
+              borderColor: colors.outlineVariant,
+            },
+          ]}
+        >
+          <View
+            style={[
+              styles.introIcon,
+              { backgroundColor: colors.iconBackground },
+            ]}
+          >
+            <MaterialIcons
+              name="auto-awesome"
+              size={22}
+              color={progressColor}
+            />
+          </View>
+
+          <View style={styles.introText}>
+            <Text
+              variant="titleSmall"
+              style={[
+                styles.introTitle,
+                { color: colors.text, textAlign, writingDirection },
+              ]}
+            >
+              {t("Choose a Hadith collection")}
+            </Text>
+            <Text
+              variant="bodySmall"
+              style={[
+                styles.introDescription,
+                {
+                  color: colors.secondary,
+                  textAlign,
+                  writingDirection,
+                },
+              ]}
+            >
+              {t("Choose a Hadith collection to read and study")}
+            </Text>
+          </View>
+        </Surface>
+      </Animated.View>
+
+      <Animated.View
+        entering={FadeInUp.delay(70).duration(420)}
+        layout={Layout.springify()}
         style={[
-          styles.introCard,
+          styles.classificationCard,
           {
             backgroundColor: colors.surface,
-            borderColor: colors.outlineVariant,
+            borderColor: colors.cardBorder,
+            shadowColor: progressColor,
+            shadowOpacity: theme.dark ? 0.18 : 0.06,
           },
         ]}
       >
-        <View
-          style={[styles.introIcon, { backgroundColor: colors.iconBackground }]}
+        <Pressable
+          onPress={handleNavigateClassification}
+          accessibilityRole="button"
+          accessibilityLabel={`${t("Hadith classification")}. ${t(
+            "Explore Hadith grades and what they mean.",
+          )}`}
+          android_ripple={{ color: colors.ripple, borderless: false }}
+          style={({ pressed }) => [
+            styles.classificationPressable,
+            {
+              flexDirection,
+              opacity: pressed ? 0.86 : 1,
+              transform: [{ scale: pressed ? 0.985 : 1 }],
+            },
+          ]}
         >
-          <MaterialIcons name="auto-awesome" size={22} color={progressColor} />
-        </View>
-
-        <View style={styles.introText}>
-          <Text
-            variant="titleSmall"
+          <View
             style={[
-              styles.introTitle,
-              { color: colors.text, textAlign, writingDirection },
+              styles.classificationIcon,
+              { backgroundColor: colors.iconBackground },
             ]}
           >
-            {t("Choose a Hadith collection")}
-          </Text>
-          <Text
-            variant="bodySmall"
+            <MaterialIcons
+              name="fact-check"
+              size={22}
+              color={progressColor}
+            />
+          </View>
+          <View
             style={[
-              styles.introDescription,
+              styles.classificationText,
               {
-                color: colors.secondary,
-                textAlign,
-                writingDirection,
+                alignItems: textAlign === "right" ? "flex-end" : "flex-start",
               },
             ]}
           >
-            {t("Choose a Hadith collection to read and study")}
-          </Text>
-        </View>
-      </Surface>
+            <Text
+              variant="titleSmall"
+              style={[
+                styles.classificationTitle,
+                { color: colors.text, textAlign, writingDirection },
+              ]}
+            >
+              {t("Hadith classification")}
+            </Text>
+            <Text
+              variant="bodySmall"
+              style={[
+                styles.classificationDescription,
+                { color: colors.secondary, textAlign, writingDirection },
+              ]}
+            >
+              {t("Explore Hadith grades and what they mean.")}
+            </Text>
+          </View>
+          <MaterialIcons
+            name={isRtl ? "arrow-back-ios" : "arrow-forward-ios"}
+            size={18}
+            color={progressColor}
+          />
+        </Pressable>
+      </Animated.View>
 
       {/* Collections List */}
       <View style={styles.list}>
-        {collections.map((item) => (
-          <CollectionCard
+        {collections.map((item, index) => (
+          <Animated.View
             key={item.id}
-            item={item}
-            colors={colors}
-            isRtl={isRtl}
-            language={language}
-            textAlign={textAlign}
-            writingDirection={writingDirection}
-            flexDirection={flexDirection}
-            t={t}
-          />
+            entering={FadeInDown.delay(140 + index * 36).duration(320)}
+            layout={Layout.springify()}
+          >
+            <CollectionCard
+              item={item}
+              colors={colors}
+              isRtl={isRtl}
+              language={language}
+              textAlign={textAlign}
+              writingDirection={writingDirection}
+              flexDirection={flexDirection}
+              t={t}
+            />
+          </Animated.View>
         ))}
       </View>
     </ScrollView>
@@ -451,6 +550,39 @@ const styles = StyleSheet.create({
   introDescription: {
     lineHeight: 19,
     opacity: 0.92,
+  },
+  classificationCard: {
+    borderRadius: 18,
+    borderWidth: StyleSheet.hairlineWidth,
+    marginBottom: 18,
+    overflow: "hidden",
+    shadowOffset: { width: 0, height: 4 },
+    shadowRadius: 9,
+    elevation: 2,
+  },
+  classificationPressable: {
+    minHeight: 78,
+    alignItems: "center",
+    gap: 12,
+    paddingVertical: 14,
+    paddingHorizontal: 15,
+  },
+  classificationIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  classificationText: {
+    flex: 1,
+    gap: 3,
+  },
+  classificationTitle: {
+    fontWeight: "700",
+  },
+  classificationDescription: {
+    lineHeight: 18,
   },
   list: {
     gap: 11,
