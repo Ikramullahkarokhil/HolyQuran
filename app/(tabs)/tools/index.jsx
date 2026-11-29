@@ -1,14 +1,17 @@
 import { Link } from "expo-router";
-import React, { useMemo, useCallback, memo } from "react";
+import React, { useMemo, useCallback, memo, useState } from "react";
 import {
+  FlatList,
+  ScrollView,
+  TextInput,
   StyleSheet,
   View,
   Text,
   Pressable,
   Platform,
-  ScrollView,
 } from "react-native";
 import Animated, {
+  FadeInDown,
   useSharedValue,
   useAnimatedStyle,
   withSpring,
@@ -22,11 +25,25 @@ import {
   getFlexDirection,
 } from "../../../components/utils/rtlUtils";
 
-const getCardData = (t) => [
+const CATEGORIES = [
+  { id: "all", label: "All topics" },
+  { id: "study", label: "Study" },
+  { id: "reflection", label: "Reflection" },
+  { id: "practice", label: "Practice" },
+  { id: "challenge", label: "Challenges" },
+];
+
+const CATEGORY_LABEL_MAP = CATEGORIES.reduce((acc, item) => {
+  acc[item.id] = item.label;
+  return acc;
+}, {});
+
+const RAW_TOOLS = [
   {
     id: "hadith",
-    title: t("Hadith"),
-    description: t("Explore sacred narrations"),
+    category: "study",
+    titleKey: "Hadith",
+    descriptionKey: "Explore sacred narrations",
     icon: "book-open-variant",
     href: { pathname: "HadithCollections" },
     accent: "#2563eb",
@@ -34,8 +51,9 @@ const getCardData = (t) => [
   },
   {
     id: "daily",
-    title: t("Verse & Hadith of the Day"),
-    description: t("Learn verses and hadiths of the day"),
+    category: "reflection",
+    titleKey: "Verse & Hadith of the Day",
+    descriptionKey: "Learn verses and hadiths of the day",
     icon: "lightbulb-outline",
     href: { pathname: "IslamicHistory" },
     accent: "#16a34a",
@@ -43,8 +61,10 @@ const getCardData = (t) => [
   },
   {
     id: "ashara",
-    title: t("Ten Promised Companions"),
-    description: t("Learn the stories of the ten companions promised Paradise."),
+    category: "study",
+    titleKey: "Ten Promised Companions",
+    descriptionKey:
+      "Learn the stories of the ten companions promised Paradise.",
     icon: "account-group-outline",
     href: { pathname: "AsharaMubashara" },
     accent: "#b7791f",
@@ -52,8 +72,9 @@ const getCardData = (t) => [
   },
   {
     id: "duas",
-    title: t("Islamic duas"),
-    description: t("Explore supplications from the Quran and Hadith"),
+    category: "study",
+    titleKey: "Islamic duas",
+    descriptionKey: "Explore supplications from the Quran and Hadith",
     icon: "hands-pray",
     href: { pathname: "QuranicDuas" },
     accent: "#12836b",
@@ -61,8 +82,9 @@ const getCardData = (t) => [
   },
   {
     id: "tasbih",
-    title: t("Tasbih"),
-    description: t("Practice remembrance"),
+    category: "practice",
+    titleKey: "Tasbih",
+    descriptionKey: "Practice remembrance",
     icon: "counter",
     href: { pathname: "Tazbih" },
     accent: "#db2777",
@@ -70,8 +92,9 @@ const getCardData = (t) => [
   },
   {
     id: "qibla",
-    title: t("Qibla Compass"),
-    description: t("Find the direction of the Kaaba"),
+    category: "practice",
+    titleKey: "Qibla Compass",
+    descriptionKey: "Find the direction of the Kaaba",
     icon: "compass-outline",
     href: { pathname: "Qibla" },
     accent: "#12836b",
@@ -79,8 +102,9 @@ const getCardData = (t) => [
   },
   {
     id: "quiz",
-    title: t("Quran Challenge"),
-    description: t("Test your Quran knowledge"),
+    category: "challenge",
+    titleKey: "Quran Challenge",
+    descriptionKey: "Test your Quran knowledge",
     icon: "brain",
     href: { pathname: "QuranQuiz" },
     accent: "#7c3aed",
@@ -88,8 +112,63 @@ const getCardData = (t) => [
   },
 ];
 
+const buildLocalizedCards = (t) =>
+  RAW_TOOLS.map((item) => {
+    const title = t(item.titleKey);
+    const description = t(item.descriptionKey);
+    const categoryLabel = t(CATEGORY_LABEL_MAP[item.category] || item.category);
+    const searchBlob =
+      `${title} ${description} ${categoryLabel}`.toLocaleLowerCase();
+
+    return {
+      ...item,
+      title,
+      description,
+      categoryLabel,
+      searchBlob,
+    };
+  });
+
+const FilterChip = memo(({ category, active, onSelect, theme, writingDir }) => {
+  const label = category.label;
+  return (
+    <Pressable
+      onPress={() => onSelect(category.id)}
+      accessibilityRole="button"
+      accessibilityState={{ selected: active }}
+      style={({ pressed }) => [
+        styles.filterChip,
+        {
+          backgroundColor: active ? theme.colors.primary : theme.colors.surface,
+          borderColor: active
+            ? theme.colors.primary
+            : theme.colors.outlineVariant,
+          opacity: pressed ? 0.85 : 1,
+          transform: [{ scale: pressed ? 0.97 : 1 }],
+        },
+      ]}
+    >
+      <Text
+        style={[
+          styles.filterText,
+          {
+            color: active
+              ? theme.colors.onPrimary || "#ffffff"
+              : theme.colors.onSurfaceVariant,
+            writingDirection: writingDir,
+          },
+        ]}
+        numberOfLines={1}
+      >
+        {label}
+      </Text>
+    </Pressable>
+  );
+});
+FilterChip.displayName = "FilterChip";
+
 const ToolCard = memo(
-  ({ card, flexDir, textAlign, writingDir, theme }) => {
+  ({ card, isRtl, flexDir, textAlign, writingDir, theme, index }) => {
     const scale = useSharedValue(1);
 
     const animatedStyle = useAnimatedStyle(() => ({
@@ -97,146 +176,482 @@ const ToolCard = memo(
     }));
 
     const onPressIn = useCallback(() => {
-      // Reanimated shared values are intentionally mutable.
-      // eslint-disable-next-line react-hooks/immutability
-      scale.value = withSpring(0.97, {
-        damping: 18,
-        stiffness: 320,
+      scale.value = withSpring(0.975, {
+        damping: 20,
+        stiffness: 340,
       });
     }, [scale]);
 
     const onPressOut = useCallback(() => {
-      // Reanimated shared values are intentionally mutable.
-      // eslint-disable-next-line react-hooks/immutability
       scale.value = withSpring(1, {
-        damping: 14,
-        stiffness: 280,
+        damping: 16,
+        stiffness: 290,
       });
     }, [scale]);
+
+    const rippleColor =
+      theme.colors.ripple ||
+      theme.colors.primaryContainer ||
+      "rgba(0, 0, 0, 0.08)";
 
     return (
       <Link
         href={card.href}
         asChild
         accessibilityRole="button"
-        accessibilityLabel={`${card.title}: ${card.description}`}
+        accessibilityLabel={`${card.title}. ${card.description}`}
       >
         <Pressable
           onPressIn={onPressIn}
           onPressOut={onPressOut}
           android_ripple={{
-            color: theme.colors.riple,
+            color: rippleColor,
             borderless: false,
             foreground: true,
           }}
         >
           <Animated.View
-            style={[
-              styles.card,
-              {
-                backgroundColor: theme.colors.surface,
-                borderColor: theme.colors.outlineVariant,
-                flexDirection: flexDir,
-              },
-              animatedStyle,
-            ]}
+            entering={
+              index < 7 ? FadeInDown.delay(index * 35).duration(260) : undefined
+            }
+            style={styles.cardWrapper}
           >
-            <View
+            <Animated.View
               style={[
-                styles.iconWrap,
-                { backgroundColor: card.accentBackground },
+                styles.card,
+                {
+                  backgroundColor: theme.colors.surface,
+                  borderColor: theme.colors.outlineVariant,
+                  flexDirection: flexDir,
+                },
+                animatedStyle,
               ]}
             >
-              <Icon source={card.icon} size={25} color={card.accent} />
-            </View>
-
-            <View
-              style={[
-                styles.textContainer,
-                textAlign === "right" && styles.textContainerRtl,
-              ]}
-            >
-              <Text
+              <View
                 style={[
-                  styles.cardTitle,
-                  {
-                    color: theme.colors.onSurface,
-                    textAlign,
-                    writingDirection: writingDir,
-                  },
+                  styles.iconWrap,
+                  { backgroundColor: card.accentBackground },
                 ]}
-                numberOfLines={2}
               >
-                {card.title}
-              </Text>
-              <Text
-                style={[
-                  styles.cardDescription,
-                  {
-                    color: theme.colors.onSurfaceVariant,
-                    textAlign,
-                    writingDirection: writingDir,
-                  },
-                ]}
-                numberOfLines={2}
-              >
-                {card.description}
-              </Text>
-            </View>
+                <Icon source={card.icon} size={24} color={card.accent} />
+              </View>
 
-            <View style={styles.chevronWrap}>
-              <Icon
-                source={
-                  textAlign === "right" ? "chevron-left" : "chevron-right"
-                }
-                size={22}
-                color={theme.colors.inactiveColor}
-              />
-            </View>
+              <View
+                style={[styles.textContainer, isRtl && styles.textContainerRtl]}
+              >
+                <View style={[styles.cardTopRow, { flexDirection: flexDir }]}>
+                  <Text
+                    style={[
+                      styles.cardTitle,
+                      {
+                        color: theme.colors.onSurface,
+                        textAlign,
+                        writingDirection: writingDir,
+                      },
+                    ]}
+                    numberOfLines={1}
+                  >
+                    {card.title}
+                  </Text>
+                </View>
+
+                <Text
+                  style={[
+                    styles.cardDescription,
+                    {
+                      color: theme.colors.onSurfaceVariant,
+                      textAlign,
+                      writingDirection: writingDir,
+                    },
+                  ]}
+                  numberOfLines={2}
+                >
+                  {card.description}
+                </Text>
+
+                <View style={[styles.metaRow, { flexDirection: flexDir }]}>
+                  <View
+                    style={[
+                      styles.categoryPill,
+                      { backgroundColor: card.accentBackground },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.categoryPillText,
+                        { color: card.accent, writingDirection: writingDir },
+                      ]}
+                      numberOfLines={1}
+                    >
+                      {card.categoryLabel}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+
+              <View style={styles.chevronWrap}>
+                <Icon
+                  source={isRtl ? "chevron-left" : "chevron-right"}
+                  size={22}
+                  color={theme.colors.onSurfaceVariant}
+                />
+              </View>
+            </Animated.View>
           </Animated.View>
         </Pressable>
       </Link>
     );
   },
   (prev, next) =>
-    prev.card.id === next.card.id &&
-    prev.card.title === next.card.title &&
-    prev.card.description === next.card.description &&
+    prev.card === next.card &&
+    prev.isRtl === next.isRtl &&
     prev.flexDir === next.flexDir &&
     prev.textAlign === next.textAlign &&
     prev.writingDir === next.writingDir &&
-    prev.theme === next.theme,
+    prev.theme === next.theme &&
+    prev.index === next.index,
 );
 ToolCard.displayName = "ToolCard";
+
+const EmptyState = memo(({ t, textAlign, writingDir, theme, onReset }) => (
+  <View style={styles.emptyState}>
+    <View
+      style={[
+        styles.emptyIcon,
+        {
+          backgroundColor:
+            theme.colors.primaryContainer || "rgba(37, 99, 235, 0.12)",
+        },
+      ]}
+    >
+      <Icon
+        source="text-search"
+        size={28}
+        color={theme.colors.onPrimaryContainer || theme.colors.primary}
+      />
+    </View>
+
+    <Text
+      style={[
+        styles.emptyTitle,
+        {
+          color: theme.colors.onSurface,
+          textAlign,
+          writingDirection: writingDir,
+        },
+      ]}
+    >
+      {t("No matching topics")}
+    </Text>
+
+    <Text
+      style={[
+        styles.emptyDescription,
+        {
+          color: theme.colors.onSurfaceVariant,
+          textAlign,
+          writingDirection: writingDir,
+        },
+      ]}
+    >
+      {t("Try another search or choose a different topic.")}
+    </Text>
+
+    <Pressable
+      onPress={onReset}
+      accessibilityRole="button"
+      style={({ pressed }) => [
+        styles.resetButton,
+        {
+          backgroundColor: theme.colors.primary,
+          opacity: pressed ? 0.86 : 1,
+          transform: [{ scale: pressed ? 0.98 : 1 }],
+        },
+      ]}
+    >
+      <Text
+        style={[
+          styles.resetButtonText,
+          { color: theme.colors.onPrimary || "#ffffff" },
+        ]}
+      >
+        {t("Show all topics")}
+      </Text>
+    </Pressable>
+  </View>
+));
+EmptyState.displayName = "EmptyState";
+
+const CardSeparator = () => <View style={styles.cardSeparator} />;
+
+const keyExtractor = (item) => item.id;
 
 const Tools = () => {
   const theme = useTheme();
   const { t } = useTranslation();
   const { language } = useAppLanguageStore();
 
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+
   const flexDir = getFlexDirection(language);
   const textAlign = getTextAlignment(language);
   const writingDir = getWritingDirection(language);
-  const cards = useMemo(() => getCardData(t), [t]);
-  return (
-    <ScrollView
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
-      contentContainerStyle={[styles.content, styles.contentGrow]}
-      showsVerticalScrollIndicator={false}
-    >
-      <View style={styles.grid}>
-        {cards.map((card) => (
-          <ToolCard
-            key={card.id}
-            card={card}
-            flexDir={flexDir}
-            textAlign={textAlign}
-            writingDir={writingDir}
-            theme={theme}
+  const isRtl = textAlign === "right";
+
+  const cards = useMemo(() => buildLocalizedCards(t), [t]);
+
+  const localizedCategories = useMemo(
+    () =>
+      CATEGORIES.map((cat) => ({
+        ...cat,
+        label: t(cat.label),
+      })),
+    [t],
+  );
+
+  const filteredCards = useMemo(() => {
+    const query = searchQuery.trim().toLocaleLowerCase();
+    return cards.filter((card) => {
+      if (selectedCategory !== "all" && card.category !== selectedCategory) {
+        return false;
+      }
+      if (!query) return true;
+      return card.searchBlob.includes(query);
+    });
+  }, [cards, searchQuery, selectedCategory]);
+
+  const handleClearSearch = useCallback(() => {
+    setSearchQuery("");
+  }, []);
+
+  const handleResetFilters = useCallback(() => {
+    setSearchQuery("");
+    setSelectedCategory("all");
+  }, []);
+
+  const handleSelectCategory = useCallback((categoryId) => {
+    setSelectedCategory(categoryId);
+  }, []);
+
+  const renderItem = useCallback(
+    ({ item, index }) => (
+      <ToolCard
+        card={item}
+        isRtl={isRtl}
+        flexDir={flexDir}
+        textAlign={textAlign}
+        writingDir={writingDir}
+        theme={theme}
+        index={index}
+      />
+    ),
+    [flexDir, isRtl, textAlign, theme, writingDir],
+  );
+
+  const listHeader = useMemo(
+    () => (
+      <View style={styles.listHeader}>
+        <Animated.View
+          entering={FadeInDown.duration(300)}
+          style={[styles.pageHeading, { flexDirection: flexDir }]}
+        >
+          <Text
+            style={[
+              styles.pageTitle,
+              {
+                color: theme.colors.onSurface,
+                textAlign,
+                writingDirection: writingDir,
+              },
+            ]}
+          >
+            {t("learn")}
+          </Text>
+          <View
+            style={[
+              styles.topicCount,
+              {
+                flexDirection: flexDir,
+                backgroundColor:
+                  theme.colors.surfaceVariant || "rgba(128, 128, 128, 0.1)",
+              },
+            ]}
+          >
+            <Icon
+              source="view-grid-outline"
+              size={14}
+              color={theme.colors.primary}
+            />
+            <Text
+              style={[
+                styles.topicCountText,
+                {
+                  color: theme.colors.primary,
+                  writingDirection: writingDir,
+                },
+              ]}
+            >
+              {cards.length} {t("topics")}
+            </Text>
+          </View>
+        </Animated.View>
+
+        <View
+          style={[
+            styles.searchWrap,
+            {
+              backgroundColor: theme.colors.surface,
+              borderColor:
+                searchQuery.length > 0
+                  ? theme.colors.primary
+                  : theme.colors.outlineVariant,
+              flexDirection: flexDir,
+            },
+          ]}
+        >
+          <Icon
+            source="magnify"
+            size={21}
+            color={
+              searchQuery.length > 0
+                ? theme.colors.primary
+                : theme.colors.onSurfaceVariant
+            }
           />
-        ))}
+          <TextInput
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            placeholder={t("Search learning topics")}
+            placeholderTextColor={theme.colors.onSurfaceVariant}
+            accessibilityLabel={t("Search learning topics")}
+            returnKeyType="search"
+            autoCorrect={false}
+            style={[
+              styles.searchInput,
+              {
+                color: theme.colors.onSurface,
+                textAlign,
+                writingDirection: writingDir,
+              },
+            ]}
+          />
+          {searchQuery.length > 0 ? (
+            <Pressable
+              onPress={handleClearSearch}
+              accessibilityRole="button"
+              accessibilityLabel={t("Clear search")}
+              hitSlop={8}
+              style={styles.clearSearch}
+            >
+              <Icon
+                source="close-circle"
+                size={19}
+                color={theme.colors.onSurfaceVariant}
+              />
+            </Pressable>
+          ) : null}
+        </View>
+
+        <View style={styles.sectionBlock}>
+          <View style={[styles.browseHeader, { flexDirection: flexDir }]}>
+            <Text
+              style={[
+                styles.browseTitle,
+                {
+                  color: theme.colors.onSurface,
+                  textAlign,
+                  writingDirection: writingDir,
+                },
+              ]}
+            >
+              {t("Browse by topic")}
+            </Text>
+            <Text
+              style={[
+                styles.resultsCount,
+                {
+                  color: theme.colors.onSurfaceVariant,
+                  textAlign,
+                  writingDirection: writingDir,
+                },
+              ]}
+            >
+              {filteredCards.length} {t("topics")}
+            </Text>
+          </View>
+
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            nestedScrollEnabled
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={[styles.filters, { flexDirection: flexDir }]}
+          >
+            {localizedCategories.map((category) => (
+              <FilterChip
+                key={category.id}
+                category={category}
+                active={selectedCategory === category.id}
+                onSelect={handleSelectCategory}
+                theme={theme}
+                writingDir={writingDir}
+              />
+            ))}
+          </ScrollView>
+        </View>
       </View>
-    </ScrollView>
+    ),
+    [
+      cards.length,
+      filteredCards.length,
+      flexDir,
+      handleClearSearch,
+      handleSelectCategory,
+      localizedCategories,
+      searchQuery,
+      selectedCategory,
+      t,
+      textAlign,
+      theme,
+      writingDir,
+    ],
+  );
+
+  const emptyList = useMemo(
+    () => (
+      <EmptyState
+        t={t}
+        textAlign={textAlign}
+        writingDir={writingDir}
+        theme={theme}
+        onReset={handleResetFilters}
+      />
+    ),
+    [handleResetFilters, t, textAlign, theme, writingDir],
+  );
+
+  return (
+    <FlatList
+      data={filteredCards}
+      renderItem={renderItem}
+      keyExtractor={keyExtractor}
+      ListHeaderComponent={listHeader}
+      ListEmptyComponent={emptyList}
+      ItemSeparatorComponent={CardSeparator}
+      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      contentContainerStyle={[
+        styles.content,
+        filteredCards.length === 0 && styles.emptyListContent,
+      ]}
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
+      initialNumToRender={7}
+      maxToRenderPerBatch={7}
+      windowSize={6}
+      removeClippedSubviews={Platform.OS === "android"}
+    />
   );
 };
 
@@ -247,41 +662,98 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    paddingHorizontal: 16,
-    paddingTop: 18,
+    flexGrow: 1,
+    paddingHorizontal: 18,
+    paddingTop: 14,
     paddingBottom: 32,
   },
-  contentGrow: {
+  emptyListContent: {
     flexGrow: 1,
   },
-  grid: {
-    flexDirection: "column",
-    gap: 10,
-  },
-  intro: {
-    borderRadius: 22,
-    borderWidth: StyleSheet.hairlineWidth,
-    padding: 18,
-    marginBottom: 18,
-  },
-  introIcon: {
-    width: 42,
-    height: 42,
-    borderRadius: 14,
-    alignItems: "center",
-    justifyContent: "center",
+  listHeader: {
+    gap: 14,
     marginBottom: 14,
   },
-  introTitle: {
-    fontSize: 21,
+  pageHeading: {
+    alignItems: "center",
+    justifyContent: "space-between",
+    minHeight: 34,
+  },
+  topicCount: {
+    alignItems: "center",
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 999,
+  },
+  topicCountText: {
+    fontSize: 11,
+    fontWeight: "700",
+  },
+  pageTitle: {
+    fontSize: 22,
     lineHeight: 28,
     fontWeight: "800",
-    letterSpacing: 0.1,
+    letterSpacing: -0.3,
   },
-  introDescription: {
+  searchWrap: {
+    minHeight: 50,
+    alignItems: "center",
+    gap: 10,
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingHorizontal: 14,
+  },
+  searchInput: {
+    flex: 1,
+    minHeight: 46,
     fontSize: 14,
-    lineHeight: 21,
-    marginTop: 5,
+    paddingVertical: 0,
+  },
+  clearSearch: {
+    width: 32,
+    height: 32,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  sectionBlock: {
+    gap: 10,
+  },
+  browseHeader: {
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 10,
+  },
+  browseTitle: {
+    fontSize: 16,
+    fontWeight: "800",
+    letterSpacing: -0.1,
+  },
+  resultsCount: {
+    fontSize: 12,
+    fontWeight: "600",
+  },
+  filters: {
+    alignItems: "center",
+    gap: 8,
+    paddingVertical: 2,
+  },
+  filterChip: {
+    minHeight: 36,
+    justifyContent: "center",
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+  },
+  filterText: {
+    fontSize: 12,
+    fontWeight: "700",
+  },
+  cardSeparator: {
+    height: 12,
+  },
+  cardWrapper: {
+    width: "100%",
   },
   card: {
     width: "100%",
@@ -289,17 +761,16 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     paddingVertical: 14,
     paddingHorizontal: 14,
-    flexDirection: "row",
     alignItems: "center",
-    minHeight: 84,
+    minHeight: 96,
     gap: 13,
     overflow: "hidden",
     ...Platform.select({
       ios: {
-        shadowColor: "#000",
+        shadowColor: "#000000",
         shadowOffset: { width: 0, height: 3 },
         shadowOpacity: 0.05,
-        shadowRadius: 9,
+        shadowRadius: 8,
       },
       android: {
         elevation: 1,
@@ -307,31 +778,83 @@ const styles = StyleSheet.create({
     }),
   },
   iconWrap: {
-    width: 48,
-    height: 48,
-    borderRadius: 15,
+    width: 50,
+    height: 50,
+    borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
   },
   textContainer: {
     flex: 1,
     justifyContent: "center",
-    gap: 4,
+    gap: 5,
   },
   textContainerRtl: {
     alignItems: "flex-end",
   },
+  cardTopRow: {
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
   cardTitle: {
     fontSize: 16,
     fontWeight: "700",
-    letterSpacing: 0.1,
+    letterSpacing: -0.1,
+    flexShrink: 1,
   },
   cardDescription: {
     fontSize: 13,
     fontWeight: "400",
     lineHeight: 18,
   },
+  metaRow: {
+    alignItems: "center",
+    marginTop: 2,
+  },
+  categoryPill: {
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    borderRadius: 999,
+  },
+  categoryPillText: {
+    fontSize: 11,
+    fontWeight: "700",
+  },
   chevronWrap: {
-    opacity: 0.9,
+    opacity: 0.8,
+  },
+  emptyState: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 24,
+    paddingVertical: 48,
+  },
+  emptyIcon: {
+    width: 60,
+    height: 60,
+    borderRadius: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 14,
+  },
+  emptyTitle: {
+    fontSize: 17,
+    fontWeight: "800",
+  },
+  emptyDescription: {
+    fontSize: 13,
+    lineHeight: 20,
+    marginTop: 6,
+  },
+  resetButton: {
+    marginTop: 18,
+    borderRadius: 14,
+    paddingHorizontal: 18,
+    paddingVertical: 11,
+  },
+  resetButtonText: {
+    fontSize: 13,
+    fontWeight: "700",
   },
 });

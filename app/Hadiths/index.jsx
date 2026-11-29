@@ -550,6 +550,7 @@ const HadithsScreen = () => {
     collection: collectionParam,
     hadithNumber,
     hadithId,
+    hadithGlobalNumber,
   } = useLocalSearchParams();
 
   const bookNumber = Array.isArray(bookNumberParam)
@@ -732,6 +733,13 @@ const HadithsScreen = () => {
     return resolvedValue != null ? String(resolvedValue) : null;
   }, [hadithId, hadithNumber]);
 
+  const targetHadithGlobalNumber = useMemo(() => {
+    const value = Array.isArray(hadithGlobalNumber)
+      ? hadithGlobalNumber[0]
+      : hadithGlobalNumber;
+    return value != null ? String(value) : null;
+  }, [hadithGlobalNumber]);
+
   const resolvedBookName = useMemo(() => {
     const rawBookName = bookName ? String(bookName).trim() : "";
     if (rawBookName && !/^\d+$/.test(rawBookName)) {
@@ -747,11 +755,23 @@ const HadithsScreen = () => {
   }, [bookName, bookNumber, collection, hadithLanguage]);
 
   const currentHadithIndex = useMemo(() => {
-    if (!targetHadithNumber || hadiths.length === 0) return -1;
+    if (hadiths.length === 0) return -1;
+    if (targetHadithGlobalNumber) {
+      const globalIndex = hadiths.findIndex(
+        (item) => String(item.hadithnumber) === targetHadithGlobalNumber,
+      );
+      if (globalIndex >= 0) return globalIndex;
+    }
+    if (!targetHadithNumber) return -1;
     return hadiths.findIndex(
       (item) => getHadithId(item) === targetHadithNumber,
     );
-  }, [targetHadithNumber, hadiths]);
+  }, [hadiths, targetHadithGlobalNumber, targetHadithNumber]);
+
+  const targetHighlightId = useMemo(() => {
+    if (currentHadithIndex < 0) return null;
+    return getHadithId(hadiths[currentHadithIndex]) || null;
+  }, [currentHadithIndex, hadiths]);
 
   const clearHighlight = useCallback(() => {
     if (isMounted.current) setHighlightedHadithId(null);
@@ -789,7 +809,7 @@ const HadithsScreen = () => {
           lastScrollError,
         );
       }
-      setHighlightedHadithId(targetHadithNumber);
+      if (targetHighlightId) setHighlightedHadithId(targetHighlightId);
       highlightProgress.value = 0;
       highlightProgress.value = withSequence(
         withTiming(1, { duration: 220, easing: Easing.out(Easing.cubic) }),
@@ -830,7 +850,7 @@ const HadithsScreen = () => {
     clearHighlight,
     currentHadithIndex,
     highlightProgress,
-    targetHadithNumber,
+    targetHighlightId,
   ]);
 
   const canGoPrev = currentHadithIndex > 0;
@@ -842,7 +862,12 @@ const HadithsScreen = () => {
     const target = hadiths[currentHadithIndex - 1];
     if (!target) return;
     safeHaptic(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
-    navigation.setParams({ hadithNumber: getHadithId(target) });
+    navigation.setParams({
+      hadithNumber: getHadithId(target),
+      hadithGlobalNumber: target.hadithnumber
+        ? String(target.hadithnumber)
+        : undefined,
+    });
   }, [canGoPrev, currentHadithIndex, hadiths, navigation]);
 
   const handleNext = useCallback(() => {
@@ -850,7 +875,12 @@ const HadithsScreen = () => {
     const target = hadiths[currentHadithIndex + 1];
     if (!target) return;
     safeHaptic(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
-    navigation.setParams({ hadithNumber: getHadithId(target) });
+    navigation.setParams({
+      hadithNumber: getHadithId(target),
+      hadithGlobalNumber: target.hadithnumber
+        ? String(target.hadithnumber)
+        : undefined,
+    });
   }, [canGoNext, currentHadithIndex, hadiths, navigation]);
 
   const handleBack = useCallback(() => {

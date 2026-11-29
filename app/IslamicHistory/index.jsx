@@ -15,6 +15,15 @@ import {
   ActivityIndicator,
   Platform,
 } from "react-native";
+import Animated, {
+  Easing,
+  FadeIn,
+  FadeInDown,
+  FadeInUp,
+  FadeOut,
+  FadeOutDown,
+  Layout,
+} from "react-native-reanimated";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { useRouter } from "expo-router";
@@ -656,6 +665,7 @@ const IslamicHistory = () => {
         bookName: routedBookName,
         hadithNumber: targetHadithId,
         hadithId: targetHadithId,
+        hadithGlobalNumber: targetHadithId,
       },
     });
   }, [dailyHadith, router, selectedLanguage]);
@@ -676,12 +686,15 @@ const IslamicHistory = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <View style={[styles.pillHeaderWrapper, { paddingTop: insets.top + 6 }]}>
+      <Animated.View
+        entering={FadeInDown.duration(320)}
+        style={[styles.pillHeaderWrapper, { paddingTop: insets.top + 6 }]}
+      >
         <View style={styles.pillRow}>
           <MiniPill
             onPress={handleBack}
             icon="arrow-left"
-            label="Back"
+            label={t("Back")}
             colors={{
               surface: theme.colors.surface,
               border: theme.colors.outlineVariant,
@@ -709,7 +722,7 @@ const IslamicHistory = () => {
           <MiniPill
             onPress={openReminderModal}
             icon={isReminderEnabled ? "bell-ring" : "bell-outline"}
-            label="Reminder"
+            label={t("Reminder")}
             hitSlop={12}
             colors={{
               surface: theme.colors.surface,
@@ -722,7 +735,7 @@ const IslamicHistory = () => {
             badgeColor={theme.colors.primary}
           />
         </View>
-      </View>
+      </Animated.View>
 
       <ScrollView
         style={styles.scroll}
@@ -735,31 +748,51 @@ const IslamicHistory = () => {
         ]}
         showsVerticalScrollIndicator={false}
       >
-        <View
+        <Animated.View
+          entering={FadeInUp.delay(70).duration(420)}
+          layout={Layout.springify()}
           style={[
             styles.heroCard,
             {
               backgroundColor: theme.colors.surface,
               borderColor: theme.colors.outlineVariant,
+              shadowColor: theme.colors.primary,
+              shadowOpacity: theme.dark ? 0.18 : 0.07,
             },
           ]}
         >
+          <View
+            pointerEvents="none"
+            style={[
+              styles.heroGlow,
+              { backgroundColor: `${theme.colors.primary}0D` },
+            ]}
+          />
           <View style={styles.heroTopRow}>
             <View
               style={[
                 styles.heroIcon,
-                { backgroundColor: theme.colors.primary },
+                {
+                  backgroundColor:
+                    theme.colors.primaryContainer || theme.colors.primary,
+                },
               ]}
             >
               <MaterialCommunityIcons
                 name="book-open-page-variant"
                 size={26}
-                color={theme.colors.onPrimary || "#fff"}
+                color={
+                  theme.colors.onPrimaryContainer ||
+                  theme.colors.onPrimary ||
+                  "#fff"
+                }
               />
             </View>
 
             {isReminderEnabled && (
-              <View
+              <Animated.View
+                entering={FadeInDown.duration(180)}
+                exiting={FadeOut.duration(130)}
                 style={[
                   styles.statusPill,
                   {
@@ -782,7 +815,7 @@ const IslamicHistory = () => {
                 >
                   {t("Active")}
                 </Text>
-              </View>
+              </Animated.View>
             )}
           </View>
 
@@ -795,74 +828,92 @@ const IslamicHistory = () => {
 
           {/* Only show the big "Set reminder" CTA when no reminder is set */}
           {!isReminderEnabled ? (
-            <Pressable
-              onPress={openReminderModal}
-              style={[
-                styles.heroButton,
-                { backgroundColor: theme.colors.primary },
-              ]}
+            <Animated.View
+              entering={FadeInDown.duration(220)}
+              exiting={FadeOutDown.duration(160)}
             >
-              <MaterialCommunityIcons
-                name="bell-plus-outline"
-                size={18}
-                color={theme.colors.onPrimary || "#fff"}
-              />
-              <Text
-                style={[
-                  styles.heroButtonText,
-                  { color: theme.colors.onPrimary || "#fff" },
+              <Pressable
+                onPress={openReminderModal}
+                accessibilityRole="button"
+                style={({ pressed }) => [
+                  styles.heroButton,
+                  {
+                    backgroundColor: theme.colors.primary,
+                    opacity: pressed ? 0.88 : 1,
+                    transform: [{ scale: pressed ? 0.98 : 1 }],
+                  },
                 ]}
               >
-                {t("Set reminder")}
-              </Text>
-            </Pressable>
-          ) : (
-            <Pressable
-              onPress={openReminderModal}
-              style={[
-                styles.heroStatusRow,
-                {
-                  backgroundColor:
-                    theme.colors.surfaceVariant || theme.colors.background,
-                  borderColor: theme.colors.outlineVariant,
-                },
-              ]}
-            >
-              <View style={styles.heroStatusLeft}>
                 <MaterialCommunityIcons
-                  name="clock-outline"
+                  name="bell-plus-outline"
                   size={18}
-                  color={theme.colors.primary}
+                  color={theme.colors.onPrimary || "#fff"}
                 />
-                <View>
-                  <Text
-                    style={[
-                      styles.heroStatusTime,
-                      { color: theme.colors.onSurface },
-                    ]}
-                  >
-                    {formatReminderTime(reminderTime)}
-                  </Text>
-                  <Text
-                    style={[
-                      styles.heroStatusMeta,
-                      { color: theme.colors.onSurfaceVariant },
-                    ]}
-                  >
-                    {LANGUAGE_OPTIONS.find((l) => l.value === selectedLanguage)
-                      ?.label || "English"}{" "}
-                    · {t("Daily")}
-                  </Text>
+                <Text
+                  style={[
+                    styles.heroButtonText,
+                    { color: theme.colors.onPrimary || "#fff" },
+                  ]}
+                >
+                  {t("Set reminder")}
+                </Text>
+              </Pressable>
+            </Animated.View>
+          ) : (
+            <Animated.View
+              entering={FadeInDown.duration(220)}
+              exiting={FadeOutDown.duration(160)}
+            >
+              <Pressable
+                onPress={openReminderModal}
+                accessibilityRole="button"
+                style={({ pressed }) => [
+                  styles.heroStatusRow,
+                  {
+                    backgroundColor:
+                      theme.colors.surfaceVariant || theme.colors.background,
+                    borderColor: theme.colors.outlineVariant,
+                    opacity: pressed ? 0.86 : 1,
+                    transform: [{ scale: pressed ? 0.99 : 1 }],
+                  },
+                ]}
+              >
+                <View style={styles.heroStatusLeft}>
+                  <MaterialCommunityIcons
+                    name="clock-outline"
+                    size={18}
+                    color={theme.colors.primary}
+                  />
+                  <View>
+                    <Text
+                      style={[
+                        styles.heroStatusTime,
+                        { color: theme.colors.onSurface },
+                      ]}
+                    >
+                      {formatReminderTime(reminderTime)}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.heroStatusMeta,
+                        { color: theme.colors.onSurfaceVariant },
+                      ]}
+                    >
+                      {LANGUAGE_OPTIONS.find((l) => l.value === selectedLanguage)
+                        ?.label || "English"}{" "}
+                      · {t("Daily")}
+                    </Text>
+                  </View>
                 </View>
-              </View>
-              <MaterialCommunityIcons
-                name="pencil-outline"
-                size={18}
-                color={theme.colors.onSurfaceVariant}
-              />
-            </Pressable>
+                <MaterialCommunityIcons
+                  name="pencil-outline"
+                  size={18}
+                  color={theme.colors.onSurfaceVariant}
+                />
+              </Pressable>
+            </Animated.View>
           )}
-        </View>
+        </Animated.View>
 
         <DailyCard
           title={t("Verse of the day")}
@@ -871,6 +922,8 @@ const IslamicHistory = () => {
           theme={theme}
           onPress={openDailyVerseDetails}
           onRefresh={handleRefreshVerse}
+          contentKey={`${dailyVerse.reference}-${selectedLanguage}-${verseRefreshSeed}`}
+          entering={FadeInDown.delay(140).duration(340)}
         >
           <Text
             style={[
@@ -885,17 +938,39 @@ const IslamicHistory = () => {
             {dailyVerse.text}
           </Text>
           <View style={[styles.metaRow, selectedMetaRowStyle]}>
-            <Text
+            <View style={[styles.metaIdentity, selectedMetaRowStyle]}>
+              <MaterialCommunityIcons
+                name="book-open-page-variant"
+                size={15}
+                color={theme.colors.primary}
+              />
+              <Text
+                style={[
+                  styles.metaLabel,
+                  {
+                    color: theme.colors.onSurfaceVariant,
+                    ...selectedTextStyle,
+                  },
+                ]}
+              >
+                {dailyVerse.surah}
+              </Text>
+            </View>
+            <View
               style={[
-                styles.metaLabel,
-                { color: theme.colors.onSurfaceVariant },
+                styles.referenceBadge,
+                { backgroundColor: `${theme.colors.primary}14` },
               ]}
             >
-              {dailyVerse.surah}
-            </Text>
-            <Text style={[styles.metaValue, { color: theme.colors.primary }]}>
-              {dailyVerse.reference}
-            </Text>
+              <Text style={[styles.metaValue, { color: theme.colors.primary }]}>
+                {dailyVerse.reference}
+              </Text>
+              <MaterialCommunityIcons
+                name={isRTL(selectedLanguage) ? "arrow-top-left" : "arrow-top-right"}
+                size={14}
+                color={theme.colors.primary}
+              />
+            </View>
           </View>
         </DailyCard>
 
@@ -906,6 +981,8 @@ const IslamicHistory = () => {
           theme={theme}
           onPress={openDailyHadithDetails}
           onRefresh={handleRefreshHadith}
+          contentKey={`${dailyHadith.source}-${dailyHadith.id}-${selectedLanguage}-${hadithRefreshSeed}`}
+          entering={FadeInDown.delay(190).duration(340)}
         >
           <Text
             style={[
@@ -920,17 +997,39 @@ const IslamicHistory = () => {
             {dailyHadith.text}
           </Text>
           <View style={[styles.metaRow, selectedMetaRowStyle]}>
-            <Text
+            <View style={[styles.metaIdentity, selectedMetaRowStyle]}>
+              <MaterialCommunityIcons
+                name="bookshelf"
+                size={15}
+                color={theme.colors.primary}
+              />
+              <Text
+                style={[
+                  styles.metaLabel,
+                  {
+                    color: theme.colors.onSurfaceVariant,
+                    ...selectedTextStyle,
+                  },
+                ]}
+              >
+                {dailyHadith.title}
+              </Text>
+            </View>
+            <View
               style={[
-                styles.metaLabel,
-                { color: theme.colors.onSurfaceVariant },
+                styles.referenceBadge,
+                { backgroundColor: `${theme.colors.primary}14` },
               ]}
             >
-              {dailyHadith.title}
-            </Text>
-            <Text style={[styles.metaValue, { color: theme.colors.primary }]}>
-              {dailyHadith.source}
-            </Text>
+              <Text style={[styles.metaValue, { color: theme.colors.primary }]}>
+                #{dailyHadith.id}
+              </Text>
+              <MaterialCommunityIcons
+                name={isRTL(selectedLanguage) ? "arrow-top-left" : "arrow-top-right"}
+                size={14}
+                color={theme.colors.primary}
+              />
+            </View>
           </View>
         </DailyCard>
       </ScrollView>
@@ -969,13 +1068,19 @@ const DailyCard = ({
   children,
   onPress,
   onRefresh,
+  contentKey,
+  entering,
 }) => (
-  <View
+  <Animated.View
+    entering={entering}
+    layout={Layout.springify()}
     style={[
       styles.card,
       {
         backgroundColor: theme.colors.surface,
         borderColor: theme.colors.outlineVariant,
+        shadowColor: accent,
+        shadowOpacity: theme.dark ? 0.18 : 0.065,
       },
     ]}
   >
@@ -989,6 +1094,7 @@ const DailyCard = ({
             styles.cardTitle,
             { color: theme.colors.onSurface },
           ]}
+          numberOfLines={2}
         >
           {title}
         </Text>
@@ -1006,6 +1112,7 @@ const DailyCard = ({
               backgroundColor:
                 theme.colors.surfaceVariant || theme.colors.background,
               opacity: pressed ? 0.72 : 1,
+              transform: [{ scale: pressed ? 0.9 : 1 }],
             },
           ]}
         >
@@ -1022,27 +1129,49 @@ const DailyCard = ({
       accessibilityLabel={title}
       onPress={onPress}
       disabled={!onPress}
+      android_ripple={{
+        color: `${accent}14`,
+        borderless: false,
+      }}
       style={({ pressed }) => [
         styles.cardContent,
-        { opacity: pressed ? 0.78 : 1 },
+        {
+          opacity: pressed ? 0.84 : 1,
+          transform: [{ scale: pressed ? 0.995 : 1 }],
+        },
       ]}
     >
-      {children}
+      <Animated.View
+        key={contentKey}
+        entering={FadeInDown.duration(220).easing(Easing.out(Easing.cubic))}
+      >
+        {children}
+      </Animated.View>
     </Pressable>
-  </View>
+  </Animated.View>
 );
 
-const MiniPill = ({ onPress, icon, label, colors, badge, badgeColor }) => (
+const MiniPill = ({
+  onPress,
+  icon,
+  label,
+  colors,
+  badge,
+  badgeColor,
+  hitSlop = 8,
+}) => (
   <Pressable
     accessibilityRole="button"
     accessibilityLabel={label}
-    hitSlop={8}
+    hitSlop={hitSlop}
     onPress={onPress}
-    style={[
+    style={({ pressed }) => [
       styles.miniPill,
       {
         backgroundColor: colors.surface,
         borderColor: colors.border,
+        opacity: pressed ? 0.82 : 1,
+        transform: [{ scale: pressed ? 0.92 : 1 }],
       },
     ]}
   >
@@ -1170,14 +1299,21 @@ const ReminderModal = ({
   };
 
   return (
-    <View style={styles.modalBackdrop}>
+    <Animated.View
+      entering={FadeIn.duration(180)}
+      exiting={FadeOut.duration(150)}
+      style={styles.modalBackdrop}
+    >
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t("Close reminder settings")}
         onPress={onClose}
         style={styles.modalBackdropDismiss}
       />
-      <View
+      <Animated.View
+        entering={FadeInDown.duration(320).easing(Easing.out(Easing.cubic))}
+        exiting={FadeOutDown.duration(220).easing(Easing.in(Easing.quad))}
+        layout={Layout.springify()}
         style={[
           styles.reminderSheet,
           {
@@ -1197,7 +1333,15 @@ const ReminderModal = ({
           </View>
 
           {/* Header */}
-          <View style={styles.modalHeader}>
+          <View
+            style={[
+              styles.modalHeader,
+              {
+                flexDirection:
+                  writingDirection === "rtl" ? "row-reverse" : "row",
+              },
+            ]}
+          >
             <View
               style={[
                 styles.modalHeaderBadge,
@@ -1212,14 +1356,25 @@ const ReminderModal = ({
             </View>
             <View style={styles.modalHeaderText}>
               <Text
-                style={[styles.modalTitle, { color: theme.colors.onSurface }]}
+                style={[
+                  styles.modalTitle,
+                  {
+                    color: theme.colors.onSurface,
+                    textAlign,
+                    writingDirection,
+                  },
+                ]}
               >
                 {t("Reminder settings")}
               </Text>
               <Text
                 style={[
                   styles.modalSubtitle,
-                  { color: theme.colors.onSurfaceVariant },
+                  {
+                    color: theme.colors.onSurfaceVariant,
+                    textAlign,
+                    writingDirection,
+                  },
                 ]}
               >
                 {isReminderEnabled
@@ -1259,6 +1414,8 @@ const ReminderModal = ({
                   backgroundColor:
                     theme.colors.primaryContainer ||
                     theme.colors.surfaceVariant,
+                  flexDirection:
+                    writingDirection === "rtl" ? "row-reverse" : "row",
                 },
               ]}
             >
@@ -1270,7 +1427,11 @@ const ReminderModal = ({
               <Text
                 style={[
                   styles.timePreviewText,
-                  { color: theme.colors.onSurface },
+                  {
+                    color: theme.colors.onSurface,
+                    textAlign,
+                    writingDirection,
+                  },
                 ]}
               >
                 {formatReminderTime(reminderTime)}
@@ -1278,7 +1439,11 @@ const ReminderModal = ({
               <Text
                 style={[
                   styles.timePreviewHint,
-                  { color: theme.colors.onSurfaceVariant },
+                  {
+                    color: theme.colors.onSurfaceVariant,
+                    textAlign,
+                    writingDirection,
+                  },
                 ]}
               >
                 {t("Every day")}
@@ -1289,44 +1454,67 @@ const ReminderModal = ({
             <Text
               style={[
                 styles.modalSectionLabel,
-                { color: theme.colors.onSurfaceVariant },
+                {
+                  color: theme.colors.onSurfaceVariant,
+                  textAlign,
+                  writingDirection,
+                },
               ]}
             >
               {t("Translation language")}
             </Text>
-            <View style={styles.languageGrid}>
+            <View
+              style={[
+                styles.languageGrid,
+                {
+                  flexDirection:
+                    writingDirection === "rtl" ? "row-reverse" : "row",
+                },
+              ]}
+            >
               {LANGUAGE_OPTIONS.map((option) => {
                 const isActive = selectedLanguage === option.value;
                 return (
-                  <Pressable
+                  <Animated.View
                     key={option.value}
-                    onPress={() => onSelectLanguage(option.value)}
-                    style={[
-                      styles.languageChip,
-                      {
-                        backgroundColor: isActive
-                          ? theme.colors.primary
-                          : theme.colors.surfaceVariant,
-                        borderColor: isActive
-                          ? theme.colors.primary
-                          : theme.colors.outlineVariant,
-                      },
-                    ]}
+                    layout={Layout.springify()}
                   >
-                    <Text
+                    <Pressable
+                      onPress={() => onSelectLanguage(option.value)}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: isActive }}
+                      android_ripple={{
+                        color: `${theme.colors.primary}20`,
+                        borderless: false,
+                      }}
                       style={[
-                        styles.languageChipText,
+                        styles.languageChip,
                         {
-                          color: isActive
-                            ? theme.colors.onPrimary || "#fff"
-                            : theme.colors.onSurface,
+                          backgroundColor: isActive
+                            ? theme.colors.primary
+                            : theme.colors.surfaceVariant,
+                          borderColor: isActive
+                            ? theme.colors.primary
+                            : theme.colors.outlineVariant,
+                          transform: [{ scale: isActive ? 1 : 0.98 }],
                         },
-                        { textAlign, writingDirection },
                       ]}
                     >
-                      {t(option.label)}
-                    </Text>
-                  </Pressable>
+                      <Text
+                        style={[
+                          styles.languageChipText,
+                          {
+                            color: isActive
+                              ? theme.colors.onPrimary || "#fff"
+                              : theme.colors.onSurface,
+                          },
+                          { textAlign, writingDirection },
+                        ]}
+                      >
+                        {t(option.label)}
+                      </Text>
+                    </Pressable>
+                  </Animated.View>
                 );
               })}
             </View>
@@ -1335,7 +1523,11 @@ const ReminderModal = ({
             <Text
               style={[
                 styles.modalSectionLabel,
-                { color: theme.colors.onSurfaceVariant },
+                {
+                  color: theme.colors.onSurfaceVariant,
+                  textAlign,
+                  writingDirection,
+                },
               ]}
             >
               {t("Notification time")}
@@ -1375,7 +1567,11 @@ const ReminderModal = ({
               onPress={handleSave}
               style={[
                 styles.saveButton,
-                { backgroundColor: theme.colors.primary },
+                {
+                  backgroundColor: theme.colors.primary,
+                  flexDirection:
+                    writingDirection === "rtl" ? "row-reverse" : "row",
+                },
               ]}
               disabled={isScheduling}
             >
@@ -1412,6 +1608,8 @@ const ReminderModal = ({
                   styles.disableButton,
                   {
                     borderColor: theme.colors.error || "#ef4444",
+                    flexDirection:
+                      writingDirection === "rtl" ? "row-reverse" : "row",
                   },
                 ]}
                 disabled={isScheduling}
@@ -1432,8 +1630,8 @@ const ReminderModal = ({
               </Pressable>
             )}
           </View>
-      </View>
-    </View>
+      </Animated.View>
+    </Animated.View>
   );
 };
 
@@ -1507,6 +1705,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   heroCard: {
+    position: "relative",
     borderRadius: 24,
     padding: 22,
     marginBottom: 16,
@@ -1516,6 +1715,14 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 5 },
     elevation: 1,
+  },
+  heroGlow: {
+    position: "absolute",
+    top: 14,
+    right: 16,
+    width: 74,
+    height: 74,
+    borderRadius: 37,
   },
   heroTopRow: {
     flexDirection: "row",
@@ -1563,6 +1770,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
+    shadowColor: "#000",
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 2,
   },
   heroButtonText: {
     fontSize: 13,
@@ -1579,6 +1791,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     borderWidth: StyleSheet.hairlineWidth,
+    shadowColor: "#000",
+    shadowOpacity: 0.04,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 1,
   },
   heroStatusLeft: {
     flexDirection: "row",
@@ -1603,7 +1820,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.04,
     shadowRadius: 9,
     shadowOffset: { width: 0, height: 5 },
-    elevation: 1,
+    elevation: 2,
   },
   cardHeader: {
     flexDirection: "row",
@@ -1619,17 +1836,19 @@ const styles = StyleSheet.create({
   },
   cardContent: {
     borderRadius: 12,
+    overflow: "hidden",
   },
   cardBadge: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
   },
   cardTitle: {
-    fontSize: 18,
-    fontWeight: "700",
+    fontSize: 17,
+    lineHeight: 23,
+    fontWeight: "800",
     flexShrink: 1,
   },
   refreshButton: {
@@ -1640,8 +1859,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   verseText: {
-    fontSize: 22,
-    lineHeight: 34,
+    fontSize: 23,
+    lineHeight: 36,
     fontWeight: "600",
   },
   hadithText: {
@@ -1656,6 +1875,21 @@ const styles = StyleSheet.create({
     gap: 12,
     marginTop: 18,
     flexWrap: "wrap",
+  },
+  metaIdentity: {
+    flex: 1,
+    minWidth: 0,
+    alignItems: "center",
+    gap: 7,
+  },
+  referenceBadge: {
+    minHeight: 30,
+    borderRadius: 15,
+    paddingHorizontal: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 5,
   },
   metaLabel: {
     fontSize: 12,
@@ -1693,6 +1927,8 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: -8 },
     elevation: 12,
     zIndex: 1,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: "rgba(128,128,128,0.12)",
   },
   sheetHandleRow: {
     alignItems: "center",
@@ -1746,6 +1982,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     borderRadius: 18,
     marginBottom: 20,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: "rgba(128,128,128,0.1)",
   },
   timePreviewText: {
     fontSize: 28,

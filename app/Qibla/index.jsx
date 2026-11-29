@@ -34,6 +34,7 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect, useNavigation, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Location from "expo-location";
@@ -54,14 +55,13 @@ import Svg, {
   Circle,
   Defs,
   G,
-  Line,
   LinearGradient,
   Path,
   Rect,
   Stop,
   Text as SvgText,
 } from "react-native-svg";
-import { Icon, useTheme } from "react-native-paper";
+import { Icon, Menu, useTheme } from "react-native-paper";
 import { useTranslation } from "react-i18next";
 import * as Haptics from "expo-haptics";
 import {
@@ -71,10 +71,15 @@ import {
   Madhab,
   PrayerTimes,
   Prayer,
+  Qibla as adhanQibla,
+  SunnahTimes,
+  PolarCircleResolution,
 } from "adhan";
 import {
   Observer,
   Body,
+  Equator,
+  Horizon,
   Illumination,
   MakeTime,
   MoonPhase,
@@ -83,7 +88,6 @@ import {
 
 /* ───────────────────────────── constants ───────────────────────────── */
 
-const KAABA = { latitude: 21.4225241, longitude: 39.8261818 };
 const TICKS = Array.from({ length: 72 }, (_, i) => i);
 
 const ALIGN_ENTER_DEG = 8;
@@ -97,6 +101,7 @@ const HAPTIC_MIN_ACCURACY = 2;
 const HEADING_UI_INTERVAL_MS = 80;
 const DISPLAY_HYSTERESIS_DEG = 0.5;
 const NO_HEADING_TIMEOUT_MS = 6000;
+const HEADING_FRESHNESS_CHECK_MS = 1000;
 const TRUE_HEADING_GRACE_MS = 2000;
 const VISUAL_TAU_MS = 45; // Snappier frame interpolation
 
@@ -121,6 +126,46 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 const PRAYER_CALCULATION_METHOD = "MuslimWorldLeague";
 const PRAYER_MADHAB = Madhab.Shafi;
+const PRAYER_SETTINGS_KEY = "qibla_prayer_settings";
+const DEFAULT_PRAYER_SETTINGS = {
+  calculationMethod: PRAYER_CALCULATION_METHOD,
+  madhab: PRAYER_MADHAB,
+  highLatitudeRule: "recommended",
+  polarCircleResolution: PolarCircleResolution.AqrabBalad,
+};
+
+const CALCULATION_METHODS = [
+  { value: "MuslimWorldLeague", label: "Muslim World League" },
+  { value: "Egyptian", label: "Egyptian General Authority" },
+  { value: "Karachi", label: "University of Islamic Sciences, Karachi" },
+  { value: "UmmAlQura", label: "Umm Al-Qura, Makkah" },
+  { value: "Dubai", label: "Dubai" },
+  { value: "MoonsightingCommittee", label: "Moonsighting Committee" },
+  { value: "NorthAmerica", label: "ISNA (North America)" },
+  { value: "Kuwait", label: "Kuwait" },
+  { value: "Qatar", label: "Qatar" },
+  { value: "Singapore", label: "Singapore" },
+  { value: "Tehran", label: "Tehran" },
+  { value: "Turkey", label: "Turkey" },
+];
+
+const HIGH_LATITUDE_RULES = [
+  { value: "recommended", label: "Recommended for your location" },
+  { value: "MiddleOfTheNight", label: "Middle of the night" },
+  { value: "SeventhOfTheNight", label: "Seventh of the night" },
+  { value: "TwilightAngle", label: "Twilight angle" },
+];
+
+const POLAR_CIRCLE_RULES = [
+  { value: PolarCircleResolution.AqrabBalad, label: "Nearest valid latitude" },
+  { value: PolarCircleResolution.AqrabYaum, label: "Nearest valid day" },
+  { value: PolarCircleResolution.Unresolved, label: "Leave unresolved" },
+];
+
+const MADHAB_OPTIONS = [
+  { value: Madhab.Shafi, label: "Shafi" },
+  { value: Madhab.Hanafi, label: "Hanafi" },
+];
 
 const COMPASS_POINTS = [
   "N",
@@ -208,7 +253,6 @@ const EMPTY_MOON = {
 
 /* ───────────────────────────── math helpers ────────────────────────── */
 
-const toRadians = (d) => (d * Math.PI) / 180;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 const normalizeDegrees = (d) => {
@@ -230,13 +274,9 @@ const stepVisualHeading = (current, target, dtMs) => {
 };
 
 export const getQiblaBearing = (latitude, longitude) => {
-  const φ1 = toRadians(latitude);
-  const φ2 = toRadians(KAABA.latitude);
-  const Δλ = toRadians(KAABA.longitude - longitude);
-  const east = Math.sin(Δλ) * Math.cos(φ2);
-  const north =
-    Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
-  return normalizeDegrees((Math.atan2(east, north) * 180) / Math.PI);
+  return normalizeDegrees(
+    adhanQibla(new Coordinates(latitude, longitude)),
+  );
 };
 
 const cardinalOf = (deg) => COMPASS_POINTS[Math.round(deg / 22.5) % 16];
@@ -315,23 +355,83 @@ const warn = (...args) => {
   if (__DEV__) console.warn(...args);
 };
 
+function usePrayerSettings() {
+  const [settings, setSettings] = useState(DEFAULT_PRAYER_SETTINGS);
+  const [ready, setReady] = useState(false);
+  const [dirty, setDirty] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    AsyncStorage.getItem(PRAYER_SETTINGS_KEY)
+      .then((raw) => {
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        const next = {
+          calculationMethod: CALCULATION_METHODS.some(
+            (item) => item.value === saved.calculationMethod,
+          )
+            ? saved.calculationMethod
+            : DEFAULT_PRAYER_SETTINGS.calculationMethod,
+          madhab: MADHAB_OPTIONS.some((item) => item.value === saved.madhab)
+            ? saved.madhab
+            : DEFAULT_PRAYER_SETTINGS.madhab,
+          highLatitudeRule: HIGH_LATITUDE_RULES.some(
+            (item) => item.value === saved.highLatitudeRule,
+          )
+            ? saved.highLatitudeRule
+            : DEFAULT_PRAYER_SETTINGS.highLatitudeRule,
+          polarCircleResolution: POLAR_CIRCLE_RULES.some(
+            (item) => item.value === saved.polarCircleResolution,
+          )
+            ? saved.polarCircleResolution
+            : DEFAULT_PRAYER_SETTINGS.polarCircleResolution,
+        };
+        if (!cancelled) setSettings(next);
+      })
+      .catch((error) => warn("Failed to load prayer settings:", error))
+      .finally(() => {
+        if (!cancelled) setReady(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!ready || !dirty) return;
+    AsyncStorage.setItem(PRAYER_SETTINGS_KEY, JSON.stringify(settings)).catch(
+      (error) => warn("Failed to save prayer settings:", error),
+    );
+  }, [dirty, ready, settings]);
+
+  const updateSetting = useCallback((key, value) => {
+    setSettings((current) => ({ ...current, [key]: value }));
+    setDirty(true);
+  }, []);
+
+  return { settings, updateSetting, ready };
+}
+
 /* ───────────────────────────── sky + prayers ───────────────────────── */
 
-function buildPrayerParams(coords) {
+function buildPrayerParams(coords, prayerSettings) {
   const factory =
-    CalculationMethod[PRAYER_CALCULATION_METHOD] ??
+    CalculationMethod[prayerSettings.calculationMethod] ??
     CalculationMethod.MuslimWorldLeague;
   const params = factory();
-  params.madhab = PRAYER_MADHAB;
-  if (typeof HighLatitudeRule?.recommended === "function") {
-    params.highLatitudeRule = HighLatitudeRule.recommended(coords);
-  }
+  params.madhab = prayerSettings.madhab;
+  params.highLatitudeRule =
+    prayerSettings.highLatitudeRule === "recommended"
+      ? HighLatitudeRule.recommended(coords)
+      : HighLatitudeRule[prayerSettings.highLatitudeRule];
+  params.polarCircleResolution = prayerSettings.polarCircleResolution;
   return params;
 }
 
-function computePrayerSchedule(latitude, longitude, dayStartMs) {
+function computePrayerSchedule(latitude, longitude, dayStartMs, prayerSettings) {
   const coords = new Coordinates(latitude, longitude);
-  const params = buildPrayerParams(coords);
+  const params = buildPrayerParams(coords, prayerSettings);
   const day = new Date(dayStartMs);
   const timesFor = (offsetDays) =>
     new PrayerTimes(
@@ -346,7 +446,9 @@ function computePrayerSchedule(latitude, longitude, dayStartMs) {
     );
 
   const today = timesFor(0);
+  const sunnahTimes = new SunnahTimes(today);
   return {
+    today,
     entries: PRAYER_ORDER.map(({ key, prayer, icon }) => ({
       key,
       prayer,
@@ -356,22 +458,21 @@ function computePrayerSchedule(latitude, longitude, dayStartMs) {
     })),
     previousIsha: timesFor(-1).isha,
     nextFajr: timesFor(1).fajr,
+    sunnahTimes,
   };
 }
 
 function derivePrayerPhase(schedule, nowMs) {
   const timed = schedule.entries.filter((e) => isValidDate(e.time));
-  let currentIndex = -1;
-  timed.forEach((e, i) => {
-    if (e.time.getTime() <= nowMs) currentIndex = i;
-  });
-
-  const current = currentIndex >= 0 ? timed[currentIndex] : null;
-  let next = timed[currentIndex + 1] ?? null;
+  const now = new Date(nowMs);
+  const currentPrayer = schedule.today.currentPrayer(now);
+  const nextPrayer = schedule.today.nextPrayer(now);
+  const current = timed.find((entry) => entry.prayer === currentPrayer) ?? null;
+  let next = timed.find((entry) => entry.prayer === nextPrayer) ?? null;
   let nextTime = next ? next.time : null;
   let nextIsTomorrow = false;
 
-  if (!next && isValidDate(schedule.nextFajr)) {
+  if (nextPrayer === Prayer.None && isValidDate(schedule.nextFajr)) {
     next = schedule.entries.find((e) => e.key === "fajr") ?? null;
     nextTime = schedule.nextFajr;
     nextIsTomorrow = true;
@@ -379,7 +480,7 @@ function derivePrayerPhase(schedule, nowMs) {
 
   const startTime = current
     ? current.time
-    : isValidDate(schedule.previousIsha)
+    : isValidDate(schedule.previousIsha) && nowMs < schedule.entries[0].time
       ? schedule.previousIsha
       : null;
 
@@ -424,7 +525,8 @@ function computeSkyEvents(latitude, longitude, dayStartMs) {
       moonrise: find(Body.Moon, +1),
       moonset: find(Body.Moon, -1),
     };
-  } catch {
+  } catch (error) {
+    warn("Failed to calculate daily rise and set times:", error);
     return EMPTY_SKY_EVENTS;
   }
 }
@@ -441,8 +543,29 @@ function computeMoonState(latitude, nowMs) {
       moonWaxing: phaseDeg < 180,
       southern: latitude < 0,
     };
-  } catch {
+  } catch (error) {
+    warn("Failed to calculate lunar phase:", error);
     return EMPTY_MOON;
+  }
+}
+
+function computeCelestialPositions(latitude, longitude, elevation, nowMs) {
+  try {
+    const observer = new Observer(latitude, longitude, elevation);
+    const date = new Date(nowMs);
+    const positionOf = (body) => {
+      const equatorial = Equator(body, date, observer, true, true);
+      return Horizon(date, observer, equatorial.ra, equatorial.dec, "normal");
+    };
+    const sun = positionOf(Body.Sun);
+    const moon = positionOf(Body.Moon);
+    return {
+      sun: { altitude: sun.altitude, azimuth: normalizeDegrees(sun.azimuth) },
+      moon: { altitude: moon.altitude, azimuth: normalizeDegrees(moon.azimuth) },
+    };
+  } catch (error) {
+    warn("Failed to calculate current celestial positions:", error);
+    return null;
   }
 }
 
@@ -522,7 +645,10 @@ const selectHeading = (s) => s.heading;
 const selectAligned = (s) => s.aligned;
 
 function useCompassValue(store, selector) {
-  const getSnapshot = () => selector(store.getState());
+  const getSnapshot = useCallback(
+    () => selector(store.getState()),
+    [selector, store],
+  );
   return useSyncExternalStore(store.subscribe, getSnapshot, getSnapshot);
 }
 
@@ -542,7 +668,7 @@ function createHeadingPipeline({
   snapSV,
   onAccuracy,
   onMode,
-  onFirstReading,
+  onReading,
 }) {
   const filter = createHeadingFilter();
 
@@ -681,17 +807,40 @@ function createHeadingPipeline({
       filter.reset();
       gotReading = false;
       lastHeading = null;
+      lastReadingAt = 0;
       hapticBaselineSet = false;
       hapticLatched = false;
       clearHapticTimer();
       clearShownTimer();
+      shown = null;
+      shownAt = 0;
+      targetSV.set(0);
+      snapSV.set(1);
+      store.setState({ heading: null, aligned: false });
     },
     stop() {
       running = false;
       clearHapticTimer();
       clearShownTimer();
     },
-    hasReading: () => gotReading,
+    hasRecentReading: () =>
+      gotReading && Date.now() - lastReadingAt <= NO_HEADING_TIMEOUT_MS,
+    markStale() {
+      if (!gotReading || Date.now() - lastReadingAt <= NO_HEADING_TIMEOUT_MS) {
+        return;
+      }
+      gotReading = false;
+      lastHeading = null;
+      shown = null;
+      shownAt = 0;
+      hapticBaselineSet = false;
+      hapticLatched = false;
+      clearHapticTimer();
+      clearShownTimer();
+      targetSV.set(0);
+      snapSV.set(1);
+      store.setState({ heading: null, aligned: false });
+    },
     setQibla(value) {
       qibla = value;
       if (running && lastHeading != null) evaluate(lastHeading);
@@ -701,6 +850,8 @@ function createHeadingPipeline({
       const now = Date.now();
       const resolved = resolveHeading(reading, now);
       if (!resolved) return;
+      const resumed = !gotReading || now - lastReadingAt > NO_HEADING_TIMEOUT_MS;
+      if (resumed) filter.reset();
 
       const nextAccuracy = Number.isFinite(reading.accuracy)
         ? reading.accuracy
@@ -714,7 +865,6 @@ function createHeadingPipeline({
         onMode(mode);
       }
 
-      const isFirst = !gotReading;
       const filtered = filter.update(
         normalizeDegrees(resolved.value),
         now,
@@ -724,10 +874,10 @@ function createHeadingPipeline({
       lastReadingAt = now;
 
       targetSV.set(filtered);
-      if (isFirst) {
+      if (resumed) {
         snapSV.set(1);
         gotReading = true;
-        onFirstReading();
+        onReading();
       }
 
       showHeading(filtered, now);
@@ -905,7 +1055,7 @@ function useQiblaSensors({ store, headingSV, targetSV, snapSV, qiblaSV }) {
       snapSV,
       onAccuracy: setHeadingAccuracy,
       onMode: setHeadingMode,
-      onFirstReading: () => {
+      onReading: () => {
         setHasHeading(true);
         setHeadingUnavailable(false);
       },
@@ -936,6 +1086,7 @@ function useQiblaSensors({ store, headingSV, targetSV, snapSV, qiblaSV }) {
       let backgroundedAt = null;
 
       pipeline.start();
+      setHasHeading(false);
       setHeadingUnavailable(false);
       setLocationStatus(locationRef.current ? "refreshing" : "loading");
 
@@ -944,12 +1095,14 @@ function useQiblaSensors({ store, headingSV, targetSV, snapSV, qiblaSV }) {
           latitude: coords.latitude,
           longitude: coords.longitude,
           accuracy: coords.accuracy,
+          altitude: Number.isFinite(coords.altitude) ? coords.altitude : 0,
         };
         setLocation((prev) =>
           prev &&
           prev.latitude === next.latitude &&
           prev.longitude === next.longitude &&
-          prev.accuracy === next.accuracy
+          prev.accuracy === next.accuracy &&
+          prev.altitude === next.altitude
             ? prev
             : next,
         );
@@ -969,11 +1122,22 @@ function useQiblaSensors({ store, headingSV, targetSV, snapSV, qiblaSV }) {
             return;
           }
           headingSub = sub;
-          noHeadingTimer = setTimeout(() => {
-            if (!cancelled && !pipeline.hasReading()) {
+          const checkHeadingFreshness = () => {
+            if (cancelled) return;
+            if (!pipeline.hasRecentReading()) {
+              pipeline.markStale();
+              setHasHeading(false);
               setHeadingUnavailable(true);
             }
-          }, NO_HEADING_TIMEOUT_MS);
+            noHeadingTimer = setTimeout(
+              checkHeadingFreshness,
+              HEADING_FRESHNESS_CHECK_MS,
+            );
+          };
+          noHeadingTimer = setTimeout(
+            checkHeadingFreshness,
+            NO_HEADING_TIMEOUT_MS,
+          );
         } catch (error) {
           warn("Failed to start heading updates:", error);
           if (!cancelled) setHeadingUnavailable(true);
@@ -1108,25 +1272,28 @@ const CompassRing = memo(({ size, headingSV, qiblaAngle, dial }) => {
   const labelR = c - 52;
   const markerR = c - 76;
 
-  const ticks = useMemo(
-    () =>
-      TICKS.map((i) => {
-        const angle = (i * 5 * Math.PI) / 180;
-        const major = i % 6 === 0;
-        const mid = i % 3 === 0;
-        const inner = major ? innerMajor : mid ? innerMid : innerMinor;
-        return {
-          key: i,
-          x1: c + Math.sin(angle) * inner,
-          y1: c - Math.cos(angle) * inner,
-          x2: c + Math.sin(angle) * tickOuter,
-          y2: c - Math.cos(angle) * tickOuter,
-          stroke: major ? dial.tickMajor : dial.tick,
-          width: major ? 2.4 : mid ? 1.4 : 1,
-        };
-      }),
-    [c, tickOuter, innerMajor, innerMid, innerMinor, dial],
-  );
+  const tickPaths = useMemo(() => {
+    const paths = { major: [], mid: [], minor: [] };
+    TICKS.forEach((i) => {
+      const angle = (i * 5 * Math.PI) / 180;
+      const major = i % 6 === 0;
+      const mid = i % 3 === 0;
+      const inner = major ? innerMajor : mid ? innerMid : innerMinor;
+      const x1 = c + Math.sin(angle) * inner;
+      const y1 = c - Math.cos(angle) * inner;
+      const x2 = c + Math.sin(angle) * tickOuter;
+      const y2 = c - Math.cos(angle) * tickOuter;
+      const key = major ? "major" : mid ? "mid" : "minor";
+      paths[key].push(
+        `M${x1.toFixed(2)} ${y1.toFixed(2)}L${x2.toFixed(2)} ${y2.toFixed(2)}`,
+      );
+    });
+    return {
+      major: paths.major.join(""),
+      mid: paths.mid.join(""),
+      minor: paths.minor.join(""),
+    };
+  }, [c, tickOuter, innerMajor, innerMid, innerMinor]);
 
   return (
     <Animated.View
@@ -1155,18 +1322,24 @@ const CompassRing = memo(({ size, headingSV, qiblaAngle, dial }) => {
           opacity={0.65}
           fill="none"
         />
-        {ticks.map((t) => (
-          <Line
-            key={t.key}
-            x1={t.x1}
-            y1={t.y1}
-            x2={t.x2}
-            y2={t.y2}
-            stroke={t.stroke}
-            strokeWidth={t.width}
-            strokeLinecap="round"
-          />
-        ))}
+        <Path
+          d={tickPaths.minor}
+          stroke={dial.tick}
+          strokeWidth={1}
+          strokeLinecap="round"
+        />
+        <Path
+          d={tickPaths.mid}
+          stroke={dial.tick}
+          strokeWidth={1.4}
+          strokeLinecap="round"
+        />
+        <Path
+          d={tickPaths.major}
+          stroke={dial.tickMajor}
+          strokeWidth={2.4}
+          strokeLinecap="round"
+        />
         {DEGREE_LABELS.map((deg) => (
           <SvgText
             key={deg}
@@ -1346,14 +1519,14 @@ const TopPointer = memo(({ color }) => (
 TopPointer.displayName = "TopPointer";
 
 const CompassDial = memo(
-  ({ size, headingSV, qiblaSV, qiblaBearing, dial, store, t }) => (
+  ({ size, headingSV, qiblaSV, qiblaBearing, hasHeading, dial, store, t }) => (
     <Animated.View
       entering={FadeInDown.delay(40).duration(420)}
       style={[styles.dialStage, { width: size, height: size }]}
       accessible
       accessibilityRole="image"
       accessibilityLabel={
-        qiblaBearing === null
+        !hasHeading || qiblaBearing === null
           ? t("Waiting for compass...")
           : `${t("Qibla bearing")} ${Math.round(qiblaBearing)}°`
       }
@@ -1376,7 +1549,7 @@ const CompassDial = memo(
         qiblaAngle={qiblaBearing}
         dial={dial}
       />
-      {qiblaBearing != null && (
+      {qiblaBearing != null && hasHeading && (
         <QiblaNeedle
           size={size}
           headingSV={headingSV}
@@ -1480,6 +1653,186 @@ const StatChip = memo(({ icon, label, value, colors }) => (
   </View>
 ));
 StatChip.displayName = "StatChip";
+
+const PrayerPreferenceMenu = memo(
+  ({ label, value, options, disabled, colors, t, onSelect }) => {
+    const [visible, setVisible] = useState(false);
+    const selected = options.find((option) => option.value === value);
+
+    return (
+      <View style={styles.preferenceMenuWrap}>
+        <Text style={[styles.preferenceLabel, { color: colors.onSurfaceVariant }]}>
+          {t(label)}
+        </Text>
+        <Menu
+          visible={visible}
+          onDismiss={() => setVisible(false)}
+          anchor={
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${t(label)}: ${t(selected?.label ?? value)}`}
+              accessibilityState={{ disabled, expanded: visible }}
+              disabled={disabled}
+              onPress={() => setVisible(true)}
+              style={[
+                styles.preferenceButton,
+                {
+                  backgroundColor: colors.surfaceVariant || colors.background,
+                  borderColor: colors.outlineVariant,
+                  opacity: disabled ? 0.55 : 1,
+                },
+              ]}
+            >
+              <Text
+                style={[styles.preferenceValue, { color: colors.onSurface }]}
+                numberOfLines={1}
+              >
+                {t(selected?.label ?? value)}
+              </Text>
+              <Icon
+                source="chevron-down"
+                size={18}
+                color={colors.onSurfaceVariant}
+              />
+            </Pressable>
+          }
+          contentStyle={[
+            styles.preferenceMenu,
+            {
+              backgroundColor: colors.surface,
+              borderColor: colors.outlineVariant,
+            },
+          ]}
+        >
+          {options.map((option) => (
+            <Menu.Item
+              key={option.value}
+              title={t(option.label)}
+              leadingIcon={option.value === value ? "check" : undefined}
+              titleStyle={{ color: colors.onSurface }}
+              onPress={() => {
+                setVisible(false);
+                onSelect(option.value);
+              }}
+            />
+          ))}
+        </Menu>
+      </View>
+    );
+  },
+);
+PrayerPreferenceMenu.displayName = "PrayerPreferenceMenu";
+
+const PrayerSettingsCard = memo(
+  ({ settings, onChange, ready, colors, t }) => (
+    <View
+      style={[
+        styles.prayerSettingsCard,
+        { backgroundColor: colors.surface, borderColor: colors.outlineVariant },
+      ]}
+    >
+      <View style={styles.prayerSettingsHeader}>
+        <View
+          style={[
+            styles.prayerSettingsIcon,
+            { backgroundColor: colors.surfaceVariant || "#eef2f1" },
+          ]}
+        >
+          <Icon source="tune-variant" size={18} color={colors.primary} />
+        </View>
+        <View style={styles.prayerSettingsHeading}>
+          <Text style={[styles.prayerSettingsTitle, { color: colors.onSurface }]}>
+            {t("Prayer calculations")}
+          </Text>
+          <Text
+            style={[
+              styles.prayerSettingsDescription,
+              { color: colors.onSurfaceVariant },
+            ]}
+          >
+            {t("Prayer times update to match your selected method.")}
+          </Text>
+        </View>
+      </View>
+
+      <PrayerPreferenceMenu
+        label="Calculation method"
+        value={settings.calculationMethod}
+        options={CALCULATION_METHODS}
+        disabled={!ready}
+        colors={colors}
+        t={t}
+        onSelect={(value) => onChange("calculationMethod", value)}
+      />
+
+      <View style={styles.preferenceMenuWrap}>
+        <Text style={[styles.preferenceLabel, { color: colors.onSurfaceVariant }]}>
+          {t("Asr juristic method")}
+        </Text>
+        <View style={styles.preferenceSegments}>
+          {MADHAB_OPTIONS.map((option) => {
+            const selected = settings.madhab === option.value;
+            return (
+              <Pressable
+                key={option.value}
+                accessibilityRole="button"
+                accessibilityState={{ selected, disabled: !ready }}
+                disabled={!ready}
+                onPress={() => onChange("madhab", option.value)}
+                style={[
+                  styles.preferenceSegment,
+                  {
+                    backgroundColor: selected
+                      ? colors.primary
+                      : colors.surfaceVariant || colors.background,
+                    borderColor: selected
+                      ? colors.primary
+                      : colors.outlineVariant,
+                    opacity: ready ? 1 : 0.55,
+                  },
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.preferenceSegmentText,
+                    {
+                      color: selected
+                        ? colors.onPrimary || "#ffffff"
+                        : colors.onSurface,
+                    },
+                  ]}
+                >
+                  {t(option.label)}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+
+      <PrayerPreferenceMenu
+        label="High-latitude adjustment"
+        value={settings.highLatitudeRule}
+        options={HIGH_LATITUDE_RULES}
+        disabled={!ready}
+        colors={colors}
+        t={t}
+        onSelect={(value) => onChange("highLatitudeRule", value)}
+      />
+
+      <PrayerPreferenceMenu
+        label="Polar-circle adjustment"
+        value={settings.polarCircleResolution}
+        options={POLAR_CIRCLE_RULES}
+        disabled={!ready}
+        colors={colors}
+        t={t}
+        onSelect={(value) => onChange("polarCircleResolution", value)}
+      />
+    </View>
+  ),
+);
+PrayerSettingsCard.displayName = "PrayerSettingsCard";
 
 const HeadingReadout = memo(({ store, qiblaBearing, dial, colors, t }) => {
   const heading = useCompassValue(store, selectHeading);
@@ -1787,6 +2140,39 @@ const PrayerStrip = memo(({ schedule, phase, colors, dial, t }) => {
           );
         })}
       </View>
+      <View style={styles.sunnahTimes}>
+        <View style={styles.sunnahTime}>
+          <Icon
+            source="moon-first-quarter"
+            size={16}
+            color={colors.primary}
+          />
+          <View style={styles.sunnahTimeText}>
+            <Text style={[styles.sunnahLabel, { color: colors.onSurfaceVariant }]}>
+              {t("Middle of the night")}
+            </Text>
+            <Text style={[styles.sunnahValue, { color: colors.onSurface }]}>
+              {formatClock(schedule.sunnahTimes.middleOfTheNight, t)}
+            </Text>
+          </View>
+        </View>
+        <View style={styles.sunnahDivider} />
+        <View style={styles.sunnahTime}>
+          <Icon
+            source="moon-waning-crescent"
+            size={16}
+            color={colors.primary}
+          />
+          <View style={styles.sunnahTimeText}>
+            <Text style={[styles.sunnahLabel, { color: colors.onSurfaceVariant }]}>
+              {t("Last third of the night")}
+            </Text>
+            <Text style={[styles.sunnahValue, { color: colors.onSurface }]}>
+              {formatClock(schedule.sunnahTimes.lastThirdOfTheNight, t)}
+            </Text>
+          </View>
+        </View>
+      </View>
     </View>
   );
 });
@@ -1954,7 +2340,20 @@ const SunPathCard = memo(({ sky, colors, dial, t }) => {
 });
 SunPathCard.displayName = "SunPathCard";
 
-const SkyCard = memo(({ sky, colors, dial, t }) => {
+const SkyCard = memo(({ sky, location, colors, dial, t }) => {
+  const nowMs = useClock(60_000);
+  const positionTime = Math.floor(nowMs / 60_000) * 60_000;
+  const latitude = location?.latitude;
+  const longitude = location?.longitude;
+  const elevation = location?.altitude ?? 0;
+  const positions = useMemo(
+    () =>
+      Number.isFinite(latitude) && Number.isFinite(longitude)
+        ? computeCelestialPositions(latitude, longitude, elevation, positionTime)
+        : null,
+    [elevation, latitude, longitude, positionTime],
+  );
+
   if (!sky) return null;
   const items = [
     { icon: "weather-sunset-up", label: "Sunrise", time: sky.sunrise },
@@ -2019,6 +2418,45 @@ const SkyCard = memo(({ sky, colors, dial, t }) => {
           </React.Fragment>
         ))}
       </View>
+
+      <View style={styles.skyPositions}>
+        {[
+          { key: "sun", icon: "white-balance-sunny", label: "Sun position" },
+          {
+            key: "moon",
+            icon: "moon-waning-crescent",
+            label: "Moon position",
+          },
+        ].map((item) => {
+          const position = positions?.[item.key];
+          return (
+            <View
+              key={item.key}
+              style={[
+                styles.skyPosition,
+                { backgroundColor: colors.surfaceVariant || "#eef2f1" },
+              ]}
+            >
+              <View style={styles.skyPositionHeading}>
+                <Icon source={item.icon} size={15} color={dial.gold} />
+                <Text
+                  style={[
+                    styles.skyPositionLabel,
+                    { color: colors.onSurfaceVariant },
+                  ]}
+                >
+                  {t(item.label)}
+                </Text>
+              </View>
+              <Text style={[styles.skyPositionValue, { color: colors.onSurface }]}>
+                {position
+                  ? `${t("Altitude")} ${Math.round(position.altitude)}° · ${t("Azimuth")} ${Math.round(position.azimuth)}°`
+                  : "—"}
+              </Text>
+            </View>
+          );
+        })}
+      </View>
     </View>
   );
 });
@@ -2034,6 +2472,11 @@ const Qibla = () => {
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const active = useScreenActive();
+  const {
+    settings: prayerSettings,
+    updateSetting: updatePrayerSetting,
+    ready: prayerSettingsReady,
+  } = usePrayerSettings();
 
   const colors = theme.colors;
   const dial = useMemo(
@@ -2074,12 +2517,17 @@ const Qibla = () => {
   const schedule = useMemo(() => {
     if (lat == null || lon == null) return null;
     try {
-      return computePrayerSchedule(lat, lon, stamp.dayStartMs);
+      return computePrayerSchedule(
+        lat,
+        lon,
+        stamp.dayStartMs,
+        prayerSettings,
+      );
     } catch (error) {
       warn("Prayer calculation failed:", error);
       return null;
     }
-  }, [lat, lon, stamp.dayStartMs]);
+  }, [lat, lon, prayerSettings, stamp.dayStartMs]);
   const phase = usePrayerPhase(schedule, active);
 
   const skyEvents = useMemo(
@@ -2225,6 +2673,7 @@ const Qibla = () => {
             headingSV={headingSV}
             qiblaSV={qiblaSV}
             qiblaBearing={qiblaBearing}
+            hasHeading={hasHeading}
             dial={dial}
             store={store}
             t={t}
@@ -2292,17 +2741,38 @@ const Qibla = () => {
             </Animated.View>
           )}
 
-          {sky && (
+          {schedule && (
             <Animated.View
-              entering={FadeInDown.delay(200).duration(380)}
+              entering={FadeInDown.delay(190).duration(380)}
               style={styles.block}
             >
-              <SkyCard sky={sky} colors={colors} dial={dial} t={t} />
+              <PrayerSettingsCard
+                settings={prayerSettings}
+                onChange={updatePrayerSetting}
+                ready={prayerSettingsReady}
+                colors={colors}
+                t={t}
+              />
+            </Animated.View>
+          )}
+
+          {sky && (
+            <Animated.View
+              entering={FadeInDown.delay(220).duration(380)}
+              style={styles.block}
+            >
+              <SkyCard
+                sky={sky}
+                location={location}
+                colors={colors}
+                dial={dial}
+                t={t}
+              />
             </Animated.View>
           )}
 
           <Animated.View
-            entering={FadeInDown.delay(220).duration(380)}
+            entering={FadeInDown.delay(240).duration(380)}
             style={[
               styles.statsCard,
               {
@@ -2632,6 +3102,87 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     fontVariant: ["tabular-nums"],
   },
+  sunnahTimes: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    marginTop: 14,
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: "rgba(128, 128, 128, 0.25)",
+  },
+  sunnahTime: {
+    flex: 1,
+    minWidth: 0,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+  },
+  sunnahTimeText: { flex: 1 },
+  sunnahLabel: { fontSize: 10.5, fontWeight: "600" },
+  sunnahValue: {
+    fontSize: 13,
+    fontWeight: "800",
+    marginTop: 2,
+    fontVariant: ["tabular-nums"],
+  },
+  sunnahDivider: {
+    width: StyleSheet.hairlineWidth,
+    height: 34,
+    backgroundColor: "rgba(128, 128, 128, 0.25)",
+  },
+
+  prayerSettingsCard: {
+    width: "100%",
+    borderWidth: 1,
+    borderRadius: 22,
+    padding: 16,
+    gap: 14,
+  },
+  prayerSettingsHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 11,
+  },
+  prayerSettingsIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  prayerSettingsHeading: { flex: 1, gap: 2 },
+  prayerSettingsTitle: { fontSize: 15, fontWeight: "800" },
+  prayerSettingsDescription: { fontSize: 11.5, lineHeight: 16 },
+  preferenceMenuWrap: { gap: 7 },
+  preferenceLabel: { fontSize: 12, fontWeight: "700" },
+  preferenceButton: {
+    minHeight: 44,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+    borderWidth: 1,
+    borderRadius: 14,
+    paddingHorizontal: 12,
+  },
+  preferenceValue: { flex: 1, fontSize: 13, fontWeight: "600" },
+  preferenceMenu: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 14,
+    overflow: "hidden",
+  },
+  preferenceSegments: { flexDirection: "row", gap: 8 },
+  preferenceSegment: {
+    flex: 1,
+    minHeight: 40,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderRadius: 13,
+    paddingHorizontal: 12,
+  },
+  preferenceSegmentText: { fontSize: 13, fontWeight: "700" },
 
   skyCard: {
     width: "100%",
@@ -2678,6 +3229,25 @@ const styles = StyleSheet.create({
     width: 1,
     height: 42,
   },
+  skyPositions: {
+    flexDirection: "row",
+    gap: 8,
+    marginTop: 14,
+  },
+  skyPosition: {
+    flex: 1,
+    minWidth: 0,
+    gap: 5,
+    borderRadius: 13,
+    padding: 9,
+  },
+  skyPositionHeading: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+  },
+  skyPositionLabel: { fontSize: 10.5, fontWeight: "700" },
+  skyPositionValue: { fontSize: 11, lineHeight: 15, fontVariant: ["tabular-nums"] },
 
   statsCard: {
     width: "100%",
