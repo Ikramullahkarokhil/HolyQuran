@@ -583,8 +583,14 @@ SurahAudioToolbar.displayName = "SurahAudioToolbar";
  * @param {number} surahId
  * @param {number[]} ayahList
  * @param {number} [reciterId]
+ * @param {(surahId: number, ayah: number, playVerse: Function) => (boolean | Promise<boolean> | null)} [onSequenceAdvance]
  */
-export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
+export function useSurahAudioRegistry(
+  surahId,
+  ayahList = [],
+  customReciterId,
+  onSequenceAdvance,
+) {
   const storeReciterId = useReciterStore((state) => state.reciterId);
 
   // Use customReciterId if explicitly provided, otherwise fall back to store value
@@ -616,6 +622,8 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
   const playerRef = useRef(null);
   const playerListenerRef = useRef(null);
   const lockScreenPlayerRef = useRef(null);
+  const lockScreenActivationSessionRef = useRef(null);
+  const refreshLockScreenControlsRef = useRef(null);
   const statusIntervalRef = useRef(null);
   const bulkCancelRef = useRef(false);
   const bulkPauseRef = useRef(false);
@@ -882,6 +890,10 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
     return true;
   }, [reciterId, surahId]);
 
+  useEffect(() => {
+    refreshLockScreenControlsRef.current = refreshLockScreenControls;
+  }, [refreshLockScreenControls]);
+
   const markDownloaded = useCallback(
     async (ayah, durationSec, byteSize, targetSurahId = surahId) => {
       if (targetSurahId === surahId) {
@@ -1116,25 +1128,37 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
     [downloadOne],
   );
 
-  const advanceToNext = useCallback(async (finishedAyah) => {
-    if (!autoAdvanceRef.current || userPausedRef.current) return;
-    if (!isMounted.current) return;
+  const advanceToNext = useCallback(
+    async (finishedAyah) => {
+      if (!autoAdvanceRef.current || userPausedRef.current) return;
+      if (!isMounted.current) return;
 
-    const list = ayahListRef.current || [];
-    const idx = list.indexOf(finishedAyah);
-    if (idx < 0 || idx >= list.length - 1) return;
-
-    const nextAyah = list[idx + 1];
-    // Prefer playVerse via ref to avoid circular deps / stale closures
-    const playFn = playVerseRef.current;
-    if (typeof playFn === "function") {
-      try {
-        await playFn(nextAyah, { fromAutoAdvance: true });
-      } catch {
-        // stop chain on failure
+      const playFn = playVerseRef.current;
+      const sequenceResult = onSequenceAdvance?.(surahId, finishedAyah, playFn);
+      if (sequenceResult != null) {
+        try {
+          await sequenceResult;
+        } catch {
+          // stop chain on failure
+        }
+        return;
       }
-    }
-  }, []);
+
+      const list = ayahListRef.current || [];
+      const idx = list.indexOf(finishedAyah);
+      if (idx < 0 || idx >= list.length - 1) return;
+
+      const nextAyah = list[idx + 1];
+      if (typeof playFn === "function") {
+        try {
+          await playFn(nextAyah, { fromAutoAdvance: true });
+        } catch {
+          // stop chain on failure
+        }
+      }
+    },
+    [onSequenceAdvance, surahId],
+  );
 
   const startStatusPolling = useCallback((player, ayah) => {
     if (statusIntervalRef.current) {
@@ -1385,6 +1409,12 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
               }
               if (status?.isLoaded && status.playing) {
                 setPlayingId(currentAyah);
+                if (
+                  lockScreenActivationSessionRef.current !== currentSession
+                ) {
+                  lockScreenActivationSessionRef.current = currentSession;
+                  refreshLockScreenControlsRef.current?.();
+                }
               }
               if (status?.didJustFinish) {
                 handlePlaybackFinished(currentAyah, currentSession);
@@ -1401,6 +1431,7 @@ export function useSurahAudioRegistry(surahId, ayahList = [], customReciterId) {
 
         refreshLockScreenControls();
         player.play();
+        refreshLockScreenControls();
 
         const knownDur = durationMap.get(targetAyah);
         if (knownDur > 0) {

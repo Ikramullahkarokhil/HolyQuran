@@ -23,9 +23,50 @@ export const AudioPlayerProvider = ({ children }) => {
   const [isVisible, setIsVisible] = useState(true);
 
   const activeSessionSurahId = sessionSurahId || routeSurahId;
-  const registry = useSurahAudioRegistry(activeSessionSurahId, ayahList);
+  const playbackSequenceRef = useRef(null);
+  const runAudioActionRef = useRef(null);
+  const advancePlaybackSequence = useCallback(
+    (currentSurahId, currentAyah, playCurrentSurahVerse) => {
+      const sequence = playbackSequenceRef.current;
+      if (!sequence) return null;
+
+      const currentIndex = sequence.findIndex(
+        (verse) =>
+          verse.surah === currentSurahId && verse.ayah === currentAyah,
+      );
+      if (currentIndex < 0) return null;
+
+      const nextVerse = sequence[currentIndex + 1];
+      if (!nextVerse) return false;
+      if (nextVerse.surah === currentSurahId) {
+        return playCurrentSurahVerse?.(nextVerse.ayah, {
+          fromAutoAdvance: true,
+        }) ?? false;
+      }
+
+      return (
+        runAudioActionRef.current?.(
+          nextVerse.surah,
+          "playVerse",
+          nextVerse.ayah,
+          { fromAutoAdvance: true },
+        ) ?? false
+      );
+    },
+    [],
+  );
+  const registry = useSurahAudioRegistry(
+    activeSessionSurahId,
+    ayahList,
+    undefined,
+    advancePlaybackSequence,
+  );
   const registryRef = useRef(registry);
   const activeSessionSurahIdRef = useRef(activeSessionSurahId);
+  const setPlaybackSequence = useCallback((sequence) => {
+    playbackSequenceRef.current =
+      Array.isArray(sequence) && sequence.length > 0 ? sequence : null;
+  }, []);
 
   useLayoutEffect(() => {
     registryRef.current = registry;
@@ -124,6 +165,10 @@ export const AudioPlayerProvider = ({ children }) => {
     },
     [updateAyahListForSurah],
   );
+  useLayoutEffect(() => {
+    runAudioActionRef.current = runAudioActionForSurah;
+  }, [runAudioActionForSurah]);
+
   const downloadVerseForSurah = useCallback(
     (targetSurahId, ayah) =>
       runAudioActionForSurah(targetSurahId, "downloadVerse", ayah),
@@ -192,6 +237,7 @@ export const AudioPlayerProvider = ({ children }) => {
       playbackSurahId,
       activeAyah,
       activeSurahId: playbackSurahId,
+      setPlaybackSequence,
       isVisible,
       registerSurah,
       downloadVerseForSurah,
@@ -213,6 +259,7 @@ export const AudioPlayerProvider = ({ children }) => {
       playbackSurahId,
       registerSurah,
       registry,
+      setPlaybackSequence,
       showPlayer,
       routeSurahId,
     ],

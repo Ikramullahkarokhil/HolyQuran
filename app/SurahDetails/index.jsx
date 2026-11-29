@@ -1350,6 +1350,7 @@ const SurahDetails = () => {
     audioPlayer.isVisible && activeAudioAyah != null,
   );
   const { registerSurah } = audioPlayer;
+  const { setPlaybackSequence } = audioPlayer;
   const registeredReaderRef = useRef(null);
   const registrationSurahId = targetSurahId ?? surahId;
   const registrationKey = `${readerKey}_${registrationSurahId}`;
@@ -1360,6 +1361,20 @@ const SurahDetails = () => {
     lastAudioSectionRef.current = registrationSurahId;
     registerSurah(registrationSurahId);
   }, [registerSurah, registrationKey, registrationSurahId]);
+
+  useFocusEffect(
+    useCallback(() => {
+      setPlaybackSequence(
+        para
+          ? verses.map(({ surah: verseSurah, ayah }) => ({
+              surah: verseSurah,
+              ayah,
+            }))
+          : null,
+      );
+      return () => setPlaybackSequence(null);
+    }, [para, setPlaybackSequence, verses]),
+  );
 
   const downloadReaderVerse = useCallback(
     async (verseSurahId, ayah) => {

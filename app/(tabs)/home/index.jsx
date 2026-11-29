@@ -218,7 +218,7 @@ const ViewModeToggle = memo(({ viewMode, onChange, colors, t }) => {
       width: optionWidth,
       transform: [{ translateX: optionWidth * indicatorProgress.value }],
     };
-  }, [toggleWidth]);
+  });
 
   return (
     <View

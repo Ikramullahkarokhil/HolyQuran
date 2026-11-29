@@ -29,7 +29,7 @@ import { LegendList } from "@legendapp/list/react-native";
 import { Icon, Text, useTheme } from "react-native-paper";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -1071,94 +1071,96 @@ const Search = () => {
   }, []);
 
   // Bootstrap embedder + restore previous model state + build search corpus
-  useEffect(() => {
-    let active = true;
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
 
-    (async () => {
-      const corpusPromise = buildSearchCorpus();
+      (async () => {
+        const corpusPromise = buildSearchCorpus();
 
-      // 1. Embedder + persisted model state
-      try {
-        const embedder = createEmbedder();
-        embedderRef.current = embedder;
+        // 1. Embedder + persisted model state
+        try {
+          const embedder = createEmbedder();
+          embedderRef.current = embedder;
 
-        const [saved, dismissed] = await Promise.all([
-          readGemmaState(),
-          readDismissFlag(),
-        ]);
-        if (!active) return;
+          const [saved, dismissed] = await Promise.all([
+            readGemmaState(),
+            readDismissFlag(),
+          ]);
+          if (!active) return;
 
-        setModelDismissed(dismissed);
-        const cachedBytes = getCachedGemmaModelTotalBytes();
-        setModelTotal(cachedBytes);
+          setModelDismissed(dismissed);
+          const cachedBytes = getCachedGemmaModelTotalBytes();
+          setModelTotal(cachedBytes);
 
-        if (
-          saved?.ready &&
-          ModelRegistry.isCached(EMBEDDING_GEMMA_2_TEXT_270M)
-        ) {
-          setModelStatus("loading");
-          setModelStage("Loading EmbeddingGemma…");
-          setModelProgress(88);
-          setModelBytes(cachedBytes);
-          try {
-            await embedder.loadModel(EMBEDDING_GEMMA_2_TEXT_270M, {
-              maxInputLength: 256,
-            });
-            if (!active) return;
-            setModelStatus("ready");
-            setModelProgress(100);
+          if (
+            saved?.ready &&
+            ModelRegistry.isCached(EMBEDDING_GEMMA_2_TEXT_270M)
+          ) {
+            setModelStatus("loading");
+            setModelStage("Loading EmbeddingGemma…");
+            setModelProgress(88);
             setModelBytes(cachedBytes);
-            setModelTotal(cachedBytes);
-            setModelStage("Smart search ready");
-          } catch (loadErr) {
-            console.warn("[Search] previous model load failed", loadErr);
-            if (!active) return;
+            try {
+              await embedder.loadModel(EMBEDDING_GEMMA_2_TEXT_270M, {
+                maxInputLength: 256,
+              });
+              if (!active) return;
+              setModelStatus("ready");
+              setModelProgress(100);
+              setModelBytes(cachedBytes);
+              setModelTotal(cachedBytes);
+              setModelStage("Smart search ready");
+            } catch (loadErr) {
+              console.warn("[Search] previous model load failed", loadErr);
+              if (!active) return;
+              setModelStatus("idle");
+              setModelStage("Model not downloaded");
+              setModelBytes(0);
+            }
+          } else {
             setModelStatus("idle");
             setModelStage("Model not downloaded");
             setModelBytes(0);
           }
-        } else {
-          setModelStatus("idle");
-          setModelStage("Model not downloaded");
-          setModelBytes(0);
+        } catch (err) {
+          console.warn("[Search] embedder init failed", err);
+          if (active) {
+            setModelStatus("error");
+            setModelStage("Runtime unavailable");
+          }
         }
-      } catch (err) {
-        console.warn("[Search] embedder init failed", err);
-        if (active) {
-          setModelStatus("error");
-          setModelStage("Runtime unavailable");
-        }
-      }
 
-      // 2. Build the full search corpus in the background
-      try {
-        const corpus = await corpusPromise;
-        if (!active) return;
-        corpusRef.current = corpus;
-        setCorpusReady(true);
-      } catch (err) {
-        console.warn("[Search] corpus build failed", err);
-      }
-    })();
-
-    return () => {
-      active = false;
-      if (debounceTimer.current) clearTimeout(debounceTimer.current);
-      if (embedderRef.current) {
+        // 2. Build the full search corpus in the background
         try {
-          if (typeof embedderRef.current.unload === "function") {
-            embedderRef.current.unload();
-          }
-          if (typeof embedderRef.current.close === "function") {
-            embedderRef.current.close();
-          }
-        } catch {
-          // ignore
+          const corpus = await corpusPromise;
+          if (!active) return;
+          corpusRef.current = corpus;
+          setCorpusReady(true);
+        } catch (err) {
+          console.warn("[Search] corpus build failed", err);
         }
-        embedderRef.current = null;
-      }
-    };
-  }, []);
+      })();
+
+      return () => {
+        active = false;
+        if (debounceTimer.current) clearTimeout(debounceTimer.current);
+        if (embedderRef.current) {
+          try {
+            if (typeof embedderRef.current.unload === "function") {
+              embedderRef.current.unload();
+            }
+            if (typeof embedderRef.current.close === "function") {
+              embedderRef.current.close();
+            }
+          } catch {
+            // ignore
+          }
+          embedderRef.current = null;
+        }
+      };
+    }, []),
+  );
 
   // Load the persisted embedding index as soon as the corpus is available.
   useEffect(() => {
