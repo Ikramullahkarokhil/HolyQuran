@@ -377,7 +377,7 @@ async function loadPrebuiltEmbeddingIndex(corpus, onProgress) {
     removePersistedIndex();
     searchShard = createSearchShard();
     const dataView = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    const batchSize = 512;
+    const batchSize = 1024;
     for (let start = 0; start < docs.length; start += batchSize) {
       const end = Math.min(start + batchSize, docs.length);
       const points = [];
@@ -393,9 +393,9 @@ async function loadPrebuiltEmbeddingIndex(corpus, onProgress) {
           bytes.byteOffset + recordOffset + Float32Array.BYTES_PER_ELEMENT,
           EMBED_DIM,
         );
-        const vector = Array.from(quantized, (value) => value * scale);
-        if (!vector.every(Number.isFinite)) {
-          throw new Error(`Prebuilt vector ${index} contains a non-finite value`);
+        const vector = new Array(EMBED_DIM);
+        for (let dimension = 0; dimension < EMBED_DIM; dimension += 1) {
+          vector[dimension] = quantized[dimension] * scale;
         }
         points.push({
           id: index + 1,

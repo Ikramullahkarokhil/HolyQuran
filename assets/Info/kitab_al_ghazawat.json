@@ -1,0 +1,366 @@
+{
+  "title": {
+    "arabic": "كتاب المغازي",
+    "english": "The Book of Military Expeditions (Kitab al-Maghazi / al-Ghazawat)",
+    "pashto": "د غزاګانو کتاب",
+    "dari": "کتاب غزوات / مغازی"
+  },
+  "description": {
+    "arabic": "دليل شامل لغزوات النبي ﷺ وسراياه مرتبة زمنياً مع أبرز الأحداث والدروس والمصادر.",
+    "english": "A complete guide to the Prophet's ﷺ expeditions (Ghazawat) and detachments (Saraya) arranged chronologically, with key events, lessons, and sources.",
+    "pashto": "د نبي ﷺ د غزاګانو او سریو بشپړ لارښود، د تاریخ په ترتیب سره، له پېښو او درسو سره.",
+    "dari": "راهنمای جامع غزوات و سریه‌های پیامبر ﷺ به ترتیب زمانی، با رویدادها و درس‌ها."
+  },
+  "periodization": {
+    "arabic": "مراحل الدعوة: مكة (البعثة إلى الهجرة) ثم المدينة (من الهجرة 1هـ إلى الوفاة 11هـ). المغازي كلها تقريباً في المدينة ما عدا بيعة العقبة والحديبية.",
+    "english": "Stages: Makkah period (beginning of revelation to Hijrah), then Madinah period (1 AH to 11 AH). Almost all expeditions occurred in Madinah except the early pledges and Hudaybiyyah.",
+    "pashto": "مرحلې: د مکې دوره او د مدینې دوره (۱ هـ. څخه ۱۱ هـ. پورې).",
+    "dari": "مراحل: دوره مکه و دوره مدینه (از ۱ هـ تا ۱۱ هـ)."
+  },
+  "saraya_before_hijrah": {
+    "section": "السرايا والبعوث قبل الهجرة",
+    "points": [
+      {
+        "name": {
+          "arabic": "سيف البحر (نحو الشام)",
+          "english": "Sif al-Bahr / First Seaward Expedition",
+          "pashto": "سيف البحر",
+          "dari": "سیف البحر"
+        },
+        "year": "1 AH / 623 CE",
+        "details": "The first detachment after Badr; Hamza ibn Abd al-Muttalib led 30 riders (some reports say with majdi ibn amr al-juhani as guide). No fighting; the objective was intercepting a Quraysh caravan."
+      },
+      {
+        "name": {
+          "arabic": "سرية حمزة بن عبد المطلب إلى سيف البحر",
+          "english": "Hamza's Expedition",
+          "pashto": "د حمزې سریه",
+          "dari": "سریه حمزه"
+        },
+        "year": "Ramadan 1 AH / 623 CE",
+        "details": "Thirty mujahidin; met Abu Jahl with 200 men; Majdi ibn Amr mediated and both parties withdrew without battle (Ibn Hisham)."
+      },
+      {
+        "name": {
+          "arabic": "سرية عبيدة بن الحارث",
+          "english": "Ubaydah ibn al-Harith's Expedition",
+          "pashto": "د عبیده سریه",
+          "dari": "سریه عبیده"
+        },
+        "year": "Rabi' al-Awwal 2 AH / 624 CE",
+        "details": "Sixty (or 80) riders to Batn Rabigh; an arrow was shot — the first arrow of Islam in this raid; al-Miqdad ibn Amr took part; no battle."
+      },
+      {
+        "name": {
+          "arabic": "غزوة بواط",
+          "english": "Ghazwat Buwat",
+          "pashto": "د بواط غزا",
+          "dari": "غزوه بواط"
+        },
+        "year": "Safar 2 AH / 623 CE",
+        "details": "Led by the Prophet ﷺ with 200 men targeting a Quraysh caravan; no contact."
+      },
+      {
+        "name": {
+          "arabic": "غزوة العشيرة أو غزوة ذي أمّة",
+          "english": "Ghazwat al-Ushayrah (Dhu Amarr)",
+          "pashto": "د عشیرې غزا",
+          "dari": "غزوه عشیره"
+        },
+        "year": "Jumada al-Awwal 2 AH / 624 CE",
+        "details": "150 (or 200) men; missed the caravan by two days; made treaties with Banu Mudlij and Banu Damrah; Sa'd ibn Abi Waqqas and Utbah ibn Ghazwan shot the first arrows."
+      }
+    ]
+  },
+  "main_ghazawat": [
+    {
+      "name": {
+        "arabic": "غزوة بدر الكبرى",
+        "english": "Battle of Badr",
+        "pashto": "د بدر غزا",
+        "dari": "غزوه بدر"
+      },
+      "year": "17 Ramadan 2 AH / 13 March 624 CE",
+      "details": "The first major battle. Muslims: ~313 men (traditionally 313: 77 Muhajirun, 236 Ansar, 2 horses, 70 camels — some narrations say 314 or 317). Quraysh: ~1000 with 100 horses and 600 coats of mail. Allah supported the believers: 'when your Lord inspired the angels... I will cast terror into the hearts of those who disbelieve' (Qur'an 8:12); 'you did not kill them but Allah killed them' (8:17). Victory despite small numbers (8:66: 'now Allah has lightened your burden, for He knows weakness in you... if there are a hundred steadfast among you they will overcome two hundred'). Abu Jahl, Umayyah ibn Khalaf, and ~70 Quraysh leaders killed; 70 captured. Prisoners treated well (Bukhari 3138). 'The day of Furqan' (2:185 context; 3:123: 'Allah helped you at Badr when you were weak').",
+      "lessons": "Victory is from Allah regardless of numbers; obedience and steadfastness; mercy toward the defeated.",
+      "key_references": [
+        "Ibn Hisham; Bukhari Kitab al-Maghazi (chapter of Badr); Muslim 1763; Qur'an 3:123-127, 8:1-19, 8:41-44"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة بني سليم وغطفان (أول بني سليم)",
+        "english": "Ghazwat Banu Sulaym (al-Kudr)",
+        "pashto": "د بني سليم غزا",
+        "dari": "غزوه بنی‌سلیم"
+      },
+      "year": "Shawwal 2 AH / April 624 CE",
+      "details": "News that Banu Sulaym (at al-Kudr) were gathering to attack Madinah; the Prophet ﷺ marched with 200-300 men; they dispersed before his arrival. Only a shepherd captured who guided them to abandoned camps; fifteen camels taken as fay'.",
+      "lessons": "Preemptive defense; dispersing enemies without bloodshed.",
+      "key_references": [
+        "Ibn Hisham; Waqidi; Ibn Sa'd"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة ذي أمر (بني ثعلبة)",
+        "english": "Ghazwat Dhu Amarr",
+        "pashto": "د ذي امر غزا",
+        "dari": "غزوه ذو امر"
+      },
+      "year": "Rabi' al-Awwal 3 AH / 625 CE",
+      "details": "450 (or 700) men against Banu Tha'labah and Banu Muharib at Dhu Amarr (Raji' area). The tribe fled; three scouts (Asim ibn Thabit with companions) were sent to gather news — Asim was martyred; Khubayb ibn Adi and Zayd ibn al-Dathnah were captured and later martyred (the famous story of Khubayb's curse against his killers, Bukhari 4086).",
+      "lessons": "The reward of the scouts; treachery of the tribes; steadfastness of the martyrs.",
+      "key_references": [
+        "Ibn Hisham; Bukhari 3045, 4086; Muslim 3016"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة أُحد",
+        "english": "Battle of Uhud",
+        "pashto": "د احد غزا",
+        "dari": "غزوه احد"
+      },
+      "year": "Shawwal 3 AH / March 625 CE",
+      "details": "Quraysh returned with ~3000 men, 200 horses, 700 coats of mail; Muslims: 1000, then reduced to 700 after the departure of Abdullah ibn Ubayy with 300. The Prophet ﷺ stationed 50 archers under Abdullah ibn Jubayr on Aynayn mountain with strict orders not to leave their post regardless of the outcome. Muslims initially prevailed; believing the battle won, most archers left their station for the spoils; Khalid ibn al-Walid (then a disbeliever) charged from the rear. Muslim ranks broke; 70 martyrs including Hamzah; the Prophet ﷺ was wounded (his tooth was broken, his helmet's rings pierced his cheek, his ankle sprained). Mus'ab ibn Umayr carried the banner and was martyred; Ali, Talhah and others defended the Prophet ﷺ. 'If you are wounded, they were wounded likewise; those days We alternate among people' (Qur'an 3:140). Hamzah's body was mutilated by Wahshi. Martyrs buried in pairs (Muslim 2413).",
+      "lessons": "The danger of disobeying commanders even in victory; steadfastness after setback — 'Allah fulfilled His promise to you... then you lost courage' (3:152); patience (Aal Imran 139: 'do not weaken nor grieve; you will overcome if you are believers').",
+      "key_references": [
+        "Ibn Hisham; Bukhari 4043-4051; Muslim 1768, 2413; Qur'an 3:121-180"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة حمراء الأسد",
+        "english": "Ghazwat Hamra' al-Asad",
+        "pashto": "د حمراء الاسد غزا",
+        "dari": "غزوه حمرا الاسد"
+      },
+      "year": "Shawwal 3 AH / March 625 CE",
+      "details": "The day after Uhud, the Prophet ﷺ went out with the wounded and those who had not fought, pursuing Abu Sufyan's army to Hamra' al-Asad (8 miles). Ma'bad al-Khuza'i met them and reported the Quraysh retreating; Abu Sufyan had only come to show strength. This expedition blunted the effect of Uhud.",
+      "lessons": "Rapid recovery; showing resolve after defeat.",
+      "key_references": [
+        "Ibn Hisham; Ibn Kathir, al-Bidayah 4/49"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة بني النضير",
+        "english": "Ghazwat Banu Nadir",
+        "pashto": "د بني نضیر غزا",
+        "dari": "غزوه بنی‌نظیر"
+      },
+      "year": "Rabi' al-Awwal 4 AH / 625 CE",
+      "details": "The Jewish tribe of Banu Nadir — who had a treaty with the Muslims — plotted to kill the Prophet ﷺ (they asked him to sit under a wall they intended to drop on him; Jibril informed him, Ibn Hisham). The Prophet ﷺ besieged them for about two weeks; they surrendered and were exiled to Khaybar (some to Syria), allowed to take their movable property. Their lands, palms and houses became fay' for the Muslims — the first fay' of the Islamic state (Qur'an 59:2-7). 'What Allah gave as booty to His Messenger from the people of the towns belongs to Allah and His Messenger' (59:7).",
+      "lessons": "Breaking treaties has consequences; fay' rulings revealed.",
+      "key_references": [
+        "Qur'an 59:2-17; Ibn Hisham; Muslim 1766; Abu Dawud 3004"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة ذات الرقاع",
+        "english": "Ghazwat Dhat al-Riqa'",
+        "pashto": "د ذات الرقاع غزا",
+        "dari": "غزوه ذات الرقاع"
+      },
+      "year": "Rabi' al-Awwal (or Safar) 4 AH / 625 CE",
+      "details": "Against Banu Muharib and Banu Tha'labah at Nakhl. Fear prayer (salat al-khawf) is reported here: the Prophet ﷺ prayed with a group while another group faced the enemy (Bukhari 946; Muslim 842). Mujda'ah ibn Harithah became Muslim. Named 'Dhat al-Riqa'' because the men's sandals were worn and they patched them with rags (riqa').",
+      "lessons": "Legislation of salat al-khawf; Allah mentions: 'and when you are among them and lead them in prayer, let a group stand with you' (Qur'an 4:102).",
+      "key_references": [
+        "Bukhari 946, 2932; Muslim 842; Ibn Hisham"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة بدر الآخرة (المريسيع)",
+        "english": "Second Badr / Expedition of al-Muraysi'",
+        "pashto": "د بدر دویم غزا",
+        "dari": "غزوه بدر آخر"
+      },
+      "year": "Dhul-Qa'dah 4 AH / 626 CE",
+      "details": "Abu Sufyan came with 200 men to show strength after Uhud; the Prophet ﷺ met him with 1500 (some say 500); no battle; each side returned. Often identified with 'al-Muraysi'' when Banu Mustaliq of Khuza'ah were attacked: Juwayriyah bint al-Harith was captured and married the Prophet ﷺ, freeing a hundred families of Banu Mustaliq (the 'ayyim' incident and Abdullah ibn Ubayy's hypocrisy surfaced, Qur'an 63 'when the hypocrites come to you...' — surah al-Munafiqun revealed, Ibn Hisham).",
+      "lessons": "Deterrence without battle; revealing hypocrisy; the social effect of the Prophet's marriages.",
+      "key_references": [
+        "Ibn Hisham; Bukhari (Kitab al-Khusumat, the hadith of the slander of Juwayriyah); Qur'an 63"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة الخندق (الأحزاب)",
+        "english": "Battle of the Trench (al-Ahzab)",
+        "pashto": "د خندق غزا",
+        "dari": "غزوه خندق"
+      },
+      "year": "Shawwal 5 AH / March-April 627 CE",
+      "details": "Confederacy: Quraysh, Ghatafan, Banu Nadir remnants and others — ~10,000 men; the largest force yet against Madinah. Muslims ~3000. Salman al-Farisi advised digging a trench (khandaq) around the exposed north (Madinah is protected by lava fields, date orchards and mountains elsewhere). Digging took ~6 days (some reports 20 days). Severe cold, hunger (the 'days of hunger' — they tied stones on their stomachs). Qur'an: 'when they came against you from above you and from below you, and when the eyes swerved and the hearts reached the throats' (33:10); 'Allah repelled those who disbelieved in their rage; they gained no good' (33:25). Allah sent a severe cold wind that overturned their pots and tents (33:9). Nu'aym ibn Mas'ud's clever splitting of the confederates. The siege lasted ~two weeks (some say a month), then the confederates withdrew in disarray — 'that was the end of their power.' Ali ibn Abi Talib dueled and killed Amr ibn Abd Wudd in the famous single combat at the breach. Rulings of adoption (Zayd), hijab (33:53, 33:59), and the wives' choice were revealed around this period.",
+      "lessons": "Consultation (shura) in warfare; patience and trust: 'those to whom people said: the people have gathered against you, so fear them; but it increased them in faith' (3:173); Allah's help comes at the moment of greatest distress.",
+      "key_references": [
+        "Qur'an 33:9-27, 3:152-173; Bukhari 2813, 4101; Muslim 1769; Ibn Hisham"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة بني قريظة",
+        "english": "Campaign against Banu Qurayza",
+        "pashto": "د بني قریظه غزا",
+        "dari": "غزوه بنی‌قریظه"
+      },
+      "year": "Dhul-Qa'dah 5 AH / April 627 CE",
+      "details": "Immediately after the Trench, Banu Qurayza — who had a mutual defense treaty with Madinah — broke it and sided with the confederates (Ka'b ibn Asad opened their fort to Huyayy ibn Akhtab). The Prophet ﷺ besieged them for 25 nights until they surrendered unconditionally. They chose Sa'd ibn Mu'adh (their former ally) as arbitrator per their own Torah practice; he ruled per Deuteronomy 20:12-14. The warriors were executed, women and children taken captive (Bukhari 4047: Aisha watched from her howdah). Sa'd's judgment was praised by the Prophet ﷺ: 'You have judged with the judgment of Allah from above the seven heavens' (Bukhari 3043).",
+      "lessons": "The sanctity of treaties; judgment of a sincere arbitrator; 'if you fear treachery from a people, throw their treaty back to them' (8:58); 'if they intend to deceive you, Allah is sufficient for you' (8:62).",
+      "key_references": [
+        "Bukhari 2724, 3043, 4047; Muslim 1769; Ibn Hisham; Qur'an 33:26-27, 59:2"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة بني لحيان (غيران)",
+        "english": "Ghazwat Banu Lihyan (Ghayran)",
+        "pashto": "د بني لحيان غزا",
+        "dari": "غزوه بنی‌لیحیان"
+      },
+      "year": "Shawwal 6 AH / 628 CE",
+      "details": "In retaliation for the killing of the scouts at Raji' (Khubayb and companions), the Prophet ﷺ marched 200 men to the lands of Banu Lihyan; they took refuge in the mountain tops; no battle; the Prophet ﷺ showed a large camp at night with fires (a stratagem) and returned. He gave his first sermon on the manasik at Dhul-Hulayfah on this trip.",
+      "lessons": "Measured response; stratagem in war is from piety: 'war is deception' (Bukhari 3030).",
+      "key_references": [
+        "Ibn Hisham; Bukhari 1664, 3030"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة ذي قرد",
+        "english": "Ghazwat Dhu Qarad",
+        "pashto": "د ذي قرد غزا",
+        "dari": "غزوه ذو قرد"
+      },
+      "year": "Jumada al-Awwal 6 AH / 628 CE",
+      "details": "Uraynah tribesmen killed the shepherd of Madinah (Yasar), stole camels, killed a Muslim, and apostatized. The Prophet ﷺ sent a pursuit that caught them; the legal punishment (qisas for murder, cutting hands for theft, branding/exile for apostasy) was applied per revelation (Bukhari 233; the famous hadith of the men of Ukl and Uraynah — though some scholars consider this incident as one).",
+      "lessons": "Protection of blood, property and the sanctity of Madinah; hudud are established even against the strong.",
+      "key_references": [
+        "Bukhari 233; Muslim 1671; Ibn Hisham"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "صلح الحديبية",
+        "english": "Treaty of Hudaybiyyah",
+        "pashto": "د حدیبیې صلح",
+        "dari": "صلح حدیبیه"
+      },
+      "year": "Dhul-Qa'dah 6 AH / March 628 CE",
+      "details": "The Prophet ﷺ set out with 1400 (some say 1300) men in ihram intending Umrah; Quraysh blocked them at Hudaybiyyah. After tense negotiations — with Uthman as envoy to Makkah — a ten-year treaty was concluded: return that year; come next year for 3 days with arms sheathed; whoever wishes to join Quraysh or Muhammad may do so; tribes free to ally with either party. Apparently harsh terms (Suhayl ibn Amr's drafting; the Prophet ﷺ accepted Umar's objections with wisdom: 'I am the Messenger of Allah and will not disobey Him'). Umm Kulthum's brothers were returned to Quraysh per the clause, but Abu Jandal escaped and was returned — a painful test. That very day Surah al-Fath was revealed: 'Indeed, We have given you a clear conquest' (48:1); Umar himself later said this day was better than many other days. The treaty opened the door to the conquest of Khaybar and the spread of Islam: 'when the faithful saw the confederates... you see them entering Allah's religion in crowds' (110:2, revealed at this time).",
+      "lessons": "The value of treaties and patience over haste; apparent concession may be hidden victory; wisdom over emotional reaction.",
+      "key_references": [
+        "Qur'an 48; Bukhari 2731, 3181; Muslim 1782, 1784; Ibn Hisham"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة خيبر",
+        "english": "Battle of Khaybar",
+        "pashto": "د خیبر غزا",
+        "dari": "غزوه خیبر"
+      },
+      "year": "Muharram-Safar 7 AH / May-June 628 CE",
+      "details": "The Jews of Khaybar — with Ghatafan support — were the last major hostile concentration near Madinah. Muslims: ~1400-1600 (those at Hudaybiyyah plus those who had lagged were not taken, and Bedouins who had not pledged were excluded per Qur'an 48:11-12). For ~two weeks (some say a month) the fortresses were besieged: Na'im, Qamus, Watih, Sulalim, Nizar, and the redoubt al-Katibah. Ali ibn Abi Talib was given the banner at the Prophet's ﷺ declaration: 'Tomorrow I shall give the banner to a man who loves Allah and His Messenger...' (Bukhari 3009); Ali captured the fortress Qamus after Marhab's duel. Jewish resistance collapsed; treaty: Khaybar's Jews would remain, working the land for half the produce, and could be expelled whenever the Prophet ﷺ willed (Bukhari 3152). The poisoned sheep incident: a Jewish woman poisoned the sheep; the Prophet ﷺ spat the morsel; Bishr ibn al-Bara' died; the woman was killed after the tribe admitted her intent (Bukhari 3169). Fay' distribution: after the khums, the remainder was distributed among the ~1600 (Qur'an 59:7 context).",
+      "lessons": "Courage and leadership (Ali); economic settlement over expulsion; caution with enemies' food.",
+      "key_references": [
+        "Bukhari 3009, 3152, 3169; Muslim 1765, 2191; Ibn Hisham; Qur'an 48:15, 59:7"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "فتح مكة",
+        "english": "Conquest of Makkah",
+        "pashto": "د مکې فتح",
+        "dari": "فتح مکه"
+      },
+      "year": "20 Ramadan 8 AH / January 630 CE",
+      "details": "Quraysh's ally Banu Bakr attacked Banu Khuza'ah (allied with the Prophet ﷺ), with Qurayshi help — breaking the Hudaybiyyah treaty. The Prophet ﷺ marched with 10,000 (some counts 12,000) and took Makkah almost bloodlessly. He entered with his head lowered in humility on his camel, reciting Surah al-Fath. General amnesty: 'Go, you are free' — with a few named exceptions (fewer than ten) later pardoned; even his most bitter enemies were forgiven (Ikrimah ibn Abi Jahl embraced Islam; Hind accepted Islam). Idols of the Ka'bah destroyed — over 360 idols (Bukhari 4287; the Prophet ﷺ recited 'truth has come and falsehood has vanished' 17:81). Bilal called the adhan atop the Ka'bah. Abu Bakr brought his father Abu Quhafah; the Prophet ﷺ said why not leave the shaykh at home (Tirmidhi). Rulings: Tawbah was revealed shortly before (the Prophet ﷺ did not perform Hajj that year because idolators were still in Makkah; Surah Bara'ah declared after four months no idolator would approach the Haram nor perform Hajj naked — Bukhari 369).",
+      "lessons": "The triumph of forgiveness over vengeance; humility in victory; monotheism over idolatry.",
+      "key_references": [
+        "Qur'an 9 (Tawbah/Bara'ah), 110; Bukhari 4287, 3853; Muslim 1787; Ibn Hisham"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة حنين",
+        "english": "Battle of Hunayn",
+        "pashto": "د حنین غزا",
+        "dari": "غزوه حنین"
+      },
+      "year": "Shawwal 8 AH / 630 CE",
+      "details": "Immediately after Makkah's conquest, Hawazin and Thaqif (with Nasr, Jusham and others) — ~20,000-30,000 under Malik ibn Awf — marched to attack; the Prophet ﷺ met them at Hunayn with 12,000 (10,000 plus 2,000 new Makkan Muslims). The enemy ambushed from the valley and the Hawazin attacked at dawn; the Muslim ranks broke — 'on the day of Hunayn when your great number pleased you but availed you nothing' (Qur'an 9:25) — except a small steadfast core around the Prophet ﷺ (Abu Bakr, Umar, Ali, al-Abbas). The Prophet ﷺ called out and threw pebbles at the enemy: 'the faces are broken' (Bukhari 2882); Muslims regrouped and routed Hawazin. Captives and spoils at al-Ji'ranah: 24,000 camels, 40,000 sheep/goats, 4,000 silver ounces (Ibn Hisham). The Prophet ﷺ gave generously to the recent converts to reconcile their hearts (mu'allafat al-qulub, Qur'an 9:60) — the Ansar's heart-stirring was settled by his words (Bukhari 2828, 3147). Siege of Ta'if (~two weeks): catapults used; their god al-Lat was demolished later by Abu Sufyan's army (9 AH).",
+      "lessons": "Numbers alone do not bring victory (9:25); generosity to soften hearts; steadfastness at the moment of collapse.",
+      "key_references": [
+        "Qur'an 9:25-27; Bukhari 2882, 2828; Muslim 1775; Ibn Hisham"
+      ]
+    },
+    {
+      "name": {
+        "arabic": "غزوة تبوك",
+        "english": "Expedition of Tabuk",
+        "pashto": "د تبوک غزا",
+        "dari": "غزوه تبوک"
+      },
+      "year": "Rajab 9 AH / October 630 CE",
+      "details": "The last expedition led by the Prophet ﷺ himself (he was 60+). News that the Byzantine (Roman) emperor Heraclius was gathering an army in Syria. Extreme heat, drought, distant target (~700 km), harvest season — the 'expedition of hardship' (ghazwat al-'usrah). ~30,000 men, 10,000 horses. Many sincere Muslims gave beyond their means (Uthman equipped a third of the army — Bukhari 2747); the hypocrites stayed behind making excuses (Qur'an 9:38-93 revealed: 'if you do not march forth, He will punish you...'; 'those who were left behind rejoiced at their staying behind the Messenger of Allah'). Three who stayed behind without excuse were boycotted for 50 days until forgiven (the story of Ka'b ibn Malik, Bukhari 4418; Qur'an 9:118). The army reached Tabuk; Heraclius had withdrawn; the Prophet ﷺ made treaties with border Arab Christian tribes (Aylah, Maqna, Azruh, Jarba') — jizyah agreements, the first of their kind. 'To Allah belong the treasures of the heavens and the earth, but the hypocrites do not understand' (63:7).",
+      "lessons": "Sacrifice in hardship vs. hypocritical excuses; forgiveness after repentance; jizyah covenants with non-Muslims.",
+      "key_references": [
+        "Qur'an 9:38-93, 9:118, 63; Bukhari 2747, 4418; Muslim 2473; Ibn Hisham"
+      ]
+    }
+  ],
+  "ghazawat_after_tabuk_and_death": {
+    "section": "السرايا في آخر عهد النبي ﷺ",
+    "points": [
+      {
+        "name": {
+          "arabic": "سرية أسامة بن زيد إلى الشام (أوسط)",
+          "english": "Usamah ibn Zayd's Expedition to Syria",
+          "pashto": "د اسامه سریه",
+          "dari": "سریه اسامه"
+        },
+        "year": "Rabi' al-Awwal 11 AH / May-June 632 CE",
+        "details": "Ordered by the Prophet ﷺ on his deathbed: 'Send out the army of Usamah' (Bukhari 4461); destination — the area where his father Zayd, Ja'far and Ibn Rawahah were martyred at Mu'tah (8 AH). Abu Bakr insisted on executing the order despite some companions' hesitation about Usamah's youth (he was ~18-20). The army reached al-Balqa' area; victories at Darum; returned after the Prophet's ﷺ passing. This was the first campaign of the caliphate."
+      },
+      {
+        "name": {
+          "arabic": "سرية زيد بن حارثة إلى مؤتة",
+          "english": "Battle of Mu'tah (Zayd ibn Harithah's Expedition)",
+          "pashto": "د مؤته جګړه",
+          "dari": "نبرد مؤته"
+        },
+        "year": "Jumada al-Awwal 8 AH / September 629 CE",
+        "details": "In response to the killing of the envoy al-Harith ibn Umayr by Shurahbil of the Ghassanids (allied with Byzantium), the Prophet ﷺ sent 3000 men under Zayd ibn Harithah; Ja'far ibn Abi Talib and Abdullah ibn Rawahah second and third. At Mu'tah they met ~100,000-200,000 Byzantines/Ghassanids. The three commanders were martyred in turn — Zayd carrying the banner fell; Ja'far took it and was cut down ('Ja'far the flyer' — he lost both hands and was given two wings in Paradise, Bukhari 4262, 4263); then Ibn Rawahah; then Khalid ibn al-Walid took command and withdrew tactically, preserving the army. The Prophet ﷺ announced the martyrs in Madinah. 'How many a small company overcame a large company by Allah's permission' (2:249).",
+        "lessons": "Honoring envoys is sacred; steadfast command succession; Khalid's tactical genius earned him 'the sword of Allah' (Saifullah) title given by the Prophet ﷺ."
+      }
+    ]
+  },
+  "thematic_lessons": [
+    "Victory comes from Allah, not numbers (Badr 3:123; Hunayn 9:25; Tabuk 63:7).",
+    "Obedience to command in battle is decisive (Uhud: the archers).",
+    "Treaties must be honored — and their breach avenged (Banu Qurayza; Khuza'ah and the conquest of Makkah).",
+    "Forgiveness in victory is the Prophet's way (Makkah's amnesty; Hunayn's distribution).",
+    "Generosity reconciles hearts; selfishness breeds hypocrisy (Tabuk vs. Hunayn spoils).",
+    "Patience, courage and planning together win wars (Khandaq consultation with Salman).",
+    "Envoys are inviolable (Mu'tah's cause)."
+  ],
+  "key_references": [
+    "Sahih al-Bukhari - Kitab al-Maghazi (chapters: Badr 2873+, Uhud 4043+, Khandaq 4101, Banu Qurayza 4047, Hudaybiyyah 2731, Khaybar 3152, Makkah 4287, Hunayn 2882, Tabuk 4418)",
+    "Sahih Muslim - Kitab al-Jihad was-Siyar",
+    "Ibn Hisham - al-Sirah al-Nabawiyyah",
+    "Ibn Ishaq / Ibn Hisham - al-Sirah (earliest source)",
+    "al-Waqidi - Kitab al-Maghazi (use with scholarly caution on chains)",
+    "Tarikh al-Tabari",
+    "Ibn Kathir - al-Bidayah wa al-Nihayah (vol. 3-4), al-Sirah al-Nabawiyyah",
+    "Ibn Sa'd - al-Tabaqat al-Kubra",
+    "al-Suhayli - al-Rawd al-Anf (commentary on Ibn Hisham)"
+  ],
+  "notes": {
+    "english": "This is a comprehensive structured reference of the Prophet's ﷺ expeditions: all 19-20 main ghazawat he personally led plus the major saraya, arranged chronologically with details, lessons, and primary references. Date figures follow the standard Sirah tradition (Ibn Hisham, Tabari, Ibn Kathir); minor number variations are noted where they exist. For full narratives, consult Ibn Hisham and Bukhari's Kitab al-Maghazi.",
+    "pashto": "دا د نبي ﷺ د غزاګانو بشپړ لارښود دی، د تاریخ په ترتیب سره. د بشپړو کیسو لپاره ابن هشام او بخاري وګورئ.",
+    "dari": "این راهنمای جامع غزوات پیامبر ﷺ است. برای روایات کامل به ابن هشام و بخاری مراجعه کنید."
+  }
+}

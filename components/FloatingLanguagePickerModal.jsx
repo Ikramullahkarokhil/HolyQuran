@@ -8,6 +8,8 @@ const FloatingLanguagePickerModal = ({
   selectedValue,
   onSelect,
   onClose,
+  writingDirection,
+  textAlign,
 }) => {
   return (
     <GeneralModal
@@ -17,6 +19,8 @@ const FloatingLanguagePickerModal = ({
       selectedValue={selectedValue}
       onSelect={onSelect}
       onClose={onClose}
+      writingDirection={writingDirection}
+      textAlign={textAlign}
     />
   );
 };

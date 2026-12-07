@@ -427,6 +427,7 @@ const AppStack = React.memo(({ bookName }) => {
       />
       <Stack.Screen name="IslamicHistory/index" />
       <Stack.Screen name="QuranicDuas/index" />
+      <Stack.Screen name="Info/index" />
     </Stack>
   );
 });

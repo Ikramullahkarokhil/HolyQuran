@@ -24,6 +24,11 @@ import {
   getWritingDirection,
   getFlexDirection,
 } from "../../../components/utils/rtlUtils";
+import {
+  getInfoLanguageField,
+  getLocalizedInfoText,
+  INFO_BOOKS,
+} from "../../../components/infoBooks";
 
 const CATEGORIES = [
   { id: "all", label: "All topics" },
@@ -112,8 +117,8 @@ const RAW_TOOLS = [
   },
 ];
 
-const buildLocalizedCards = (t) =>
-  RAW_TOOLS.map((item) => {
+const buildLocalizedCards = (t, language) => {
+  const toolCards = RAW_TOOLS.map((item) => {
     const title = t(item.titleKey);
     const description = t(item.descriptionKey);
     const categoryLabel = t(CATEGORY_LABEL_MAP[item.category] || item.category);
@@ -128,6 +133,39 @@ const buildLocalizedCards = (t) =>
       searchBlob,
     };
   });
+
+  const infoCards = INFO_BOOKS.map((book) => {
+    const languageField = getInfoLanguageField(language);
+    const title = getLocalizedInfoText(book.data.title, languageField);
+    const description = getLocalizedInfoText(
+      book.data.description,
+      languageField,
+    );
+    const categoryLabel = t(CATEGORY_LABEL_MAP[book.category]);
+
+    return {
+      id: `info-${book.id}`,
+      category: book.category,
+      title,
+      description,
+      categoryLabel,
+      icon: book.icon,
+      accent: book.accent,
+      accentBackground: book.accentBackground,
+      href: { pathname: "/Info", params: { topic: book.id } },
+      searchBlob: [
+        title,
+        description,
+        ...Object.values(book.data.title),
+        ...Object.values(book.data.description),
+      ]
+        .join(" ")
+        .toLocaleLowerCase(),
+    };
+  });
+
+  return [...toolCards, ...infoCards];
+};
 
 const FilterChip = memo(({ category, active, onSelect, theme, writingDir }) => {
   const label = category.label;
@@ -399,7 +437,7 @@ const Tools = () => {
   const writingDir = getWritingDirection(language);
   const isRtl = textAlign === "right";
 
-  const cards = useMemo(() => buildLocalizedCards(t), [t]);
+  const cards = useMemo(() => buildLocalizedCards(t, language), [language, t]);
 
   const localizedCategories = useMemo(
     () =>

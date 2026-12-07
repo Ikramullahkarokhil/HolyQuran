@@ -1,0 +1,224 @@
+{
+  "title": {
+    "arabic": "كتاب الغسل",
+    "english": "The Book of Ritual Bath (Kitab al-Ghusl)",
+    "pashto": "د غسل کتاب",
+    "dari": "کتاب غسل"
+  },
+  "description": {
+    "arabic": "دليل شامل لأحكام الغسل: موجباته وصفة أدائه الكاملة والمجزئة وغسل الميت وغسل الحيض، مع الأدلة.",
+    "english": "A complete guide to Ghusl: what necessitates it, the complete and minimum methods, ghusl for menstruation, and washing the deceased, with evidence.",
+    "pashto": "د غسل بشپړ لارښود: موجبات، بشپړ او کمټر طریقه، د حیض غسل او د مړي غسل، له ثبوت سره.",
+    "dari": "راهنمای جامع غسل: موجبات، نحوه کامل و مختصر، غسل حیض و غسل میت، با دلایل."
+  },
+  "main_sections": [
+    {
+      "section": "موجبات الغسل (What Necessitates Ghusl)",
+      "evidence": "قال ﷺ: «الماء من الماء» (رواه مسلم، 303) أي وجب الغسل بخروج المني. وحديث أبي هريرة في صحيح مسلم (316): «لو أن رجلاً أدركته الجنابة فلم يجد ماءً...»",
+      "points": [
+        {
+          "arabic": "خروج المني (بالاحتلام أو غيره) عمداً أو غير عمد",
+          "english": "Emission of semen (through wet dream or otherwise), whether intentional or not — proven by 'al-ma'u min al-ma'' (Muslim 303)",
+          "pashto": "د مني وتل (احتلام یا بل څه) — په قصد یا نه په قصد",
+          "dari": "خروج منی (احتلام یا غیره) عمداً یا غیر عمداً"
+        },
+        {
+          "arabic": "الجماع وإن لم ينزل",
+          "english": "Sexual intercourse even without ejaculation — the two private parts meeting obligates ghusl",
+          "pashto": "جماع، که څه هم مني ونه وځي",
+          "dari": "جماع حتی بدون انزال"
+        },
+        {
+          "arabic": "انقطاع الحيض وتمام النفاس",
+          "english": "End of menstruation (after completing the minimum period) and completion of post-natal bleeding",
+          "pashto": "د حیض او نفاس بشپړ ختمېدل",
+          "dari": "پایان کامل حیض و نفاس"
+        },
+        {
+          "arabic": "الإسلام بالنسبة لمن يتيمم بعد الجنابة (قول طائفة من أهل العلم)",
+          "english": "For one who performed tayammum due to janabah, ghusl is due when water is found (hadith of Abu Hurayrah, Muslim 316)",
+          "pashto": "د تیمم وروسته چې اوبه وموندل شي، غسل واجب دی",
+          "dari": "پس از تیمم، هنگام یافتن آب غسل واجب است"
+        },
+        {
+          "arabic": "غسل الميت واجب كفاية",
+          "english": "Washing the deceased is a communal obligation (fard kifayah)",
+          "pashto": "د مړي غسل (د ټولنې فریضه)",
+          "dari": "غسل میت (فرض کفایه)"
+        },
+        {
+          "arabic": "دخول الإسلام (قول ضعيف عند بعض العلماء، غير معتمد عند الجمهور)",
+          "english": "Conversion to Islam — a weak opinion held by some scholars, not adopted by the majority",
+          "pashto": "د کافر اسلام راوړل (زورور نظر نه دی)",
+          "dari": "اسلام آوردن کافر (نظر ضعیف، پذیرفته نیست)"
+        }
+      ]
+    },
+    {
+      "section": "صفة الغسل الكامل (Complete Ghusl — the Prophet's Way)",
+      "evidence": "حديث عائشة رضي الله عنها: كانت تغتسل مع النبي ﷺ من إناء واحد، قالت: كان يبدأ فيصب على رأسه... (متفق عليه، البخاري 258، مسلم 317). وصفة الغسل الكامل للجنب: النية ثم غسل الفرج ثم الوضوء ثم صب ثلاثة أقداح على الرأس ثم غسل سائر الجسد (مسلم 316، عن عائشة أيضاً).",
+      "points": [
+        {
+          "arabic": "1- النية في القلب",
+          "english": "1- Intention in the heart: to remove major ritual impurity",
+          "pashto": "1- په زړه کې نیت",
+          "dari": "1- نیت در قلب"
+        },
+        {
+          "arabic": "2- غسل الفرج وإزالة الأذى",
+          "english": "2- Wash the private parts and remove any impurity from the body",
+          "pashto": "2- د شرمګاه وینځل او نجاست لرې کول",
+          "dari": "2- شستن شرمگاه و زدودن نجاست"
+        },
+        {
+          "arabic": "3- الوضوء كما للصلاة (أو استحب الكمال)",
+          "english": "3- Perform wudu as for prayer (washing each part once is the minimum for this step; three times is mustahabb)",
+          "pashto": "3- د لمونځ لپاره په ډول وضو کول",
+          "dari": "3- انجام وضو مانند نماز"
+        },
+        {
+          "arabic": "4- صب الماء على الرأس ثلاثاً مع تخليل الشعر",
+          "english": "4- Pour three handfuls/scoops of water over the head, running fingers through the hair so water reaches the roots (Muslim 316)",
+          "pashto": "4- په سر باندې درې ځله اوبه تویول او د ویښتانو خلال",
+          "dari": "4- ریختن سه پیمانه آب روی سر با خلال مو"
+        },
+        {
+          "arabic": "5- غسل سائر الجسد مع البدء باليمين ثم اليسار",
+          "english": "5- Wash the rest of the body, beginning with the right side then the left, pouring water over every part",
+          "pashto": "5- د ټول بدن وینځل، ښي خوا لومړی",
+          "dari": "5- شستن بقیه بدن، ابتدا از راست"
+        },
+        {
+          "arabic": "6- المضمضة والاستنشاق إذا لم تُفعلا في الوضوء",
+          "english": "6- Rinse mouth and nose if not already done in the wudu step",
+          "pashto": "6- مضمضه او استنشاق",
+          "dari": "6- مضمضه و استنشاق"
+        }
+      ]
+    },
+    {
+      "section": "الغسل المجزئ (Minimum Valid Ghusl)",
+      "points": [
+        {
+          "arabic": "تعميم الماء على جميع البدن مع النية — «فليتمم وضوءه وليصب على رأسه ثلاث حفنات... ثم ليصب على سائر جسده ثم ليغسل رجليه» (رواه مسلم، 316)",
+          "english": "Making water reach the entire body once, with intention: 'Let him complete his wudu, pour three handfuls over his head, then pour over the rest of his body, then wash his feet' (Muslim 316, hadith of Umm Salama)",
+          "pashto": "د نیت سره په ټول بدن یو ځل اوبه رسول (مسلم ۳۱۶)",
+          "dari": "رساندن آب یک بار به تمام بدن با نیت (مسلم ۳۱۶)"
+        }
+      ]
+    },
+    {
+      "section": "أحكام خاصة بالحيض والنفاس (Rulings Specific to Menstruation & Nifas)",
+      "evidence": "حديث فاطمة بنت أبي حبيش: أتت النبي ﷺ فقالت: يا رسول الله إني أستحاض... فقال: «ذلك عرق وليست بالحيض، فإذا أقبلت الحيض فاتركي الصلاة، فإذا ذهب قدرها فاغسلي عنك الدم وتوضئي وصلي» (رواه البخاري، 228).",
+      "points": [
+        {
+          "arabic": "تغتسل المرأة عند انقطاع دم الحيض",
+          "english": "A woman performs ghusl when her menstrual blood stops (Bukhari 228)",
+          "pashto": "ښځه د حیض ختمېدو سره غسل کوي",
+          "dari": "زن هنگام قطع خون حیض غسل می‌کند"
+        },
+        {
+          "arabic": "الحيض معتاد لا يتجاوز ستة عشر يوماً والنفاس أربعين",
+          "english": "Habitual menstruation does not exceed 16 days; nifas up to 40 days (juristic consensus on the 40-day maximum for nifas)",
+          "pashto": "حیض له ۱۶ ورځو نه او نفاس له ۴۰ ورځو نه زیات نه وي",
+          "dari": "حیض بیش از ۱۶ روز و نفاس بیش از ۴۰ روز نیست"
+        },
+        {
+          "arabic": "الاستحاضة: غسل لكل صلاة",
+          "english": "Istihadah (irregular bleeding): wash, make wudu, and pray each prayer separately (Bukhari 228)",
+          "pashto": "استحاضه: د هر لمونځ لپاره وضو",
+          "dari": "استحاضه: وضو و غسل جداگانه برای هر نماز"
+        },
+        {
+          "arabic": "تحرم الصلاة والصيام والطواف والقراءة من المصحف",
+          "english": "During hayd: prayer, fasting, tawaf, and touching/reciting from the mushaf are prohibited (with exceptions by some scholars for reciting without touching)",
+          "pashto": "په حیض کې لمونځ، روژه او طواف حرام دی",
+          "dari": "در حیض: نماز، روزه و طواف حرام است"
+        }
+      ]
+    },
+    {
+      "section": "أحكام الجنابة (Rulings of Janabah)",
+      "points": [
+        {
+          "arabic": "يحرم بالجنابة الصلاة والطواف",
+          "english": "Janabah prohibits prayer and tawaf until ghusl is performed",
+          "pashto": "د جنابت له امله لمونځ او طواف حرام دی",
+          "dari": "به دلیل جنابت، نماز و طواف حرام است"
+        },
+        {
+          "arabic": "يستحب أكل التمر والسواك وقراءة الذكر",
+          "english": "It is recommended to eat dates (Bukhari 1926: the Prophet ate seven ajwah dates in the morning, in tahur or otherwise), use siwak, and remember Allah",
+          "pashto": "خرما خوړل او ذکر او مسواک مستحب دی",
+          "dari": "خوردن خرما و ذکر و مسواک مستحب است"
+        },
+        {
+          "arabic": "لا بأس بقراءة القرآن من غير مصحف",
+          "english": "Reciting Qur'an without touching the mushaf is permissible while junub (reported of some Companions; the stricter view avoids it)",
+          "pashto": "پرته له مصحف څخه قرآن لوستل جائز دي",
+          "dari": "خواندن قرآن بدون مصحف جایز است"
+        }
+      ]
+    },
+    {
+      "section": "غسل الميت (Washing the Deceased)",
+      "points": [
+        {
+          "arabic": "يغسل ثلاثاً أو خمساً أو أكثر من ذلك بطيب",
+          "english": "Wash the deceased three or five or more times with camphor (kafur), beginning with the right side (Bukhari 1175; Abu Hurayrah washed the Prophet ﷺ)",
+          "pashto": "مړی درې، پنځه یا نور ځله په کافوره وینځل",
+          "dari": "شستن میت سه، پنج یا بیشتر با کافور"
+        },
+        {
+          "arabic": "يستر العورة ولا يكشف إلا عند الحاجة",
+          "english": "Keep the awrah covered, uncovering only when necessary (Bukhari 1202)",
+          "pashto": "د مړي عورت پټ ساتل",
+          "dari": "پوشاندن عورت میت"
+        },
+        {
+          "arabic": "المرأة تغسل المرأة والرجل يغسل الرجل",
+          "english": "A woman washes a woman and a man washes a man — as the Prophet ﷺ commanded (Bukhari 1253)",
+          "pashto": "ښځه ښځه وینځي، سړی سړی",
+          "dari": "زن زن و مرد مرد را غسل می‌دهد"
+        }
+      ]
+    },
+    {
+      "section": "أخطاء شائعة في الغسل (Common Mistakes)",
+      "points": [
+        {
+          "arabic": "اعتقاد ضرورة غسل كل شعرة ثلاثاً",
+          "english": "Believing every single hair must be washed three times — three pours over the head with running fingers through the hair suffice (Muslim 316)",
+          "pashto": "د هر ویښته درې ځله وینځل فرض نه دی",
+          "dari": "شستن هر موی سه بار واجب نیست"
+        },
+        {
+          "arabic": "ترك المضمضة والاستنشاق مع إطالة أمد الجنابة",
+          "english": "Neglecting mouth and nose rinsing — an obligatory part of ghusl per the majority",
+          "pashto": "د مضمضې او استنشاق هېرول",
+          "dari": "ترک مضمضه و استنشاق"
+        },
+        {
+          "arabic": "الغسل أكثر من مرة بعد احتلام واحد دون حاجة",
+          "english": "Repeating ghusl multiple times for one episode without need",
+          "pashto": "یو احتلام لپاره ډېر ځله غسل",
+          "dari": "تکرار بی‌دلیل غسل"
+        }
+      ]
+    }
+  ],
+  "key_hadith_references": [
+    "Sahih al-Bukhari - Kitab al-Ghusl (193, 228, 248, 258)",
+    "Sahih Muslim - Kitab al-Hayd / at-Taharah (303, 316, 317, 322)",
+    "Sunan Abi Dawud - Kitab al-Taharah (218, 227)",
+    "Jami' at-Tirmidhi - Kitab al-Taharah",
+    "Sunan an-Nasa'i - Kitab al-Taharah (225)",
+    "Sunan Ibn Majah - Kitab al-Taharah",
+    "Qur'an 4:43, 5:6, 2:222"
+  ],
+  "notes": {
+    "english": "Complete structured reference for Ghusl with primary evidence from Bukhari and Muslim, including the full method, minimum ghusl, menstruation rulings, janabah rulings, and washing the deceased.",
+    "pashto": "دا د غسل بشپړ لارښود دی، له مسلم او بخاري ثبوت سره.",
+    "dari": "این راهنمای جامع غسل با دلایل از بخاری و مسلم است."
+  }
+}

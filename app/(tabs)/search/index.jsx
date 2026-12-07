@@ -1070,15 +1070,22 @@ const Search = () => {
     setSearchError(null);
   }, []);
 
-  // Bootstrap embedder + restore previous model state + build search corpus
+  // Build the corpus independently so model initialization cannot delay index loading.
   useFocusEffect(
     useCallback(() => {
       let active = true;
 
-      (async () => {
-        const corpusPromise = buildSearchCorpus();
+      buildSearchCorpus()
+        .then((corpus) => {
+          if (!active) return;
+          corpusRef.current = corpus;
+          setCorpusReady(true);
+        })
+        .catch((err) => {
+          console.warn("[Search] corpus build failed", err);
+        });
 
-        // 1. Embedder + persisted model state
+      (async () => {
         try {
           const embedder = createEmbedder();
           embedderRef.current = embedder;
@@ -1129,16 +1136,6 @@ const Search = () => {
             setModelStatus("error");
             setModelStage("Runtime unavailable");
           }
-        }
-
-        // 2. Build the full search corpus in the background
-        try {
-          const corpus = await corpusPromise;
-          if (!active) return;
-          corpusRef.current = corpus;
-          setCorpusReady(true);
-        } catch (err) {
-          console.warn("[Search] corpus build failed", err);
         }
       })();
 
