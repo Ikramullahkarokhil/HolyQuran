@@ -635,6 +635,7 @@ export function useSurahAudioRegistry(
   const userPausedRef = useRef(false);
   const autoAdvanceRef = useRef(true);
   const wasPlayingBeforeBackgroundRef = useRef(false);
+  const wasActivelyPlayingRef = useRef(false);
   const playingAyahRef = useRef(null);
   const ayahListRef = useRef(ayahList);
   const downloadedSetRef = useRef(downloadedSet);
@@ -851,41 +852,42 @@ export function useSurahAudioRegistry(
     if (!player || ayah == null) return false;
 
     const surahName = getSurahByIndex(surahId)?.name || `Surah ${surahId}`;
-    const metadata = {
-      title: `${surahName} - Ayah ${ayah}`,
-      artist: getReciterById(reciterId)?.name || "Quran Audio",
-      albumTitle: "Quran Audio",
-      ...(lockScreenArtworkUri
-        ? { artworkUrl: lockScreenArtworkUri }
-        : {}),
+    const activateControls = (artworkUrl) => {
+      if (playerRef.current !== player || playingAyahRef.current !== ayah) {
+        return;
+      }
+
+      const metadata = {
+        title: `${surahName} - Ayah ${ayah}`,
+        artist: getReciterById(reciterId)?.name || "Quran Audio",
+        albumTitle: "Quran Audio",
+        ...(artworkUrl ? { artworkUrl } : {}),
+      };
+
+      try {
+        if (lockScreenPlayerRef.current === player) {
+          player.updateLockScreenMetadata(metadata);
+        } else {
+          player.setActiveForLockScreen(true, metadata, {
+            showSeekBackward: false,
+            showSeekForward: false,
+          });
+          lockScreenPlayerRef.current = player;
+        }
+      } catch (error) {
+        console.warn("Failed to activate Quran audio media controls:", error);
+      }
     };
 
-    try {
-      if (lockScreenPlayerRef.current === player) {
-        player.updateLockScreenMetadata(metadata);
-      } else {
-        player.setActiveForLockScreen(true, metadata, {
-          showSeekBackward: true,
-          showSeekForward: true,
-        });
-        lockScreenPlayerRef.current = player;
-      }
-    } catch (error) {
-      console.warn("Failed to activate Quran audio media controls:", error);
-      return false;
-    }
-
-    if (!lockScreenArtworkUri) {
-      getLockScreenArtworkUri()
-        .then((artworkUrl) => {
-          if (playerRef.current === player && playingAyahRef.current === ayah) {
-            player.updateLockScreenMetadata({ ...metadata, artworkUrl });
-          }
-        })
-        .catch((error) => {
-          console.warn("Failed to load Quran player notification artwork:", error);
-        });
-    }
+    getLockScreenArtworkUri()
+      .then(activateControls)
+      .catch((error) => {
+        console.warn(
+          "Failed to load Quran player notification artwork:",
+          error,
+        );
+        activateControls(null);
+      });
 
     return true;
   }, [reciterId, surahId]);
@@ -933,12 +935,7 @@ export function useSurahAudioRegistry(
   const downloadOne = useCallback(
     async (
       ayah,
-      {
-        onProgress,
-        onBytesProgress,
-        silent,
-        targetSurahId = surahId,
-      } = {},
+      { onProgress, onBytesProgress, silent, targetSurahId = surahId } = {},
     ) => {
       const url = getAyahAudioUrl(reciterId, targetSurahId, ayah);
       if (!url) throw new Error("Invalid reciter / ayah");
@@ -1203,6 +1200,7 @@ export function useSurahAudioRegistry(
       setPlayingId(null);
       setPlayingSurahId(null);
       playingAyahRef.current = null;
+      wasActivelyPlayingRef.current = false;
       playingSessionRef.current = null;
       positionRef.current = 0;
       setPositionSec(0);
@@ -1308,6 +1306,8 @@ export function useSurahAudioRegistry(
       const activeSession = ++sessionIdRef.current;
       setErrorMsg(null);
       userPausedRef.current = false;
+      wasPlayingBeforeBackgroundRef.current = false;
+      wasActivelyPlayingRef.current = false;
       autoAdvanceRef.current = true;
       if (statusIntervalRef.current) {
         clearInterval(statusIntervalRef.current);
@@ -1400,6 +1400,7 @@ export function useSurahAudioRegistry(
                   player.pause();
                 } catch {}
                 playingAyahRef.current = null;
+                wasActivelyPlayingRef.current = false;
                 playingSessionRef.current = null;
                 setPlayingId(null);
                 setPlayingSurahId(null);
@@ -1408,13 +1409,24 @@ export function useSurahAudioRegistry(
                 return;
               }
               if (status?.isLoaded && status.playing) {
+                wasActivelyPlayingRef.current = true;
+                userPausedRef.current = false;
                 setPlayingId(currentAyah);
-                if (
-                  lockScreenActivationSessionRef.current !== currentSession
-                ) {
+                if (lockScreenActivationSessionRef.current !== currentSession) {
                   lockScreenActivationSessionRef.current = currentSession;
                   refreshLockScreenControlsRef.current?.();
                 }
+              }
+              if (
+                status?.isLoaded &&
+                !status.playing &&
+                !status.didJustFinish &&
+                wasActivelyPlayingRef.current
+              ) {
+                wasActivelyPlayingRef.current = false;
+                userPausedRef.current = true;
+                wasPlayingBeforeBackgroundRef.current = false;
+                setPlayingId(null);
               }
               if (status?.didJustFinish) {
                 handlePlaybackFinished(currentAyah, currentSession);
@@ -1499,6 +1511,7 @@ export function useSurahAudioRegistry(
           } catch {}
           setDownloadingId(null);
           playingAyahRef.current = null;
+          wasActivelyPlayingRef.current = false;
           playingSessionRef.current = null;
           setPlayingId(null);
           setPlayingSurahId(null);
@@ -1536,6 +1549,8 @@ export function useSurahAudioRegistry(
   const pauseVerse = useCallback(async () => {
     sessionIdRef.current += 1;
     userPausedRef.current = true;
+    wasPlayingBeforeBackgroundRef.current = false;
+    wasActivelyPlayingRef.current = false;
     autoAdvanceRef.current = false;
     playingSessionRef.current = null;
     setDownloadingId(null);
@@ -2080,7 +2095,9 @@ export const VerseItem = memo(
                         { backgroundColor: meta.color },
                       ]}
                     />
-                    <Text style={[styles.tajweedRuleText, { color: meta.color }]}>
+                    <Text
+                      style={[styles.tajweedRuleText, { color: meta.color }]}
+                    >
                       {meta.label}
                     </Text>
                   </Pressable>
