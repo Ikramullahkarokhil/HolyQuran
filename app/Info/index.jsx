@@ -17,6 +17,7 @@ import FloatingLanguagePickerModal from "../../components/FloatingLanguagePicker
 import { useAppLanguageStore } from "../../components/store/store";
 import {
   getInfoLanguageField,
+  getLocalizedInfoReference,
   getLocalizedInfoSectionTitle,
   getLocalizedInfoText,
   INFO_BOOKS,
@@ -65,6 +66,19 @@ const INFO_LABELS = {
     keyLessons: "درس‌های کلیدی",
     notes: "یادداشت‌ها",
     selectTranslation: "انتخاب زبان ترجمه",
+  },
+  ar: {
+    back: "رجوع",
+    info: "حول هذا الموضوع",
+    unavailable: "هذا الموضوع غير متاح",
+    noDetails: "لا تتوفر تفاصيل",
+    lessons: "الدروس",
+    references: "المراجع",
+    overview: "نظرة عامة",
+    majorExpeditions: "أبرز الغزوات والسرايا",
+    keyLessons: "أهم الدروس",
+    notes: "ملاحظات",
+    selectTranslation: "اختر لغة الترجمة",
   },
 };
 
@@ -194,8 +208,8 @@ const SectionBlock = memo(
             styles.body,
             {
               color: theme.colors.onSurfaceVariant,
-              textAlign,
-              writingDirection: writingDir,
+              textAlign: "left",
+              writingDirection: "ltr",
             },
           ]}
         >
@@ -246,8 +260,8 @@ const EventBlock = memo(
               styles.body,
               {
                 color: theme.colors.onSurfaceVariant,
-                textAlign: "left",
-                writingDirection: "ltr",
+                textAlign,
+                writingDirection: writingDir,
               },
             ]}
           >
@@ -273,6 +287,7 @@ const EventBlock = memo(
             label={labels.references}
             value={event.key_references}
             languageField={languageField}
+            isReference
             theme={theme}
             textAlign={textAlign}
             writingDir={writingDir}
@@ -289,13 +304,24 @@ const InfoText = ({
   label,
   value,
   languageField,
+  isReference = false,
   theme,
   textAlign,
   writingDir,
 }) => {
   const isPlainText =
-    typeof value === "string" ||
-    (Array.isArray(value) && value.every((item) => typeof item === "string"));
+    !isReference &&
+    (typeof value === "string" ||
+      (Array.isArray(value) && value.every((item) => typeof item === "string")));
+  const localize = isReference
+    ? (item) => getLocalizedInfoReference(item, languageField)
+    : (item) => getLocalizedInfoText(item, languageField);
+  const contentTextAlign = isReference
+    ? getTextAlignment(languageField)
+    : textAlign;
+  const contentWritingDir = isReference
+    ? getWritingDirection(languageField)
+    : writingDir;
 
   return (
     <View style={styles.infoBlock}>
@@ -314,16 +340,14 @@ const InfoText = ({
           styles.body,
           {
             color: theme.colors.onSurfaceVariant,
-            textAlign: isPlainText ? "left" : textAlign,
-            writingDirection: isPlainText ? "ltr" : writingDir,
+            textAlign: isPlainText ? "left" : contentTextAlign,
+            writingDirection: isPlainText ? "ltr" : contentWritingDir,
           },
         ]}
       >
         {Array.isArray(value)
-          ? value
-              .map((item) => getLocalizedInfoText(item, languageField))
-              .join("\n")
-          : getLocalizedInfoText(value, languageField)}
+          ? value.map(localize).join("\n")
+          : localize(value)}
       </Text>
     </View>
   );
@@ -356,7 +380,13 @@ const Info = () => {
     () =>
       INFO_LABELS[language] ||
       INFO_LABELS[
-        language === "pashto" ? "pa" : language === "dari" ? "da" : "en"
+        language === "pashto"
+          ? "pa"
+          : language === "dari"
+            ? "da"
+            : language === "arabic"
+              ? "ar"
+              : "en"
       ],
     [language],
   );
@@ -420,8 +450,8 @@ const Info = () => {
   );
   const mainSections = book.data.main_sections;
   const historySections = [
-    book.data.saraya_before_hijrah,
-    book.data.ghazawat_after_tabuk_and_death,
+    book.data.early_madinah_expeditions,
+    book.data.final_prophetic_expedition,
   ].filter(Boolean);
 
   return (
@@ -669,6 +699,7 @@ const Info = () => {
             label={labels.references}
             value={book.data.key_hadith_references || book.data.key_references}
             languageField={languageField}
+            isReference
             theme={theme}
             textAlign={textAlign}
             writingDir={writingDir}

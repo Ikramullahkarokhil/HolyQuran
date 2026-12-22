@@ -7,9 +7,9 @@
   },
   "description": {
     "arabic": "دليل شامل لأحكام الوضوء: فرائضه وسننه ونواقضه وصفة أدائه والتيمم ومسح الخفين، مع الأدلة من الصحيحين والسنن.",
-    "english": "A complete guide to Wudu: its obligatory acts, sunnahs, nullifiers, step-by-step performance, tayammum, and wiping over leather socks, with evidence from the authentic collections.",
-    "pashto": "د وضو بشپړ لارښود: فرضونه، سنتونه، فاسدونکي، د ادا کولو طریقه، تیمم او د جورابو مسح، له ثبوت سره.",
-    "dari": "راهنمای جامع وضو: فرایض، سنن، نواقض، نحوه انجام، تیمم و مسح بر خفین، با دلایل از صحیحین و سنن."
+    "english": "A practical guide to wudu: the Qur'anic basis, a step-by-step method, recommended practices, commonly discussed nullifiers, tayammum, and wiping over footwear. Some detailed rulings differ among the schools of Islamic law.",
+    "pashto": "د اوداسه عملي لارښود: د قرآن بنسټ، ګام په ګام طریقه، مستحب کارونه، د اختلاف وړ ماتوونکي، تیمم او پر پښو د مسح احکام. ځینې جزئیات د فقهي مذهبونو ترمنځ توپیر لري.",
+    "dari": "راهنمای عملی وضو: مبنای قرآنی، روش گام‌به‌گام، مستحبات، موارد مورد اختلاف، تیمم و مسح بر پاافزار. برخی جزئیات میان مذاهب فقهی متفاوت است."
   },
   "main_sections": [
     {
@@ -18,9 +18,9 @@
       "points": [
         {
           "arabic": "النية (محلها القلب قبل البدء)",
-          "english": "Intention in the heart before starting",
-          "pashto": "نیت (زړه کې د پیل نه مخکې)",
-          "dari": "نیت (در قلب قبل از شروع)"
+          "english": "Intend purification in the heart. Scholars differ on whether intention is a condition for wudu; it is not necessary to pronounce it.",
+          "pashto": "په زړه کې د پاکوالي نیت وکړئ؛ د نیت په خوله ویل لازم نه دي. د اوداسه د صحت لپاره د نیت شرط ګڼل د علماوو ترمنځ اختلاف لري.",
+          "dari": "قصد پاکی را در دل داشته باشید؛ گفتن نیت با زبان لازم نیست. شرط‌بودن نیت برای صحت وضو میان فقها اختلافی است."
         },
         {
           "arabic": "غسل الوجه كاملاً من منابته الحقيقية",
@@ -36,9 +36,9 @@
         },
         {
           "arabic": "مسح الرأس مرة واحدة",
-          "english": "Wiping the head once (a small part of it suffices)",
-          "pashto": "د سر مسح یو ځل (یوه کوچنۍ برخه کافي ده)",
-          "dari": "مسح سر یک بار (بخشی کوچک کافی است)"
+          "english": "Wipe the head. The extent required differs among the legal schools; wiping only a small portion is not a universally accepted rule.",
+          "pashto": "سر یو ځل مسح کړئ؛ د مسح لازمه اندازه د فقهي مذهبونو ترمنځ توپیر لري، او یوازې لږه برخه د ټولو لپاره کافي نه ده.",
+          "dari": "سر را یک بار مسح کنید؛ اندازهٔ لازم میان مذاهب فقهی متفاوت است و مسح بخش کوچکی برای همه کافی دانسته نمی‌شود."
         },
         {
           "arabic": "غسل الرجلين إلى الكعبين",
@@ -48,15 +48,15 @@
         },
         {
           "arabic": "الترتيب عند جمهور العلماء",
-          "english": "Following the prescribed order (majority view)",
-          "pashto": "ترتیب (د جمهور په نزد)",
-          "dari": "ترتیب (نزد جمهور)"
+          "english": "Follow the Qur'anic order. Whether order is a validity condition differs among the legal schools.",
+          "pashto": "د قرآن ترتیب مراعات کړئ؛ ایا ترتیب د صحت شرط دی، د فقهي مذهبونو ترمنځ اختلاف لري.",
+          "dari": "ترتیب قرآنی را رعایت کنید؛ شرط‌بودن ترتیب برای صحت میان مذاهب فقهی اختلافی است."
         },
         {
           "arabic": "الموالاة (عدم الفصل الطويل) عند جمهور العلماء",
-          "english": "Continuity without a long pause between parts (majority view)",
-          "pashto": "پرله‌پسې والی (د جمهور په نزد)",
-          "dari": "موالات بدون وقفه طولانی (نزد جمهور)"
+          "english": "Wash the limbs consecutively when practicable. Whether uninterrupted continuity is a validity condition differs among the legal schools.",
+          "pashto": "غړي پرله‌پسې ومینځئ؛ د اوږدې وقفې نه کول د صحت شرط دی که نه، د مذهبونو ترمنځ اختلاف لري.",
+          "dari": "اعضا را پیوسته بشویید؛ شرط‌بودن پیوستگی و نبود وقفهٔ طولانی میان مذاهب اختلافی است."
         }
       ]
     },
@@ -89,14 +89,8 @@
           "dari": "شستن هر عضو سه بار"
         },
         {
-          "arabic": "رفع اليدين مع التكبير في أول الوضوء",
-          "english": "Raising the hands while saying Bismillah/takbir at the start",
-          "pashto": "په پیل کې لاسونه پورته کول",
-          "dari": "بالا بردن دست‌ها در آغاز"
-        },
-        {
           "arabic": "تخليل اللحية والأصابع والأذنين",
-          "english": "Running fingers through the beard, between fingers and toes, and wiping the ears",
+          "english": "Pass the fingers through the beard where appropriate, between the fingers and toes, and wipe the ears; details of the beard ruling differ.",
           "pashto": "د ږیرې، ګوتو او غوږونو خلال",
           "dari": "خلال ریش، انگشتان و گوش‌ها"
         },
@@ -114,7 +108,7 @@
         },
         {
           "arabic": "الاقتصاد في الماء دون اسراف",
-          "english": "Using water moderately without extravagance, even at a flowing river (Bukhari 39, Muslim 425)",
+          "english": "Use water without waste. The frequently quoted wording about not wasting water even at a flowing river should not be attributed to Bukhari 39 or Muslim 425.",
           "pashto": "په اوبو کې اعتدال",
           "dari": "اعتدال در مصرف آب"
         }
@@ -124,10 +118,10 @@
       "section": "دعاء الوضوء (Supplications)",
       "points": [
         {
-          "arabic": "دعاء بعد الوضوء: «أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله. اللهم اجعلني من التوابين واجعلني من المتطهرين» (رواه مسلم، 234) — «سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك» (رواه مسلم، 235)",
-          "english": "Du'a after wudu: 'Ash-hadu an la ilaha illallahu wahdahu la sharika lah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh. Allahummaj'alni minat-tawwabin waj'alni minal-mutatahhirin' (Muslim 234). Also: 'Subhanaka Allhumma wa bihamdika, ash-hadu an la ilaha illa ant, astaghfiruka wa atubu ilayk' (Muslim 235). The Prophet ﷺ promised that whoever does wudu well then says the testimony, the eight gates of Paradise are opened for him (Muslim 234)",
-          "pashto": "د وضو وروسته: «زه شهادت ورکوم چې پرته له الله نه بل څوک معبود نه دی...» (مسلم 234)",
-          "dari": "دعای پس از وضو: «أشهد أن لا إله إلا الله...» (مسلم، ۲۳۴)"
+          "arabic": "يقول بعد الوضوء: «أشهد أن لا إله إلا الله، وأن محمداً عبد الله ورسوله» (صحيح مسلم 234a). وفي الرواية بشارة بفتح أبواب الجنة الثمانية. ولا تنسب الزيادات المذكورة سابقاً إلى مسلم 234a أو 235a.",
+          "english": "After wudu, say: 'I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger' (Sahih Muslim 234a). The report promises that the eight gates of Paradise will be opened. The additions previously attributed to Muslim 234 and 235 are not established by those references.",
+          "pashto": "له اوداسه وروسته ووایئ: «أشهد أن لا إله إلا الله، وأن محمداً عبد الله ورسوله» (صحیح مسلم ۲۳۴a). په روایت کې د جنت د اتو دروازو د پرانیستل کېدو زېری راغلی؛ نورې دعاګانې دې دې روایت ته نه منسوبېږي.",
+          "dari": "پس از وضو بگویید: «أشهد أن لا إله إلا الله، وأن محمداً عبد الله ورسوله» (صحیح مسلم ۲۳۴a). در همان روایت بشارت گشوده‌شدن هشت دروازهٔ بهشت آمده است؛ دعاهای افزوده را نباید به این روایت نسبت داد."
         }
       ]
     },
@@ -143,9 +137,9 @@
         },
         {
           "arabic": "النوم العميق الذي لا يدرك معه الحدث",
-          "english": "Deep sleep in which one would not sense anything exiting",
-          "pashto": "ژور خوب",
-          "dari": "خواب عمیق"
+          "english": "Sleep is treated differently by jurists; many distinguish deep sleep from light sleep, while the legal schools differ on the exact threshold and circumstances.",
+          "pashto": "د خوب حکم د ژوروالي او حالت له مخې د فقهي مذهبونو ترمنځ توپیر لري.",
+          "dari": "حکم خواب بر اساس عمق و وضعیت آن میان مذاهب فقهی متفاوت است."
         },
         {
           "arabic": "زوال العقل: الجنون والإغماء والسكر",
@@ -155,21 +149,21 @@
         },
         {
           "arabic": "لمس فرج الإنسان بيده بدون حائل (رأي الجمهور)",
-          "english": "Touching one's private part with the bare hand without a barrier (majority view); for touching others' private parts, the sounder view is no nullification",
-          "pashto": "د شرمګاه لاس لګول (د جمهور نظر)",
-          "dari": "لمس شرمگاه با دست بدون حائل (نظر جمهور)"
+          "english": "Touching the private parts directly is disputed: reports support renewing wudu, while jurists differ on which touch, whose hand, and what circumstances invalidate it.",
+          "pashto": "د شرمګاه مستقیم لمس د علماوو ترمنځ اختلافي دی؛ په روایتونو او د لمس په جزئیاتو کې بېلابېل فهمونه شته.",
+          "dari": "لمس مستقیم شرمگاه اختلافی است؛ فقها دربارهٔ روایت‌ها و جزئیات نوع لمس دیدگاه‌های متفاوت دارند."
         },
         {
           "arabic": "أكل لحم الإبل نصاً عند بعض العلماء",
-          "english": "Eating camel meat (some scholars, based on the explicit hadith, Bukhari 2061)",
-          "pashto": "د اوښ غوښه خوړل (د ځینو علماوو په نزد)",
-          "dari": "خوردن گوشت شتر (نزد برخی)"
+          "english": "Eating camel meat: Sahih Muslim 360 explicitly instructs wudu afterward; jurists differ on whether this remains obligatory.",
+          "pashto": "د اوښ د غوښې وروسته د اوداسه امر په صحیح مسلم ۳۶۰ کې راغلی؛ د حکم عملي کول د علماوو ترمنځ اختلاف لري.",
+          "dari": "در صحیح مسلم ۳۶۰ پس از خوردن گوشت شتر به وضو فرمان داده شده؛ دربارهٔ حکم فقهی آن اختلاف وجود دارد."
         },
         {
           "arabic": "لمس النساء بشهوة عند بعض العلماء",
-          "english": "Touching a woman with desire (some scholars; verse 4:43 is cited)",
-          "pashto": "د شهوت سره میرمنې لمسول (د ځینو په نزد)",
-          "dari": "لمس زن با شهوت (نزد برخی)"
+          "english": "Whether touching a spouse or another person invalidates wudu is disputed; Qur'an 4:43 and 5:6 are interpreted differently by the legal schools. Do not present desire alone as a consensus nullifier.",
+          "pashto": "د ښځې یا مېرمنې لمس اودس ماتوي که نه، اختلافي دی؛ آیتونه او روایتونه د فقهي مذهبونو له خوا بېلابېل تفسیر شوي.",
+          "dari": "این‌که لمس زن یا همسر وضو را باطل می‌کند اختلافی است؛ آیات و روایات در مذاهب فقهی متفاوت تفسیر شده‌اند."
         }
       ]
     },
@@ -178,49 +172,49 @@
       "points": [
         {
           "arabic": "1- النية في القلب وقول «بسم الله»",
-          "english": "1- Make intention in the heart and say Bismillah",
+          "english": "1- Intend purification in the heart; saying Bismillah is recommended by many scholars. Do not pronounce the intention as a required formula.",
           "pashto": "1- په زړه کې نیت او «بسم الله» ویل",
           "dari": "1- نیت در قلب و گفتن بسم الله"
         },
         {
           "arabic": "2- غسل الكفين ثلاثاً",
-          "english": "2- Wash hands three times",
+          "english": "2- Wash both hands. Washing them three times at the beginning is reported in the Prophetic description; ensure this does not replace washing the arms later.",
           "pashto": "2- لاسونه درې ځله وینځل",
           "dari": "2- شستن دست‌ها سه بار"
         },
         {
           "arabic": "3- المضمضة ثلاثاً والاستنشاق ثلاثاً",
-          "english": "3- Rinse mouth and sniff water into nose three times each",
+          "english": "3- Rinse the mouth and nose. The number and whether these are obligatory or recommended differ among legal schools; the Prophetic descriptions include them.",
           "pashto": "3- مضمضه او استنشاق درې ځله",
           "dari": "3- مضمضه و استنشاق سه بار"
         },
         {
           "arabic": "4- غسل الوجه ثلاثاً مع تخليل اللحية",
-          "english": "4- Wash face three times, running wet fingers through the beard",
+          "english": "4- Wash the whole face, from the usual hairline to the chin and from ear to ear. Once is sufficient for washing; three times is a reported sunnah. Beard requirements differ.",
           "pashto": "4- مخ درې ځله وینځل",
           "dari": "4- شستن صورت سه بار"
         },
         {
           "arabic": "5- غسل اليد اليمنى ثلاثاً إلى المرفق ثم اليسرى، مع تخليل الأصابع",
-          "english": "5- Wash right arm then left arm three times up to and including elbows, between fingers",
+          "english": "5- Wash the right and then left arm, including the elbows. Ensure water reaches the whole required area; three washes are recommended, not a condition of validity.",
           "pashto": "5- ښی او کيڼ لاس درې ځله تر څنګو پورې",
           "dari": "5- شستن دست راست سپس چپ سه بار تا آرنج"
         },
         {
           "arabic": "6- مسح الرأس والأذنين مرة واحدة",
-          "english": "6- Wipe head and ears once (wet hands, forehead to nape, then ears inside and out)",
+          "english": "6- Wipe the head with wet hands; the extent required differs by school. Wiping the ears is reported in the Prophetic description.",
           "pashto": "6- سر او غوږونه یو ځل مسح کول",
           "dari": "6- مسح سر و گوش‌ها یک بار"
         },
         {
           "arabic": "7- غسل الرجلين مع الكعبين، اليمنى ثم اليسرى، مع تخليل الأصابع",
-          "english": "7- Wash feet including ankles, right then left, between toes",
+          "english": "7- Wash the right and then left foot, including the ankles, and ensure water reaches between the toes and any area that might remain dry.",
           "pashto": "7- پښې په ګټو سره وینځل، ښي بیا کيڼه",
           "dari": "7- شستن پاها شامل مچ پا، راست سپس چپ"
         },
         {
           "arabic": "8- الدعاء بعد الفراغ",
-          "english": "8- Recite the du'a after finishing",
+          "english": "8- Say the testimony reported in Sahih Muslim 234 after finishing. Other commonly circulated additions have differing evidence; see the note above.",
           "pashto": "8- د وضو وروسته دعا",
           "dari": "8- خواندن دعا پس از اتمام"
         }
@@ -232,7 +226,7 @@
       "points": [
         {
           "arabic": "المدة: يوم وليلة للمقيم، ثلاثة أيام ولياليها للمسافر",
-          "english": "Duration: one day and night for a resident, three days and nights for a traveler (Muslim 276)",
+          "english": "For a resident, one day and night; for a traveler, three days and nights, according to the report of 'Ali (Sahih Muslim 276a). The period is commonly reckoned from the first wiping after wudu is broken; details differ among jurists.",
           "pashto": "د جورابو مسح: یوه ورځ او شپه، سفر کې درې ورځې او شپې",
           "dari": "مدت مسح خف: یک روز و شب، و سه روز و شب برای مسافر"
         },
@@ -244,7 +238,7 @@
         },
         {
           "arabic": "يبطل المسح بانقضاء المدة أو نزع الخف",
-          "english": "Wiping ends when the time expires or the socks are removed",
+          "english": "The end of the permitted period and removing the footwear are discussed separately by jurists; removing it does not, by itself, mean every school considers the person's wudu broken. Renew wudu and wash the feet when uncertain.",
           "pashto": "د وخت ختمېدل یا د جوراب ايستل مسح باطلوي",
           "dari": "پایان مدت یا درآوردن خف، مسح را باطل می‌کند"
         }
@@ -261,16 +255,39 @@
           "dari": "عذر: نبود آب، یا بیماری با آب، یا نیاز به آب"
         },
         {
-          "arabic": "الصفة: ضربة للوجه وضربة للكفين",
-          "english": "Method: one strike of clean earth for the face, one for both hands",
+          "arabic": "الصفة الواردة في حديث عمار: ضربة واحدة للصعيد، ثم مسح الوجه والكفين",
+          "english": "A sound report describes one strike on clean earth followed by wiping the face and hands (Sahih al-Bukhari 338). Other details are discussed by jurists.",
           "pashto": "طریقه: له مټې مخ ته او لاسونو ته وهل",
           "dari": "نحوه: یک ضربت بر صورت و یک بر کف دست‌ها"
         },
         {
           "arabic": "لا يجوز التيمم إلا بواحد من الأعذار المذكورة",
-          "english": "Tayammum is not valid without one of the listed excuses",
+          "english": "Tayammum is a concession when water is unavailable or using it is harmful or impracticable under the relevant circumstances; Qur'an 5:6 gives its basis. Apply the details with a qualified local scholar.",
           "pashto": "تیمم پرته له عذر نه جائز دی",
           "dari": "تیمم بدون عذر جایز نیست"
+        }
+      ]
+    },
+    {
+      "section": "مسائل عملية شائعة (Common Practical Questions)",
+      "points": [
+        {
+          "arabic": "ما يمنع وصول الماء إلى موضع من أعضاء الوضوء يجب إزالته إذا أمكن",
+          "english": "Remove a substance that forms a water-blocking layer over a required washing area, such as nail polish, before wudu. Ordinary stains or color that do not form a barrier do not prevent water from reaching the skin or nail.",
+          "pashto": "که داسې پوښ وي چې اوبه د اوداسه د لازم غړي پوستکي یا نوک ته نه پرېږدي، د اوداسه مخکې یې لرې کړئ؛ یوازې رنګ چې پوښ نه جوړوي خنډ نه دی.",
+          "dari": "اگر ماده‌ای لایه‌ای بسازد که آب را به پوست یا ناخنِ محل شستن نرساند، پیش از وضو آن را برطرف کنید؛ رنگی که لایهٔ مانع نمی‌سازد، مانع نیست."
+        },
+        {
+          "arabic": "في الجبيرة والضماد: يُغسل الصحيح ويُمسح على الضماد أو يُتيمم بحسب الحال والمذهب",
+          "english": "For a cast, dressing, or wound, wash what can safely be washed and follow qualified guidance about wiping over the covering or tayammum for the affected area. Do not remove a medically necessary dressing or risk harm.",
+          "pashto": "د پلستر، پټۍ یا ټپ په صورت کې سالم ځایونه په خوندي ډول ومینځئ او د پټۍ د مسح یا تیمم په اړه له باوري عالم او روغتیاپال سره سلا وکړئ؛ اړینه طبي پټۍ مه لرې کوئ.",
+          "dari": "در صورت گچ، پانسمان یا زخم، بخش‌های سالم را به‌گونهٔ بی‌ضرر بشویید و دربارهٔ مسح بر پوشش یا تیمم برای محل آسیب‌دیده از عالم واجد صلاحیت و پزشک راهنمایی بگیرید؛ پانسمان ضروری را برندارید."
+        },
+        {
+          "arabic": "اليقين بالطهارة لا يزول بالشك الطارئ بعد الوضوء",
+          "english": "Do not repeat wudu solely because of a later doubt after you are certain you performed it. If you are unsure whether wudu was made at all, ask a qualified scholar about the applicable rule.",
+          "pashto": "که اودس مو په یقین کړی وي، یوازې د وروسته شک له امله یې مه تکراروئ. که د اوداسه په کولو کې اصل شک وي، له باوري عالم څخه د خپل مذهب حکم وپوښتئ.",
+          "dari": "اگر وضو را با یقین انجام داده‌اید، تنها به‌سبب شکِ بعدی آن را تکرار نکنید. اگر اصلِ انجام وضو مشکوک است، حکم مذهب خود را از عالم واجد صلاحیت بپرسید."
         }
       ]
     },
@@ -279,7 +296,7 @@
       "points": [
         {
           "arabic": "إهمال المضمضة والاستنشاق",
-          "english": "Neglecting rinsing the mouth and nose — obligatory acts per the majority",
+          "english": "Leaving out the mouth and nose: their legal status differs among schools, so do not claim a single universal ruling. Include them to follow the reported Prophetic practice.",
           "pashto": "د مضمضې او استنشاق هېرول",
           "dari": "ترک مضمضه و استنشاق"
         },
@@ -291,7 +308,7 @@
         },
         {
           "arabic": "الإسراف في الماء",
-          "english": "Wasting water — the Prophet ﷺ warned against it even at a river (Bukhari 39)",
+          "english": "Using excessive water. Avoid attributing the popular 'even at a flowing river' wording to Bukhari 39.",
           "pashto": "په اوبو اسراف",
           "dari": "اسراف در آب"
         },
@@ -305,17 +322,17 @@
     }
   ],
   "key_hadith_references": [
-    "Sahih al-Bukhari - Kitab al-Wudu (135, 159, 166, 193, 2061)",
-    "Sahih Muslim - Kitab al-Taharah (224, 234, 235, 276)",
-    "Sunan Abi Dawud - Kitab al-Taharah (61, 142)",
-    "Jami' at-Tirmidhi - Kitab al-Taharah",
-    "Sunan an-Nasa'i - Kitab al-Taharah",
-    "Sunan Ibn Majah - Kitab al-Taharah",
-    "Qur'an 5:6 (al-Ma'idah, verse of wudu)"
+    "Qur'an 5:6: https://quran.com/5/6",
+    "Sahih al-Bukhari 159 — narrated description of wudu: https://sunnah.com/bukhari:159",
+    "Sahih al-Bukhari 338 — tayammum, one strike and wiping face and hands: https://sunnah.com/bukhari:338",
+    "Sahih Muslim 360 — report on wudu after camel meat; juristic application differs: https://sunnah.com/muslim:360",
+    "Sahih Muslim 612a — prayer times: https://sunnah.com/muslim:612a",
+    "Sahih Muslim 234a — testimony after wudu: https://sunnah.com/muslim:234a",
+    "Sahih Muslim 276a — time limit for wiping over khuffs: https://sunnah.com/muslim:276a"
   ],
   "notes": {
-    "english": "This is a comprehensive, structured reference for Wudu covering faraid, sunan, nullifiers, tayammum, and khuff wiping, with primary evidence from Bukhari and Muslim. For full hadith texts, consult authentic printed or digital editions.",
-    "pashto": "دا د وضو بشپړ لارښود دی. د بشپړو نصوصو لپاره اصلي کتابونه وګورئ.",
-    "dari": "این راهنمای جامع وضو است. برای متون کامل به منابع اصلی مراجعه کنید."
+    "english": "This is an educational overview, not a fatwa. The Qur'anic requirements and sound hadith reports are distinguished from juristic classifications, which sometimes vary among the Hanafi, Maliki, Shafi'i, and Hanbali schools. Hadith numbering can differ between editions; follow the linked text and consult a qualified scholar for a ruling in a particular circumstance.",
+    "pashto": "دا د زده کړې لارښود دی، فتوا نه ده. د قرآني بنسټ او صحیح روایتونو تر څنګ هغه فقهي جزئیات هم جلا ښيي چې د حنفي، مالکي، شافعي او حنبلي مذهبونو ترمنځ اختلاف لري. د ځانګړي حالت لپاره له باوري عالم سره مشوره وکړئ.",
+    "dari": "این متن راهنمای آموزشی است، نه فتوا. مبنای قرآنی و روایت‌های صحیح را از جزئیات اختلافی میان مذاهب حنفی، مالکی، شافعی و حنبلی جدا می‌کند. برای مورد مشخص با عالم واجد صلاحیت مشورت کنید."
   }
 }
