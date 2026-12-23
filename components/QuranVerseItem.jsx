@@ -1542,7 +1542,6 @@ export function useSurahAudioRegistry(
       durationMap,
       sizeMap,
       prefetchNext,
-      refreshLockScreenControls,
     ],
   );
 
