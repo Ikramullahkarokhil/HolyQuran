@@ -1,0 +1,2067 @@
+{
+  "title": {
+    "arabic": "سيرة النبي محمد ﷺ",
+    "english": "The Life and Biography of Prophet Muhammad ﷺ (Seerat an-Nabi)",
+    "pashto": "د حضرت محمد ﷺ سیرت",
+    "dari": "سیرت پیامبر محمد ﷺ"
+  },
+  "description": {
+    "arabic": "مرجع تعليمي منظم لسيرة النبي محمد ﷺ من النسب والمولد إلى البعثة والهجرة وبناء المجتمع والغزوات والصلح والحج والوفاة، مع التمييز بين القرآن والحديث الصحيح والأخبار التاريخية المختلف في تفاصيلها.",
+    "english": "A structured educational reference to the life of Prophet Muhammad ﷺ: his background, birth, revelation, Makkan mission, Hijrah, Madinan community, campaigns and treaties, family, character, Farewell Pilgrimage, and passing. It distinguishes Qur'anic evidence and sound hadith from historical reports whose details or dates are disputed.",
+    "pashto": "د حضرت محمد ﷺ د ژوند منظم تعلیمي لارښود: نسب، زېږون، بعثت، مکي دعوت، هجرت، په مدینه کې د ټولنې جوړول، غزاوې، تړونونه، کورنۍ، اخلاق، حجة الوداع او وفات. قرآني او صحیح حدیثي شواهد له هغو تاریخي روایتونو جلا کوي چې په جزئیاتو یا نېټو کې اختلاف لري.",
+    "dari": "راهنمای آموزشی و منظم دربارهٔ زندگی پیامبر محمد ﷺ: نسب، تولد، بعثت، دعوت مکی، هجرت، تشکیل جامعه در مدینه، غزوات، پیمان‌ها، خانواده، اخلاق، حجةالوداع و رحلت. شواهد قرآن و حدیث صحیح را از گزارش‌های تاریخیِ دارای اختلاف در جزئیات یا تاریخ‌ها جدا می‌کند."
+  },
+  "scope_and_method": {
+    "purpose": "A reliable introductory seerah reference, not an exhaustive critical edition of every early historical narration and not a fatwa.",
+    "source_hierarchy": [
+      "The Qur'an is the primary source for events and lessons explicitly mentioned in it.",
+      "Authentic hadith collections provide well-attested reports; hadith numbering can vary by edition and database.",
+      "Early seerah and history works preserve useful chronology and context, but individual reports may be mursal, weak, disputed, or differently worded.",
+      "Later popular stories, exact speeches, precise dates, casualty totals, and named details are not treated as certain unless supported by strong evidence."
+    ],
+    "confidence_labels": {
+      "high": "Supported directly by Qur'an or widely accepted authentic hadith, or by strong, broadly accepted evidence.",
+      "well_attested": "Broadly accepted in the standard seerah chronology, though exact details or dates may differ.",
+      "disputed": "There are recognized differences in reports, chronology, interpretation, or scholarly assessment.",
+      "traditional_report": "Known from early biographical/history reports; it should not be treated as equal in certainty to Qur'an or sound hadith."
+    },
+    "chronology_caution": "Dates before the Hijrah are often approximate. The Prophet's birth was on a Monday according to Sahih Muslim, but the exact day of the lunar month is disputed. CE conversions and some event dates vary because of lunar-calendar reconstruction.",
+    "campaign_terminology": "Ghazwah usually refers to an expedition in which the Prophet ﷺ personally went out; sariyyah refers to an expedition he dispatched but did not personally join. Lists and counts differ depending on definitions."
+  },
+  "main_sections": [
+    {
+      "section": "النسب والقبيلة والبيئة (Lineage, Tribe, and Historical Setting)",
+      "intro": "Background to the Prophet's birth in western Arabia.",
+      "points": [
+        {
+          "arabic": "هو محمد بن عبد الله بن عبد المطلب بن هاشم، من بني هاشم من قريش.",
+          "english": "He was Muhammad ibn Abdullah ibn Abd al-Muttalib ibn Hashim, from Banu Hashim of Quraysh.",
+          "pashto": "هغه محمد د عبدالله زوی، د عبدالمطلب لمسی او د هاشم له کورنۍ، د قریشو له بني هاشم څخه و.",
+          "dari": "او محمد فرزند عبدالله، نواسهٔ عبدالمطلب و از بنی‌هاشمِ قریش بود.",
+          "confidence": "well_attested",
+          "evidence": "The lineage to Adnan is commonly given in seerah sources; further genealogy beyond Adnan is not consistently established."
+        },
+        {
+          "arabic": "كانت مكة مركزاً دينياً وتجارياً، وفيها الكعبة التي بناها إبراهيم وإسماعيل عليهما السلام بحسب القرآن.",
+          "english": "Makkah was a religious and trading centre. The Qur'an connects the Ka'bah with Abraham and Ishmael (peace be upon them).",
+          "pashto": "مکه یو دیني او سوداګریز مرکز و. قرآن کعبه له ابراهیم او اسماعیل عليهما السلام سره تړي.",
+          "dari": "مکه مرکز دینی و بازرگانی بود. قرآن کعبه را با ابراهیم و اسماعیل علیهماالسلام پیوند می‌دهد.",
+          "confidence": "high",
+          "evidence": "Qur'an 2:125-129; 3:96-97."
+        },
+        {
+          "arabic": "لا يصح جعل كل تفصيل عن المجتمع الجاهلي حكماً على كل العرب؛ كانت القبائل والأحوال متنوعة.",
+          "english": "Descriptions of pre-Islamic Arabia should not be generalized to every Arab tribe or person; customs and conditions varied.",
+          "pashto": "د اسلام نه مخکې د عربو د ټولنې هره ځانګړنه پر ټولو قبایلو مه تعمیموئ؛ دودونه او حالات توپیر درلود.",
+          "dari": "نباید همهٔ توصیف‌های عربستان پیش از اسلام را به همهٔ قبایل و مردم تعمیم داد؛ آداب و شرایط متفاوت بود.",
+          "confidence": "high"
+        }
+      ],
+      "evidence": "Qur'an 3:96-97; 14:37; 2:125-129."
+    },
+    {
+      "section": "المولد والنشأة (Birth and Early Childhood)",
+      "intro": "The broad outline is familiar, while exact dates and some childhood details come from historical reports.",
+      "points": [
+        {
+          "arabic": "وُلد النبي ﷺ في مكة في عام الفيل على المشهور، نحو 570 أو 571م؛ أما اليوم المحدد من الشهر فمختلف فيه.",
+          "english": "The Prophet ﷺ was born in Makkah in the Year of the Elephant according to the well-known chronology, approximately 570 or 571 CE. The exact day of the month is disputed.",
+          "pashto": "د مشهور روایت له مخې رسول الله ﷺ د فیل په کال کې په مکه کې زېږېدلی، نږدې ۵۷۰ یا ۵۷۱ میلادي؛ د میاشتې په دقیقې ورځې کې اختلاف شته.",
+          "dari": "بر اساس تاریخ مشهور، پیامبر ﷺ در سال فیل در مکه، حدود ۵۷۰ یا ۵۷۱ میلادی، تولد شد؛ روز دقیق ماه مورد اختلاف است.",
+          "confidence": "disputed",
+          "evidence": "Monday is confirmed in Sahih Muslim 1162e; the exact date such as 12 Rabi al-Awwal is not established with the same certainty."
+        },
+        {
+          "arabic": "كان يوم مولده يوم الاثنين؛ ففي صحيح مسلم سُئل عن صوم الاثنين فقال: ذاك يوم وُلدت فيه.",
+          "english": "His birth was on a Monday: in Sahih Muslim, when asked about fasting on Monday, he said it was the day he was born.",
+          "pashto": "د هغه د زېږون ورځ دوشنبه وه؛ په صحیح مسلم کې د دوشنبې د روژې په اړه یې وویل چې دا هغه ورځ ده چې زه پکې زېږېدلی یم.",
+          "dari": "روز تولد او دوشنبه بود؛ در صحیح مسلم دربارهٔ روزهٔ دوشنبه فرمود که آن روز، روز تولد اوست.",
+          "confidence": "high",
+          "evidence": "Sahih Muslim 1162e; this does not identify a universally agreed lunar date."
+        },
+        {
+          "arabic": "توفي أبوه عبد الله قبل أن يشتهر له حضور في تربيته؛ وتذكر كتب السيرة أن أمه آمنة بنت وهب توفيت وهو نحو السادسة.",
+          "english": "His father Abdullah died before he grew up. Seerah accounts say his mother Aminah bint Wahb died when he was about six.",
+          "pashto": "د هغه پلار عبدالله د ده په کوچنیوالي کې وفات شوی و؛ د سیرت کتابونه وایي مور یې آمنه بنت وهب هغه مهال وفات شوه چې شاوخوا شپږ کلن و.",
+          "dari": "پدرش عبدالله پیش از بزرگ‌شدن او درگذشت؛ کتاب‌های سیره می‌گویند مادرش آمنه بنت وهب هنگامی که او حدود شش سال داشت وفات کرد.",
+          "confidence": "traditional_report",
+          "evidence": "These biographical details are found in early seerah histories; exact circumstances and dates are not all established by sound hadith."
+        },
+        {
+          "arabic": "كفله جدّه عبد المطلب، ثم عمه أبو طالب بعد وفاة الجد؛ وتفاصيل ذلك من أخبار السيرة.",
+          "english": "His grandfather Abd al-Muttalib cared for him, then his uncle Abu Talib after the grandfather's death; this is part of the standard seerah account.",
+          "pashto": "لومړی یې نیکه عبدالمطلب پالنه وکړه، بیا د نیکه تر وفات وروسته تره ابو طالب؛ دا د سیرت مشهور روایت دی.",
+          "dari": "ابتدا پدربزرگش عبدالمطلب و پس از وفات او عمویش ابوطالب سرپرستی‌اش را بر عهده گرفتند؛ این گزارش در سیره مشهور است.",
+          "confidence": "traditional_report"
+        },
+        {
+          "arabic": "رضاعته حليمة السعدية في بادية بني سعد مشهورة في كتب السيرة، مع اختلاف في بعض تفاصيلها.",
+          "english": "His nursing by Halimah al-Sa'diyyah among Banu Sa'd is well known in seerah literature, though details differ among reports.",
+          "pashto": "د بني سعد په سیمه کې د حلیمه سعدیې له خوا د هغه شیدې رودل د سیرت مشهور روایت دی، خو ځینې جزئیات یې توپیر لري.",
+          "dari": "شیرخوارگی نزد حلیمه سعدیه در میان بنی‌سعد در منابع سیره مشهور است، هرچند برخی جزئیات گزارش‌ها متفاوت‌اند.",
+          "confidence": "traditional_report"
+        }
+      ],
+      "evidence": "Sahih Muslim 1162e; Qur'an 93:6-8; early seerah works for family chronology."
+    },
+    {
+      "section": "الشباب والعمل والصفات قبل البعثة (Youth, Work, and Character Before Revelation)",
+      "intro": "The Prophet's reputation for trustworthiness is central to the biographical tradition.",
+      "points": [
+        {
+          "arabic": "عُرف بين قومه بالصادق الأمين، وكان يعمل في رعي الغنم والتجارة بحسب أخبار السيرة.",
+          "english": "He was known among his people as truthful and trustworthy. Seerah accounts describe him herding sheep and engaging in trade.",
+          "pashto": "هغه د خپل قوم ترمنځ په رښتینولۍ او امانتدارۍ مشهور و؛ د سیرت روایتونه د پسونو څرول او سوداګري هم یادوي.",
+          "dari": "در میان قومش به راستگویی و امانتداری شناخته می‌شد؛ گزارش‌های سیره از چوپانی و تجارت او نیز یاد می‌کنند.",
+          "confidence": "well_attested",
+          "evidence": "The general reputation is strongly embedded in early accounts; individual anecdotes should be assessed separately."
+        },
+        {
+          "arabic": "شارك في التجارة، وسافر في بعض الرحلات قبل النبوة وفق الروايات التاريخية.",
+          "english": "He took part in trade and, according to historical reports, travelled on trading journeys before prophethood.",
+          "pashto": "له بعثت مخکې یې په سوداګرۍ کې برخه اخیسته او د تاریخي روایتونو له مخې یې ځینې سوداګریز سفرونه کړي وو.",
+          "dari": "پیش از بعثت در تجارت شرکت داشت و بنا بر گزارش‌های تاریخی سفرهای بازرگانی انجام داده بود.",
+          "confidence": "traditional_report"
+        },
+        {
+          "arabic": "شهد حلف الفضول، وهو حلف لنصرة المظلوم في مكة بحسب روايات السيرة؛ وقد أثنى لاحقاً على معناه.",
+          "english": "Seerah reports say he took part in Hilf al-Fudul, an alliance in Makkah to support the wronged. Reports quote him praising its principle later.",
+          "pashto": "د سیرت روایتونه وایي چې هغه د حلف الفضول په تړون کې ګډون کړی و، چې په مکه کې د مظلوم د ملاتړ لپاره و؛ وروسته یې د دې اصل ستاینه کړې.",
+          "dari": "گزارش‌های سیره می‌گویند در پیمان حلف‌الفضول برای حمایت از ستمدیدگان در مکه شرکت کرد و بعدها اصل آن را ستود.",
+          "confidence": "traditional_report",
+          "evidence": "The event is a seerah report; the wording and chains of individual narrations vary."
+        },
+        {
+          "arabic": "شهدت قريش له بحسن الرأي عند إعادة بناء الكعبة، فحكم بينهم في وضع الحجر الأسود وفق الرواية المشهورة.",
+          "english": "A famous seerah report says Quraysh accepted his judgment during the rebuilding of the Ka'bah over who should place the Black Stone.",
+          "pashto": "د سیرت مشهور روایت وایي چې د کعبې د بیا جوړولو پر مهال قریشو د حجر الاسود د اېښودلو په شخړه کې د هغه پرېکړه ومنله.",
+          "dari": "گزارش مشهور سیره می‌گوید هنگام بازسازی کعبه، قریش داوری او را دربارهٔ گذاشتن حجرالاسود پذیرفتند.",
+          "confidence": "traditional_report"
+        }
+      ],
+      "evidence": "Early seerah literature; assess individual stories by their chains and corroboration."
+    },
+    {
+      "section": "الزواج والأسرة قبل البعثة (Marriage and Family Before Prophethood)",
+      "intro": "Khadijah's support at the beginning of revelation is established in the authentic account of the first revelation.",
+      "points": [
+        {
+          "arabic": "تزوج خديجة بنت خويلد رضي الله عنها قبل البعثة، وكانت أول زوجاته وأم أكثر أولاده.",
+          "english": "He married Khadijah bint Khuwaylid before prophethood. She was his first wife and the mother of most of his children.",
+          "pashto": "هغه له بعثت مخکې له خدیجې بنت خویلد رضي الله عنها سره واده وکړ؛ هغه یې لومړۍ مېرمن او د ډېرو اولادونو مور وه.",
+          "dari": "او پیش از بعثت با خدیجه بنت خویلد رضی‌الله‌عنها ازدواج کرد؛ او نخستین همسر و مادر بیشتر فرزندانش بود.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 3818 and the first-revelation report in Bukhari 3."
+        },
+        {
+          "arabic": "كان عمره عند الزواج بخديجة نحو خمس وعشرين سنة في الرواية المشهورة، وعمرها عندئذ مختلف فيه.",
+          "english": "The commonly reported age at marriage was about 25 for him; Khadijah's age at the time is disputed in historical sources.",
+          "pashto": "د مشهور روایت له مخې د خدیجې سره د واده پر مهال هغه شاوخوا ۲۵ کلن و؛ د خدیجې د عمر په اړه تاریخي روایتونه اختلاف لري.",
+          "dari": "بر اساس گزارش مشهور، هنگام ازدواج با خدیجه حدود ۲۵ سال داشت؛ سن خدیجه در منابع تاریخی مورد اختلاف است.",
+          "confidence": "disputed"
+        },
+        {
+          "arabic": "من أولاده من خديجة: القاسم وعبد الله وزينب ورقية وأم كلثوم وفاطمة؛ وإبراهيم من مارية القبطية بحسب المشهور.",
+          "english": "His children commonly listed from Khadijah are al-Qasim, Abdullah, Zaynab, Ruqayyah, Umm Kulthum, and Fatimah. Ibrahim was born to Mariyah al-Qibtiyyah according to the standard account.",
+          "pashto": "له خدیجې څخه د هغه مشهور اولادونه قاسم، عبدالله، زینب، رقیه، ام کلثوم او فاطمه دي؛ ابراهیم د ماریه قبطیې زوی و.",
+          "dari": "فرزندان مشهور او از خدیجه قاسم، عبدالله، زینب، رقیه، ام‌کلثوم و فاطمه‌اند؛ ابراهیم بنا بر گزارش مشهور فرزند ماریهٔ قبطیه بود.",
+          "confidence": "well_attested",
+          "evidence": "Some genealogical details and the naming of Abdullah are reported differently in early sources."
+        },
+        {
+          "arabic": "توفي أبناؤه الذكور صغاراً؛ وعاشت فاطمة رضي الله عنها بعده مدة يسيرة في الروايات الصحيحة.",
+          "english": "His sons died in childhood. Authentic reports say Fatimah lived only a short time after him.",
+          "pashto": "د هغه زامن په کوچنیوالي کې وفات شول؛ صحیح روایتونه وایي چې فاطمه رضي الله عنها تر هغه وروسته لږه موده ژوندۍ وه.",
+          "dari": "پسرانش در کودکی درگذشتند؛ گزارش‌های صحیح می‌گویند فاطمه رضی‌الله‌عنها مدت کوتاهی پس از او زنده بود.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 3623-3624; the exact period is reported as six months in well-known narrations."
+        }
+      ],
+      "evidence": "Sahih al-Bukhari 3, 3818, 3623-3624; seerah genealogies."
+    },
+    {
+      "section": "بدء الوحي والبعثة (Beginning of Revelation and Prophethood)",
+      "intro": "The first revelation is narrated at length by Aishah in Sahih al-Bukhari.",
+      "points": [
+        {
+          "arabic": "كان عمره نحو أربعين سنة حين بدأ نزول الوحي عليه، على التأريخ المشهور.",
+          "english": "He was about forty years old when revelation began, according to the standard chronology.",
+          "pashto": "د مشهورې تاریخي شمېرنې له مخې د وحی د پیل پر مهال شاوخوا څلوېښت کلن و.",
+          "dari": "بر اساس تاریخ مشهور، هنگام آغاز نزول وحی حدود چهل سال داشت.",
+          "confidence": "well_attested",
+          "evidence": "Standard seerah chronology; the total mission is commonly divided into about 13 Makkan and 10 Madinan years."
+        },
+        {
+          "arabic": "كان النبي ﷺ يتحنث في غار حراء قبل نزول الوحي، ثم جاءه جبريل عليه السلام بأول آيات سورة العلق.",
+          "english": "Before revelation, he would retreat for worship in the cave of Hira. Jibril then came with the opening verses of Surah al-Alaq.",
+          "pashto": "له وحی مخکې به هغه د حرا په غار کې عبادت او خلوت کاوه؛ بیا جبریل عليه السلام د علق سورت لومړني آیتونه راوړل.",
+          "dari": "پیش از وحی برای عبادت و خلوت به غار حرا می‌رفت؛ سپس جبرئیل علیه‌السلام آیات آغازین سورهٔ علق را آورد.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 3; Qur'an 96:1-5."
+        },
+        {
+          "arabic": "رجع إلى خديجة رضي الله عنها خائفاً، فطمأنته وذكّرته بخصاله من صلة الرحم وصدق الحديث وإعانة المحتاج.",
+          "english": "He returned to Khadijah frightened; she comforted him and recalled his good qualities, including kinship ties, truthfulness, and helping those in need.",
+          "pashto": "هغه په وېره خدیجې رضي الله عنها ته راستون شو؛ هغې ډاډ ورکړ او د خپلولۍ پاللو، رښتیا ویلو او اړمنو سره د مرستې ښېګڼې یې ورپه یادې کړې.",
+          "dari": "با هراس نزد خدیجه رضی‌الله‌عنها بازگشت؛ او آرامش داد و از خصلت‌های نیکش مانند صلهٔ رحم، راستگویی و یاری نیازمندان یاد کرد.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 3."
+        },
+        {
+          "arabic": "كان ورقة بن نوفل قد أخبره بأن الذي جاءه هو الناموس الذي نزل على موسى، في رواية بدء الوحي.",
+          "english": "Waraqah ibn Nawfal identified the visitor, in the first-revelation account, as the same angelic messenger who had come to Moses.",
+          "pashto": "ورقه بن نوفل د لومړي وحی په روایت کې هغه راتلونکی د هماغه الهي استازي په توګه وپېژاند چې موسی عليه السلام ته راغلی و.",
+          "dari": "ورقه بن نوفل در روایت آغاز وحی، آورندهٔ وحی را همان فرشته‌ای دانست که نزد موسی آمده بود.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 3."
+        },
+        {
+          "arabic": "بعد فترة من فتور الوحي نزلت آيات من سورة المدثر تأمره بالإنذار والتكبير وتطهير الثياب.",
+          "english": "After a pause in revelation, verses from Surah al-Muddaththir commanded him to arise and warn, magnify his Lord, and purify his garments.",
+          "pashto": "د وحی له یوې وقفې وروسته د مدثر سورت آیتونه نازل شول چې د پاڅېدو او خبرداري، د رب د لویۍ او د جامو د پاکولو امر یې وکړ.",
+          "dari": "پس از وقفه‌ای در وحی، آیات سورهٔ مدثر نازل شد و او را به برخاستن و هشدار دادن، بزرگداشت پروردگار و پاک‌کردن جامه فرمان داد.",
+          "confidence": "high",
+          "evidence": "Qur'an 74:1-7; Sahih al-Bukhari 4."
+        }
+      ],
+      "evidence": "Qur'an 96:1-5; 74:1-7; Sahih al-Bukhari 3-4."
+    },
+    {
+      "section": "الدعوة السرية وأوائل المؤمنين (Early Private Call and First Believers)",
+      "intro": "The earliest phase is usually described as a period of private instruction and gradual invitation.",
+      "points": [
+        {
+          "arabic": "بدأ النبي ﷺ يدعو إلى توحيد الله وترك عبادة الأصنام، فآمن به أفراد من أهل بيته وأصحابه.",
+          "english": "He called people to worship Allah alone and abandon idols; individuals among his household and companions believed.",
+          "pashto": "رسول الله ﷺ خلک د الله یووالي ته رابلل او د بتانو عبادت پرېښودو ته یې بلل؛ د کورنۍ او ملګرو ځینو کسانو ایمان راوړ.",
+          "dari": "پیامبر ﷺ مردم را به توحید و ترک بت‌پرستی دعوت کرد؛ شماری از خانواده و یارانش ایمان آوردند.",
+          "confidence": "high",
+          "evidence": "The core message is stated throughout the Qur'an; precise lists and rankings of the very first believers vary."
+        },
+        {
+          "arabic": "كانت خديجة رضي الله عنها أول من آمن به وصدّقه في خبر بدء الوحي.",
+          "english": "Khadijah was the first to believe him and affirm his message in the account of the beginning of revelation.",
+          "pashto": "خدیجه رضي الله عنها لومړۍ وه چې پر هغه یې ایمان راوړ او تصدیق یې کړ.",
+          "dari": "خدیجه رضی‌الله‌عنها نخستین کسی بود که به او ایمان آورد و پیامش را تصدیق کرد.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 3; categories such as first adult man, youth, or freed person have separate traditional reports."
+        },
+        {
+          "arabic": "من أوائل من آمن به أبو بكر وعلي وزيد بن حارثة رضي الله عنهم؛ وترتيب الأوائل بحسب الفئات محل تفصيل.",
+          "english": "Among the earliest believers were Abu Bakr, Ali, and Zayd ibn Harithah; the ranking of earliest believers by category has detail and differing reports.",
+          "pashto": "له لومړنیو مؤمنانو څخه ابوبکر، علي او زید بن حارثه رضي الله عنهم وو؛ د لومړیتوب ترتیب د بېلابېلو ډلو له مخې تفصیل لري.",
+          "dari": "از نخستین ایمان‌آورندگان ابوبکر، علی و زید بن حارثه رضی‌الله‌عنهم بودند؛ ترتیب دقیق نخستین افراد در دسته‌های مختلف گزارش‌های متفاوت دارد.",
+          "confidence": "well_attested"
+        },
+        {
+          "arabic": "كان التعليم في دار الأرقم من أشهر معالم المرحلة المكية المبكرة في كتب السيرة.",
+          "english": "Teaching at the house of al-Arqam is a well-known feature of the early Makkan period in seerah literature.",
+          "pashto": "د ارقم په کور کې زده کړه د مکي دورې د لومړیو وختونو له مشهورو پېښو څخه ده.",
+          "dari": "آموزش در خانهٔ ارقم از رویدادهای مشهور دورهٔ آغازین مکه در منابع سیره است.",
+          "confidence": "traditional_report"
+        }
+      ],
+      "evidence": "Sahih al-Bukhari 3; Qur'an 6:102; 112:1-4; early seerah works."
+    },
+    {
+      "section": "الجهر بالدعوة والاضطهاد (Public Preaching and Persecution)",
+      "intro": "The public call brought opposition, especially from leaders who feared the challenge to idolatry and established power.",
+      "points": [
+        {
+          "arabic": "أُمر النبي ﷺ بإنذار عشيرته الأقربين، ثم جهر بالدعوة على الصفا.",
+          "english": "He was commanded to warn his nearest relatives and then publicly called the people of Makkah from Mount al-Safa.",
+          "pashto": "هغه ته د نږدې خپلوانو د خبرداري امر وشو، بیا یې د صفا له غره څخه په ښکاره خلکو ته بلنه ورکړه.",
+          "dari": "به او فرمان داده شد خویشاوندان نزدیکش را هشدار دهد؛ سپس از کوه صفا مردم مکه را آشکارا دعوت کرد.",
+          "confidence": "high",
+          "evidence": "Qur'an 26:214; Sahih al-Bukhari 4770."
+        },
+        {
+          "arabic": "عارض زعماء قريش دعوته، وتعرض بعض المؤمنين للأذى والتعذيب؛ ومنهم بلال وآل ياسر وخباب رضي الله عنهم.",
+          "english": "Some Quraysh leaders opposed the message, and some believers suffered harassment and torture, including Bilal, the family of Yasir, and Khabbab.",
+          "pashto": "د قریشو ځینو مشرانو د هغه له دعوت سره مخالفت وکړ او ځینې مؤمنان لکه بلال، د یاسر کورنۍ او خباب رضي الله عنهم له ځورونې او شکنجې سره مخ شول.",
+          "dari": "برخی سران قریش با دعوت مخالفت کردند و شماری از مؤمنان، از جمله بلال، خاندان یاسر و خباب رضی‌الله‌عنهم، آزار و شکنجه دیدند.",
+          "confidence": "well_attested",
+          "evidence": "The persecution is part of early Islamic history; precise details of individual incidents rely on seerah reports of varying strength."
+        },
+        {
+          "arabic": "عرضت قريش على النبي ﷺ المال والملك والتسوية، لكنه ثبت على تبليغ الرسالة بحسب أخبار السيرة.",
+          "english": "Seerah accounts describe offers of wealth, leadership, or compromise from Quraysh; he remained committed to conveying the message.",
+          "pashto": "د سیرت روایتونه وایي چې قریشو د مال، مشرتابه او جوړجاړي وړاندیزونه وکړل، خو هغه د رسالت پر رسولو ټینګ پاتې شو.",
+          "dari": "گزارش‌های سیره از پیشنهاد مال، ریاست و سازش از سوی قریش یاد می‌کنند؛ او بر ابلاغ پیام پافشاری کرد.",
+          "confidence": "traditional_report"
+        },
+        {
+          "arabic": "لا ينبغي اختزال أسباب المعارضة في سبب واحد؛ ارتبطت بالتوحيد ومكانة الأصنام والبنية الاجتماعية والمصالح.",
+          "english": "The opposition should not be reduced to a single cause; it involved monotheism, the status of idols, social structures, and interests.",
+          "pashto": "د مخالفت ټول لاملونه په یوه دلیل مه راټولوئ؛ توحید، د بتانو مقام، ټولنیز جوړښت او ګټې پکې شاملې وې.",
+          "dari": "نباید مخالفت را به یک علت فروکاست؛ توحید، جایگاه بت‌ها، ساختار اجتماعی و منافع در آن نقش داشتند.",
+          "confidence": "well_attested"
+        }
+      ],
+      "evidence": "Qur'an 26:214; 111:1-5; Sahih al-Bukhari 4770."
+    },
+    {
+      "section": "الهجرة إلى الحبشة والمقاطعة وعام الحزن (Abyssinian Migration, Boycott, and Year of Sorrow)",
+      "intro": "These events reflect the pressures faced by the early Muslim community.",
+      "points": [
+        {
+          "arabic": "هاجر بعض المسلمين إلى الحبشة طلباً للأمان والعدل عند النجاشي؛ وتذكر السيرة هجرتين.",
+          "english": "Some Muslims migrated to Abyssinia seeking safety and justice under the Negus; seerah literature commonly describes two migrations.",
+          "pashto": "ځینې مسلمانان د امن او عدالت لپاره د نجاشي تر واک لاندې حبشې ته ولاړل؛ د سیرت کتابونه عموماً دوه هجرتونه یادوي.",
+          "dari": "شماری از مسلمانان برای امنیت و عدالت نزد نجاشی به حبشه هجرت کردند؛ منابع سیره معمولاً از دو هجرت یاد می‌کنند.",
+          "confidence": "traditional_report",
+          "evidence": "The migration and Ja'far's speech are preserved in early historical and hadith reports; individual versions differ."
+        },
+        {
+          "arabic": "تذكر الروايات أن جعفر بن أبي طالب رضي الله عنه تكلم أمام النجاشي مبيناً رسالة الإسلام وموقفها من عيسى عليه السلام.",
+          "english": "Reports say Ja'far ibn Abi Talib explained Islam before the Negus, including its teaching about Jesus.",
+          "pashto": "روایتونه وایي چې جعفر بن ابي طالب رضي الله عنه د نجاشي په وړاندې د اسلام پیغام او د عیسی عليه السلام په اړه یې دریځ بیان کړ.",
+          "dari": "گزارش‌ها می‌گویند جعفر بن ابی‌طالب رضی‌الله‌عنه در برابر نجاشی پیام اسلام و دیدگاه آن دربارهٔ عیسی علیه‌السلام را توضیح داد.",
+          "confidence": "traditional_report"
+        },
+        {
+          "arabic": "قوطع بنو هاشم وبنو المطلب في شِعب أبي طالب مدةً بحسب أخبار السيرة، وانتهت المقاطعة قبل وفاة أبي طالب وخديجة.",
+          "english": "Seerah reports describe a boycott of Banu Hashim and Banu al-Muttalib in the valley of Abu Talib; it ended before the deaths of Abu Talib and Khadijah.",
+          "pashto": "د سیرت روایتونه د ابو طالب په دره کې د بني هاشم او بني مطلب د اقتصادي او ټولنیز محاصرې یادونه کوي؛ دا د ابو طالب او خدیجې تر وفات مخکې پای ته ورسېده.",
+          "dari": "منابع سیره از تحریم و محاصرهٔ بنی‌هاشم و بنی‌مطلب در شعب ابوطالب یاد می‌کنند؛ این محاصره پیش از وفات ابوطالب و خدیجه پایان یافت.",
+          "confidence": "traditional_report"
+        },
+        {
+          "arabic": "سُمّي العام الذي توفيت فيه خديجة وأبو طالب بعام الحزن في كتب السيرة؛ وتختلف بعض تفاصيل التأريخ.",
+          "english": "The year in which Khadijah and Abu Talib died is called the Year of Sorrow in seerah literature; some chronological details vary.",
+          "pashto": "هغه کال چې خدیجه او ابو طالب پکې وفات شول د سیرت په کتابونو کې د غم کال بلل شوی؛ ځینې تاریخي جزئیات توپیر لري.",
+          "dari": "سالی که خدیجه و ابوطالب در آن درگذشتند در منابع سیره سال اندوه نامیده شده است؛ برخی جزئیات زمانی متفاوت‌اند.",
+          "confidence": "traditional_report"
+        }
+      ],
+      "evidence": "Early seerah and historical reports; see also Qur'an 29:56; 39:10 on migration and patience."
+    },
+    {
+      "section": "الطائف والإسراء والمعراج (Ta'if, Isra' and Mi'raj)",
+      "intro": "The Qur'an establishes the Night Journey; many details of the Mi'raj are in authentic hadith, while its precise date is disputed.",
+      "points": [
+        {
+          "arabic": "ذهب النبي ﷺ إلى الطائف يدعو ثقيفاً، فقوبل بالأذى؛ ولم يدع على قومه بالهلاك.",
+          "english": "He went to Ta'if to invite Thaqif, faced rejection and abuse, and did not ask for his people to be destroyed.",
+          "pashto": "هغه طائف ته د ثقیف د بلنې لپاره ولاړ، له رد او ځورونې سره مخ شو، خو د خپل قوم د تباهۍ غوښتنه یې ونه کړه.",
+          "dari": "برای دعوت قبیلهٔ ثقیف به طائف رفت، با رد و آزار روبه‌رو شد، اما نابودی قومش را نخواست.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 3231: the Angel of the Mountains offered to crush the people between the mountains, but he hoped their descendants would worship Allah."
+        },
+        {
+          "arabic": "أسرى الله بنبيه ﷺ من المسجد الحرام إلى المسجد الأقصى ليلاً، كما في سورة الإسراء.",
+          "english": "Allah took His servant by night from al-Masjid al-Haram to al-Masjid al-Aqsa, as stated in Surah al-Isra'.",
+          "pashto": "الله خپل بنده د شپې له مسجد الحرام څخه مسجد الاقصی ته بوت، لکه د اسراء په سورت کې چې راغلي.",
+          "dari": "خداوند بندهٔ خود را شبانه از مسجدالحرام به مسجدالاقصی برد؛ چنان‌که در سورهٔ اسراء آمده است.",
+          "confidence": "high",
+          "evidence": "Qur'an 17:1."
+        },
+        {
+          "arabic": "تثبت أحاديث صحيحة تفاصيل من المعراج وفرض الصلاة، لكن تاريخ الإسراء والمعراج الدقيق مختلف فيه.",
+          "english": "Authentic hadith describe aspects of the Ascension and the prescription of prayer, but the exact date of Isra' and Mi'raj is disputed.",
+          "pashto": "صحیح حدیثونه د معراج ځینې پېښې او د لمانځه فرض کېدل بیانوي، خو د اسراء او معراج دقیقه نېټه اختلاف لري.",
+          "dari": "احادیث صحیح بخش‌هایی از معراج و فرض‌شدن نماز را بیان می‌کنند، اما تاریخ دقیق اسراء و معراج مورد اختلاف است.",
+          "confidence": "disputed",
+          "evidence": "Sahih al-Bukhari 349 and related narrations; Qur'an 17:1. Do not present 27 Rajab as certain."
+        }
+      ],
+      "evidence": "Qur'an 17:1; Sahih al-Bukhari 3231, 349; Sahih Muslim 162 and related reports."
+    },
+    {
+      "section": "بيعتا العقبة والهجرة إلى المدينة (Pledges of Aqabah and Hijrah)",
+      "intro": "The pledges created the support that enabled the migration and the formation of the Madinan community.",
+      "points": [
+        {
+          "arabic": "بايع رجال من يثرب النبي ﷺ في العقبة على الإسلام ونصرته، وتذكر السيرة بيعة أولى وأخرى أوسع.",
+          "english": "Men from Yathrib pledged allegiance to the Prophet ﷺ at al-Aqabah to accept Islam and support him; seerah sources describe two pledges.",
+          "pashto": "د یثرب سړیو په عقبه کې له رسول الله ﷺ سره د اسلام او ملاتړ بیعت وکړ؛ د سیرت سرچینې لومړی او دویم بیعت یادوي.",
+          "dari": "مردانی از یثرب در عقبه با پیامبر ﷺ بر اسلام و یاری او بیعت کردند؛ منابع سیره از دو بیعت یاد می‌کنند.",
+          "confidence": "well_attested",
+          "evidence": "Sahih al-Bukhari 3893; details and headcounts are given in early seerah sources."
+        },
+        {
+          "arabic": "أرسل النبي ﷺ مصعب بن عمير رضي الله عنه إلى يثرب معلماً وداعياً قبل الهجرة.",
+          "english": "The Prophet ﷺ sent Mus'ab ibn Umayr to Yathrib as a teacher and caller before the Hijrah.",
+          "pashto": "رسول الله ﷺ د هجرت مخکې مصعب بن عمیر رضي الله عنه یثرب ته د ښوونکي او داعي په توګه ولېږه.",
+          "dari": "پیامبر ﷺ پیش از هجرت مصعب بن عمیر رضی‌الله‌عنه را به‌عنوان آموزگار و دعوتگر به یثرب فرستاد.",
+          "confidence": "well_attested",
+          "evidence": "Early seerah reports; the broad role is widely accepted."
+        },
+        {
+          "arabic": "هاجر المسلمون إلى يثرب، ثم خرج النبي ﷺ مع أبي بكر رضي الله عنه، واختبآ في غار ثور.",
+          "english": "Muslims migrated to Yathrib; the Prophet ﷺ then departed with Abu Bakr and they sheltered in the Cave of Thawr.",
+          "pashto": "مسلمانان یثرب ته هجرت وکړ؛ بیا رسول الله ﷺ له ابوبکر رضي الله عنه سره ووت او د ثور په غار کې پټ شول.",
+          "dari": "مسلمانان به یثرب هجرت کردند؛ سپس پیامبر ﷺ همراه ابوبکر رضی‌الله‌عنه حرکت کرد و در غار ثور پناه گرفتند.",
+          "confidence": "high",
+          "evidence": "Qur'an 9:40; Sahih al-Bukhari 3652 and 3905."
+        },
+        {
+          "arabic": "وصل النبي ﷺ إلى قباء ثم دخل المدينة؛ وكان وصوله في ربيع الأول بحسب الروايات، مع اختلاف في تحديد اليوم.",
+          "english": "The Prophet ﷺ reached Quba and then entered Madinah. Reports place the arrival in Rabi al-Awwal, but the exact day differs.",
+          "pashto": "رسول الله ﷺ لومړی قباء ته ورسېد او بیا مدینې ته داخل شو؛ روایتونه یې راتګ په ربیع الاول کې یادوي، خو دقیقه ورځ اختلاف لري.",
+          "dari": "پیامبر ﷺ نخست به قبا و سپس به مدینه رسید؛ گزارش‌ها ورود را در ربیع‌الاول می‌دانند، اما روز دقیق متفاوت است.",
+          "confidence": "well_attested",
+          "evidence": "Sahih al-Bukhari 3932; exact Gregorian conversion and day require caution."
+        },
+        {
+          "arabic": "التأريخ الهجري يبدأ من الهجرة، وقد اعتمد المسلمون هذا التقويم في عهد عمر بن الخطاب رضي الله عنه.",
+          "english": "The Hijri calendar counts from the Hijrah; the Muslim state formally adopted the calendar during the caliphate of Umar ibn al-Khattab.",
+          "pashto": "هجري کلیزه د هجرت له پېښې پیلېږي؛ مسلمانانو دا کلیزه د عمر بن الخطاب رضي الله عنه په خلافت کې په رسمي ډول وکاروله.",
+          "dari": "تقویم هجری از هجرت آغاز می‌شود؛ مسلمانان در دوران خلافت عمر بن خطاب رضی‌الله‌عنه آن را به‌صورت رسمی پذیرفتند.",
+          "confidence": "well_attested",
+          "evidence": "The calendar's institutional adoption is a historical administrative fact; the Hijrah itself occurred in 622 CE."
+        }
+      ],
+      "evidence": "Qur'an 9:40; Sahih al-Bukhari 3652, 3893, 3932."
+    },
+    {
+      "section": "بناء المجتمع في المدينة (Building the Madinan Community)",
+      "intro": "The Prophet ﷺ established worship, mutual support, and a framework for communal life.",
+      "points": [
+        {
+          "arabic": "بنى المسجد النبوي، فكان موضعاً للصلاة والتعليم والشورى وشؤون المجتمع.",
+          "english": "He established the Prophet's Mosque, which served prayer, teaching, consultation, and community affairs.",
+          "pashto": "هغه نبوي جومات جوړ کړ، چې د لمانځه، زده کړې، مشورې او ټولنیزو چارو مرکز و.",
+          "dari": "مسجدالنبی را بنا کرد؛ این مسجد مرکز نماز، آموزش، مشورت و امور جامعه بود.",
+          "confidence": "well_attested",
+          "evidence": "Sahih al-Bukhari 3932 and early Madinan reports."
+        },
+        {
+          "arabic": "آخى بين المهاجرين والأنصار لتقوية الروابط والتكافل بعد الهجرة.",
+          "english": "He established bonds of brotherhood between the Muhajirun and Ansar to strengthen solidarity after migration.",
+          "pashto": "هغه د مهاجرینو او انصارو ترمنځ ورورولي ټینګه کړه، څو له هجرت وروسته همکاري او ملاتړ پیاوړی شي.",
+          "dari": "میان مهاجران و انصار پیوند برادری برقرار کرد تا همبستگی و یاری پس از هجرت تقویت شود.",
+          "confidence": "well_attested",
+          "evidence": "Reported in early seerah and hadith literature; legal details of inheritance-brotherhood changed later."
+        },
+        {
+          "arabic": "نظمت صحيفة المدينة علاقات جماعات المدينة وواجباتها؛ ونصها وتاريخها محل بحث عند الباحثين.",
+          "english": "The so-called Constitution or Charter of Madinah set out relations and responsibilities among groups in the city; its text and dating are studied and debated by historians.",
+          "pashto": "د مدینې صحیفه د ښار د ډلو اړیکې او مسؤلیتونه تنظیمول؛ د متن او نېټې په اړه یې د څېړونکو ترمنځ بحث شته.",
+          "dari": "صحیفهٔ مدینه روابط و مسئولیت‌های گروه‌های شهر را تنظیم می‌کرد؛ متن و تاریخ‌گذاری آن میان پژوهشگران بررسی و محل بحث است.",
+          "confidence": "disputed",
+          "evidence": "Preserved in early historical sources, especially Ibn Ishaq/Ibn Hisham; not a Qur'anic text or hadith in the two Sahih collections."
+        },
+        {
+          "arabic": "تدرج التشريع في المدينة، ونزلت أحكام تتعلق بالصلاة والزكاة والصيام والأسرة والمعاملات.",
+          "english": "Legislation developed over time in Madinah, including rulings related to prayer, zakat, fasting, family life, and transactions.",
+          "pashto": "په مدینه کې شرعي احکام په تدریج نازل شول؛ د لمانځه، زکات، روژې، کورنۍ او راکړې ورکړې احکام پکې شامل وو.",
+          "dari": "احکام شرعی در مدینه به‌تدریج نازل شد؛ از جمله احکام نماز، زکات، روزه، خانواده و معاملات.",
+          "confidence": "high",
+          "evidence": "Qur'an 2:183-187; 2:144; 4:1-35; 9:60."
+        },
+        {
+          "arabic": "تحولت القبلة إلى الكعبة بأمر الله، كما في سورة البقرة.",
+          "english": "The direction of prayer was changed to the Ka'bah by Allah's command, as recorded in Surah al-Baqarah.",
+          "pashto": "د الله په امر د لمانځه قبله کعبې ته واوښته، لکه د بقرې په سورت کې چې راغلي.",
+          "dari": "به فرمان خداوند، جهت قبله به سوی کعبه تغییر کرد؛ چنان‌که در سورهٔ بقره آمده است.",
+          "confidence": "high",
+          "evidence": "Qur'an 2:142-150."
+        }
+      ],
+      "evidence": "Qur'an 2:142-150; 2:183-187; 9:60; early Madinan sources."
+    },
+    {
+      "section": "العلاقات والعهود مع جماعات المدينة (Relations and Covenants with Madinan Communities)",
+      "intro": "Madinah was a plural society. Historical episodes should be studied individually, without treating all Jewish or other communities as one actor.",
+      "points": [
+        {
+          "arabic": "كانت المدينة تضم قبائل وأدياناً وجماعات متعددة؛ وتذكر المصادر المبكرة عهوداً لتنظيم الأمن والتعاون والحقوق.",
+          "english": "Madinah included different tribes, religious communities, and social groups. Early sources describe covenants intended to organize security, cooperation, and rights.",
+          "pashto": "مدینه بېلابېل قومونه، دیني ډلې او ټولنیزې ټولنې لرلې؛ لومړنۍ سرچینې د امنیت، همکارۍ او حقونو د تنظیم لپاره تړونونه یادوي.",
+          "dari": "مدینه گروه‌ها، قبایل و جوامع دینی گوناگون داشت؛ منابع نخستین از پیمان‌هایی برای تنظیم امنیت، همکاری و حقوق یاد می‌کنند.",
+          "confidence": "disputed",
+          "evidence": "The so-called Charter of Madinah is preserved in early seerah sources; exact wording, dating, and interpretation are discussed by historians."
+        },
+        {
+          "arabic": "تذكر كتب السيرة خلافاً مع بني قينقاع في السنة الثانية للهجرة انتهى بإجلائهم عن المدينة؛ وتختلف الروايات في تفصيل السبب والإجراءات.",
+          "english": "Seerah histories describe a conflict with Banu Qaynuqa in 2 AH that ended with their departure from Madinah; reports differ on the precise cause and details.",
+          "pashto": "د سیرت تاریخونه د هجرت په دویم کال له بني قینقاع سره د شخړې یادونه کوي چې د هغوی له مدینې څخه په وتلو پای ته ورسېده؛ د لامل او جزئیاتو په اړه روایتونه توپیر لري.",
+          "dari": "منابع سیره از درگیری با بنی‌قینقاع در سال دوم هجری یاد می‌کنند که به خروج آنان از مدینه انجامید؛ گزارش‌ها دربارهٔ علت دقیق و جزئیات متفاوت‌اند.",
+          "confidence": "traditional_report",
+          "evidence": "Early seerah and historical sources; avoid presenting every narrative detail as a sound hadith."
+        },
+        {
+          "arabic": "تذكر المصادر إخراج بني النضير من المدينة في السنة الرابعة على التأريخ المشهور، وترتبط سورة الحشر بهذه الواقعة في التفسير والسيرة.",
+          "english": "Sources describe the departure of Banu Nadir from Madinah in 4 AH according to the common chronology. Surah al-Hashr is connected with this episode in tafsir and seerah.",
+          "pashto": "د مشهورې نېټې له مخې سرچینې د هجرت په څلورم کال د بني نضیر د مدینې څخه د وتلو یادونه کوي؛ د حشر سورت په تفسیر او سیرت کې له دې پېښې سره تړل کېږي.",
+          "dari": "بر اساس تاریخ مشهور، منابع از خروج بنی‌نضیر از مدینه در سال چهارم هجری یاد می‌کنند؛ سورهٔ حشر در تفسیر و سیره با این رویداد مرتبط دانسته می‌شود.",
+          "confidence": "well_attested",
+          "evidence": "Qur'an 59:2-5; the specific chronology and background are developed in early seerah works."
+        },
+        {
+          "arabic": "وقعت قضية بني قريظة بعد الخندق؛ ويجب التفريق بين ما يذكره القرآن بإجمال وما تفصله كتب التاريخ، مع التنبيه إلى اختلاف الروايات في الأعداد والجزئيات.",
+          "english": "The episode of Banu Qurayzah followed the Trench. Distinguish the Qur'an's general account from details in historical works, and note that reports differ on numbers and particulars.",
+          "pashto": "د بني قریظه پېښه له خندق وروسته وشوه؛ د قرآن عمومي بیان له تاریخي کتابونو د جزئیاتو سره جلا کړئ او د شمېر او نورو تفصیلاتو اختلاف څرګند کړئ.",
+          "dari": "ماجرای بنی‌قریظه پس از خندق رخ داد. بیان کلی قرآن را از جزئیات منابع تاریخی جدا کنید و اختلاف گزارش‌ها دربارهٔ شمار و جزئیات را یادآور شوید.",
+          "confidence": "disputed",
+          "evidence": "Qur'an 33:26-27; Sahih al-Bukhari 4121-4122; early seerah reports vary in detail."
+        },
+        {
+          "arabic": "لا يصح تعميم أحكام واقعة تاريخية معينة على كل اليهود أو كل أهل الكتاب؛ فالأحكام تتعلق بالأطراف والوقائع والعهود المحددة.",
+          "english": "The ruling or outcome of a specific historical episode must not be generalized to all Jews or all People of the Book; it concerns particular parties, events, and covenants.",
+          "pashto": "د یوې ځانګړې تاریخي پېښې حکم پر ټولو یهودانو یا ټولو اهل کتابو مه تعمیموئ؛ دا د ځانګړو لورو، پېښو او تړونونو په اړه دی.",
+          "dari": "نباید حکم یا نتیجهٔ یک رویداد تاریخی مشخص را به همهٔ یهودیان یا همهٔ اهل کتاب تعمیم داد؛ آن رویداد به طرف‌ها، شرایط و پیمان‌های معین مربوط است.",
+          "confidence": "high"
+        }
+      ],
+      "evidence": "Qur'an 59:2-5; 33:26-27; early seerah sources for the Charter and tribal episodes."
+    },
+    {
+      "section": "بدر وأحد (Badr and Uhud)",
+      "intro": "These battles are described in the Qur'an and authentic hadith; exact numbers in later narratives should be checked carefully.",
+      "points": [
+        {
+          "arabic": "وقعت بدر الكبرى في رمضان من السنة الثانية للهجرة، وكانت أول مواجهة كبرى بين المسلمين وقريش.",
+          "english": "The Battle of Badr took place in Ramadan of 2 AH and was the first major battle between the Muslims and Quraysh.",
+          "pashto": "د بدر لویه جګړه د هجرت په دویم کال د رمضان په میاشت کې وشوه او د مسلمانانو او قریشو ترمنځ لومړۍ لویه جګړه وه.",
+          "dari": "نبرد بزرگ بدر در رمضان سال دوم هجری رخ داد و نخستین رویارویی بزرگ مسلمانان و قریش بود.",
+          "confidence": "high",
+          "evidence": "Qur'an 3:123-127; 8:1-19; Sahih al-Bukhari 3950 and related reports."
+        },
+        {
+          "arabic": "كان سبب الخروج مرتبطاً بقافلة قريش، ثم تطورت الأحداث إلى مواجهة عسكرية؛ لا تختزل الوقائع في رواية واحدة مبسطة.",
+          "english": "The initial expedition was connected with a Quraysh caravan, but events developed into a battle; avoid reducing the full context to one simplified account.",
+          "pashto": "د وتلو لومړنی حرکت د قریشو له کاروان سره تړاو درلود، خو پېښې جګړې ته واوښتې؛ ټول حالت په یوه ساده روایت مه محدودوئ.",
+          "dari": "حرکت نخست با کاروان قریش ارتباط داشت، اما رویدادها به نبرد انجامید؛ زمینهٔ تاریخی را به یک روایت ساده محدود نکنید.",
+          "confidence": "well_attested",
+          "evidence": "Qur'an 8:5-19 and early battle reports."
+        },
+        {
+          "arabic": "وقعت أحد في السنة الثالثة للهجرة؛ وخالف بعض الرماة أمر النبي ﷺ فحدث تحول في المعركة.",
+          "english": "Uhud took place in 3 AH. Some archers left their assigned position against the Prophet's instruction, changing the course of the battle.",
+          "pashto": "د احد جګړه د هجرت په درېیم کال وشوه؛ ځینو غشو ویشتونکو د رسول الله ﷺ له امر سره مخالفت وکړ او د جګړې حالت بدل شو.",
+          "dari": "نبرد احد در سال سوم هجری رخ داد؛ گروهی از تیراندازان برخلاف دستور پیامبر ﷺ موضع خود را ترک کردند و روند نبرد تغییر کرد.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 3986; Qur'an 3:121-180."
+        },
+        {
+          "arabic": "استشهد حمزة رضي الله عنه وجماعة من المسلمين في أحد، وأصيب النبي ﷺ.",
+          "english": "Hamzah and a number of Muslims were martyred at Uhud, and the Prophet ﷺ was wounded.",
+          "pashto": "حمزه رضي الله عنه او یو شمېر مسلمانان په احد کې شهیدان شول او رسول الله ﷺ ټپي شو.",
+          "dari": "حمزه رضی‌الله‌عنه و شماری از مسلمانان در احد شهید شدند و پیامبر ﷺ زخمی شد.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 4075 and related reports; Qur'an 3:144-153."
+        },
+        {
+          "arabic": "تعلّم آيات آل عمران من أحد الصبر والطاعة وعدم الوهن بعد المصيبة.",
+          "english": "Verses in Surah Aal Imran about Uhud teach patience, obedience, and not losing heart after hardship.",
+          "pashto": "د آل عمران د احد اړوند آیتونه صبر، اطاعت او له مصیبت وروسته نه ناهیلي کېدل ښووي.",
+          "dari": "آیات آل‌عمران دربارهٔ احد، صبر، اطاعت و سست‌نشدن پس از مصیبت را آموزش می‌دهند.",
+          "confidence": "high",
+          "evidence": "Qur'an 3:139-180."
+        }
+      ],
+      "evidence": "Qur'an 3:121-180; 8:1-19; Sahih al-Bukhari 3986, 4075."
+    },
+    {
+      "section": "الخندق وبنو قريظة (The Trench and Banu Qurayzah)",
+      "intro": "The siege of Madinah is known as al-Khandaq or al-Ahzab; details of later judgments should be handled with source care.",
+      "points": [
+        {
+          "arabic": "اجتمعت أحزاب من قبائل متعددة لحصار المدينة في السنة الخامسة للهجرة على التأريخ المشهور.",
+          "english": "A confederation of tribes besieged Madinah in 5 AH according to the common chronology.",
+          "pashto": "د مشهورې نېټې له مخې د هجرت په پنځم کال د بېلابېلو قبیلو ائتلاف مدینه محاصره کړه.",
+          "dari": "بر اساس تاریخ مشهور، در سال پنجم هجری ائتلافی از قبایل گوناگون مدینه را محاصره کرد.",
+          "confidence": "well_attested",
+          "evidence": "Qur'an 33:9-27; exact year is sometimes dated differently in early chronology."
+        },
+        {
+          "arabic": "أشار سلمان الفارسي رضي الله عنه بحفر الخندق، وشارك النبي ﷺ أصحابه في الحفر.",
+          "english": "Salman al-Farisi suggested digging a trench, and the Prophet ﷺ worked alongside his companions in digging it.",
+          "pashto": "سلمان فارسي رضي الله عنه د خندق د کیندلو مشوره ورکړه او رسول الله ﷺ له خپلو ملګرو سره پخپله کار وکړ.",
+          "dari": "سلمان فارسی رضی‌الله‌عنه پیشنهاد حفر خندق را داد و پیامبر ﷺ همراه یارانش در کندن آن کار کرد.",
+          "confidence": "well_attested",
+          "evidence": "Sahih al-Bukhari 4101; the role of Salman is in seerah reports."
+        },
+        {
+          "arabic": "انتهى الحصار دون اقتحام المدينة، ونزلت آيات الأحزاب في وصف الخوف والثبات وانصراف الأحزاب.",
+          "english": "The siege ended without the confederates taking Madinah; Surah al-Ahzab describes fear, steadfastness, and the confederates' withdrawal.",
+          "pashto": "محاصره پرته له دې چې ائتلاف مدینه ونیسي پای ته ورسېده؛ د احزاب سورت وېره، ټینګښت او د ائتلاف شاتګ بیانوي.",
+          "dari": "محاصره بدون تصرف مدینه پایان یافت؛ سورهٔ احزاب از ترس، پایداری و بازگشت احزاب سخن می‌گوید.",
+          "confidence": "high",
+          "evidence": "Qur'an 33:9-27."
+        },
+        {
+          "arabic": "تلت ذلك قضية بني قريظة؛ وتفاصيل الحكم والتنفيذ والأعداد تُراجع في مصادرها ولا تُنقل الأرقام المختلف فيها بلا تنبيه.",
+          "english": "The episode of Banu Qurayzah followed. The judgment, execution details, and numbers should be checked in their sources; disputed figures must not be repeated as certain.",
+          "pashto": "له دې وروسته د بني قریظه پېښه وشوه؛ د پرېکړې، پلي کېدو او شمېر په اړه باید اصلي سرچینې وکتل شي او اختلاف لرونکي ارقام قطعي ونه ګڼل شي.",
+          "dari": "پس از آن ماجرای بنی‌قریظه رخ داد؛ جزئیات داوری، اجرا و شمار افراد باید با مراجعه به منابع بررسی شود و ارقام اختلافی قطعی معرفی نشود.",
+          "confidence": "disputed",
+          "evidence": "Sahih al-Bukhari 4121-4122 and early seerah accounts; historians discuss source transmission and details."
+        }
+      ],
+      "evidence": "Qur'an 33:9-27; Sahih al-Bukhari 4101, 4121-4122."
+    },
+    {
+      "section": "الحديبية وخيبر (Hudaybiyyah and Khaybar)",
+      "intro": "Hudaybiyyah was a treaty and a turning point; the Qur'an calls it a manifest victory.",
+      "points": [
+        {
+          "arabic": "خرج النبي ﷺ وأصحابه في السنة السادسة للهجرة قاصدين العمرة، فصدتهم قريش عن دخول مكة.",
+          "english": "In 6 AH, the Prophet ﷺ and his companions set out intending to perform Umrah, but Quraysh prevented them from entering Makkah.",
+          "pashto": "د هجرت په شپږم کال رسول الله ﷺ او ملګري یې د عمرې په نیت ووتل، خو قریشو مکې ته له ننوتلو منع کړل.",
+          "dari": "در سال ششم هجری پیامبر ﷺ و یارانش به قصد عمره حرکت کردند، اما قریش مانع ورود آنان به مکه شد.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 2731-2732; Qur'an 48."
+        },
+        {
+          "arabic": "عُقد صلح الحديبية بشروط بدت لبعض الصحابة شاقة، ثم ظهر أثره في انتشار الدعوة.",
+          "english": "The Treaty of Hudaybiyyah was concluded with terms that seemed difficult to some companions; its consequences opened space for the spread of the message.",
+          "pashto": "د حدیبیې تړون د داسې شرطونو سره وشو چې ځینو صحابه‌وو ته درانه ښکارېدل؛ وروسته یې د دعوت د خپرېدو لپاره زمینه برابره کړه.",
+          "dari": "پیمان حدیبیه با شرایطی بسته شد که برای برخی صحابه دشوار می‌نمود؛ پیامدهای آن زمینهٔ گسترش دعوت را فراهم کرد.",
+          "confidence": "high",
+          "evidence": "Qur'an 48:1-29; Sahih al-Bukhari 2731-2732."
+        },
+        {
+          "arabic": "من شروط الصلح هدنة مدة عشر سنين، ورجوع المسلمين ذلك العام على أن يعتمروا في العام التالي، مع ترتيب دخول القبائل في أحلاف الطرفين.",
+          "english": "Among the treaty terms were a ten-year truce, the Muslims' return that year with permission to perform Umrah the following year, and arrangements allowing tribes to ally with either side.",
+          "pashto": "د تړون له شرطونو څخه لس کلنه اوربند، په هغه کال د مسلمانانو بېرته ستنېدل او په راتلونکي کال کې د عمرې اجازه، او د قبایلو لپاره د دواړو لورو له متحدینو سره د یوځای کېدو اجازه وه.",
+          "dari": "از شرایط پیمان، آتش‌بس ده‌ساله، بازگشت مسلمانان در آن سال و اجازهٔ عمره در سال بعد، و امکان هم‌پیمانی قبایل با هر یک از دو طرف بود.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 2731-2732; wording and enumeration of clauses should be checked against the full narration."
+        },
+        {
+          "arabic": "وقعت بيعة الرضوان تحت الشجرة بعد خبر مقتل عثمان رضي الله عنه، كما في سورة الفتح.",
+          "english": "The Pledge of Ridwan took place under the tree after news spread that Uthman had been killed; the Qur'an praises those who pledged.",
+          "pashto": "د عثمان رضي الله عنه د وژل کېدو د خبر له خپرېدو وروسته د ونې لاندې د رضوان بیعت وشو؛ قرآن د بیعت کوونکو ستاینه کوي.",
+          "dari": "پس از انتشار خبر کشته‌شدن عثمان رضی‌الله‌عنه، بیعت رضوان زیر درخت انجام شد؛ قرآن از بیعت‌کنندگان ستایش می‌کند.",
+          "confidence": "high",
+          "evidence": "Qur'an 48:18; Sahih al-Bukhari 4169 and related reports."
+        },
+        {
+          "arabic": "كانت خيبر في السنة السابعة للهجرة، ووردت أخبار فتحها في الصحيحين.",
+          "english": "Khaybar was conquered in 7 AH; reports of the campaign appear in the Sahih collections.",
+          "pashto": "خیبر د هجرت په اووم کال فتح شو؛ د دې پېښې روایتونه په صحیحینو کې راغلي.",
+          "dari": "خیبر در سال هفتم هجری فتح شد؛ گزارش‌های این رویداد در صحیحین آمده است.",
+          "confidence": "well_attested",
+          "evidence": "Sahih al-Bukhari 4210; Sahih Muslim 1807."
+        }
+      ],
+      "evidence": "Qur'an 48:1-29; Sahih al-Bukhari 2731-2732, 4169, 4210; Sahih Muslim 1807."
+    },
+    {
+      "section": "الرسائل والبعوث وغزوة مؤتة (Envoys, Expeditions, and Mu'tah)",
+      "intro": "The Prophet ﷺ sent letters and delegations; not every campaign in his lifetime was personally led by him.",
+      "points": [
+        {
+          "arabic": "بعد الحديبية أرسل النبي ﷺ رسائل إلى عدد من الحكام يدعوهم إلى الإسلام؛ وتفاصيل الرسائل في كتب السيرة.",
+          "english": "After Hudaybiyyah, the Prophet ﷺ sent letters inviting several rulers to Islam; details of the letters are preserved in seerah and history sources.",
+          "pashto": "له حدیبیې وروسته رسول الله ﷺ یو شمېر واکمنانو ته د اسلام بلنې لیکونه واستول؛ د لیکونو جزئیات د سیرت او تاریخ په کتابونو کې دي.",
+          "dari": "پس از حدیبیه پیامبر ﷺ نامه‌هایی برای دعوت شماری از فرمانروایان به اسلام فرستاد؛ جزئیات نامه‌ها در منابع سیره و تاریخ آمده است.",
+          "confidence": "traditional_report",
+          "evidence": "Some letters are reported in hadith and seerah collections; not every surviving text has the same level of authentication."
+        },
+        {
+          "arabic": "وقعت مؤتة في السنة الثامنة للهجرة، وأرسل النبي ﷺ الجيش ولم يكن حاضراً بنفسه.",
+          "english": "The expedition of Mu'tah took place in 8 AH. The Prophet ﷺ dispatched the army but was not personally present.",
+          "pashto": "د مؤتې جګړه د هجرت په اتم کال وشوه؛ رسول الله ﷺ لښکر واستاوه، خو پخپله پکې حاضر نه و.",
+          "dari": "نبرد مؤته در سال هشتم هجری رخ داد؛ پیامبر ﷺ سپاه را فرستاد و خود در آن حضور نداشت.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 4262-4265; commanders are identified in authentic reports."
+        },
+        {
+          "arabic": "القادة الأوائل في مؤتة زيد بن حارثة ثم جعفر بن أبي طالب ثم عبد الله بن رواحة رضي الله عنهم.",
+          "english": "The appointed commanders at Mu'tah were Zayd ibn Harithah, then Ja'far ibn Abi Talib, then Abdullah ibn Rawahah.",
+          "pashto": "په مؤته کې ټاکل شوي لومړني مشران زید بن حارثه، بیا جعفر بن ابي طالب او بیا عبدالله بن رواحه رضي الله عنهم وو.",
+          "dari": "فرماندهان تعیین‌شده در مؤته زید بن حارثه، سپس جعفر بن ابی‌طالب و پس از او عبدالله بن رواحه رضی‌الله‌عنهم بودند.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 4262."
+        },
+        {
+          "arabic": "تولى خالد بن الوليد رضي الله عنه القيادة بعد استشهاد القادة، ووصفه النبي ﷺ بسيف من سيوف الله في الرواية.",
+          "english": "Khalid ibn al-Walid took command after the appointed commanders were killed; a hadith describes him as one of Allah's swords.",
+          "pashto": "د ټاکل شوو مشرانو تر شهادت وروسته خالد بن ولید رضي الله عنه مشري واخیسته؛ په روایت کې د الله له تورو څخه یو بلل شوی.",
+          "dari": "پس از شهادت فرماندهان تعیین‌شده، خالد بن ولید رضی‌الله‌عنه فرماندهی را بر عهده گرفت؛ در روایت از او به‌عنوان شمشیری از شمشیرهای خدا یاد شده است.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 4262."
+        }
+      ],
+      "evidence": "Sahih al-Bukhari 4262-4265; early seerah reports for diplomatic correspondence."
+    },
+    {
+      "section": "فتح مكة وحنين والطائف (Conquest of Makkah, Hunayn, and Ta'if)",
+      "intro": "These events took place in 8 AH after a breach of the Hudaybiyyah agreement by an allied group.",
+      "points": [
+        {
+          "arabic": "كان فتح مكة في رمضان من السنة الثامنة للهجرة بعد نقض حلفاء قريش للصلح؛ ودخل النبي ﷺ مكة غالباً مع إظهار التواضع.",
+          "english": "The Conquest of Makkah took place in Ramadan 8 AH after an allied group of Quraysh breached the treaty. The Prophet ﷺ entered with humility.",
+          "pashto": "د مکې فتح د هجرت په اتم کال د رمضان په میاشت کې د قریشو د متحدینو له خوا د تړون تر ماتېدو وروسته وشوه؛ رسول الله ﷺ په تواضع مکې ته داخل شو.",
+          "dari": "فتح مکه در رمضان سال هشتم هجری پس از نقض پیمان از سوی هم‌پیمانان قریش رخ داد؛ پیامبر ﷺ با فروتنی وارد مکه شد.",
+          "confidence": "well_attested",
+          "evidence": "Sahih al-Bukhari 4280 and related reports; Qur'an 110 is associated with the closing period of the mission."
+        },
+        {
+          "arabic": "أزال النبي ﷺ الأصنام حول الكعبة، وتلا قوله تعالى: جاء الحق وزهق الباطل.",
+          "english": "The Prophet ﷺ removed the idols around the Ka'bah and recited the verse, 'Truth has come and falsehood has vanished.'",
+          "pashto": "رسول الله ﷺ د کعبې شاوخوا بتان لرې کړل او د حق د راتلو او باطل د له منځه تلو آیت یې ولوست.",
+          "dari": "پیامبر ﷺ بت‌های پیرامون کعبه را برداشت و آیهٔ آمدن حق و نابودی باطل را خواند.",
+          "confidence": "high",
+          "evidence": "Qur'an 17:81; Sahih al-Bukhari 4287."
+        },
+        {
+          "arabic": "تذكر كتب السيرة عفواً عاماً واسعاً لأهل مكة؛ أما الألفاظ الشائعة المنسوبة إليه في هذا الباب فتختلف أسانيدها.",
+          "english": "Seerah books describe broad amnesty for the people of Makkah; popular exact quotations attributed to him in this context have varying chains and should not automatically be labelled authentic.",
+          "pashto": "د سیرت کتابونه د مکې د خلکو لپاره د پراخ عفوې یادونه کوي؛ خو په دې اړه مشهورې دقیقې جملې بېلابېل اسناد لري او باید بې له څېړنې صحیح ونه بلل شي.",
+          "dari": "منابع سیره از عفو گسترده نسبت به مردم مکه یاد می‌کنند؛ اما عبارت‌های مشهور منسوب به او در این زمینه اسناد متفاوت دارند و نباید بدون بررسی صحیح دانسته شوند.",
+          "confidence": "well_attested"
+        },
+        {
+          "arabic": "وقعت حنين بعد فتح مكة، وذكر القرآن ما وقع للمسلمين فيها من إعجاب بالكثرة ثم النصر.",
+          "english": "Hunayn followed the Conquest of Makkah. The Qur'an recalls that the Muslims initially felt confident because of their numbers, then Allah granted victory.",
+          "pashto": "د مکې له فتحې وروسته د حنین جګړه وشوه؛ قرآن یادونه کوي چې مسلمانان د خپل شمېر له امله ډاډمن شول، بیا الله بریا ورکړه.",
+          "dari": "پس از فتح مکه نبرد حنین رخ داد؛ قرآن یاد می‌کند که مسلمانان ابتدا به شمار زیاد خود مغرور شدند و سپس خداوند پیروزی داد.",
+          "confidence": "high",
+          "evidence": "Qur'an 9:25-27; Sahih al-Bukhari 4315 and related reports."
+        },
+        {
+          "arabic": "حاصر المسلمون الطائف بعد حنين، ثم انصرفوا؛ ولا يصح جعل كل تفصيل متداول في الحصار ثابتاً بلا سند.",
+          "english": "After Hunayn, the Muslims besieged Ta'if and later withdrew. Not every popular detail about the siege should be treated as firmly established without checking its source.",
+          "pashto": "له حنین وروسته مسلمانانو طائف محاصره کړ، بیا ترې وګرځېدل؛ د محاصرې هر مشهور جزئیات بې له سند څخه ثابت مه ګڼئ.",
+          "dari": "پس از حنین مسلمانان طائف را محاصره کردند و سپس بازگشتند؛ هر جزئیات مشهور محاصره را بدون بررسی سند قطعی ندانید.",
+          "confidence": "well_attested",
+          "evidence": "Seerah reports and Sahih al-Bukhari 4324 in the context of Ta'if; details vary."
+        }
+      ],
+      "evidence": "Qur'an 17:81; 9:25-27; Sahih al-Bukhari 4280, 4287, 4315."
+    },
+    {
+      "section": "تبوك وعام الوفود (Tabuk and the Year of Delegations)",
+      "intro": "In 9 AH, delegations from across Arabia came to Madinah; Tabuk was a major expedition without a pitched battle.",
+      "points": [
+        {
+          "arabic": "خرج النبي ﷺ إلى تبوك في السنة التاسعة للهجرة في ظروف شدة وحر؛ ولم تقع معركة كبرى مع الجيش البيزنطي.",
+          "english": "The Prophet ﷺ led the expedition to Tabuk in 9 AH during severe heat and hardship. No major pitched battle with the Byzantine army took place.",
+          "pashto": "رسول الله ﷺ د هجرت په نهم کال د سختې ګرمۍ او ستونزو پر مهال تبوک ته ولاړ؛ له بیزانس لښکر سره لویه مخامخ جګړه ونه شوه.",
+          "dari": "پیامبر ﷺ در سال نهم هجری در گرما و دشواری شدید به تبوک رفت؛ نبرد بزرگ مستقیمی با سپاه بیزانس رخ نداد.",
+          "confidence": "well_attested",
+          "evidence": "Qur'an 9:38-118; authentic hadith on the expedition and the three who stayed behind."
+        },
+        {
+          "arabic": "نزلت آيات من سورة التوبة في شأن المتخلفين والمنافقين والثلاثة الذين خُلّفوا ثم تاب الله عليهم.",
+          "english": "Verses in Surah al-Tawbah address those who stayed behind, the hypocrites, and the three sincere believers whose repentance Allah accepted.",
+          "pashto": "د توبې د سورت ځینې آیتونه د پاتې شویو، منافقانو او هغو درې رښتینو مؤمنانو په اړه دي چې الله یې توبه قبوله کړه.",
+          "dari": "بخش‌هایی از سورهٔ توبه دربارهٔ کسانی است که بازماندند، منافقان و سه مؤمنی که خداوند توبه‌شان را پذیرفت.",
+          "confidence": "high",
+          "evidence": "Qur'an 9:118; Sahih al-Bukhari 4418 and Sahih Muslim 2769."
+        },
+        {
+          "arabic": "سُمّي العام التاسع عام الوفود لكثرة الوفود التي قدمت إلى المدينة؛ وهو وصف تاريخي مشهور.",
+          "english": "The ninth year is commonly called the Year of Delegations because many delegations came to Madinah.",
+          "pashto": "نهم کال د ډېرو پلاوو د راتګ له امله د وفود کال بلل کېږي؛ دا مشهور تاریخي نوم دی.",
+          "dari": "سال نهم به‌سبب آمدن هیئت‌های فراوان به مدینه، سال وفود نامیده می‌شود؛ این عنوان در تاریخ مشهور است.",
+          "confidence": "well_attested"
+        },
+        {
+          "arabic": "أرسل النبي ﷺ معلمين وعمالاً إلى مناطق مختلفة، وكان يوصي بالعدل والرفق في الدعوة.",
+          "english": "The Prophet ﷺ sent teachers and officials to different regions and instructed them to act justly and gently in their mission.",
+          "pashto": "رسول الله ﷺ بېلابېلو سیمو ته ښوونکي او مامورین استول او د دعوت پر مهال یې د عدالت او نرمۍ سپارښتنه کوله.",
+          "dari": "پیامبر ﷺ آموزگاران و کارگزارانی به مناطق مختلف می‌فرستاد و آنان را به عدالت و نرمش در دعوت سفارش می‌کرد.",
+          "confidence": "well_attested",
+          "evidence": "Individual appointments and instructions are preserved in hadith and early history with differing chains."
+        }
+      ],
+      "evidence": "Qur'an 9:38-118; Sahih al-Bukhari 4418; Sahih Muslim 2769."
+    },
+    {
+      "section": "حجة الوداع (The Farewell Pilgrimage)",
+      "intro": "The Prophet ﷺ performed Hajj in 10 AH; the fullest continuous description is Jabir's narration in Sahih Muslim.",
+      "points": [
+        {
+          "arabic": "حج النبي ﷺ حجة الوداع في السنة العاشرة للهجرة، وعلّم الناس المناسك عملياً.",
+          "english": "The Prophet ﷺ performed the Farewell Pilgrimage in 10 AH and taught the rites of Hajj through practice.",
+          "pashto": "رسول الله ﷺ د هجرت په لسم کال حجة الوداع ادا کړ او خلکو ته یې د حج مناسک په عملي ډول وښودل.",
+          "dari": "پیامبر ﷺ در سال دهم هجری حجةالوداع را انجام داد و مناسک حج را عملاً به مردم آموزش داد.",
+          "confidence": "high",
+          "evidence": "Sahih Muslim 1218; Sahih al-Bukhari 1654 and related reports."
+        },
+        {
+          "arabic": "خطب في الناس في عرفة وغيرها من المواضع، وجاءت مضامين خطبه في روايات متعددة لا في نص واحد متصل بالضرورة.",
+          "english": "He addressed the people at Arafah and other places. The themes of his sermons are preserved in multiple reports, not necessarily in one single continuous transcript.",
+          "pashto": "هغه په عرفات او نورو ځایونو کې خلکو ته وینا وکړه؛ د ویناوو مضمونونه په بېلابېلو روایتونو کې راغلي، نه حتمي په یوه بشپړ متن کې.",
+          "dari": "در عرفات و مکان‌های دیگر برای مردم سخن گفت؛ محتوای خطبه‌ها در گزارش‌های متعدد آمده است، نه لزوماً در یک متن پیوسته.",
+          "confidence": "high",
+          "evidence": "Sahih Muslim 1218; Bukhari 1741 and other reports."
+        },
+        {
+          "arabic": "من مقاصد خطبته تقرير حرمة الدماء والأموال، وأداء الأمانة، وحقوق النساء، وترك الربا والثأر الجاهلي.",
+          "english": "Among the themes of his sermons were the sanctity of life and property, fulfilling trusts, the rights of women, and ending usury and pre-Islamic blood vengeance.",
+          "pashto": "د ویناوو له موخو څخه د وینې او مال حرمت، د امانت ادا کول، د ښځو حقونه، د سود او جاهلي وینې بدل پرېښودل وو.",
+          "dari": "از محورهای خطبه‌ها حرمت جان و مال، ادای امانت، حقوق زنان و پایان‌دادن به ربا و خون‌خواهی جاهلی بود.",
+          "confidence": "well_attested",
+          "evidence": "These themes are reported across farewell-pilgrimage narrations; exact wording differs by report."
+        },
+        {
+          "arabic": "نزل قوله تعالى: اليوم أكملت لكم دينكم في حجة الوداع بحسب الرواية المشهورة، مع اختلاف في تحديد الموضع واللحظة.",
+          "english": "The verse 'Today I have perfected your religion' is associated in a well-known report with the Farewell Pilgrimage; reports differ about the exact moment and location.",
+          "pashto": "د «نن مې ستاسو دین بشپړ کړ» آیت د مشهور روایت له مخې له حجة الوداع سره تړاو لري؛ د دقیق وخت او ځای په اړه روایتونه توپیر لري.",
+          "dari": "آیهٔ «امروز دین شما را کامل کردم» بنا بر گزارش مشهور با حجةالوداع مرتبط است؛ دربارهٔ زمان و مکان دقیق گزارش‌ها متفاوت‌اند.",
+          "confidence": "well_attested",
+          "evidence": "Qur'an 5:3; Sahih al-Bukhari 45 and reports concerning its revelation at Arafah."
+        }
+      ],
+      "evidence": "Sahih Muslim 1218; Sahih al-Bukhari 1654, 1741; Qur'an 5:3."
+    },
+    {
+      "section": "المرض والوفاة (Final Illness and Passing)",
+      "intro": "The Prophet ﷺ died in Madinah in 11 AH; Monday is established, while the precise date in Rabi al-Awwal is debated.",
+      "points": [
+        {
+          "arabic": "بدأ مرضه الأخير بعد حجة الوداع، واستأذن أزواجه أن يُمرّض في بيت عائشة رضي الله عنها.",
+          "english": "His final illness began after the Farewell Pilgrimage; he asked his wives' permission to be cared for in Aishah's room.",
+          "pashto": "د هغه وروستۍ ناروغي له حجة الوداع وروسته پیل شوه؛ له مېرمنو یې اجازه وغوښته چې د عائشې رضي الله عنها په کور کې پاتې شي.",
+          "dari": "بیماری پایانی او پس از حجةالوداع آغاز شد؛ از همسرانش اجازه خواست در خانهٔ عایشه رضی‌الله‌عنها پرستاری شود.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 4450 and related reports."
+        },
+        {
+          "arabic": "أمر أبا بكر رضي الله عنه أن يصلي بالناس في مرضه، وفي ذلك دلالة على مكانته وثقة النبي به.",
+          "english": "During his illness, he instructed Abu Bakr to lead the people in prayer, indicating the Prophet's confidence in him.",
+          "pashto": "د ناروغۍ پر مهال یې ابوبکر رضي الله عنه ته امر وکړ چې خلکو ته امامت وکړي؛ دا د هغه پر مقام د رسول الله ﷺ باور څرګندوي.",
+          "dari": "در دوران بیماری به ابوبکر رضی‌الله‌عنه دستور داد برای مردم نماز بخواند؛ این امر جایگاه و اعتماد پیامبر به او را نشان می‌دهد.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 678 and 664; reports describe repeated instruction."
+        },
+        {
+          "arabic": "توفي النبي ﷺ يوم الاثنين في المدينة سنة 11هـ، الموافق 632م؛ واليوم الدقيق من ربيع الأول مختلف فيه.",
+          "english": "The Prophet ﷺ died on a Monday in Madinah in 11 AH (632 CE). The exact day of Rabi al-Awwal is disputed.",
+          "pashto": "رسول الله ﷺ د هجرت په یوولسم کال (۶۳۲ میلادي) د دوشنبې په ورځ په مدینه کې وفات شو؛ د ربیع الاول دقیقه ورځ اختلاف لري.",
+          "dari": "پیامبر ﷺ در سال یازدهم هجری (۶۳۲ میلادی) روز دوشنبه در مدینه وفات کرد؛ روز دقیق ربیع‌الاول مورد اختلاف است.",
+          "confidence": "well_attested",
+          "evidence": "Monday is reported in authentic narrations; exact date varies in historical chronologies."
+        },
+        {
+          "arabic": "كان عمره نحو ثلاث وستين سنة قمرية، وهو ما ورد في روايات صحيحة.",
+          "english": "He was about 63 lunar years old, as stated in authentic reports.",
+          "pashto": "د صحیح روایتونو له مخې د هغه عمر شاوخوا ۶۳ قمري کاله و.",
+          "dari": "بر اساس روایت‌های صحیح، عمر او حدود ۶۳ سال قمری بود.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 3536; Sahih Muslim 2349."
+        },
+        {
+          "arabic": "دُفن حيث توفي في حجرة عائشة رضي الله عنها، ثم صار موضع قبره ضمن المسجد النبوي عبر توسعات لاحقة.",
+          "english": "He was buried where he died, in Aishah's room. Later expansions incorporated the location within the precinct of the Prophet's Mosque.",
+          "pashto": "هغه په هماغه ځای کې چې وفات شوی و، د عائشې رضي الله عنها په حجره کې خاورو ته وسپارل شو؛ وروسته پراختیاوو دا ځای د نبوي جومات په حدودو کې راوست.",
+          "dari": "در همان جایی که وفات کرد، در حجرهٔ عایشه رضی‌الله‌عنها دفن شد؛ توسعه‌های بعدی آن محل را در محدودهٔ مسجدالنبی قرار داد.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 1390 and 4454; later mosque architecture is historical."
+        },
+        {
+          "arabic": "بعد وفاته خطب أبو بكر رضي الله عنه وذكّر الناس بأن محمداً رسول قد مات وأن الله حي لا يموت.",
+          "english": "After his death, Abu Bakr addressed the people and reminded them that Muhammad was a messenger who had died, while Allah is Ever-Living and does not die.",
+          "pashto": "له وفات وروسته ابوبکر رضي الله عنه خلکو ته وینا وکړه او یادونه یې وکړه چې محمد رسول و او وفات شوی، خو الله تل ژوندی دی او نه مري.",
+          "dari": "پس از وفات او، ابوبکر رضی‌الله‌عنه برای مردم سخن گفت و یادآور شد که محمد فرستاده‌ای بود که وفات کرد، اما خداوند زندهٔ جاوید است و نمی‌میرد.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 4452-4454; Qur'an 3:144."
+        }
+      ],
+      "evidence": "Qur'an 3:144; Sahih al-Bukhari 678, 1390, 3536, 4452-4454; Sahih Muslim 2349."
+    },
+    {
+      "section": "الشمائل والعبادة والقيادة (Character, Worship, and Leadership)",
+      "intro": "The Qur'an presents the Prophet ﷺ as an example; authentic reports describe his conduct at home and with the community.",
+      "points": [
+        {
+          "arabic": "كان النبي ﷺ على خلق عظيم، وجعله الله أسوة حسنة للمؤمنين.",
+          "english": "The Prophet ﷺ possessed magnificent character, and Allah made him an excellent example for believers.",
+          "pashto": "رسول الله ﷺ د لوړو اخلاقو خاوند و او الله هغه د مؤمنانو لپاره غوره بېلګه ګرځولی دی.",
+          "dari": "پیامبر ﷺ دارای اخلاقی بزرگ بود و خداوند او را برای مؤمنان الگوی نیکو قرار داد.",
+          "confidence": "high",
+          "evidence": "Qur'an 68:4; 33:21."
+        },
+        {
+          "arabic": "كان رحيماً بالناس، رفيقاً في التعليم، ويأمر باليسر وينهى عن التنفير.",
+          "english": "He showed mercy and gentleness, taught with care, encouraged ease, and discouraged driving people away.",
+          "pashto": "هغه له خلکو سره مهربان او په ښوونه کې نرم و؛ د اسانتیا سپارښتنه یې کوله او خلک یې له دین څخه نه لرې کول.",
+          "dari": "با مردم مهربان و در آموزش نرم‌خو بود؛ آسان‌گیری را سفارش می‌کرد و از متنفرساختن مردم بازمی‌داشت.",
+          "confidence": "high",
+          "evidence": "Qur'an 3:159; Sahih Muslim 2593 and related reports."
+        },
+        {
+          "arabic": "كان يخدم أهله في البيت، فإذا حضرت الصلاة خرج إلى الصلاة.",
+          "english": "He helped his family with household work and went out for prayer when its time came.",
+          "pashto": "هغه په کور کې له خپلې کورنۍ سره مرسته کوله او چې د لمانځه وخت به شو، لمانځه ته به ووت.",
+          "dari": "در خانه به خانواده‌اش کمک می‌کرد و هنگامی که وقت نماز می‌رسید برای نماز می‌رفت.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 6039."
+        },
+        {
+          "arabic": "ما عاب طعاماً قط؛ إن اشتهاه أكله وإن لم يشتهه تركه.",
+          "english": "He never criticized food: he ate it if he liked it and left it if he did not.",
+          "pashto": "هغه هېڅکله خواړه نه رټل؛ که خوښ به یې وو، خوړل یې او که نه، پرېښودل یې.",
+          "dari": "او هرگز از غذا عیب نمی‌گرفت؛ اگر دوست داشت می‌خورد و اگر دوست نداشت رها می‌کرد.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 5409; wording may vary slightly by translation."
+        },
+        {
+          "arabic": "كان متواضعاً، يجلس مع أصحابه ويقبل دعوة الضعيف ويقضي حاجة المحتاج.",
+          "english": "He was humble, sat with his companions, accepted invitations from ordinary people, and helped those in need.",
+          "pashto": "هغه متواضع و، له خپلو ملګرو سره کېناسته، د عادي خلکو بلنه یې منله او د اړمنو مرسته یې کوله.",
+          "dari": "فروتن بود، با یارانش می‌نشست، دعوت مردم عادی را می‌پذیرفت و نیاز نیازمندان را برآورده می‌کرد.",
+          "confidence": "well_attested",
+          "evidence": "These qualities are attested across multiple hadith and seerah reports; assess individual anecdotes separately."
+        },
+        {
+          "arabic": "كان يكثر من ذكر الله والقيام والعبادة، ويقوم من الليل حتى تتفطر قدماه، مع اعتدال ورفق.",
+          "english": "He frequently remembered Allah and prayed at night; reports describe long standing in prayer while also teaching balance and gentleness.",
+          "pashto": "هغه ډېر ذکر او عبادت کاوه او د شپې لمونځ یې کاوه؛ روایتونه اوږده قیام یادوي، خو د اعتدال او نرمۍ لارښوونه یې هم کوله.",
+          "dari": "بسیار یاد خدا می‌کرد و شب‌زنده‌داری داشت؛ گزارش‌ها از قیام طولانی او می‌گویند، در عین حال به اعتدال و مهربانی سفارش می‌کرد.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 1130 and 4837; Qur'an 73:1-4."
+        },
+        {
+          "arabic": "كان يشاور أصحابه في شؤون لا ينزل فيها وحي محدد، ويأخذ بالرأي والمصلحة المشروعة.",
+          "english": "He consulted his companions in matters for which there was no specific revealed instruction, and considered sound counsel and legitimate public interest.",
+          "pashto": "په هغو چارو کې چې ځانګړی وحی به نه و، له خپلو ملګرو سره یې مشوره کوله او سمه مشوره او مشروع مصلحت یې په پام کې نیوه.",
+          "dari": "در موضوعاتی که دستور وحیانی مشخصی نبود با یارانش مشورت می‌کرد و نظر درست و مصلحت مشروع را در نظر می‌گرفت.",
+          "confidence": "high",
+          "evidence": "Qur'an 3:159; examples in authentic hadith and seerah."
+        },
+        {
+          "arabic": "جمع بين الرحمة والحزم والعدل؛ فلا تُفهم رحمته على أنها ترك للحقوق، ولا عدالته على أنها قسوة.",
+          "english": "He combined mercy, firmness, and justice. His mercy did not mean abandoning rights, and his justice did not mean cruelty.",
+          "pashto": "هغه رحمت، ټینګښت او عدالت سره یوځای کړل؛ رحمت یې د حقونو پرېښودل نه وو او عدالت یې ظلم نه و.",
+          "dari": "رحمت، قاطعیت و عدالت را جمع می‌کرد؛ رحمتش به‌معنای ترک حقوق و عدالتش به‌معنای خشونت نبود.",
+          "confidence": "high",
+          "evidence": "Qur'an 5:8; 16:90; 60:8; the Sunnah provides practical examples."
+        }
+      ],
+      "evidence": "Qur'an 3:159; 5:8; 16:90; 33:21; 68:4; Sahih al-Bukhari 6039, 5409, 1130; Sahih Muslim 2593."
+    },
+    {
+      "section": "رسالة الإسلام وخاتمية النبوة (The Message of Islam and Finality of Prophethood)",
+      "intro": "This section summarizes the central message of the Prophet's mission without attempting to replace a full study of Qur'an and Sunnah.",
+      "points": [
+        {
+          "arabic": "دعا النبي ﷺ إلى عبادة الله وحده، والإيمان بالرسل والكتب واليوم الآخر، وإقامة العدل والإحسان.",
+          "english": "The Prophet ﷺ called people to worship Allah alone, believe in the messengers and revealed books and the Last Day, and uphold justice and excellence.",
+          "pashto": "رسول الله ﷺ خلک د الله یوازیني عبادت، پر رسولانو او کتابونو او آخرت ایمان، او د عدالت او نېکۍ پر پلي کولو رابلل.",
+          "dari": "پیامبر ﷺ مردم را به پرستش خدای یگانه، ایمان به پیامبران و کتاب‌های آسمانی و روز واپسین، و برپایی عدالت و نیکوکاری دعوت کرد.",
+          "confidence": "high",
+          "evidence": "Qur'an 16:90; 2:177; 98:5."
+        },
+        {
+          "arabic": "أرسله الله رحمة للعالمين، لا لقوم أو عرق واحد.",
+          "english": "Allah sent him as a mercy to the worlds, not only to one tribe or ethnicity.",
+          "pashto": "الله هغه د ټولو جهانونو لپاره رحمت لېږلی، نه یوازې د یوې قبیلې یا قوم لپاره.",
+          "dari": "خداوند او را رحمتی برای جهانیان فرستاد، نه فقط برای یک قبیله یا قوم.",
+          "confidence": "high",
+          "evidence": "Qur'an 21:107."
+        },
+        {
+          "arabic": "محمد ﷺ رسول الله وخاتم النبيين؛ فلا نبي بعده.",
+          "english": "Muhammad ﷺ is the Messenger of Allah and the Seal of the Prophets; there is no prophet after him.",
+          "pashto": "محمد ﷺ د الله رسول او د پیغمبرانو خاتم دی؛ له هغه وروسته بل پیغمبر نشته.",
+          "dari": "محمد ﷺ فرستادهٔ خدا و خاتم پیامبران است؛ پس از او پیامبری نخواهد بود.",
+          "confidence": "high",
+          "evidence": "Qur'an 33:40; Sahih al-Bukhari 3535 and Sahih Muslim 2286."
+        },
+        {
+          "arabic": "ترك للأمة القرآن وسنته وهديه؛ ويجب فهم السنة في ضوء النصوص الصحيحة وجمع الروايات لا اجتزاء بعضها.",
+          "english": "He left the community the Qur'an and his Sunnah and guidance; the Sunnah should be understood through sound evidence and by bringing relevant reports together rather than isolating fragments.",
+          "pashto": "هغه امت ته قرآن، سنت او لارښوونه پرېښوده؛ سنت باید د صحیحو دلیلونو او د اړوندو روایتونو په یوځای پوهېدو سره وپېژندل شي، نه د ځینو ټوټو په جلا کولو.",
+          "dari": "او برای امت قرآن، سنت و راهنمایی خود را به‌جا گذاشت؛ سنت باید با شواهد صحیح و جمع میان روایت‌های مرتبط فهمیده شود، نه با جداکردن گزیده‌ای از آن‌ها.",
+          "confidence": "well_attested",
+          "evidence": "Qur'an 4:59; 59:7; hadith reports on holding to the Book and Sunnah vary in wording and grading; do not quote a weak formula as the only proof."
+        },
+        {
+          "arabic": "كان تبليغ الرسالة على مدى نحو ثلاث وعشرين سنة: قرابة ثلاث عشرة سنة في مكة وعشر في المدينة بحسب التقسيم المشهور.",
+          "english": "The mission lasted about 23 years: roughly 13 years in Makkah and 10 in Madinah according to the standard chronology.",
+          "pashto": "د رسالت موده نږدې ۲۳ کاله وه: د مشهور وېش له مخې شاوخوا ۱۳ کاله په مکه او ۱۰ کاله په مدینه کې.",
+          "dari": "دورهٔ رسالت حدود ۲۳ سال بود: بر اساس تقسیم مشهور، نزدیک به ۱۳ سال در مکه و ۱۰ سال در مدینه.",
+          "confidence": "well_attested",
+          "evidence": "The total follows the well-known chronology of revelation and Hijrah; exact year-counting conventions can differ slightly."
+        }
+      ],
+      "evidence": "Qur'an 16:90; 21:107; 33:40; 68:4; Sahih al-Bukhari 3535; Sahih Muslim 2286."
+    },
+    {
+      "section": "دلائل النبوة والمعجزات (Signs of Prophethood and Miracles)",
+      "intro": "This section includes only major signs supported by Qur'anic passages or well-known authentic hadith; it avoids popular stories without dependable evidence.",
+      "points": [
+        {
+          "arabic": "أعظم آيات النبي ﷺ الباقية القرآن الكريم، وقد تحدى الله به الإنس والجن أن يأتوا بمثله.",
+          "english": "The Qur'an is the Prophet's enduring greatest sign; the Qur'an challenges humanity and jinn to produce its like.",
+          "pashto": "د رسول الله ﷺ تر ټولو تلپاتې لویه معجزه قرآن کریم دی؛ قرآن انسانان او پېریان د هغه د ورته راوړلو ننګوي.",
+          "dari": "بزرگ‌ترین نشانهٔ ماندگار پیامبر ﷺ قرآن کریم است؛ قرآن انسان‌ها و جن را به آوردن همانند آن فرا می‌خواند.",
+          "confidence": "high",
+          "evidence": "Qur'an 17:88; 29:50-51."
+        },
+        {
+          "arabic": "من الآيات انشقاق القمر في زمن النبي ﷺ كما ورد في سورة القمر وأحاديث صحيحة.",
+          "english": "The splitting of the moon during the Prophet's lifetime is mentioned in Surah al-Qamar and authentic hadith.",
+          "pashto": "د رسول الله ﷺ په زمانه کې د سپوږمۍ دوه کېدل د قمر په سورت او صحیح حدیثونو کې یاد شوي.",
+          "dari": "دو نیم‌شدن ماه در زمان پیامبر ﷺ در سورهٔ قمر و احادیث صحیح آمده است.",
+          "confidence": "high",
+          "evidence": "Qur'an 54:1-2; Sahih al-Bukhari 4864-4868; Sahih Muslim 2800 and related narrations."
+        },
+        {
+          "arabic": "ورد في صحيح البخاري أن الماء جرى من بين أصابع النبي ﷺ يوم الحديبية فشرب الناس وتوضؤوا.",
+          "english": "Sahih al-Bukhari reports that water flowed from between the Prophet's fingers at Hudaybiyyah, and people drank and performed ablution.",
+          "pashto": "په صحیح بخاري کې راغلي چې د حدیبیې په ورځ د رسول الله ﷺ له ګوتو څخه اوبه وبهېدې او خلکو ترې وڅښلې او اودس یې وکړ.",
+          "dari": "در صحیح بخاری آمده است که در حدیبیه آب از میان انگشتان پیامبر ﷺ جاری شد و مردم از آن نوشیدند و وضو گرفتند.",
+          "confidence": "high",
+          "evidence": "Sahih al-Bukhari 3576."
+        },
+        {
+          "arabic": "ثبتت معجزات أخرى في أحاديث صحيحة، لكن ينبغي ذكر كل واقعة بنصها ومصدرها وعدم جمع الأخبار الضعيفة في قائمة واحدة.",
+          "english": "Other miracles are reported in authentic hadith, but each event should be cited individually; weak popular stories should not be combined into a supposedly verified list.",
+          "pashto": "نورې معجزې هم په صحیح حدیثونو کې راغلي، خو هره پېښه باید له خپل متن او سرچینې سره یاده شي؛ کمزوري مشهور روایتونه په یوه تایید شوې لېست کې مه ګډوئ.",
+          "dari": "معجزات دیگری نیز در احادیث صحیح گزارش شده‌اند، اما هر رویداد باید با متن و منبع خودش ذکر شود؛ داستان‌های ضعیف و مشهور را در فهرستِ ظاهراً قطعی یکجا نکنید.",
+          "confidence": "high"
+        }
+      ],
+      "evidence": "Qur'an 17:88; 29:50-51; 54:1-2; Sahih al-Bukhari 3576, 4864-4868; Sahih Muslim 2800."
+    }
+  ],
+  "chronology": [
+    {
+      "period": "قبل البعثة / Before Prophethood",
+      "approximate_date": "c. 570/571 CE; exact lunar date disputed",
+      "event": {
+        "arabic": "مولد النبي ﷺ في مكة في عام الفيل على المشهور.",
+        "english": "Birth in Makkah in the Year of the Elephant according to the standard chronology.",
+        "pashto": "د مشهورې نېټې له مخې د فیل په کال کې په مکه کې زېږون.",
+        "dari": "تولد در مکه در سال فیل بر اساس تاریخ مشهور."
+      },
+      "confidence": "disputed",
+      "source": "Sahih Muslim 1162e confirms Monday, not the exact date; early seerah chronology."
+    },
+    {
+      "period": "قبل البعثة / Before Prophethood",
+      "approximate_date": "Childhood; approximate ages in seerah",
+      "event": {
+        "arabic": "وفاة الأم آمنة ثم كفالة الجد عبد المطلب والعم أبي طالب بحسب أخبار السيرة.",
+        "english": "His mother Aminah died; his grandfather and then uncle cared for him, according to seerah accounts.",
+        "pashto": "د مور آمنې وفات، بیا د نیکه عبدالمطلب او تره ابو طالب پالنه، د سیرت د روایتونو له مخې.",
+        "dari": "وفات مادرش آمنه و سپس سرپرستی پدربزرگ عبدالمطلب و عمویش ابوطالب، بر اساس گزارش‌های سیره."
+      },
+      "confidence": "traditional_report",
+      "source": "Early seerah histories."
+    },
+    {
+      "period": "قبل البعثة / Before Prophethood",
+      "approximate_date": "Before c. 610 CE",
+      "event": {
+        "arabic": "زواجه من خديجة رضي الله عنها، وعمله في التجارة.",
+        "english": "Marriage to Khadijah and work in trade.",
+        "pashto": "له خدیجې رضي الله عنها سره واده او په سوداګرۍ کې کار.",
+        "dari": "ازدواج با خدیجه رضی‌الله‌عنها و فعالیت بازرگانی."
+      },
+      "confidence": "well_attested",
+      "source": "Sahih al-Bukhari 3, 3818; seerah sources for chronology."
+    },
+    {
+      "period": "مكة / Makkan period",
+      "approximate_date": "c. 610 CE",
+      "event": {
+        "arabic": "نزول أول الوحي في غار حراء: أول آيات سورة العلق.",
+        "english": "First revelation in the cave of Hira: the opening verses of Surah al-Alaq.",
+        "pashto": "په حرا غار کې د لومړي وحی نزول: د علق سورت لومړني آیتونه.",
+        "dari": "نزول نخستین وحی در غار حرا: آیات آغازین سورهٔ علق."
+      },
+      "confidence": "high",
+      "source": "Qur'an 96:1-5; Sahih al-Bukhari 3."
+    },
+    {
+      "period": "مكة / Makkan period",
+      "approximate_date": "Early years of the mission; exact sequence approximate",
+      "event": {
+        "arabic": "الدعوة الخاصة ثم الجهر بالدعوة على الصفا.",
+        "english": "Private teaching followed by public preaching at al-Safa.",
+        "pashto": "لومړی پټ دعوت، بیا د صفا له غره ښکاره بلنه.",
+        "dari": "دعوت پنهانی و سپس دعوت آشکار از صفا."
+      },
+      "confidence": "well_attested",
+      "source": "Qur'an 26:214; Sahih al-Bukhari 4770; seerah chronology."
+    },
+    {
+      "period": "مكة / Makkan period",
+      "approximate_date": "c. 615 CE; approximate",
+      "event": {
+        "arabic": "هجرة بعض المسلمين إلى الحبشة.",
+        "english": "Some Muslims migrate to Abyssinia.",
+        "pashto": "د ځینو مسلمانانو حبشې ته هجرت.",
+        "dari": "هجرت شماری از مسلمانان به حبشه."
+      },
+      "confidence": "traditional_report",
+      "source": "Early seerah and history sources."
+    },
+    {
+      "period": "مكة / Makkan period",
+      "approximate_date": "Several years before Hijrah; dates differ",
+      "event": {
+        "arabic": "المقاطعة في شِعب أبي طالب ثم وفاة خديجة وأبي طالب في عام الحزن.",
+        "english": "The boycott in the valley of Abu Talib, followed by the deaths of Khadijah and Abu Talib in the Year of Sorrow.",
+        "pashto": "په شعب ابي طالب کې محاصره، بیا د غم په کال کې د خدیجې او ابو طالب وفات.",
+        "dari": "تحریم در شعب ابوطالب و سپس وفات خدیجه و ابوطالب در سال اندوه."
+      },
+      "confidence": "traditional_report",
+      "source": "Early seerah accounts; exact dates and sequencing vary."
+    },
+    {
+      "period": "مكة / Makkan period",
+      "approximate_date": "Before Hijrah; exact date debated",
+      "event": {
+        "arabic": "رحلة الطائف والإسراء والمعراج.",
+        "english": "The journey to Ta'if and the Night Journey and Ascension.",
+        "pashto": "طائف ته سفر او اسراء او معراج.",
+        "dari": "سفر طائف و رویداد اسراء و معراج."
+      },
+      "confidence": "disputed",
+      "source": "Sahih al-Bukhari 3231; Qur'an 17:1; authentic Mi'raj reports; exact date disputed."
+    },
+    {
+      "period": "قبل الهجرة / Before Hijrah",
+      "approximate_date": "c. 621-622 CE (standard chronology)",
+      "event": {
+        "arabic": "بيعتا العقبة وتهيئة الهجرة إلى يثرب.",
+        "english": "The pledges of al-Aqabah prepare the way for migration to Yathrib.",
+        "pashto": "د عقبه بیعتونه او یثرب ته د هجرت زمینه.",
+        "dari": "بیعت‌های عقبه و فراهم‌شدن زمینهٔ هجرت به یثرب."
+      },
+      "confidence": "well_attested",
+      "source": "Sahih al-Bukhari 3893; early seerah sources."
+    },
+    {
+      "period": "الهجرة / Hijrah",
+      "approximate_date": "622 CE / 1 AH",
+      "event": {
+        "arabic": "هجرة النبي ﷺ مع أبي بكر، والمبيت في غار ثور، ثم الوصول إلى قباء والمدينة.",
+        "english": "The Prophet ﷺ migrates with Abu Bakr, shelters in the Cave of Thawr, and reaches Quba and Madinah.",
+        "pashto": "له ابوبکر سره هجرت، په ثور غار کې تم کېدل، بیا قباء او مدینې ته رسېدل.",
+        "dari": "هجرت همراه ابوبکر، پناه‌گرفتن در غار ثور و سپس رسیدن به قبا و مدینه."
+      },
+      "confidence": "high",
+      "source": "Qur'an 9:40; Sahih al-Bukhari 3652, 3932."
+    },
+    {
+      "period": "المدينة / Madinan period",
+      "approximate_date": "1 AH onward",
+      "event": {
+        "arabic": "بناء المسجد النبوي والمؤاخاة وتنظيم المجتمع في المدينة.",
+        "english": "Establishment of the Prophet's Mosque, brotherhood, and the Madinan community.",
+        "pashto": "د نبوي جومات جوړول، ورورولي او د مدینې د ټولنې تنظیم.",
+        "dari": "ساخت مسجدالنبی، برادری میان مهاجر و انصار و سامان‌دهی جامعهٔ مدینه."
+      },
+      "confidence": "well_attested",
+      "source": "Sahih al-Bukhari 3932; early Madinan sources."
+    },
+    {
+      "period": "المدينة / Madinan period",
+      "approximate_date": "2 AH / 624 CE",
+      "event": {
+        "arabic": "غزوة بدر الكبرى في رمضان.",
+        "english": "The Battle of Badr in Ramadan.",
+        "pashto": "د رمضان په میاشت کې د بدر لویه جګړه.",
+        "dari": "نبرد بزرگ بدر در ماه رمضان."
+      },
+      "confidence": "high",
+      "source": "Qur'an 3:123-127; 8:1-19."
+    },
+    {
+      "period": "المدينة / Madinan period",
+      "approximate_date": "3 AH / 625 CE",
+      "event": {
+        "arabic": "غزوة أحد.",
+        "english": "The Battle of Uhud.",
+        "pashto": "د احد جګړه.",
+        "dari": "نبرد احد."
+      },
+      "confidence": "high",
+      "source": "Qur'an 3:121-180; Sahih al-Bukhari 3986."
+    },
+    {
+      "period": "المدينة / Madinan period",
+      "approximate_date": "5 AH / c. 627 CE (standard chronology)",
+      "event": {
+        "arabic": "غزوة الخندق أو الأحزاب، ثم قضية بني قريظة.",
+        "english": "The Battle of the Trench/Confederates, followed by the episode of Banu Qurayzah.",
+        "pashto": "د خندق یا احزاب جګړه، ورپسې د بني قریظه پېښه.",
+        "dari": "نبرد خندق یا احزاب و سپس ماجرای بنی‌قریظه."
+      },
+      "confidence": "well_attested",
+      "source": "Qur'an 33:9-27; Sahih al-Bukhari 4101, 4121-4122; details of Banu Qurayzah require source caution."
+    },
+    {
+      "period": "المدينة / Madinan period",
+      "approximate_date": "6 AH / 628 CE",
+      "event": {
+        "arabic": "صلح الحديبية وبيعة الرضوان.",
+        "english": "The Treaty of Hudaybiyyah and the Pledge of Ridwan.",
+        "pashto": "د حدیبیې سوله او د رضوان بیعت.",
+        "dari": "صلح حدیبیه و بیعت رضوان."
+      },
+      "confidence": "high",
+      "source": "Qur'an 48:1-29; Sahih al-Bukhari 2731-2732, 4169."
+    },
+    {
+      "period": "المدينة / Madinan period",
+      "approximate_date": "7 AH / 628-629 CE (approximate)",
+      "event": {
+        "arabic": "فتح خيبر.",
+        "english": "The campaign and conquest of Khaybar.",
+        "pashto": "د خیبر جګړه او فتح.",
+        "dari": "نبرد و فتح خیبر."
+      },
+      "confidence": "well_attested",
+      "source": "Sahih al-Bukhari 4210; Sahih Muslim 1807."
+    },
+    {
+      "period": "المدينة / Madinan period",
+      "approximate_date": "8 AH / 629 CE",
+      "event": {
+        "arabic": "بعث جيش مؤتة؛ لم يشارك النبي ﷺ بنفسه.",
+        "english": "The expedition of Mu'tah is dispatched; the Prophet ﷺ does not personally participate.",
+        "pashto": "د مؤتې لښکر استول؛ رسول الله ﷺ پخپله پکې ګډون نه کوي.",
+        "dari": "فرستادن سپاه مؤته؛ پیامبر ﷺ شخصاً در آن شرکت نداشت."
+      },
+      "confidence": "high",
+      "source": "Sahih al-Bukhari 4262-4265."
+    },
+    {
+      "period": "المدينة / Madinan period",
+      "approximate_date": "Ramadan 8 AH / 630 CE",
+      "event": {
+        "arabic": "فتح مكة، ثم حنين وحصار الطائف.",
+        "english": "Conquest of Makkah, followed by Hunayn and the siege of Ta'if.",
+        "pashto": "د مکې فتح، ورپسې حنین او د طائف محاصره.",
+        "dari": "فتح مکه و سپس حنین و محاصرهٔ طائف."
+      },
+      "confidence": "well_attested",
+      "source": "Qur'an 9:25-27; Sahih al-Bukhari 4280, 4287, 4315."
+    },
+    {
+      "period": "المدينة / Madinan period",
+      "approximate_date": "9 AH / c. 630-631 CE",
+      "event": {
+        "arabic": "غزوة تبوك وعام الوفود.",
+        "english": "The expedition of Tabuk and the Year of Delegations.",
+        "pashto": "د تبوک غزا او د وفود کال.",
+        "dari": "غزوهٔ تبوک و سال وفود."
+      },
+      "confidence": "well_attested",
+      "source": "Qur'an 9:38-118; Sahih al-Bukhari 4418."
+    },
+    {
+      "period": "المدينة / Madinan period",
+      "approximate_date": "10 AH / 632 CE",
+      "event": {
+        "arabic": "حجة الوداع وتعليم مناسك الحج.",
+        "english": "The Farewell Pilgrimage and teaching the rites of Hajj.",
+        "pashto": "حجة الوداع او د حج د مناسکو ښوونه.",
+        "dari": "حجةالوداع و آموزش مناسک حج."
+      },
+      "confidence": "high",
+      "source": "Sahih Muslim 1218; Sahih al-Bukhari 1654."
+    },
+    {
+      "period": "الوفاة / Passing",
+      "approximate_date": "11 AH / 632 CE; exact date in Rabi al-Awwal disputed",
+      "event": {
+        "arabic": "مرضه الأخير ووفاته يوم الاثنين في المدينة ودفنه في حجرة عائشة رضي الله عنها.",
+        "english": "His final illness, death on a Monday in Madinah, and burial in Aishah's room.",
+        "pashto": "وروستۍ ناروغي، په مدینه کې د دوشنبې په ورځ وفات او د عائشې رضي الله عنها په حجره کې خاورو ته سپارل.",
+        "dari": "بیماری پایانی، وفات در روز دوشنبه در مدینه و دفن در حجرهٔ عایشه رضی‌الله‌عنها."
+      },
+      "confidence": "high",
+      "source": "Sahih al-Bukhari 1390, 4452-4454; Sahih Muslim 2349."
+    }
+  ],
+  "family_and_household": {
+    "wives": {
+      "summary": {
+        "arabic": "تزوج النبي ﷺ نساءً بعد خديجة رضي الله عنها؛ وتختلف بعض تفاصيل ترتيب العقود والدخول والتصنيف في المصادر. المشهور أنه توفي عن تسع زوجات كنّ في عصمته.",
+        "english": "The Prophet ﷺ married women after Khadijah. Some details of chronology, consummation, and classification vary in the sources. The commonly accepted count is that nine wives were alive and in his household at his death.",
+        "pashto": "رسول الله ﷺ له خدیجې رضي الله عنها وروسته نورې مېرمنې هم درلودې؛ د ځینو ودونو د وخت، ګډ ژوند او طبقه‌بندۍ جزئیات په سرچینو کې توپیر لري. مشهور شمېر دا دی چې د وفات پر مهال نهه مېرمنې یې په نکاح کې وې.",
+        "dari": "پیامبر ﷺ پس از خدیجه رضی‌الله‌عنها همسران دیگری داشت؛ برخی جزئیات زمان ازدواج، زندگی مشترک و دسته‌بندی در منابع متفاوت است. شمار مشهور این است که هنگام وفات نه همسر در عقد او بودند."
+      },
+      "commonly_listed_wives": [
+        {
+          "name_arabic": "خديجة بنت خويلد",
+          "name_english": "Khadijah bint Khuwaylid",
+          "note": "First wife; mother of most of his children; remained his wife until her death.",
+          "note_i18n": {
+            "arabic": "أول زوجاته، وأم أكثر أولاده؛ بقيت زوجته حتى وفاتها.",
+            "english": "First wife; mother of most of his children; remained his wife until her death.",
+            "pashto": "لومړۍ مېرمن یې او د ډېرو اولادونو مور وه؛ تر وفات پورې یې مېرمن پاتې شوه.",
+            "dari": "نخستین همسر و مادر بیشتر فرزندانش بود و تا زمان وفاتش همسر او ماند."
+          }
+        },
+        {
+          "name_arabic": "سودة بنت زمعة",
+          "name_english": "Sawda bint Zam'ah",
+          "note": "Married after Khadijah's death.",
+          "note_i18n": {
+            "arabic": "تزوجها بعد وفاة خديجة.",
+            "english": "Married after Khadijah's death.",
+            "pashto": "له خدیجې رضي الله عنها تر وفات وروسته یې ورسره واده وکړ.",
+            "dari": "پس از وفات خدیجه با او ازدواج کرد."
+          }
+        },
+        {
+          "name_arabic": "عائشة بنت أبي بكر",
+          "name_english": "Aishah bint Abi Bakr",
+          "note": "Major transmitter of hadith and source for details of the Prophet's household.",
+          "note_i18n": {
+            "arabic": "راوية كبرى للحديث ومصدر مهم لأخبار حياة النبي ﷺ في بيته.",
+            "english": "Major transmitter of hadith and source for details of the Prophet's household.",
+            "pashto": "د حدیثو ستره راویه او د رسول الله ﷺ د کورني ژوند د معلوماتو مهمه سرچینه وه.",
+            "dari": "راوی برجستهٔ حدیث و منبع مهم گزارش‌های زندگی پیامبر ﷺ در خانه بود."
+          }
+        },
+        {
+          "name_arabic": "حفصة بنت عمر",
+          "name_english": "Hafsah bint Umar",
+          "note": "Daughter of Umar ibn al-Khattab.",
+          "note_i18n": {
+            "arabic": "ابنة عمر بن الخطاب رضي الله عنهما.",
+            "english": "Daughter of Umar ibn al-Khattab.",
+            "pashto": "د عمر بن الخطاب رضي الله عنه لور وه.",
+            "dari": "دختر عمر بن خطاب رضی‌الله‌عنه بود."
+          }
+        },
+        {
+          "name_arabic": "زينب بنت خزيمة",
+          "name_english": "Zaynab bint Khuzaymah",
+          "note": "Known as Umm al-Masakin; died during the Prophet's lifetime.",
+          "note_i18n": {
+            "arabic": "لقبت بأم المساكين، وتوفيت في حياة النبي ﷺ.",
+            "english": "Known as Umm al-Masakin; died during the Prophet's lifetime.",
+            "pashto": "د مسکینانو مور بلل کېده او د رسول الله ﷺ په ژوند کې وفات شوه.",
+            "dari": "به ام‌المساکین مشهور بود و در زمان حیات پیامبر ﷺ درگذشت."
+          }
+        },
+        {
+          "name_arabic": "أم سلمة هند بنت أبي أمية",
+          "name_english": "Umm Salamah (Hind bint Abi Umayyah)",
+          "note": "Known for knowledge and narrations; her counsel at Hudaybiyyah is reported in seerah sources.",
+          "note_i18n": {
+            "arabic": "اشتهرت بالعلم والرواية؛ وتذكر كتب السيرة مشورتها يوم الحديبية.",
+            "english": "Known for knowledge and narrations; her counsel at Hudaybiyyah is reported in seerah sources.",
+            "pashto": "په علم او روایت مشهوره وه؛ د سیرت کتابونه د حدیبیې په ورځ د هغې مشوره یادوي.",
+            "dari": "به دانش و روایت شناخته می‌شد؛ منابع سیره از مشورت او در روز حدیبیه یاد می‌کنند."
+          }
+        },
+        {
+          "name_arabic": "زينب بنت جحش",
+          "name_english": "Zaynab bint Jahsh",
+          "note": "Her marriage is discussed in Qur'an 33:37.",
+          "note_i18n": {
+            "arabic": "زواجها مذكور في سورة الأحزاب 33:37.",
+            "english": "Her marriage is discussed in Qur'an 33:37.",
+            "pashto": "د هغې واده د احزاب په ۳۳:۳۷ آیت کې یاد شوی.",
+            "dari": "ازدواج او در آیهٔ ۳۷ سورهٔ احزاب ذکر شده است."
+          }
+        },
+        {
+          "name_arabic": "جويرية بنت الحارث",
+          "name_english": "Juwayriyah bint al-Harith",
+          "note": "From Banu al-Mustaliq; her marriage is reported in hadith and seerah.",
+          "note_i18n": {
+            "arabic": "كانت من بني المصطلق؛ وتذكر الروايات أثر زواجها في عتق قومها.",
+            "english": "From Banu al-Mustaliq; her marriage is reported in hadith and seerah.",
+            "pashto": "د بني مصطلق له قبیلې وه؛ روایتونه د هغې د واده له امله د قوم د ازادېدو اغېز یادوي.",
+            "dari": "از بنی‌مصطلق بود؛ گزارش‌ها از اثر ازدواج او در آزادی افراد قومش یاد می‌کنند."
+          }
+        },
+        {
+          "name_arabic": "أم حبيبة رملة بنت أبي سفيان",
+          "name_english": "Umm Habibah (Ramlah bint Abi Sufyan)",
+          "note": "Her marriage contract is reported during the Abyssinian period.",
+          "note_i18n": {
+            "arabic": "عُقد زواجها في الحبشة بحسب الروايات المشهورة.",
+            "english": "Her marriage contract is reported during the Abyssinian period.",
+            "pashto": "د مشهور روایت له مخې د هغې د واده تړون په حبشه کې وشو.",
+            "dari": "بر اساس گزارش مشهور، عقد ازدواج او در حبشه بسته شد."
+          }
+        },
+        {
+          "name_arabic": "صفية بنت حيي",
+          "name_english": "Safiyyah bint Huyayy",
+          "note": "Married after Khaybar.",
+          "note_i18n": {
+            "arabic": "تزوجها النبي ﷺ بعد خيبر.",
+            "english": "Married after Khaybar.",
+            "pashto": "رسول الله ﷺ له خیبر وروسته ورسره واده وکړ.",
+            "dari": "پیامبر ﷺ پس از خیبر با او ازدواج کرد."
+          }
+        },
+        {
+          "name_arabic": "ميمونة بنت الحارث",
+          "name_english": "Maymunah bint al-Harith",
+          "note": "Often identified as the last woman he married; chronology details vary.",
+          "note_i18n": {
+            "arabic": "تُذكر غالباً بوصفها آخر من تزوج النبي ﷺ؛ وبعض تفاصيل التأريخ تختلف.",
+            "english": "Often identified as the last woman he married; chronology details vary.",
+            "pashto": "ډېری وخت د رسول الله ﷺ وروستۍ مېرمن بلل کېږي؛ د نېټې ځینې جزئیات توپیر لري.",
+            "dari": "اغلب آخرین همسر پیامبر ﷺ دانسته می‌شود؛ برخی جزئیات زمانی متفاوت است."
+          }
+        }
+      ],
+      "classification_note": "The list of women married by the Prophet is usually given as eleven wives. Zaynab bint Khuzaymah died during his lifetime; the remaining nine wives were alive when he died. Mariyah al-Qibtiyyah is usually described as a concubine/umm walad rather than one of the wives in the standard Sunni list, but historical classifications and terminology should be treated carefully. Rayhanah's status is also classified differently in reports. Do not silently merge these categories.",
+      "classification_note_i18n": {
+        "arabic": "تُذكر في القائمة المشهورة إحدى عشرة زوجة، وقد توفيت خديجة وزينب بنت خزيمة في حياته، وبقيت تسع زوجات عند وفاته. وتُذكر مارية القبطية غالباً أمَّ ولد لا زوجة في القائمة السنية المشهورة، مع ضرورة الحذر في المصطلحات والتصنيفات التاريخية. كما اختلفت الروايات في تصنيف ريحانة.",
+        "english": "The list of women married by the Prophet is usually given as eleven wives. Zaynab bint Khuzaymah died during his lifetime; the remaining nine wives were alive when he died. Mariyah al-Qibtiyyah is usually described as a concubine/umm walad rather than one of the wives in the standard Sunni list, but historical classifications and terminology should be treated carefully. Rayhanah's status is also classified differently in reports. Do not silently merge these categories.",
+        "pashto": "په مشهور لېست کې یوولس مېرمنې یادېږي؛ خدیجه او زینب بنت خزیمه د رسول الله ﷺ په ژوند کې وفات شوې او د وفات پر مهال نهه مېرمنې پاتې وې. ماریه قبطیه په مشهور سني لېست کې عموماً د ام ولد په توګه یادېږي، نه د مېرمنو له ډلې؛ خو تاریخي اصطلاحاتو او طبقه‌بندۍ ته باید په احتیاط وکتل شي. د ریحانې د حالت په اړه هم روایتونه توپیر لري.",
+        "dari": "در فهرست مشهور یازده همسر آمده است؛ خدیجه و زینب بنت خزیمه در زمان حیات پیامبر ﷺ درگذشتند و هنگام وفات او نه همسر باقی بودند. ماریهٔ قبطیه در فهرست مشهور اهل سنت معمولاً ام‌ولد شمرده می‌شود نه همسر؛ با این حال در اصطلاحات و دسته‌بندی تاریخی باید احتیاط کرد. دربارهٔ جایگاه ریحانه نیز گزارش‌ها متفاوت‌اند."
+      }
+    },
+    "children": {
+      "summary": {
+        "arabic": "المشهور أن للنبي ﷺ سبعة أولاد: ثلاثة ذكور وأربع إناث؛ وكلهم من خديجة إلا إبراهيم من مارية.",
+        "english": "The commonly accepted list gives the Prophet ﷺ seven children: three sons and four daughters. All were from Khadijah except Ibrahim, whose mother was Mariyah.",
+        "pashto": "مشهور شمېر دا دی چې رسول الله ﷺ اووه اولادونه لرل: درې زامن او څلور لوڼې؛ له خدیجې څخه وو، پرته له ابراهیمه چې مور یې ماریه وه.",
+        "dari": "بر اساس فهرست مشهور، پیامبر ﷺ هفت فرزند داشت: سه پسر و چهار دختر؛ همه از خدیجه بودند جز ابراهیم که مادرش ماریه بود."
+      },
+      "list": [
+        {
+          "arabic": "القاسم",
+          "english": "Al-Qasim",
+          "pashto": "قاسم",
+          "dari": "قاسم",
+          "mother": "Khadijah",
+          "note": "The Prophet's teknonym Abu al-Qasim is connected with him; he died in childhood.",
+          "note_i18n": {
+            "arabic": "كُنيته أبو القاسم متصلة به؛ وتوفي في الصغر.",
+            "english": "The Prophet's teknonym Abu al-Qasim is connected with him; he died in childhood.",
+            "pashto": "د ابو القاسم کنیه یې له ده سره تړلې وه؛ په کوچنیوالي کې وفات شو.",
+            "dari": "کنیهٔ ابوالقاسم پیامبر با او پیوند دارد؛ در کودکی درگذشت."
+          }
+        },
+        {
+          "arabic": "عبد الله",
+          "english": "Abdullah",
+          "pashto": "عبدالله",
+          "dari": "عبدالله",
+          "mother": "Khadijah",
+          "note": "Also referred to in some reports by the titles al-Tayyib or al-Tahir; died young.",
+          "note_i18n": {
+            "arabic": "تذكر بعض الروايات له لقبي الطيب أو الطاهر؛ وتوفي صغيراً.",
+            "english": "Also referred to in some reports by the titles al-Tayyib or al-Tahir; died young.",
+            "pashto": "په ځینو روایتونو کې الطیب یا الطاهر لقبونه هم ورته یاد شوي؛ په کوچنیوالي کې وفات شو.",
+            "dari": "برخی روایت‌ها لقب‌های طیب یا طاهر را برای او آورده‌اند؛ در کودکی درگذشت."
+          }
+        },
+        {
+          "arabic": "زينب",
+          "english": "Zaynab",
+          "pashto": "زینب",
+          "dari": "زینب",
+          "mother": "Khadijah",
+          "note": "Eldest daughter in the common ordering.",
+          "note_i18n": {
+            "arabic": "تُعد في الترتيب المشهور أكبر بناته.",
+            "english": "Eldest daughter in the common ordering.",
+            "pashto": "د مشهور ترتیب له مخې د هغه مشره لور وه.",
+            "dari": "در ترتیب مشهور، بزرگ‌ترین دختر او دانسته می‌شود."
+          }
+        },
+        {
+          "arabic": "رقية",
+          "english": "Ruqayyah",
+          "pashto": "رقیه",
+          "dari": "رقیه",
+          "mother": "Khadijah",
+          "note": "Was married to Uthman ibn Affan.",
+          "note_i18n": {
+            "arabic": "كانت زوجة عثمان بن عفان رضي الله عنه.",
+            "english": "Was married to Uthman ibn Affan.",
+            "pashto": "د عثمان بن عفان رضي الله عنه مېرمن وه.",
+            "dari": "همسر عثمان بن عفان رضی‌الله‌عنه بود."
+          }
+        },
+        {
+          "arabic": "أم كلثوم",
+          "english": "Umm Kulthum",
+          "pashto": "ام کلثوم",
+          "dari": "ام‌کلثوم",
+          "mother": "Khadijah",
+          "note": "Married Uthman after Ruqayyah's death, according to the standard account.",
+          "note_i18n": {
+            "arabic": "تزوجها عثمان بعد وفاة أختها رقية بحسب المشهور.",
+            "english": "Married Uthman after Ruqayyah's death, according to the standard account.",
+            "pashto": "د مشهور روایت له مخې عثمان د هغې له خور رقیې تر وفات وروسته ورسره واده وکړ.",
+            "dari": "بر اساس گزارش مشهور، عثمان پس از وفات خواهرش رقیه با او ازدواج کرد."
+          }
+        },
+        {
+          "arabic": "فاطمة",
+          "english": "Fatimah",
+          "pashto": "فاطمه",
+          "dari": "فاطمه",
+          "mother": "Khadijah",
+          "note": "Married Ali ibn Abi Talib; she died several months after the Prophet in well-known authentic reports.",
+          "note_i18n": {
+            "arabic": "تزوجت علياً رضي الله عنه؛ وتوفيت بعد أبيها بأشهر في الروايات الصحيحة المشهورة.",
+            "english": "Married Ali ibn Abi Talib; she died several months after the Prophet in well-known authentic reports.",
+            "pashto": "له علي رضي الله عنه سره یې واده وکړ؛ د مشهورو صحیح روایتونو له مخې د پلار تر وفات څو میاشتې وروسته وفات شوه.",
+            "dari": "با علی رضی‌الله‌عنه ازدواج کرد و طبق گزارش‌های صحیح مشهور چند ماه پس از پدرش درگذشت."
+          }
+        },
+        {
+          "arabic": "إبراهيم",
+          "english": "Ibrahim",
+          "pashto": "ابراهیم",
+          "dari": "ابراهیم",
+          "mother": "Mariyah al-Qibtiyyah",
+          "note": "Died in infancy in 10 AH; the Prophet's grief is described in authentic reports.",
+          "note_i18n": {
+            "arabic": "توفي في طفولته في السنة العاشرة للهجرة؛ وتذكر الأحاديث حزن النبي ﷺ عليه.",
+            "english": "Died in infancy in 10 AH; the Prophet's grief is described in authentic reports.",
+            "pashto": "د هجرت په لسم کال کې په ماشومتوب کې وفات شو؛ حدیثونه د رسول الله ﷺ غم یادوي.",
+            "dari": "در سال دهم هجری در نوزادی درگذشت؛ احادیث اندوه پیامبر ﷺ را دربارهٔ او بیان می‌کنند."
+          }
+        }
+      ],
+      "note": "Genealogical lists are standard in seerah literature; some early reports differ in naming or classification of children, especially Abdullah and titles such as al-Tayyib/al-Tahir.",
+      "note_i18n": {
+        "arabic": "قوائم الأنساب مشهورة في كتب السيرة؛ وتختلف بعض الأخبار المبكرة في الأسماء أو التصنيف، ولا سيما عبد الله وألقاب الطيب والطاهر.",
+        "english": "Genealogical lists are standard in seerah literature; some early reports differ in naming or classification of children, especially Abdullah and titles such as al-Tayyib/al-Tahir.",
+        "pashto": "د نسب لېستونه د سیرت په کتابونو کې مشهور دي؛ خو ځینې لومړني روایتونه د نومونو یا طبقه‌بندۍ په اړه توپیر لري، په ځانګړي ډول د عبدالله او د طیب او طاهر لقبونو په اړه.",
+        "dari": "فهرست‌های نسب در منابع سیره مشهورند؛ اما برخی گزارش‌های نخستین دربارهٔ نام‌ها یا دسته‌بندی، به‌ویژه عبدالله و لقب‌های طیب و طاهر، تفاوت دارند."
+      }
+    },
+    "household_note": "The Prophet's family history should be studied with respect and source care. Avoid invented stories, unsupported claims about motives, or treating disputed genealogical details as certain."
+  },
+  "key_people": [
+    {
+      "name": "أبو بكر الصديق رضي الله عنه",
+      "role": "Close companion; accompanied the Hijrah; later first caliph.",
+      "evidence": "Qur'an 9:40; Sahih al-Bukhari 3652; 4452-4454.",
+      "role_i18n": {
+        "arabic": "صحابي مقرّب، رافق النبي ﷺ في الهجرة، ثم صار أول الخلفاء الراشدين.",
+        "english": "Close companion; accompanied the Hijrah; later first caliph.",
+        "pashto": "نږدې صحابي و، د هجرت پر مهال له رسول الله ﷺ سره ملګری و او وروسته لومړی راشد خلیفه شو.",
+        "dari": "از یاران نزدیک پیامبر بود، در هجرت همراه او شد و سپس نخستین خلیفهٔ راشد گردید."
+      }
+    },
+    {
+      "name": "عمر بن الخطاب رضي الله عنه",
+      "role": "Senior companion; later second caliph; the Hijri calendar was formally adopted during his caliphate.",
+      "evidence": "Widely attested hadith and early Islamic history.",
+      "role_i18n": {
+        "arabic": "من كبار الصحابة، وصار الخليفة الثاني؛ واعتمد التقويم الهجري رسمياً في عهده.",
+        "english": "Senior companion; later second caliph; the Hijri calendar was formally adopted during his caliphate.",
+        "pashto": "له سترو صحابه‌وو څخه و، دویم خلیفه شو او هجري کلیزه د ده په خلافت کې رسمي شوه.",
+        "dari": "از صحابهٔ بزرگ بود، خلیفهٔ دوم شد و تقویم هجری در دوران او رسمیت یافت."
+      }
+    },
+    {
+      "name": "عثمان بن عفان رضي الله عنه",
+      "role": "Companion and son-in-law; married Ruqayyah and later Umm Kulthum.",
+      "evidence": "Early biographical and hadith sources.",
+      "role_i18n": {
+        "arabic": "صحابي وصهر للنبي ﷺ؛ تزوج رقية ثم أم كلثوم.",
+        "english": "Companion and son-in-law; married Ruqayyah and later Umm Kulthum.",
+        "pashto": "صحابي او د رسول الله ﷺ زوم و؛ لومړی یې له رقیې او بیا له ام کلثوم سره واده وکړ.",
+        "dari": "صحابی و داماد پیامبر ﷺ بود؛ ابتدا با رقیه و پس از او با ام‌کلثوم ازدواج کرد."
+      }
+    },
+    {
+      "name": "علي بن أبي طالب رضي الله عنه",
+      "role": "Cousin, son-in-law, early Muslim, and later fourth caliph.",
+      "evidence": "Authentic hadith and early Islamic history.",
+      "role_i18n": {
+        "arabic": "ابن عم النبي ﷺ وصهره، ومن أوائل المسلمين، ثم صار الخليفة الرابع.",
+        "english": "Cousin, son-in-law, early Muslim, and later fourth caliph.",
+        "pashto": "د رسول الله ﷺ د تره زوی او زوم، له لومړنیو مسلمانانو څخه او وروسته څلورم خلیفه شو.",
+        "dari": "پسرعموی و داماد پیامبر ﷺ، از نخستین مسلمانان و سپس خلیفهٔ چهارم بود."
+      }
+    },
+    {
+      "name": "خديجة بنت خويلد رضي الله عنها",
+      "role": "First wife and first person to affirm the Prophet at the beginning of revelation.",
+      "evidence": "Sahih al-Bukhari 3, 3818.",
+      "role_i18n": {
+        "arabic": "أول زوجات النبي ﷺ، وأول من صدّقه عند بدء الوحي، وأم أكثر أولاده.",
+        "english": "First wife and first person to affirm the Prophet at the beginning of revelation.",
+        "pashto": "د رسول الله ﷺ لومړۍ مېرمن، د وحی په پیل کې لومړۍ تصدیق کوونکې او د ډېرو اولادونو مور وه.",
+        "dari": "نخستین همسر پیامبر ﷺ، نخستین تصدیق‌کنندهٔ او در آغاز وحی و مادر بیشتر فرزندانش بود."
+      }
+    },
+    {
+      "name": "عائشة رضي الله عنها",
+      "role": "Wife and major transmitter of hadith, especially about family life and worship.",
+      "evidence": "Sahih hadith collections.",
+      "role_i18n": {
+        "arabic": "زوجة للنبي ﷺ وراوية كثيرة للحديث، ولا سيما في شؤون البيت والعبادة.",
+        "english": "Wife and major transmitter of hadith, especially about family life and worship.",
+        "pashto": "د رسول الله ﷺ مېرمن او د حدیثو ډېره راوی وه، په ځانګړي ډول د کورني ژوند او عبادت په اړه.",
+        "dari": "همسر پیامبر ﷺ و راوی حدیث‌های فراوان، به‌ویژه دربارهٔ زندگی خانوادگی و عبادت بود."
+      }
+    },
+    {
+      "name": "بلال بن رباح رضي الله عنه",
+      "role": "Early believer who endured persecution; known as the first mu'adhdhin in the standard tradition.",
+      "evidence": "Early seerah and hadith sources.",
+      "role_i18n": {
+        "arabic": "من أوائل المؤمنين الذين عُذّبوا؛ واشتهر في الرواية المشهورة بأنه من أوائل المؤذنين.",
+        "english": "Early believer who endured persecution; known as the first mu'adhdhin in the standard tradition.",
+        "pashto": "له لومړنیو مؤمنانو څخه و چې شکنجه شو؛ د مشهور روایت له مخې له لومړنیو مؤذنینو څخه و.",
+        "dari": "از نخستین مؤمنانی بود که شکنجه شد و در روایت مشهور از نخستین مؤذنان به‌شمار می‌رود."
+      }
+    },
+    {
+      "name": "حمزة بن عبد المطلب رضي الله عنه",
+      "role": "The Prophet's uncle and a prominent defender of the Muslim community; martyred at Uhud.",
+      "evidence": "Sahih hadith and seerah reports.",
+      "role_i18n": {
+        "arabic": "عم النبي ﷺ ومن المدافعين البارزين عن المسلمين؛ استشهد في أحد.",
+        "english": "The Prophet's uncle and a prominent defender of the Muslim community; martyred at Uhud.",
+        "pashto": "د رسول الله ﷺ تره او د مسلمانانو له پیاوړو ملاتړو څخه و؛ په احد کې شهید شو.",
+        "dari": "عموی پیامبر ﷺ و از پشتیبانان برجستهٔ مسلمانان بود؛ در احد شهید شد."
+      }
+    },
+    {
+      "name": "جعفر بن أبي طالب رضي الله عنه",
+      "role": "Companion associated with the migration to Abyssinia and commander at Mu'tah.",
+      "evidence": "Sahih al-Bukhari 4262 and early seerah reports.",
+      "role_i18n": {
+        "arabic": "صحابي ارتبط بهجرته إلى الحبشة، وكان قائداً في مؤتة.",
+        "english": "Companion associated with the migration to Abyssinia and commander at Mu'tah.",
+        "pashto": "هغه صحابي و چې حبشې ته یې هجرت کړی و او په مؤته کې قوماندان و.",
+        "dari": "صحابی‌ای بود که با هجرت به حبشه شناخته می‌شود و در مؤته فرمانده بود."
+      }
+    },
+    {
+      "name": "زيد بن حارثة رضي الله عنه",
+      "role": "Close companion and commander at Mu'tah; named in Qur'an 33:37.",
+      "evidence": "Qur'an 33:37; Sahih al-Bukhari 4262.",
+      "role_i18n": {
+        "arabic": "صحابي وقائد في مؤتة، وذُكر اسمه في القرآن في الأحزاب 33:37.",
+        "english": "Close companion and commander at Mu'tah; named in Qur'an 33:37.",
+        "pashto": "صحابي او په مؤته کې قوماندان و؛ نوم یې د احزاب په ۳۳:۳۷ آیت کې یاد شوی.",
+        "dari": "صحابی و فرماندهٔ مؤته بود و نامش در آیهٔ ۳۷ سورهٔ احزاب آمده است."
+      }
+    },
+    {
+      "name": "سلمان الفارسي رضي الله عنه",
+      "role": "Companion associated in seerah reports with the suggestion to dig the trench.",
+      "evidence": "Sahih al-Bukhari 4101 for the Prophet joining the digging; seerah sources for Salman’s suggestion.",
+      "role_i18n": {
+        "arabic": "صحابي يُنسب إليه في أخبار السيرة اقتراح حفر الخندق.",
+        "english": "Companion associated in seerah reports with the suggestion to dig the trench.",
+        "pashto": "د سیرت د روایتونو له مخې د خندق د کیندلو مشوره ده ته منسوبه ده.",
+        "dari": "در گزارش‌های سیره پیشنهاد حفر خندق به او نسبت داده می‌شود."
+      }
+    },
+    {
+      "name": "مصعب بن عمير رضي الله عنه",
+      "role": "Early Muslim sent to Yathrib to teach and invite before the Hijrah.",
+      "evidence": "Early seerah accounts.",
+      "role_i18n": {
+        "arabic": "من أوائل المسلمين، أرسله النبي ﷺ إلى يثرب للتعليم والدعوة قبل الهجرة.",
+        "english": "Early Muslim sent to Yathrib to teach and invite before the Hijrah.",
+        "pashto": "له لومړنیو مسلمانانو څخه و؛ رسول الله ﷺ د هجرت مخکې یثرب ته د ښوونې او دعوت لپاره ولېږه.",
+        "dari": "از نخستین مسلمانان بود؛ پیامبر ﷺ پیش از هجرت او را برای آموزش و دعوت به یثرب فرستاد."
+      }
+    },
+    {
+      "name": "أبو طالب",
+      "role": "The Prophet's uncle who protected him socially in Makkah; his final religious status is discussed in Sunni hadith and theology.",
+      "evidence": "Sahih al-Bukhari 1360, 3884; avoid overstating beyond the source and scholarly framing.",
+      "role_i18n": {
+        "arabic": "عم النبي ﷺ الذي حماه اجتماعياً في مكة؛ وتفاصيل موقفه الديني الأخير تُبحث في الأحاديث والعقيدة.",
+        "english": "The Prophet's uncle who protected him socially in Makkah; his final religious status is discussed in Sunni hadith and theology.",
+        "pashto": "د رسول الله ﷺ هغه تره و چې په مکه کې یې ټولنیز ملاتړ کاوه؛ د هغه د وروستي دیني حالت بحث په حدیث او عقیده کې کېږي.",
+        "dari": "عموی پیامبر ﷺ بود که در مکه از او حمایت اجتماعی کرد؛ وضعیت دینی پایانی او در حدیث و کلام بررسی می‌شود."
+      }
+    },
+    {
+      "name": "ورقة بن نوفل",
+      "role": "Relative of Khadijah who recognized the first revelation in the account of the beginning of revelation.",
+      "evidence": "Sahih al-Bukhari 3.",
+      "role_i18n": {
+        "arabic": "قريب خديجة الذي تعرّف على خبر الوحي في رواية بدء الوحي.",
+        "english": "Relative of Khadijah who recognized the first revelation in the account of the beginning of revelation.",
+        "pashto": "د خدیجې خپلوان و چې د لومړي وحی په روایت کې یې د وحی پېښه وپېژندله.",
+        "dari": "از خویشاوندان خدیجه بود که در روایت آغاز وحی، ماهیت آن را شناخت."
+      }
+    }
+  ],
+  "key_quranic_references": [
+    {
+      "reference": "Al-Fatihah 1:1-7",
+      "theme": "The central message of worship, guidance, and reliance on Allah.",
+      "url": "https://quran.com/1"
+    },
+    {
+      "reference": "Al-Baqarah 2:125-129",
+      "theme": "The Ka'bah and the supplication of Abraham and Ishmael.",
+      "url": "https://quran.com/2/125-129"
+    },
+    {
+      "reference": "Al-An'am 6:102-103",
+      "theme": "Tawhid: Allah alone is Creator and worthy of worship.",
+      "url": "https://quran.com/6/102-103"
+    },
+    {
+      "reference": "Al-Isra 17:1",
+      "theme": "The Night Journey (Isra').",
+      "url": "https://quran.com/17/1"
+    },
+    {
+      "reference": "Al-Isra 17:81",
+      "theme": "Truth over falsehood; also recited at the Conquest of Makkah in hadith reports.",
+      "url": "https://quran.com/17/81"
+    },
+    {
+      "reference": "Al-Alaq 96:1-5",
+      "theme": "The opening revelation.",
+      "url": "https://quran.com/96/1-5"
+    },
+    {
+      "reference": "Al-Muddaththir 74:1-7",
+      "theme": "The command to arise and warn.",
+      "url": "https://quran.com/74/1-7"
+    },
+    {
+      "reference": "Ash-Shu'ara 26:214",
+      "theme": "Warning the nearest relatives.",
+      "url": "https://quran.com/26/214"
+    },
+    {
+      "reference": "Al-Anfal 8:1-19",
+      "theme": "Badr and lessons of obedience and reliance upon Allah.",
+      "url": "https://quran.com/8/1-19"
+    },
+    {
+      "reference": "Aal Imran 3:121-180",
+      "theme": "The Battle of Uhud and its lessons.",
+      "url": "https://quran.com/3/121-180"
+    },
+    {
+      "reference": "Al-Ahzab 33:9-27",
+      "theme": "The Confederates/Trench and the Madinan community.",
+      "url": "https://quran.com/33/9-27"
+    },
+    {
+      "reference": "Al-Fath 48:1-29",
+      "theme": "Hudaybiyyah, the Pledge of Ridwan, and the manifest victory.",
+      "url": "https://quran.com/48"
+    },
+    {
+      "reference": "At-Tawbah 9:25-27",
+      "theme": "Hunayn.",
+      "url": "https://quran.com/9/25-27"
+    },
+    {
+      "reference": "At-Tawbah 9:38-118",
+      "theme": "Tabuk, sincerity, and the three whose repentance was accepted.",
+      "url": "https://quran.com/9/38-118"
+    },
+    {
+      "reference": "Al-Ahzab 33:21",
+      "theme": "The Messenger of Allah as an excellent example.",
+      "url": "https://quran.com/33/21"
+    },
+    {
+      "reference": "Al-Qalam 68:4",
+      "theme": "The Prophet's عظیم character.",
+      "url": "https://quran.com/68/4"
+    },
+    {
+      "reference": "Al-Ma'idah 5:3",
+      "theme": "Completion of the religion; its occasion is discussed in hadith reports.",
+      "url": "https://quran.com/5/3"
+    },
+    {
+      "reference": "Al-Qamar 54:1-2",
+      "theme": "The splitting of the moon, described in authentic hadith as a sign shown during the Prophet's lifetime.",
+      "url": "https://quran.com/54/1-2"
+    },
+    {
+      "reference": "Al-Hashr 59:2-5",
+      "theme": "The departure of Banu Nadir, as discussed in Qur'anic interpretation and seerah sources.",
+      "url": "https://quran.com/59/2-5"
+    },
+    {
+      "reference": "Al-Isra 17:88",
+      "theme": "The Qur'an challenge and its inimitability.",
+      "url": "https://quran.com/17/88"
+    },
+    {
+      "reference": "Aal Imran 3:144",
+      "theme": "The Prophet is a messenger; messengers before him also passed away.",
+      "url": "https://quran.com/3/144"
+    },
+    {
+      "reference": "Ad-Duha 93:6-8",
+      "theme": "Allah's care for the Prophet in his early life.",
+      "url": "https://quran.com/93/6-8"
+    }
+  ],
+  "key_hadith_references": [
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "3",
+      "topic": "The beginning of revelation; Hira, Khadijah, and Waraqah.",
+      "url": "https://sunnah.com/bukhari:3"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "4",
+      "topic": "The pause in revelation and the beginning of the command to warn.",
+      "url": "https://sunnah.com/bukhari:4"
+    },
+    {
+      "collection": "Sahih Muslim",
+      "reference": "1162e",
+      "topic": "Monday fasting; the Prophet says it was the day he was born and revelation came to him.",
+      "url": "https://sunnah.com/muslim:1162e"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "4770",
+      "topic": "The Prophet's public warning from Mount al-Safa.",
+      "url": "https://sunnah.com/bukhari:4770"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "3231",
+      "topic": "The Angel of the Mountains after the rejection at Ta'if.",
+      "url": "https://sunnah.com/bukhari:3231"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "3652",
+      "topic": "Abu Bakr's companionship during the Hijrah.",
+      "url": "https://sunnah.com/bukhari:3652"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "3932",
+      "topic": "The Prophet's arrival in Madinah and the establishment of the mosque.",
+      "url": "https://sunnah.com/bukhari:3932"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "3986",
+      "topic": "The archers at Uhud and the battle's course.",
+      "url": "https://sunnah.com/bukhari:3986"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "4101",
+      "topic": "The Prophet and companions working together to dig the trench.",
+      "url": "https://sunnah.com/bukhari:4101"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "2731-2732",
+      "topic": "The Treaty of Hudaybiyyah.",
+      "url": "https://sunnah.com/bukhari:2731"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "4169",
+      "topic": "The pledge under the tree (Ridwan).",
+      "url": "https://sunnah.com/bukhari:4169"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "4262",
+      "topic": "The expedition of Mu'tah and the appointed commanders.",
+      "url": "https://sunnah.com/bukhari:4262"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "4287",
+      "topic": "The Prophet's removal of idols around the Ka'bah at the Conquest of Makkah.",
+      "url": "https://sunnah.com/bukhari:4287"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "4418",
+      "topic": "Ka'b ibn Malik and the three whose repentance was accepted after Tabuk.",
+      "url": "https://sunnah.com/bukhari:4418"
+    },
+    {
+      "collection": "Sahih Muslim",
+      "reference": "1218",
+      "topic": "Jabir's detailed narration of the Farewell Pilgrimage.",
+      "url": "https://sunnah.com/muslim:1218"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "3536",
+      "topic": "The Prophet's age at death in the authentic reports.",
+      "url": "https://sunnah.com/bukhari:3536"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "3576",
+      "topic": "Water flowing from between the Prophet's fingers at Hudaybiyyah.",
+      "url": "https://sunnah.com/bukhari:3576"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "4864-4868",
+      "topic": "Reports of the splitting of the moon.",
+      "url": "https://sunnah.com/bukhari:4864"
+    },
+    {
+      "collection": "Sahih Muslim",
+      "reference": "2349",
+      "topic": "Reports on the Prophet's age and passing.",
+      "url": "https://sunnah.com/muslim:2349"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "4452-4454",
+      "topic": "Abu Bakr's address to the Muslims after the Prophet's death.",
+      "url": "https://sunnah.com/bukhari:4452"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "6039",
+      "topic": "The Prophet's service to his family at home.",
+      "url": "https://sunnah.com/bukhari:6039"
+    },
+    {
+      "collection": "Sahih al-Bukhari",
+      "reference": "3818",
+      "topic": "Khadijah's virtue and the Prophet's children from her.",
+      "url": "https://sunnah.com/bukhari:3818"
+    }
+  ],
+  "historical_sources_and_cautions": [
+    {
+      "source": "Ibn Ishaq's al-Sirah, preserved substantially through Ibn Hisham's recension",
+      "use": "An early and influential narrative framework for the Makkan and Madinan periods.",
+      "caution": "It contains reports with different levels of reliability; not every narration is an authenticated hadith."
+    },
+    {
+      "source": "Al-Tabari, Ta'rikh al-Rusul wa al-Muluk",
+      "use": "Preserves multiple early historical reports and variant chronologies.",
+      "caution": "Al-Tabari often records chains and differing accounts without declaring every report authentic; compare rather than treating every entry as established fact."
+    },
+    {
+      "source": "Ibn Sa'd, al-Tabaqat al-Kubra",
+      "use": "Biographical information about the Prophet, his family, companions, and early Muslims.",
+      "caution": "Individual reports need isnad and content evaluation; genealogical and chronological details may differ."
+    },
+    {
+      "source": "Sahih al-Bukhari and Sahih Muslim",
+      "use": "Primary hadith collections for well-attested reports cited in this guide.",
+      "caution": "Hadith numbering can vary across editions and websites; check the linked text and chapter."
+    },
+    {
+      "source": "Qur'an",
+      "use": "The highest-priority source for matters explicitly described in revelation.",
+      "caution": "The Qur'an does not provide a continuous chronological biography; historical context should not be forced where the text does not specify it."
+    },
+    {
+      "source": "Modern academic and traditional seerah studies",
+      "use": "Useful for chronology, source comparison, and historical context.",
+      "caution": "Authors may differ in method and conclusions; do not use a single modern book as the sole proof of a religious claim."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "السيرة النبوية",
+      "english": "Prophetic biography / Seerah",
+      "pashto": "نبوي سیرت",
+      "dari": "سیرهٔ نبوی",
+      "definition": "The study of the Prophet Muhammad's life, mission, actions, and historical context."
+    },
+    {
+      "term": "الوحي",
+      "english": "Revelation",
+      "pashto": "وحی",
+      "dari": "وحی",
+      "definition": "Allah's communication to His prophets; the Qur'an was revealed to Muhammad ﷺ through Jibril."
+    },
+    {
+      "term": "البعثة",
+      "english": "Commissioning as a prophet",
+      "pashto": "بعثت",
+      "dari": "بعثت",
+      "definition": "The beginning of Muhammad's prophethood and public responsibility to convey revelation."
+    },
+    {
+      "term": "الهجرة",
+      "english": "Hijrah / Migration",
+      "pashto": "هجرت",
+      "dari": "هجرت",
+      "definition": "The migration of the Prophet and Muslims from Makkah to Yathrib (Madinah) in 622 CE."
+    },
+    {
+      "term": "المهاجرون",
+      "english": "Muhajirun",
+      "pashto": "مهاجرین",
+      "dari": "مهاجران",
+      "definition": "Muslims who migrated from Makkah, especially to Madinah."
+    },
+    {
+      "term": "الأنصار",
+      "english": "Ansar",
+      "pashto": "انصار",
+      "dari": "انصار",
+      "definition": "The Muslims of Madinah who supported and welcomed the migrants."
+    },
+    {
+      "term": "الغزوة",
+      "english": "Ghazwah",
+      "pashto": "غزا",
+      "dari": "غزوه",
+      "definition": "A military expedition in which the Prophet ﷺ personally went out; counts differ by definition."
+    },
+    {
+      "term": "السرية",
+      "english": "Sariyyah",
+      "pashto": "سریه",
+      "dari": "سریه",
+      "definition": "An expedition sent by the Prophet ﷺ in which he did not personally participate."
+    },
+    {
+      "term": "البيعة",
+      "english": "Pledge of allegiance",
+      "pashto": "بیعت",
+      "dari": "بیعت",
+      "definition": "A pledge of commitment or allegiance given to the Prophet ﷺ in particular circumstances."
+    },
+    {
+      "term": "الحديبية",
+      "english": "Hudaybiyyah",
+      "pashto": "حدیبیه",
+      "dari": "حدیبیه",
+      "definition": "The place near Makkah where the treaty between the Muslims and Quraysh was concluded in 6 AH."
+    },
+    {
+      "term": "حجة الوداع",
+      "english": "Farewell Pilgrimage",
+      "pashto": "حجة الوداع",
+      "dari": "حجةالوداع",
+      "definition": "The Prophet's Hajj in 10 AH, during which he taught the rites and addressed the Muslims."
+    },
+    {
+      "term": "أمهات المؤمنين",
+      "english": "Mothers of the Believers",
+      "pashto": "د مؤمنانو میندې",
+      "dari": "مادران مؤمنان",
+      "definition": "The Qur'anic honorific for the Prophet's wives (Qur'an 33:6)."
+    },
+    {
+      "term": "أهل البيت",
+      "english": "Ahl al-Bayt / Household",
+      "pashto": "اهل بیت",
+      "dari": "اهل‌بیت",
+      "definition": "The Prophet's household; the precise scope is discussed in Qur'anic context and hadith interpretation."
+    },
+    {
+      "term": "عام الحزن",
+      "english": "Year of Sorrow",
+      "pashto": "د غم کال",
+      "dari": "سال اندوه",
+      "definition": "A traditional seerah label for the year in which Khadijah and Abu Talib died."
+    }
+  ],
+  "notes": {
+    "english": "This is a broad educational seerah reference, not an exhaustive critical edition and not a fatwa. The Qur'an and authentic hadith are distinguished from traditional historical reports. Exact dates (especially the Prophet's birth date, Isra' and Mi'raj date, some battle dates, and the exact day of death in Rabi al-Awwal) can be disputed. Hadith numbering may vary by edition. Some sensitive historical episodes and numerical claims are deliberately described cautiously because source reports differ. The four-language text is an educational translation, not a certified scholarly translation. For detailed study, compare the cited primary sources and study with a qualified teacher.",
+    "pashto": "دا د سیرت پراخ تعلیمي لارښود دی، نه د ټولو تاریخي روایتونو انتقادي بشپړ اثر او نه فتوا. قرآني او صحیح حدیثي شواهد له تاریخي روایتونو جلا ښودل شوي دي. ځینې دقیقې نېټې، په ځانګړي ډول د زېږون، اسراء او معراج، د ځینو غزاوو او د ربیع الاول د وفات دقیقه ورځ، اختلاف لري. د حدیث شمېره د چاپ له مخې توپیر کولی شي. ځینې حساسې تاریخي پېښې او شمېرې په احتیاط بیان شوې، ځکه روایتونه پکې توپیر لري. څلور ژبې تعلیمي ژباړې دي، نه تصدیق شوې علمي ژباړې. د ژورې مطالعې لپاره اصلي سرچینې پرتله او له باوري استاد سره زده کړه وکړئ.",
+    "dari": "این متن راهنمای آموزشی گسترده دربارهٔ سیره است، نه تصحیح انتقادیِ همهٔ گزارش‌های تاریخی و نه فتوا. شواهد قرآن و حدیث صحیح از گزارش‌های تاریخی جدا شده‌اند. برخی تاریخ‌های دقیق، به‌ویژه تاریخ تولد پیامبر، اسراء و معراج، تاریخ بعضی غزوات و روز دقیق وفات در ربیع‌الاول، مورد اختلاف‌اند. شمارهٔ حدیث ممکن است در چاپ‌ها تفاوت داشته باشد. برخی رویدادهای حساس و آمارها با احتیاط بیان شده‌اند، زیرا گزارش‌ها متفاوت‌اند. متن چهارزبانه ترجمهٔ آموزشی است، نه ترجمهٔ علمیِ تأییدشده. برای مطالعهٔ عمیق‌تر، منابع اصلی را مقایسه کنید و نزد استاد واجد صلاحیت بیاموزید.",
+    "arabic": "هذا مرجع تعليمي واسع في السيرة، وليس تحقيقاً نقدياً شاملاً لكل الأخبار ولا فتوى. فُصلت أدلة القرآن والحديث الصحيح عن الأخبار التاريخية. وتختلف بعض التواريخ الدقيقة، ولا سيما تاريخ المولد والإسراء والمعراج وبعض الغزوات واليوم المحدد للوفاة في ربيع الأول. وقد تختلف أرقام الأحاديث باختلاف الطبعات. وعُرضت بعض الوقائع التاريخية الحساسة والأعداد بحذر لاختلاف الروايات. والنص باللغات الأربع ترجمة تعليمية لا ترجمة علمية معتمدة. وللتوسع ينبغي مقارنة المصادر الأصلية والدراسة على يد معلم مؤهل."
+  }
+}

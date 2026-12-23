@@ -1,338 +1,1540 @@
 {
   "title": {
     "arabic": "كتاب الوضوء",
-    "english": "The Book of Ablution (Kitab al-Wudu)",
-    "pashto": "د وضو کتاب",
+    "english": "The Book of Wudu (Ritual Ablution)",
+    "pashto": "د اوداسه کتاب",
     "dari": "کتاب وضو"
   },
   "description": {
-    "arabic": "دليل شامل لأحكام الوضوء: فرائضه وسننه ونواقضه وصفة أدائه والتيمم ومسح الخفين، مع الأدلة من الصحيحين والسنن.",
-    "english": "A practical guide to wudu: the Qur'anic basis, a step-by-step method, recommended practices, commonly discussed nullifiers, tayammum, and wiping over footwear. Some detailed rulings differ among the schools of Islamic law.",
-    "pashto": "د اوداسه عملي لارښود: د قرآن بنسټ، ګام په ګام طریقه، مستحب کارونه، د اختلاف وړ ماتوونکي، تیمم او پر پښو د مسح احکام. ځینې جزئیات د فقهي مذهبونو ترمنځ توپیر لري.",
-    "dari": "راهنمای عملی وضو: مبنای قرآنی، روش گام‌به‌گام، مستحبات، موارد مورد اختلاف، تیمم و مسح بر پاافزار. برخی جزئیات میان مذاهب فقهی متفاوت است."
+    "arabic": "مرجع عملي موسع للوضوء: أصله القرآني، فرائضه وسننه وصفته، الاستنجاء، الذكر، النواقض المتفق عليها والمختلف فيها، الغسل، الحيض والاستحاضة، المسح على الخفين، التيمم، الأعذار والأسئلة الشائعة، ومراجع النصوص.",
+    "english": "An expanded practical reference to wudu: Qur’anic basis, obligatory and recommended acts, step-by-step method, istinja, post-wudu remembrance, agreed and disputed nullifiers, ghusl, menstruation and istihada, wiping over khuffs, tayammum, injuries, chronic excuses, FAQs, school differences, and linked sources.",
+    "pashto": "د اوداسه پراخ عملي لارښود: قرآني بنسټ، فرضونه او سنتونه، ګام په ګام طریقه، استنجاء، ذکر، متفق او اختلافي ماتونکي، غسل، حیض او استحاضه، پر خفونو مسح، تیمم، ټپونه، دوامدار عذرونه، پوښتنې او سرچینې.",
+    "dari": "راهنمای گسترده و عملی وضو: مبنای قرآنی، واجبات و مستحبات، روش گام‌به‌گام، استنجا، ذکر، ناقض‌های مورد اتفاق و اختلافی، غسل، حیض و استحاضه، مسح بر خف، تیمم، زخم‌ها، عذرهای مزمن، پرسش‌ها و منابع."
+  },
+  "edition": {
+    "version": "2.0",
+    "created": "2026-12-23",
+    "language_order": [
+      "arabic",
+      "english",
+      "pashto",
+      "dari"
+    ],
+    "scope": "Cross-school overview of Hanafi, Maliki, Shafi‘i, and Hanbali jurisprudence",
+    "source_policy": "Primary Qur’an and hadith texts are linked wherever possible; fiqh conclusions are labelled by school or as disputed. Hadith numbering is edition-dependent.",
+    "translation_status": "Pashto and Dari are explanatory translations and have not been independently certified by specialist translators.",
+    "not_a_fatwa": true
+  },
+  "quick_reference": {
+    "title": {
+      "arabic": "خلاصة عملية سريعة",
+      "english": "Quick practical checklist",
+      "pashto": "لنډ عملي لړلیک",
+      "dari": "چک‌لیست عملی کوتاه"
+    },
+    "before": {
+      "english": "After urine or stool, remove impurity first. Istinja is not needed after sleep alone or after passing wind.",
+      "pashto": "له متیازو یا غایط وروسته لومړی نجاست پاک کړئ؛ یوازې د خوب یا باد له وتلو وروسته استنجاء نه غواړي.",
+      "dari": "پس از ادرار یا مدفوع، ابتدا نجاست را پاک کنید؛ صرف خواب یا خروج باد نیازمند استنجا نیست."
+    },
+    "steps": [
+      {
+        "number": 1,
+        "english": "Intend in the heart; say Bismillah.",
+        "pashto": "په زړه کې نیت وکړئ؛ بسم الله ووایئ.",
+        "dari": "در دل نیت کنید؛ بسم‌الله بگویید."
+      },
+      {
+        "number": 2,
+        "english": "Wash hands to wrists (commonly three times).",
+        "pashto": "لاسونه تر مړوندونو ومینځئ (عموماً درې ځله).",
+        "dari": "دست‌ها را تا مچ بشویید (معمولاً سه بار)."
+      },
+      {
+        "number": 3,
+        "english": "Rinse mouth and nose; expel water.",
+        "pashto": "خوله او پوزه ومینځئ او اوبه وباسئ.",
+        "dari": "دهان و بینی را بشویید و آب را بیرون کنید."
+      },
+      {
+        "number": 4,
+        "english": "Wash the whole face.",
+        "pashto": "ټول مخ ومینځئ.",
+        "dari": "تمام صورت را بشویید."
+      },
+      {
+        "number": 5,
+        "english": "Wash right then left arm, including elbows.",
+        "pashto": "ښی بیا کیڼ لاس له څنګلو سره ومینځئ.",
+        "dari": "دست راست و سپس چپ را همراه آرنج بشویید."
+      },
+      {
+        "number": 6,
+        "english": "Wipe the head once; wipe ears according to your school.",
+        "pashto": "سر یو ځل مسح کړئ؛ غوږونه د خپل مذهب له مخې مسح کړئ.",
+        "dari": "سر را یک بار مسح کنید؛ گوش‌ها را مطابق مذهب مسح کنید."
+      },
+      {
+        "number": 7,
+        "english": "Wash right then left foot, including ankles, heels, and between toes.",
+        "pashto": "ښۍ بیا کیڼه پښه له ګټو، پوندو او د ګوتو ترمنځ ومینځئ.",
+        "dari": "پای راست و سپس چپ را همراه قوزک، پاشنه و میان انگشتان بشویید."
+      },
+      {
+        "number": 8,
+        "english": "Say the post-wudu testimony; avoid waste and obsessive repetition.",
+        "pashto": "له اوداسه وروسته شهادت ووایئ؛ اسراف او وسواس مه کوئ.",
+        "dari": "پس از وضو شهادت را بگویید؛ اسراف و تکرار وسواسی نکنید."
+      }
+    ],
+    "common_nullifiers": {
+      "english": "Urine, stool, wind, certain other discharges, loss of consciousness, and sleep under the school’s rule. Janabah and the end of menstruation/postnatal bleeding require ghusl, not wudu alone.",
+      "pashto": "متیازې، غایط، باد، ځینې نورې مایعات، بې‌هوښي او د مذهب له مخې خوب. جنابت او د حیض/نفاس پای غسل غواړي، یوازې اودس بس نه دی.",
+      "dari": "ادرار، مدفوع، باد، برخی ترشحات دیگر، بی‌هوشی و خواب طبق حکم مذهب. جنابت و پایان حیض/نفاس غسل می‌خواهد، نه وضوی تنها."
+    },
+    "disputed_examples": {
+      "english": "Touching a spouse or private parts, wound bleeding, vomiting, camel meat, and sleep details are not treated alike by all four schools.",
+      "pashto": "د مېرمنې یا شرمګاه لمس، د ټپ وینه، کانګې، د اوښ غوښه او د خوب جزئیات په ټولو مذهبونو کې یو شان نه دي.",
+      "dari": "لمس همسر یا شرمگاه، خون زخم، استفراغ، گوشت شتر و جزئیات خواب در همه مذاهب یکسان نیست."
+    },
+    "key_warning": {
+      "english": "This is a cross-school guide. For practical rulings, follow one recognised madhhab and ask a qualified scholar about unusual cases.",
+      "pashto": "دا د مذهبونو ګډ لارښود دی؛ د عملي حکم لپاره یو معتبر مذهب تعقیب کړئ او د ځانګړي حالت په اړه له باوري عالم څخه پوښتنه وکړئ.",
+      "dari": "این راهنما میان‌مذهبی است؛ برای حکم عملی از یک مذهب معتبر پیروی کنید و درباره موارد خاص از عالم واجد صلاحیت بپرسید."
+    }
   },
   "main_sections": [
     {
-      "section": "فرائض الوضوء (Obligatory Acts of Wudu)",
-      "evidence": "قال ﷺ: «لا يقبل الله صلاة بغير طهور» (رواه مسلم، 224). والواجبات مستفادة من قوله تعالى: ﴿يا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُؤُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾ (المائدة: 6).",
+      "id": "foundations",
+      "section": "Purpose and legal foundation of wudu",
+      "section_titles": {
+        "arabic": "مدخل إلى الوضوء وأساسه",
+        "english": "Purpose and legal foundation of wudu",
+        "pashto": "د اوداسه موخه او شرعي بنسټ",
+        "dari": "هدف و مبنای شرعی وضو"
+      },
+      "evidence": "Qur’an 5:6; Sahih al-Bukhari 135",
       "points": [
         {
-          "arabic": "النية (محلها القلب قبل البدء)",
-          "english": "Intend purification in the heart. Scholars differ on whether intention is a condition for wudu; it is not necessary to pronounce it.",
-          "pashto": "په زړه کې د پاکوالي نیت وکړئ؛ د نیت په خوله ویل لازم نه دي. د اوداسه د صحت لپاره د نیت شرط ګڼل د علماوو ترمنځ اختلاف لري.",
-          "dari": "قصد پاکی را در دل داشته باشید؛ گفتن نیت با زبان لازم نیست. شرط‌بودن نیت برای صحت وضو میان فقها اختلافی است."
+          "arabic": "الوضوء طهارة شرعية بالماء لأعضاء مخصوصة.",
+          "english": "Wudu is the prescribed washing and wiping of particular body parts with purifying water. It removes minor ritual impurity.",
+          "pashto": "اودس د پاکوونکو اوبو په وسیله د بدن د ټاکلو غړو مینځل او مسح کول دي؛ کوچنی شرعي حدث لرې کوي.",
+          "dari": "وضو شستن و مسح اعضای معین با آب پاک‌کننده است؛ حدث اصغر را برطرف می‌کند.",
+          "status": "definition",
+          "evidence": "Qur’an 5:6"
         },
         {
-          "arabic": "غسل الوجه كاملاً من منابته الحقيقية",
-          "english": "Washing the entire face from its true hairline (forehead to chin, ear to ear)",
-          "pashto": "مخ بشپړ وینځل (د پیشاني څخه تر څنګو او سترګو تر غاړې)",
-          "dari": "شستن کامل صورت (از خط مو تا چانه، گوش تا گوش)"
+          "arabic": "أوجب الله غسل الوجه واليدين إلى المرافق، ومسح الرأس، وغسل الرجلين إلى الكعبين.",
+          "english": "Qur’an 5:6 names the four body areas: wash the face, wash the arms to the elbows, wipe the head, and wash the feet to the ankles.",
+          "pashto": "د مائدې ۶ آیت څلور غړي یادوي: مخ، لاسونه تر څنګلو، سر مسح او پښې تر ګټو مینځل.",
+          "dari": "آیهٔ ۶ مائده چهار عضو را بیان می‌کند: صورت، دست‌ها تا آرنج، مسح سر و شستن پاها تا قوزک.",
+          "status": "Qur’anic foundation",
+          "evidence": "Qur’an 5:6"
         },
         {
-          "arabic": "غسل اليدين إلى المرفقين",
-          "english": "Washing both arms including the elbows",
-          "pashto": "د لاسونو وینځل، په ګډون د څنګلو",
-          "dari": "شستن دست‌ها شامل آرنج‌ها"
+          "arabic": "لا يلزم تجديد الوضوء لكل صلاة ما دام باقياً.",
+          "english": "You do not have to renew wudu for every prayer. One valid wudu may be used for several prayers until a recognised nullifier occurs.",
+          "pashto": "د هر لمانځه لپاره نوی اودس لازم نه دی؛ یو صحیح اودس د څو لمونځونو لپاره بس دی، تر څو مات شوی نه وي.",
+          "dari": "برای هر نماز وضوی تازه لازم نیست؛ یک وضوی صحیح برای چند نماز کافی است، تا ناقضی رخ نداده باشد.",
+          "status": "practical rule"
         },
         {
-          "arabic": "مسح الرأس مرة واحدة",
-          "english": "Wipe the head. The extent required differs among the legal schools; wiping only a small portion is not a universally accepted rule.",
-          "pashto": "سر یو ځل مسح کړئ؛ د مسح لازمه اندازه د فقهي مذهبونو ترمنځ توپیر لري، او یوازې لږه برخه د ټولو لپاره کافي نه ده.",
-          "dari": "سر را یک بار مسح کنید؛ اندازهٔ لازم میان مذاهب فقهی متفاوت است و مسح بخش کوچکی برای همه کافی دانسته نمی‌شود."
-        },
-        {
-          "arabic": "غسل الرجلين إلى الكعبين",
-          "english": "Washing both feet including the ankles",
-          "pashto": "د پښو وینځل، په ګډون د ګټو",
-          "dari": "شستن پاها شامل مچ پا"
-        },
-        {
-          "arabic": "الترتيب عند جمهور العلماء",
-          "english": "Follow the Qur'anic order. Whether order is a validity condition differs among the legal schools.",
-          "pashto": "د قرآن ترتیب مراعات کړئ؛ ایا ترتیب د صحت شرط دی، د فقهي مذهبونو ترمنځ اختلاف لري.",
-          "dari": "ترتیب قرآنی را رعایت کنید؛ شرط‌بودن ترتیب برای صحت میان مذاهب فقهی اختلافی است."
-        },
-        {
-          "arabic": "الموالاة (عدم الفصل الطويل) عند جمهور العلماء",
-          "english": "Wash the limbs consecutively when practicable. Whether uninterrupted continuity is a validity condition differs among the legal schools.",
-          "pashto": "غړي پرله‌پسې ومینځئ؛ د اوږدې وقفې نه کول د صحت شرط دی که نه، د مذهبونو ترمنځ اختلاف لري.",
-          "dari": "اعضا را پیوسته بشویید؛ شرط‌بودن پیوستگی و نبود وقفهٔ طولانی میان مذاهب اختلافی است."
+          "arabic": "الوضوء لا يرفع الجنابة ولا يغني عن الغسل الواجب.",
+          "english": "Wudu alone does not remove major ritual impurity (janabah) and cannot replace obligatory ghusl. Tayammum may replace purification when its conditions are met.",
+          "pashto": "یوازې اودس جنابت نه لرې کوي او د فرض غسل ځای نه نیسي؛ د عذر پر مهال تیمم د لازمې پاکۍ بدیل کېدای شي.",
+          "dari": "وضوی تنها جنابت را برطرف نمی‌کند و جای غسل واجب را نمی‌گیرد؛ با تحقق عذر، تیمم می‌تواند جایگزین شود.",
+          "status": "important distinction",
+          "evidence": "Qur’an 5:6"
         }
       ]
     },
     {
-      "section": "سنن الوضوء (Sunnahs of Wudu)",
-      "evidence": "صفة وضوء النبي ﷺ في صحيح البخاري (159، 193) وصحيح مسلم (235)، وحديث عثمان: «من توضأ نحو وضوئي هذا ثم صلى ركعتين...» (رواه مسلم، 234).",
+      "id": "istinja",
+      "section": "Before wudu: istinja and removing impurity",
+      "section_titles": {
+        "arabic": "الاستنجاء قبل الوضوء",
+        "english": "Before wudu: istinja and removing impurity",
+        "pashto": "له اوداسه مخکې: استنجاء او د نجاست لرې کول",
+        "dari": "پیش از وضو: استنجا و برطرف‌کردن نجاست"
+      },
+      "evidence": "Qur’an 5:6; Permanent Committee fatwa cited in source register",
       "points": [
         {
-          "arabic": "السواك قبل الوضوء أو أثناءه",
-          "english": "Using the siwak before or during wudu; the Prophet ﷺ said it purifies the mouth and pleases the Lord (Bukhari 887)",
-          "pashto": "مسواک استعمالول",
-          "dari": "استفاده از مسواک"
+          "arabic": "إذا خرج البول أو الغائط، فطهّر موضع النجاسة أولاً بالماء أو بالطريقة المعتبرة للاستجمار، ثم توضأ.",
+          "english": "After urinating or defecating, clean the affected private area first with water (istinja) or a legally valid dry-cleaning method (istijmar), then make wudu.",
+          "pashto": "له متیازو یا غایط وروسته د نجاست ځای لومړی په اوبو یا د شرعي شرایطو سره سم په وچې وسیلې پاک کړئ، بیا اودس وکړئ.",
+          "dari": "پس از ادرار یا مدفوع، محل نجاست را با آب یا روش خشکِ معتبر پاک کنید و سپس وضو بگیرید.",
+          "status": "practical requirement"
         },
         {
-          "arabic": "البدء بغسل الكفين ثلاثاً",
-          "english": "Beginning by washing the hands three times",
-          "pashto": "د لاسونو درې ځله وینځل",
-          "dari": "شستن کف دست‌ها سه بار"
+          "arabic": "الاستنجاء ليس ركناً من أركان الوضوء، ولا يلزم بعد النوم وحده أو قبل كل وضوء إذا لم يخرج شيء.",
+          "english": "Istinja is not itself a pillar of wudu. It is not required merely because you slept or before every wudu; it is needed when an impurity has actually exited.",
+          "pashto": "استنجاء د اوداسه رکن نه دی؛ یوازې د خوب له امله یا د هر اودس مخکې لازم نه دی، بلکې د نجاست له وتلو وروسته کېږي.",
+          "dari": "استنجا رکن وضو نیست؛ صرف خواب یا پیش از هر وضو لازم نمی‌شود، بلکه پس از خروج نجاست انجام می‌شود.",
+          "status": "important distinction",
+          "evidence": "IslamQA answer 1170 citing Permanent Committee"
         },
         {
-          "arabic": "المضمضة والاستنشاق ثلاثاً",
-          "english": "Rinsing the mouth and sniffing water into the nose three times",
-          "pashto": "مضمضه او استنشاق درې ځله",
-          "dari": "مضمضه و استنشاق سه بار"
+          "arabic": "خروج الريح ينقض الوضوء، لكنه لا يستلزم غسل موضع أو الاستنجاء.",
+          "english": "Passing wind invalidates wudu, but does not require washing the private parts or performing istinja.",
+          "pashto": "د باد وتل اودس ماتوي، خو د شرمګاه مینځل او استنجاء نه غواړي.",
+          "dari": "خروج باد وضو را باطل می‌کند، اما شستن محل یا استنجا را لازم نمی‌سازد.",
+          "status": "practical rule"
         },
         {
-          "arabic": "غسل كل عضو ثلاثاً",
-          "english": "Washing each limb three times",
-          "pashto": "هر غړی درې ځله وینځل",
-          "dari": "شستن هر عضو سه بار"
-        },
-        {
-          "arabic": "تخليل اللحية والأصابع والأذنين",
-          "english": "Pass the fingers through the beard where appropriate, between the fingers and toes, and wipe the ears; details of the beard ruling differ.",
-          "pashto": "د ږیرې، ګوتو او غوږونو خلال",
-          "dari": "خلال ریش، انگشتان و گوش‌ها"
-        },
-        {
-          "arabic": "البدء باليمين في غسل اليدين والرجلين",
-          "english": "Starting with the right side when washing hands and feet",
-          "pashto": "د لاسونو او پښو وینځلو کې د ښي خوا پیل",
-          "dari": "شروع از راست در شستن دست‌ها و پاها"
-        },
-        {
-          "arabic": "مسح الأذنين ظاهرهما وباطنهما",
-          "english": "Wiping the outside and inside of the ears",
-          "pashto": "د غوږونو د بهرنې او دننې برخې مسح",
-          "dari": "مسح بیرون و درون گوش‌ها"
-        },
-        {
-          "arabic": "الاقتصاد في الماء دون اسراف",
-          "english": "Use water without waste. The frequently quoted wording about not wasting water even at a flowing river should not be attributed to Bukhari 39 or Muslim 425.",
-          "pashto": "په اوبو کې اعتدال",
-          "dari": "اعتدال در مصرف آب"
+          "arabic": "اغسل أثر البول أو الغائط عن البدن والثوب قبل الصلاة؛ ولا تفتش عن نجاسة متوهمة بلا دليل.",
+          "english": "Remove known traces of urine or feces from the body and clothing before prayer. Do not repeatedly inspect for imagined impurity without evidence.",
+          "pashto": "د لمانځه مخکې د متیازو یا غایط معلوم آثار له بدن او جامو پاک کړئ؛ بې دلیله خیالي نجاست مه لټوئ.",
+          "dari": "پیش از نماز آثار معلوم ادرار یا مدفوع را پاک کنید؛ بدون دلیل در پی نجاست خیالی نگردید.",
+          "status": "practical rule"
         }
       ]
     },
     {
-      "section": "دعاء الوضوء (Supplications)",
+      "id": "obligations",
+      "section": "Obligatory acts and differences between schools",
+      "section_titles": {
+        "arabic": "فرائض الوضوء واختلاف المذاهب",
+        "english": "Obligatory acts and differences between schools",
+        "pashto": "د اوداسه فرضونه او د مذهبونو توپیرونه",
+        "dari": "واجبات وضو و تفاوت مذاهب"
+      },
+      "evidence": "Qur’an 5:6; Hanafi and Shafi‘i school references",
       "points": [
         {
-          "arabic": "يقول بعد الوضوء: «أشهد أن لا إله إلا الله، وأن محمداً عبد الله ورسوله» (صحيح مسلم 234a). وفي الرواية بشارة بفتح أبواب الجنة الثمانية. ولا تنسب الزيادات المذكورة سابقاً إلى مسلم 234a أو 235a.",
-          "english": "After wudu, say: 'I bear witness that there is no god but Allah, and that Muhammad is the servant of Allah and His Messenger' (Sahih Muslim 234a). The report promises that the eight gates of Paradise will be opened. The additions previously attributed to Muslim 234 and 235 are not established by those references.",
-          "pashto": "له اوداسه وروسته ووایئ: «أشهد أن لا إله إلا الله، وأن محمداً عبد الله ورسوله» (صحیح مسلم ۲۳۴a). په روایت کې د جنت د اتو دروازو د پرانیستل کېدو زېری راغلی؛ نورې دعاګانې دې دې روایت ته نه منسوبېږي.",
-          "dari": "پس از وضو بگویید: «أشهد أن لا إله إلا الله، وأن محمداً عبد الله ورسوله» (صحیح مسلم ۲۳۴a). در همان روایت بشارت گشوده‌شدن هشت دروازهٔ بهشت آمده است؛ دعاهای افزوده را نباید به این روایت نسبت داد."
+          "arabic": "الأصل القرآني المشترك: غسل الوجه، واليدين مع المرفقين، ومسح الرأس، وغسل الرجلين مع الكعبين.",
+          "english": "The shared Qur’anic foundation is: wash the face; wash both arms including elbows; wipe the head; wash both feet including ankles.",
+          "pashto": "ګډ قرآني بنسټ دا دی: مخ، لاسونه له څنګلو سره او پښې له ګټو سره مینځل، او سر مسح کول.",
+          "dari": "مبنای مشترک قرآنی: شستن صورت، شستن دست‌ها همراه آرنج، مسح سر و شستن پاها همراه قوزک است.",
+          "status": "shared foundation",
+          "evidence": "Qur’an 5:6"
+        },
+        {
+          "arabic": "في الحنفية: أربعة فرائض: غسل الوجه، غسل اليدين مع المرفقين، مسح ربع الرأس على الأقل، وغسل الرجلين مع الكعبين. النية والترتيب والموالاة سنن في هذا التقسيم.",
+          "english": "Hanafi summary: four fard acts—wash the face; wash arms including elbows; wipe at least one-quarter of the head; wash feet including ankles. Intention, order, and continuity are sunnah, not part of the four fard acts in the standard Hanafi listing.",
+          "pashto": "حنفي: څلور فرضونه—مخ مینځل؛ لاسونه له څنګلو سره؛ لږ تر لږه د سر څلورمه برخه مسح؛ پښې له ګټو سره مینځل. نیت، ترتیب او پرله‌پسې والی د مشهور حنفي لړلیک له مخې سنت دي.",
+          "dari": "حنفی: چهار فرض—شستن صورت؛ شستن دست‌ها همراه آرنج؛ مسح دست‌کم یک‌چهارم سر؛ شستن پاها همراه قوزک. نیت، ترتیب و پیوستگی در فهرست مشهور حنفی سنت‌اند.",
+          "status": "Hanafi school",
+          "evidence": "MuftiOnline: Fardh and sunnah acts of wudhu"
+        },
+        {
+          "arabic": "في الشافعية: ستة أركان: النية عند غسل أول الوجه، غسل الوجه، غسل اليدين إلى المرفقين، مسح جزء من الرأس، غسل الرجلين إلى الكعبين، والترتيب.",
+          "english": "Shafi‘i summary: six integrals—intention at the start of washing the face; wash face; wash arms to elbows; wipe part of the head; wash feet to ankles; and observe the prescribed order. Continuity is not a pillar in the standard summary.",
+          "pashto": "شافعي: شپږ رکنونه—د مخ مینځلو پر پیل نیت، مخ، لاسونه تر څنګلو، د سر یوه برخه مسح، پښې تر ګټو او ټاکلی ترتیب. پرله‌پسې والی په مشهور لنډیز کې رکن نه دی.",
+          "dari": "شافعی: شش رکن—نیت در آغاز شستن صورت، شستن صورت، دست‌ها تا آرنج، مسح بخشی از سر، شستن پاها تا قوزک و رعایت ترتیب. پیوستگی در خلاصهٔ مشهور رکن نیست.",
+          "status": "Shafi‘i school",
+          "evidence": "SeekersGuidance Shafi‘i answer; Safinat al-Naja"
+        },
+        {
+          "arabic": "في المالكية والحنابلة تفاصيل أخرى في النية والترتيب والموالاة والدلك والمضمضة والاستنشاق ومقدار مسح الرأس. لا تنقل قائمة مذهب إلى مذهب آخر.",
+          "english": "Maliki and Hanbali formulations include additional details about intention, order, continuity, rubbing, rinsing the mouth and nose, and the extent of head-wiping. Do not transfer one school’s checklist to another.",
+          "pashto": "په مالکي او حنبلي مذهبونو کې د نیت، ترتیب، پرله‌پسې والي، موښلو، د خولې او پوزې مینځلو او د سر د مسح په اندازه کې نور تفصیل شته. د یوه مذهب لړلیک بل ته مه غځوئ.",
+          "dari": "در مالکی و حنبلی دربارهٔ نیت، ترتیب، پیوستگی، مالیدن، شستن دهان و بینی و اندازهٔ مسح سر جزئیات دیگری وجود دارد. فهرست یک مذهب را به مذهب دیگر تعمیم ندهید.",
+          "status": "school-specific detail"
+        },
+        {
+          "arabic": "هذه مقارنة موجزة؛ اتبع مذهباً معتبراً وتعلم الحد الأدنى الصحيح فيه من معلّم موثوق.",
+          "english": "This is a brief comparison. Follow a recognised school and learn its valid minimum from a qualified teacher.",
+          "pashto": "دا لنډه پرتله ده؛ یو معتبر مذهب تعقیب او صحیح لږ تر لږه طریقه له باوري عالم څخه زده کړئ.",
+          "dari": "این مقایسه کوتاه است؛ از مذهب معتبر پیروی کنید و حداقل صحیح آن را از آموزگار واجد صلاحیت بیاموزید.",
+          "status": "scope limitation"
         }
       ]
     },
     {
-      "section": "نواقض الوضوء (Nullifiers of Wudu)",
-      "evidence": "حديث النبي ﷺ: «لا يقبل الله صلاة أحدكم إذا أحدث حتى يتوضأ» (متفق عليه، البخاري 135). وأجمع العلماء على خروج البول والغائط والريح.",
+      "id": "method",
+      "section": "A practical step-by-step method",
+      "section_titles": {
+        "arabic": "صفة الوضوء خطوة بخطوة",
+        "english": "A practical step-by-step method",
+        "pashto": "د اوداسه عملي ګام په ګام طریقه",
+        "dari": "روش عملی وضو، گام‌به‌گام"
+      },
+      "evidence": "Sahih al-Bukhari 157–159; Sahih Muslim 241a–242a",
       "points": [
         {
-          "arabic": "خروج البول أو الغائط أو الريح من السبيلين",
-          "english": "Urine, feces, or wind exiting from the private parts — agreed upon by all scholars",
-          "pashto": "د شاش، ګوزګ یا باد وتل — په ټولو علماوو کې اتفاق",
-          "dari": "خروج ادرار، غایط یا باد — مورد اجماع"
+          "arabic": "استحضر النية في القلب وابدأ باسم الله؛ لا يلزم التلفظ بالنية.",
+          "english": "Intend wudu in your heart and begin with Bismillah. No spoken formula for intention is required.",
+          "pashto": "په زړه کې د اوداسه نیت وکړئ او په بسم الله پیل وکړئ؛ د نیت لفظي جمله لازمه نه ده.",
+          "dari": "در دل نیت وضو کنید و با بسم‌الله آغاز نمایید؛ گفتن نیت با زبان لازم نیست.",
+          "status": "opening practice",
+          "evidence": "Sunan Abi Dawud 101; school differences"
         },
         {
-          "arabic": "النوم العميق الذي لا يدرك معه الحدث",
-          "english": "Sleep is treated differently by jurists; many distinguish deep sleep from light sleep, while the legal schools differ on the exact threshold and circumstances.",
-          "pashto": "د خوب حکم د ژوروالي او حالت له مخې د فقهي مذهبونو ترمنځ توپیر لري.",
-          "dari": "حکم خواب بر اساس عمق و وضعیت آن میان مذاهب فقهی متفاوت است."
+          "arabic": "اغسل الكفين إلى الرسغين ثلاث مرات، قبل غسل الذراعين.",
+          "english": "Wash both palms and wrists three times at the beginning. This does not replace later washing the arms to the elbows.",
+          "pashto": "دواړه ورغوي او مړوندونه درې ځله ومینځئ؛ دا وروسته د لاسونو تر څنګلو مینځلو ځای نه نیسي.",
+          "dari": "هر دو کف دست و مچ را سه بار بشویید؛ این جای شستن بعدی دست‌ها تا آرنج را نمی‌گیرد.",
+          "status": "sunnah",
+          "evidence": "Sahih al-Bukhari 159"
         },
         {
-          "arabic": "زوال العقل: الجنون والإغماء والسكر",
-          "english": "Loss of consciousness: insanity, fainting, intoxication",
-          "pashto": "د عقل له لاسه ورکول: جنون، بې‌حسېدل، نشه",
-          "dari": "زوال عقل: جنون، غش، مستی"
+          "arabic": "تمضمض واستنشق ثم استنثر؛ وكرر ذلك، ولا تبالغ في الاستنشاق وأنت صائم.",
+          "english": "Rinse the mouth, draw water into the nose, then expel it. Repeat as taught by your school; do not draw water deeply into the nose while fasting.",
+          "pashto": "خوله او پوزه په اوبو ومینځئ، بیا اوبه له پوزې وباسئ؛ د خپل مذهب له طریقې سره سم یې تکرار کړئ او د روژې پر مهال مبالغه مه کوئ.",
+          "dari": "دهان و بینی را بشویید و آب بینی را بیرون کنید؛ مطابق روش مذهب تکرار کنید و هنگام روزه در این کار زیاده‌روی نکنید.",
+          "status": "Prophetic practice; obligation differs",
+          "evidence": "Sahih al-Bukhari 159"
         },
         {
-          "arabic": "لمس فرج الإنسان بيده بدون حائل (رأي الجمهور)",
-          "english": "Touching the private parts directly is disputed: reports support renewing wudu, while jurists differ on which touch, whose hand, and what circumstances invalidate it.",
-          "pashto": "د شرمګاه مستقیم لمس د علماوو ترمنځ اختلافي دی؛ په روایتونو او د لمس په جزئیاتو کې بېلابېل فهمونه شته.",
-          "dari": "لمس مستقیم شرمگاه اختلافی است؛ فقها دربارهٔ روایت‌ها و جزئیات نوع لمس دیدگاه‌های متفاوت دارند."
+          "arabic": "اغسل الوجه كله مرة كاملة على الأقل: من منابت الشعر المعتادة إلى أسفل الذقن، ومن الأذن إلى الأذن.",
+          "english": "Wash the whole face at least once: from the normal hairline to the bottom of the chin, and from ear boundary to ear boundary. Three washes are sunnah, not a universal validity condition.",
+          "pashto": "ټول مخ لږ تر لږه یو ځل ومینځئ: د ویښتانو له عادي کرښې تر زنې لاندې او له یوه غوږه تر بل غوږه. درې ځله مینځل سنت دي، د ټولو لپاره شرط نه دی.",
+          "dari": "تمام صورت را دست‌کم یک بار بشویید: از خط معمول رویش مو تا زیر چانه و از محدودهٔ یک گوش تا گوش دیگر. سه بار شستن سنت است، نه شرط صحت در همه مذاهب.",
+          "status": "washing obligation",
+          "evidence": "Qur’an 5:6; Bukhari 157–159"
         },
         {
-          "arabic": "أكل لحم الإبل نصاً عند بعض العلماء",
-          "english": "Eating camel meat: Sahih Muslim 360 explicitly instructs wudu afterward; jurists differ on whether this remains obligatory.",
-          "pashto": "د اوښ د غوښې وروسته د اوداسه امر په صحیح مسلم ۳۶۰ کې راغلی؛ د حکم عملي کول د علماوو ترمنځ اختلاف لري.",
-          "dari": "در صحیح مسلم ۳۶۰ پس از خوردن گوشت شتر به وضو فرمان داده شده؛ دربارهٔ حکم فقهی آن اختلاف وجود دارد."
+          "arabic": "اغسل اليد اليمنى إلى المرفق مع إدخاله، ثم اليسرى كذلك؛ وتأكد من وصول الماء إلى جميع المواضع.",
+          "english": "Wash the right arm up to and including the elbow, then the left. Ensure water reaches the whole required surface and creases.",
+          "pashto": "ښی لاس تر څنګل او له څنګل سره ومینځئ، بیا کیڼ همداسې؛ اوبه دې ټولو اړینو ځایونو ته ورسېږي.",
+          "dari": "دست راست را تا آرنج و همراه آن بشویید، سپس دست چپ را؛ آب باید به تمام سطح لازم برسد.",
+          "status": "washing obligation",
+          "evidence": "Qur’an 5:6"
         },
         {
-          "arabic": "لمس النساء بشهوة عند بعض العلماء",
-          "english": "Whether touching a spouse or another person invalidates wudu is disputed; Qur'an 4:43 and 5:6 are interpreted differently by the legal schools. Do not present desire alone as a consensus nullifier.",
-          "pashto": "د ښځې یا مېرمنې لمس اودس ماتوي که نه، اختلافي دی؛ آیتونه او روایتونه د فقهي مذهبونو له خوا بېلابېل تفسیر شوي.",
-          "dari": "این‌که لمس زن یا همسر وضو را باطل می‌کند اختلافی است؛ آیات و روایات در مذاهب فقهی متفاوت تفسیر شده‌اند."
+          "arabic": "امسح الرأس بيدين مبللتين مرة؛ ومقدار الجزء الواجب يختلف بالمذهب.",
+          "english": "Wipe the head once with wet hands. The minimum area differs by school. Wiping is prescribed here; do not substitute washing.",
+          "pashto": "سر په لندو لاسونو یو ځل مسح کړئ؛ د مسح لازمه اندازه د مذهب له مخې توپیر لري. دلته مسح ټاکل شوې، مینځل یې بدیل نه دی.",
+          "dari": "سر را یک بار با دست تر مسح کنید؛ اندازهٔ لازم با مذهب تفاوت دارد. در این بخش مسح مقرر است، نه شستن.",
+          "status": "wiping obligation; extent differs",
+          "evidence": "Qur’an 5:6; Bukhari 159"
+        },
+        {
+          "arabic": "امسح الأذنين على الصفة المعروفة في مذهبك؛ وغالب الروايات تجمع مسحهما مع الرأس.",
+          "english": "Wipe the ears according to the method taught in your school. Prophetic descriptions commonly include wiping the ears with the head.",
+          "pashto": "غوږونه د خپل مذهب له طریقې سره سم مسح کړئ؛ په ډېرو روایتونو کې د سر له مسح سره د غوږونو مسح هم راغلې.",
+          "dari": "گوش‌ها را مطابق روش مذهب خود مسح کنید؛ در بسیاری از روایت‌ها مسح گوش‌ها همراه سر آمده است.",
+          "status": "reported practice; detail differs",
+          "evidence": "Bukhari 159"
+        },
+        {
+          "arabic": "اغسل الرجل اليمنى إلى الكعبين مع الكعب، ثم اليسرى؛ وخلل الأصابع وتحقق من غسل العقبين.",
+          "english": "Wash the right foot including the ankle bones, then the left. Ensure water reaches between toes, around ankles, and the heels.",
+          "pashto": "ښۍ پښه تر ګټو او له ګټو سره ومینځئ، بیا کیڼه؛ د ګوتو ترمنځ او پوندو ته د اوبو رسېدل یقیني کړئ.",
+          "dari": "پای راست را تا قوزک و همراه آن بشویید، سپس پای چپ؛ رسیدن آب میان انگشتان و به پاشنه‌ها را بررسی کنید.",
+          "status": "washing obligation",
+          "evidence": "Qur’an 5:6; Muslim 241a–242a"
+        },
+        {
+          "arabic": "لا تترك موضعاً واجب الغسل جافاً، ولا تكرر غسل العضو أكثر من ثلاث مرات تعبداً.",
+          "english": "Do not leave a required area dry. Do not deliberately wash a limb more than three times as a ritual practice; one complete wash fulfils the basic washing requirement.",
+          "pashto": "هیڅ لازم ځای وچ مه پرېږدئ. د عبادت په نیت یو غړی له درې ځلو زیات مه مینځئ؛ یو بشپړ ځل د اصل فرض لپاره بس دی.",
+          "dari": "هیچ بخش واجب را خشک نگذارید. عضوی را به نیت عبادت بیش از سه بار نشویید؛ یک بار شستن کامل برای اصل واجب کافی است.",
+          "status": "completion and moderation",
+          "evidence": "Bukhari 157, 159"
+        },
+        {
+          "arabic": "اختم بذكر ما بعد الوضوء؛ ثم صل ما شئت ما دام لم يقع ناقض معتبر.",
+          "english": "Finish with the reported post-wudu remembrance. You may pray with this wudu until a recognised nullifier occurs.",
+          "pashto": "په پای کې له اوداسه وروسته ذکر ووایئ؛ تر څو اودس مو نه وي مات شوی، په همدې اودس لمونځ کولای شئ.",
+          "dari": "در پایان ذکر پس از وضو را بگویید؛ تا وقتی وضو باطل نشده، می‌توانید با آن نماز بخوانید.",
+          "status": "recommended completion",
+          "evidence": "Muslim 234a; Tirmidhi 55"
         }
       ]
     },
     {
-      "section": "صفة الوضوء خطوة بخطوة (Step-by-Step Wudu)",
+      "id": "sunnahs",
+      "section": "Sunnahs and etiquette of wudu",
+      "section_titles": {
+        "arabic": "سنن الوضوء وآدابه",
+        "english": "Sunnahs and etiquette of wudu",
+        "pashto": "د اوداسه سنتونه او آداب",
+        "dari": "سنت‌ها و آداب وضو"
+      },
+      "evidence": "Sahih al-Bukhari 157–159 and 887; Sahih Muslim 234a",
       "points": [
         {
-          "arabic": "1- النية في القلب وقول «بسم الله»",
-          "english": "1- Intend purification in the heart; saying Bismillah is recommended by many scholars. Do not pronounce the intention as a required formula.",
-          "pashto": "1- په زړه کې نیت او «بسم الله» ویل",
-          "dari": "1- نیت در قلب و گفتن بسم الله"
+          "arabic": "السواك مستحب لتنظيف الفم، وليس شرطاً لصحة الوضوء.",
+          "english": "Using a siwak or toothbrush to clean the mouth is recommended, not a condition for valid wudu.",
+          "pashto": "د خولې د پاکولو لپاره مسواک یا برس مستحب دی، د اوداسه شرط نه دی.",
+          "dari": "استفاده از مسواک یا برس برای پاکی دهان مستحب است و شرط صحت وضو نیست.",
+          "status": "recommended",
+          "evidence": "Sahih al-Bukhari 887"
         },
         {
-          "arabic": "2- غسل الكفين ثلاثاً",
-          "english": "2- Wash both hands. Washing them three times at the beginning is reported in the Prophetic description; ensure this does not replace washing the arms later.",
-          "pashto": "2- لاسونه درې ځله وینځل",
-          "dari": "2- شستن دست‌ها سه بار"
+          "arabic": "البدء باليمين في غسل الذراعين والرجلين سنة؛ ويجب غسل اليسرى كاملة أيضاً.",
+          "english": "Starting with the right arm and foot is sunnah; the left side must still be washed completely.",
+          "pashto": "د ښي لاس او پښې څخه پیل سنت دی؛ کیڼ اړخ هم باید بشپړ ومینځل شي.",
+          "dari": "آغاز شستن از سمت راست سنت است؛ سمت چپ نیز باید کامل شسته شود.",
+          "status": "recommended"
         },
         {
-          "arabic": "3- المضمضة ثلاثاً والاستنشاق ثلاثاً",
-          "english": "3- Rinse the mouth and nose. The number and whether these are obligatory or recommended differ among legal schools; the Prophetic descriptions include them.",
-          "pashto": "3- مضمضه او استنشاق درې ځله",
-          "dari": "3- مضمضه و استنشاق سه بار"
+          "arabic": "خلل أصابع اليدين والرجلين، وتخليل اللحية بحسب المذهب، من كمال الوضوء.",
+          "english": "Pass fingers between fingers and toes. Run fingers through the beard as required by the school, especially where sparse beard means the skin must be washed.",
+          "pashto": "د لاسونو او پښو د ګوتو ترمنځ خلال وکړئ؛ د ږیرې خلال د مذهب له حکم سره سم وکړئ، په ځانګړي ډول که نرۍ وي.",
+          "dari": "میان انگشتان دست و پا را خلال کنید؛ ریش را مطابق حکم مذهب خلال نمایید، به‌ویژه اگر کم‌پشت است.",
+          "status": "recommended; beard rules differ"
         },
         {
-          "arabic": "4- غسل الوجه ثلاثاً مع تخليل اللحية",
-          "english": "4- Wash the whole face, from the usual hairline to the chin and from ear to ear. Once is sufficient for washing; three times is a reported sunnah. Beard requirements differ.",
-          "pashto": "4- مخ درې ځله وینځل",
-          "dari": "4- شستن صورت سه بار"
+          "arabic": "غسل الأعضاء المغسولة ثلاثاً سنة مشهورة، وثبت الوضوء مرة ومرتين أيضاً؛ ومسح الرأس يكون مرة في الصفة المشهورة.",
+          "english": "Washing the parts that are washed three times is a well-known sunnah, but authentic reports also describe washing once and twice. The head is normally wiped once.",
+          "pashto": "د مینځل کېدونکو غړو درې ځله مینځل مشهور سنت دی، خو یو او دوه ځله مینځل هم صحیح روایتونه لري؛ سر عموماً یو ځل مسح کېږي.",
+          "dari": "سه بار شستن اعضای شستنی سنت مشهور است، اما یک‌بار و دوبار نیز در روایت‌های صحیح آمده؛ سر معمولاً یک بار مسح می‌شود.",
+          "status": "recommended variations",
+          "evidence": "Bukhari 157–159"
         },
         {
-          "arabic": "5- غسل اليد اليمنى ثلاثاً إلى المرفق ثم اليسرى، مع تخليل الأصابع",
-          "english": "5- Wash the right and then left arm, including the elbows. Ensure water reaches the whole required area; three washes are recommended, not a condition of validity.",
-          "pashto": "5- ښی او کيڼ لاس درې ځله تر څنګو پورې",
-          "dari": "5- شستن دست راست سپس چپ سه بار تا آرنج"
+          "arabic": "استعمل الماء باعتدال، ولا تسرف ولا تسترسل في عد القطرات والوسوسة.",
+          "english": "Use water moderately; avoid waste and obsessive counting of drops or handfuls.",
+          "pashto": "اوبه په اعتدال وکاروئ؛ اسراف او د څاڅکو په شمېر کې وسواس مه کوئ.",
+          "dari": "آب را به اندازه مصرف کنید؛ اسراف و وسواس در شمار قطره‌ها نداشته باشید.",
+          "status": "recommended etiquette"
         },
         {
-          "arabic": "6- مسح الرأس والأذنين مرة واحدة",
-          "english": "6- Wipe the head with wet hands; the extent required differs by school. Wiping the ears is reported in the Prophetic description.",
-          "pashto": "6- سر او غوږونه یو ځل مسح کول",
-          "dari": "6- مسح سر و گوش‌ها یک بار"
+          "arabic": "لا يثبت دعاء مخصوص لكل عضو عند غسله؛ فلا تنسب هذه الصيغ إلى النبي ﷺ بلا دليل موثوق.",
+          "english": "No sound Prophetic instruction establishes a separate fixed supplication for washing each limb. Do not attribute popular formulas to the Prophet ﷺ without reliable evidence.",
+          "pashto": "د هر غړي د مینځلو پر مهال ځانګړې ثابته دعا په صحیح روایت نه ده ثابته؛ بې له باوري دلیل څخه یې رسول الله ﷺ ته مه منسوبوئ.",
+          "dari": "برای شستن هر عضو دعای جداگانهٔ ثابت با سند معتبر ثابت نشده؛ این عبارت‌ها را بدون دلیل به پیامبر ﷺ نسبت ندهید.",
+          "status": "source-critical note",
+          "evidence": "See post-wudu remembrance sources"
         },
         {
-          "arabic": "7- غسل الرجلين مع الكعبين، اليمنى ثم اليسرى، مع تخليل الأصابع",
-          "english": "7- Wash the right and then left foot, including the ankles, and ensure water reaches between the toes and any area that might remain dry.",
-          "pashto": "7- پښې په ګټو سره وینځل، ښي بیا کيڼه",
-          "dari": "7- شستن پاها شامل مچ پا، راست سپس چپ"
-        },
-        {
-          "arabic": "8- الدعاء بعد الفراغ",
-          "english": "8- Say the testimony reported in Sahih Muslim 234 after finishing. Other commonly circulated additions have differing evidence; see the note above.",
-          "pashto": "8- د وضو وروسته دعا",
-          "dari": "8- خواندن دعا پس از اتمام"
+          "arabic": "مسح الرقبة ليس سنة ثابتة لازمة، واستقبال القبلة ليس شرطاً لصحة الوضوء.",
+          "english": "Wiping the neck is not established as a required sunnah, and facing the Qiblah is not a validity condition for wudu.",
+          "pashto": "د غاړې مسح ثابت لازم سنت نه دی، او قبلې ته مخ کول د اوداسه شرط نه دی.",
+          "dari": "مسح گردن سنت ثابت و لازم نیست و رو به قبله بودن شرط صحت وضو نمی‌باشد.",
+          "status": "clarification"
         }
       ]
     },
     {
-      "section": "مسح الخفين (Wiping over Leather Socks)",
-      "evidence": "حديث المغيرة بن شعبة: مسح النبي ﷺ على الخفين ثلاثة أيام ولياليهن لالمسافر، ويوماً وليلة للمقيم (رواه مسلم، 276).",
+      "id": "water_barriers",
+      "section": "Water, barriers, and reaching required areas",
+      "section_titles": {
+        "arabic": "الماء ووصوله إلى الأعضاء",
+        "english": "Water, barriers, and reaching required areas",
+        "pashto": "اوبه، خنډونه او لازم غړو ته د اوبو رسېدل",
+        "dari": "آب، موانع و رسیدن آب به اعضای لازم"
+      },
+      "evidence": "Qur’an 5:6; Sahih Muslim 241a–242a",
       "points": [
         {
-          "arabic": "المدة: يوم وليلة للمقيم، ثلاثة أيام ولياليها للمسافر",
-          "english": "For a resident, one day and night; for a traveler, three days and nights, according to the report of 'Ali (Sahih Muslim 276a). The period is commonly reckoned from the first wiping after wudu is broken; details differ among jurists.",
-          "pashto": "د جورابو مسح: یوه ورځ او شپه، سفر کې درې ورځې او شپې",
-          "dari": "مدت مسح خف: یک روز و شب، و سه روز و شب برای مسافر"
+          "arabic": "استعمل ماءً طهوراً؛ وتفاصيل الماء المختلط أو المتغير تُرجع إلى فقه المذهب.",
+          "english": "Use legally purifying water. Water mixed with substances or changed in colour, taste, or smell has detailed school rulings.",
+          "pashto": "پاکوونکې اوبه وکاروئ؛ له موادو سره ګډو یا رنګ، خوند او بوی بدل شوو اوبو حکم د مذهب له مخې تفصیل لري.",
+          "dari": "از آب پاک‌کننده استفاده کنید؛ حکم آب آمیخته یا تغییرکرده در رنگ، مزه یا بو جزئیات فقهی دارد.",
+          "status": "general rule; details differ"
         },
         {
-          "arabic": "الشرط: لبس الخف على طهارة",
-          "english": "Condition: the socks must be put on while in a state of purity",
-          "pashto": "شرط: جورابونه په طهارت کې اغوستل",
-          "dari": "شرط: پوشیدن خف در حالت طهارت"
+          "arabic": "أزل كل طبقة تمنع وصول الماء إلى موضع يجب غسله، مثل طلاء الأظافر العازل أو الشمع أو الغراء المتجمد.",
+          "english": "Remove any solid layer that blocks water from a required area, such as waterproof nail polish, wax, or hardened glue.",
+          "pashto": "هر کلک پوښ لرې کړئ چې لازم ځای ته اوبه نه پرېږدي؛ لکه د اوبو ضد نوک رنګ، موم یا وچ شوی سریښ.",
+          "dari": "هر لایهٔ جامدی را که مانع رسیدن آب به محل واجب می‌شود بردارید؛ مانند لاک ضدآب، موم یا چسب خشک‌شده.",
+          "status": "practical requirement"
         },
         {
-          "arabic": "يبطل المسح بانقضاء المدة أو نزع الخف",
-          "english": "The end of the permitted period and removing the footwear are discussed separately by jurists; removing it does not, by itself, mean every school considers the person's wudu broken. Renew wudu and wash the feet when uncertain.",
-          "pashto": "د وخت ختمېدل یا د جوراب ايستل مسح باطلوي",
-          "dari": "پایان مدت یا درآوردن خف، مسح را باطل می‌کند"
+          "arabic": "مجرد اللون الذي لا يشكل طبقة عازلة، كالحناء أو أثر الصبغ، لا يمنع وصول الماء.",
+          "english": "A stain or colour that forms no water-blocking layer—such as henna colour—does not itself prevent water reaching the skin.",
+          "pashto": "یوازې رنګ چې د اوبو مخنیوی کوونکی پوښ نه جوړوي، لکه د نکریزو رنګ، د اوبو رسېدل نه بندوي.",
+          "dari": "صرف رنگی که لایهٔ مانع آب نمی‌سازد، مانند رنگ حنا، مانع رسیدن آب به پوست نیست.",
+          "status": "practical distinction"
+        },
+        {
+          "arabic": "حرّك الخاتم أو الساعة إذا كان يمنع الماء من بلوغ الجلد الواجب غسله.",
+          "english": "Move a tight ring or watch if it prevents water reaching skin that must be washed.",
+          "pashto": "که ګوته یا ساعت د لازم مینځل کېدونکي پوستکي ته د اوبو رسېدل بندوي، وخوځوئ یې.",
+          "dari": "اگر انگشتر یا ساعت مانع رسیدن آب به پوست واجب‌الشستن می‌شود، آن را حرکت دهید.",
+          "status": "practical requirement"
+        },
+        {
+          "arabic": "لا تترك جفافاً في العقبين أو بين الأصابع أو حول المرفقين؛ ورد وعيد خاص في ترك العقبين بلا غسل.",
+          "english": "Check heels, spaces between toes, and around elbows so no required area remains dry. A hadith warns specifically against leaving the heels unwashed.",
+          "pashto": "پوندي، د ګوتو ترمنځ او د څنګلو شاوخوا وګورئ چې وچ پاتې نه شي؛ د پوندو نه مینځلو په اړه ځانګړی حدیثي خبرداری راغلی.",
+          "dari": "پاشنه‌ها، میان انگشتان و اطراف آرنج را بررسی کنید؛ دربارهٔ شسته‌نشدن پاشنه‌ها هشدار حدیثی آمده است.",
+          "status": "important",
+          "evidence": "Sahih Muslim 241a–242a"
         }
       ]
     },
     {
-      "section": "التيمم (Dry Ablution / Tayammum)",
-      "evidence": "﴿وَإِنْ كُنْتُمْ مَرْضَى أَوْ عَلَى سَفَرٍ أَوْ جَاءَ أَحَدٌ مِنْكُمْ مِنَ الْغَائِطِ أَوْ لامَسْتُمُ النِّسَاءَ فَلَمْ تَجِدُوا مَاءً فَتَيَمَّمُوا صَعِيداً طَيِّباً﴾ (المائدة: 6). وقال ﷺ: «جُعِلَتِ الأَرْضُ لِي وَلأُمَّتِي مَسْجِدًا وَطَهُورًا» (رواه البخاري، 335).",
+      "id": "post_wudu",
+      "section": "Remembrance after wudu",
+      "section_titles": {
+        "arabic": "الذكر بعد الوضوء",
+        "english": "Remembrance after wudu",
+        "pashto": "له اوداسه وروسته ذکر",
+        "dari": "ذکر پس از وضو"
+      },
+      "evidence": "Sahih Muslim 234a; Jami at-Tirmidhi 55",
       "points": [
         {
-          "arabic": "الأعذار: عدم الماء، أو خوف المرض، أو الماء لشرب الحيوان",
-          "english": "Valid excuses: no water available, fear of illness from water, or water needed for drinking",
-          "pashto": "عذر: اوبه نشته، یا اوبو نه رنډېدل، یا د اوبو اړتیا",
-          "dari": "عذر: نبود آب، یا بیماری با آب، یا نیاز به آب"
+          "arabic": "بعد الوضوء: أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله.",
+          "english": "After wudu say: “I bear witness that there is no deity worthy of worship except Allah alone, without partner, and Muhammad is His servant and Messenger.” This wording is in Sahih Muslim 234a.",
+          "pashto": "له اوداسه وروسته ووایئ: «أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله». دا الفاظ په صحیح مسلم ۲۳۴a کې دي.",
+          "dari": "پس از وضو بگویید: «أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله». این عبارت در صحیح مسلم ۲۳۴a آمده است.",
+          "status": "established dhikr",
+          "evidence": "Sahih Muslim 234a"
         },
         {
-          "arabic": "الصفة الواردة في حديث عمار: ضربة واحدة للصعيد، ثم مسح الوجه والكفين",
-          "english": "A sound report describes one strike on clean earth followed by wiping the face and hands (Sahih al-Bukhari 338). Other details are discussed by jurists.",
-          "pashto": "طریقه: له مټې مخ ته او لاسونو ته وهل",
-          "dari": "نحوه: یک ضربت بر صورت و یک بر کف دست‌ها"
+          "arabic": "في الترمذي 55 زيادة: اللهم اجعلني من التوابين واجعلني من المتطهرين؛ لا تنسب الزيادة إلى لفظ مسلم 234a.",
+          "english": "Jami at-Tirmidhi 55 adds: “O Allah, make me among those who repent and purify themselves.” Attribute this addition to its own report, not to the wording of Muslim 234a.",
+          "pashto": "په ترمذي ۵۵ کې دا زیات الفاظ راغلي: «اللهم اجعلني من التوابين واجعلني من المتطهرين». دا د ترمذي روایت ته منسوب کړئ، نه د مسلم ۲۳۴a متن ته.",
+          "dari": "در ترمذی ۵۵ این افزوده آمده: «اللهم اجعلني من التوابين واجعلني من المتطهرين». آن را به روایت ترمذی نسبت دهید، نه متن مسلم ۲۳۴a.",
+          "status": "additional report",
+          "evidence": "Jami at-Tirmidhi 55"
         },
         {
-          "arabic": "لا يجوز التيمم إلا بواحد من الأعذار المذكورة",
-          "english": "Tayammum is a concession when water is unavailable or using it is harmful or impracticable under the relevant circumstances; Qur'an 5:6 gives its basis. Apply the details with a qualified local scholar.",
-          "pashto": "تیمم پرته له عذر نه جائز دی",
-          "dari": "تیمم بدون عذر جایز نیست"
+          "arabic": "يستحب أن يصلي ركعتين بعد الوضوء إذا تيسر؛ وليستا شرطاً لصحة الوضوء.",
+          "english": "Two rak‘ahs after wudu are recommended when practical; they are not a condition for valid wudu.",
+          "pashto": "که اسانتیا وي، له اوداسه وروسته دوه رکعته مستحب دي؛ د اوداسه د صحت شرط نه دي.",
+          "dari": "در صورت امکان، دو رکعت پس از وضو مستحب است؛ شرط صحت وضو نیست.",
+          "status": "recommended",
+          "evidence": "Sahih Muslim 234a"
         }
       ]
     },
     {
-      "section": "مسائل عملية شائعة (Common Practical Questions)",
+      "id": "core_nullifiers",
+      "section": "Core nullifiers of wudu",
+      "section_titles": {
+        "arabic": "نواقض الوضوء الأساسية",
+        "english": "Core nullifiers of wudu",
+        "pashto": "د اوداسه بنسټیز ماتونکي",
+        "dari": "موارد اصلی باطل‌کننده وضو"
+      },
+      "evidence": "Sahih al-Bukhari 135 and 269; Qur’an 5:6",
       "points": [
         {
-          "arabic": "ما يمنع وصول الماء إلى موضع من أعضاء الوضوء يجب إزالته إذا أمكن",
-          "english": "Remove a substance that forms a water-blocking layer over a required washing area, such as nail polish, before wudu. Ordinary stains or color that do not form a barrier do not prevent water from reaching the skin or nail.",
-          "pashto": "که داسې پوښ وي چې اوبه د اوداسه د لازم غړي پوستکي یا نوک ته نه پرېږدي، د اوداسه مخکې یې لرې کړئ؛ یوازې رنګ چې پوښ نه جوړوي خنډ نه دی.",
-          "dari": "اگر ماده‌ای لایه‌ای بسازد که آب را به پوست یا ناخنِ محل شستن نرساند، پیش از وضو آن را برطرف کنید؛ رنگی که لایهٔ مانع نمی‌سازد، مانع نیست."
+          "arabic": "خروج البول أو الغائط أو الريح من السبيلين ينقض الوضوء، مع مراعاة أحكام أصحاب الأعذار المزمنة.",
+          "english": "Urine, feces, or wind passing through the front or back passage invalidates wudu, subject to special rules for chronic or uncontrollable conditions.",
+          "pashto": "د متیازو، غایط یا باد وتل د مخکینۍ یا شاتنۍ لارې اودس ماتوي؛ د دوامدارو ناروغیو ځانګړي حکمونه جلا دي.",
+          "dari": "خروج ادرار، مدفوع یا باد از مجرای جلو یا عقب وضو را باطل می‌کند؛ بیماری‌های مزمن احکام ویژه دارند.",
+          "status": "core ruling",
+          "evidence": "Sahih al-Bukhari 135"
         },
         {
-          "arabic": "في الجبيرة والضماد: يُغسل الصحيح ويُمسح على الضماد أو يُتيمم بحسب الحال والمذهب",
-          "english": "For a cast, dressing, or wound, wash what can safely be washed and follow qualified guidance about wiping over the covering or tayammum for the affected area. Do not remove a medically necessary dressing or risk harm.",
-          "pashto": "د پلستر، پټۍ یا ټپ په صورت کې سالم ځایونه په خوندي ډول ومینځئ او د پټۍ د مسح یا تیمم په اړه له باوري عالم او روغتیاپال سره سلا وکړئ؛ اړینه طبي پټۍ مه لرې کوئ.",
-          "dari": "در صورت گچ، پانسمان یا زخم، بخش‌های سالم را به‌گونهٔ بی‌ضرر بشویید و دربارهٔ مسح بر پوشش یا تیمم برای محل آسیب‌دیده از عالم واجد صلاحیت و پزشک راهنمایی بگیرید؛ پانسمان ضروری را برندارید."
+          "arabic": "المذي والودي إذا خرجا من السبيلين ينقضان الوضوء ويجب غسل موضع الإصابة؛ والمذي لا يوجب الغسل الكامل.",
+          "english": "Madhy (pre-seminal fluid) and wadi invalidate wudu when they exit; wash the affected area. Madhy does not require a full ghusl.",
+          "pashto": "د مذي او ودي وتل اودس ماتوي او لګېدلی ځای باید ومینځل شي؛ مذي بشپړ غسل نه غواړي.",
+          "dari": "خروج مذی و وَدی وضو را باطل می‌کند و محل آلوده باید شسته شود؛ مذی غسل کامل نمی‌خواهد.",
+          "status": "core ruling",
+          "evidence": "Sahih al-Bukhari 269"
         },
         {
-          "arabic": "اليقين بالطهارة لا يزول بالشك الطارئ بعد الوضوء",
-          "english": "Do not repeat wudu solely because of a later doubt after you are certain you performed it. If you are unsure whether wudu was made at all, ask a qualified scholar about the applicable rule.",
-          "pashto": "که اودس مو په یقین کړی وي، یوازې د وروسته شک له امله یې مه تکراروئ. که د اوداسه په کولو کې اصل شک وي، له باوري عالم څخه د خپل مذهب حکم وپوښتئ.",
-          "dari": "اگر وضو را با یقین انجام داده‌اید، تنها به‌سبب شکِ بعدی آن را تکرار نکنید. اگر اصلِ انجام وضو مشکوک است، حکم مذهب خود را از عالم واجد صلاحیت بپرسید."
+          "arabic": "زوال العقل بالإغماء أو الجنون أو السكر ينقض الوضوء.",
+          "english": "Loss of consciousness or reason, such as fainting, insanity, or intoxication, invalidates wudu.",
+          "pashto": "د بې‌هوښۍ، لېونتوب یا نشې له امله د شعور یا عقل له لاسه ورکول اودس ماتوي.",
+          "dari": "از دست‌دادن هوشیاری یا عقل، مانند غش، جنون یا مستی، وضو را باطل می‌کند.",
+          "status": "widely agreed"
+        },
+        {
+          "arabic": "النوم الذي يذهب معه الإحساس قد ينقض الوضوء؛ وحد النوم الناقض وهيئة الجلوس والاضطجاع فيها تفصيل مذهبي.",
+          "english": "Sleep that removes awareness may invalidate wudu. The threshold and rulings for sitting, reclining, or brief dozing differ by school.",
+          "pashto": "هغه خوب چې احساس له منځه یوسي اودس ماتولای شي؛ د خوب اندازه او د ناستې یا پرېوتو حکم د مذهبونو له مخې توپیر لري.",
+          "dari": "خوابی که آگاهی را از بین ببرد ممکن است وضو را باطل کند؛ حد خواب و حکم نشستن یا درازکشیدن میان مذاهب متفاوت است.",
+          "status": "school details"
+        },
+        {
+          "arabic": "خروج المني يوجب غسل الجنابة؛ ولا يكفي الوضوء وحده.",
+          "english": "Ejaculation of semen requires ghusl for janabah; wudu alone is not enough. A wet dream requires ghusl if discharge is found.",
+          "pashto": "د مني وتل د جنابت غسل لازموي؛ یوازې اودس بس نه دی. د احتلام وروسته که مني وموندل شي غسل لازم دی.",
+          "dari": "خروج منی غسل جنابت را واجب می‌کند؛ وضوی تنها کافی نیست. پس از احتلام، اگر منی دیده شود غسل لازم است.",
+          "status": "major impurity",
+          "evidence": "Sahih al-Bukhari 282"
+        },
+        {
+          "arabic": "الجماع بالإيلاج يوجب الغسل ولو لم يحصل إنزال.",
+          "english": "Penetrative intercourse requires ghusl even if ejaculation does not occur.",
+          "pashto": "د جماع دخول غسل لازموي، که مني هم نه وي وتلې.",
+          "dari": "دخول در رابطهٔ جنسی غسل را واجب می‌کند، حتی اگر انزال رخ ندهد.",
+          "status": "major impurity",
+          "evidence": "Sahih al-Bukhari 291"
+        },
+        {
+          "arabic": "انتهاء الحيض والنفاس يوجب الغسل قبل استئناف الصلاة؛ والوضوء وحده لا يكفي.",
+          "english": "When menstruation or postnatal bleeding ends, ghusl is required before resuming prayer; wudu alone is insufficient.",
+          "pashto": "د حیض یا نفاس د وینې له بندېدو وروسته د لمانځه لپاره غسل لازم دی؛ یوازې اودس بس نه دی.",
+          "dari": "پس از پایان حیض یا نفاس، پیش از نماز غسل لازم است؛ وضوی تنها کافی نیست.",
+          "status": "major purification",
+          "evidence": "Sahih al-Bukhari 331; Qur’an 5:6"
         }
       ]
     },
     {
-      "section": "أخطاء شائعة في الوضوء (Common Mistakes)",
+      "id": "disputed_nullifiers",
+      "section": "Matters that differ among the schools",
+      "section_titles": {
+        "arabic": "نواقض مختلف فيها بين المذاهب",
+        "english": "Matters that differ among the schools",
+        "pashto": "هغه چارې چې د مذهبونو ترمنځ پکې اختلاف دی",
+        "dari": "موارد اختلافی میان مذاهب"
+      },
+      "evidence": "Selected fiqh manuals and hadith evidence; see source register",
       "points": [
         {
-          "arabic": "إهمال المضمضة والاستنشاق",
-          "english": "Leaving out the mouth and nose: their legal status differs among schools, so do not claim a single universal ruling. Include them to follow the reported Prophetic practice.",
-          "pashto": "د مضمضې او استنشاق هېرول",
-          "dari": "ترک مضمضه و استنشاق"
+          "arabic": "لمس المرأة أو الزوجة بلا حائل: لا ينقض بمجرده عند الحنفية؛ وفي الشافعية ينقض بشروط، ولدى المالكية والحنابلة تفصيل آخر.",
+          "english": "Touching a woman or spouse without a barrier does not by itself invalidate wudu in Hanafi law. In Shafi‘i law, qualifying skin contact with an opposite-sex person one could marry does; Maliki and Hanbali rulings have further conditions.",
+          "pashto": "د ښځې یا مېرمنې بې له خنډه لمس په حنفي مذهب کې یوازې په خپله اودس نه ماتوي. په شافعي مذهب کې د نکاح وړ مخالف جنس ځانګړی پوستکیز تماس اودس ماتوي؛ مالکي او حنبلي نور شرطونه لري.",
+          "dari": "لمس زن یا همسر بدون حائل در فقه حنفی به‌تنهایی وضو را باطل نمی‌کند. در شافعی تماس پوستیِ مشخص با جنس مخالفی که ازدواج با او جایز است وضو را باطل می‌کند؛ مالکی و حنبلی شرایط دیگری دارند.",
+          "status": "disputed",
+          "evidence": "Hanafi and Shafi‘i school references"
         },
         {
-          "arabic": "عدم غسل الكعبين مع القدرة",
-          "english": "Not washing the ankles — a common omission",
-          "pashto": "د ګټو نه وینځل",
-          "dari": "ننشستن مچ پا"
+          "arabic": "مس الفرج مباشرة باليد فيه خلاف؛ الشافعية يعدون صوراً من اللمس المباشر ناقضة، والحنفية لا يعدون اللمس وحده ناقضاً.",
+          "english": "Direct bare-hand touching of private parts is disputed. The Shafi‘i school treats specified direct contact with the palm/inside of the hand as a nullifier; the Hanafi school does not treat touch alone as one.",
+          "pashto": "په لوڅ لاس د شرمګاه مستقیم لمس اختلافي دی. شافعي مذهب د لاس د دننۍ برخې ټاکلی مستقیم لمس ماتونکی ګڼي؛ حنفي مذهب یوازې لمس ماتونکی نه ګڼي.",
+          "dari": "لمس مستقیم شرمگاه با دست بدون حائل اختلافی است. شافعی تماس مستقیم مشخص با کف دست را ناقض می‌داند؛ حنفی صرف لمس را ناقض نمی‌شمارد.",
+          "status": "disputed"
         },
         {
-          "arabic": "الإسراف في الماء",
-          "english": "Using excessive water. Avoid attributing the popular 'even at a flowing river' wording to Bukhari 39.",
-          "pashto": "په اوبو اسراف",
-          "dari": "اسراف در آب"
+          "arabic": "خروج الدم من الجرح والقيء لا ينقضان الوضوء عند جمهور الفقهاء؛ وللحنفية تفصيل في الدم السائل والقيء ملء الفم.",
+          "english": "Wound bleeding and vomiting generally do not invalidate wudu according to the majority. Hanafi law has specific rules for flowing blood that passes beyond the wound and a mouthful of vomit.",
+          "pashto": "د ټپ وینه او کانګې د ډېرو فقهاوو له نظره عموماً اودس نه ماتوي. حنفي فقه کې د ټپ څخه د روانې وینې او د خولې ډکو کانګو ځانګړي حکمونه شته.",
+          "dari": "خون زخم و استفراغ نزد جمهور عموماً وضو را باطل نمی‌کند. در فقه حنفی برای خون جاری‌شده از زخم و استفراغ به اندازهٔ پُرشدن دهان احکام خاص وجود دارد.",
+          "status": "disputed; Hanafi detail",
+          "evidence": "SeekersGuidance Hanafi nullifier summary"
         },
         {
-          "arabic": "الكلام أثناء الوضوء لغير ذكر الله",
-          "english": "Talking during wudu about worldly matters",
-          "pashto": "د وضو پر مهال بې‌ځایه خبرې",
-          "dari": "صحبت در حین وضو"
+          "arabic": "أكل لحم الإبل: في صحيح مسلم أمر بالوضوء منه؛ والحنابلة يعملون به، بينما لا يوجب الجمهور تجديد الوضوء.",
+          "english": "Sahih Muslim 360a explicitly instructs wudu after camel meat. Hanbali jurists generally apply it; the majority of other schools do not require renewal for this reason.",
+          "pashto": "په صحیح مسلم ۳۶۰a کې د اوښ د غوښې وروسته د اوداسه امر راغلی. حنبلي فقهاء عموماً پرې عمل کوي؛ د نورو ډېرو مذهبونو له مخې نوی اودس لازم نه دی.",
+          "dari": "در صحیح مسلم ۳۶۰a پس از گوشت شتر فرمان وضو آمده است. حنبلیان عموماً به آن عمل می‌کنند؛ بیشتر مذاهب دیگر تجدید وضو را لازم نمی‌دانند.",
+          "status": "disputed",
+          "evidence": "Sahih Muslim 360a"
+        },
+        {
+          "arabic": "النوم يختلف حكمه بحسب عمقه وهيئة النائم؛ فلا يقال إن كل غفوة تنقض أو إن كل نوم لا ينقض.",
+          "english": "Sleep rulings depend on depth and posture. Neither every brief doze nor every kind of sleep is treated identically by all schools.",
+          "pashto": "د خوب حکم د ژوروالي او د ویده کس د حالت له مخې توپیر لري؛ نه هره لنډه ویده کېدل او نه هر خوب په ټولو مذهبونو کې یو شان دی.",
+          "dari": "حکم خواب به عمق و وضعیت بدن بستگی دارد؛ نه هر چرت کوتاه و نه هر نوع خواب در همهٔ مذاهب یکسان حکم می‌شود.",
+          "status": "disputed detail"
+        },
+        {
+          "arabic": "الضحك بصوت في الصلاة له حكم خاص عند الحنفية بشروط تتعلق بصلاة فيها ركوع وسجود؛ لا يعني أن الضحك خارج الصلاة ينقض الوضوء.",
+          "english": "Loud laughter during a formal prayer has a special Hanafi ruling under conditions relating to prayer with bowing and prostration. This does not mean ordinary laughter outside prayer breaks wudu.",
+          "pashto": "په لمانځه کې په لوړ غږ خندل د حنفي مذهب ځانګړی حکم لري؛ دا معنا نه لري چې له لمانځه بهر عادي خندا اودس ماتوي.",
+          "dari": "خندهٔ بلند در نماز در مذهب حنفی حکم ویژه دارد؛ این به معنای باطل‌شدن وضو با خندهٔ عادی خارج نماز نیست.",
+          "status": "specific Hanafi ruling"
+        }
+      ]
+    },
+    {
+      "id": "not_nullifiers",
+      "section": "Things that do not by themselves invalidate wudu",
+      "section_titles": {
+        "arabic": "أمور لا تنقض الوضوء بمجردها",
+        "english": "Things that do not by themselves invalidate wudu",
+        "pashto": "هغه چارې چې یوازې په خپله اودس نه ماتوي",
+        "dari": "اموری که به‌تنهایی وضو را باطل نمی‌کنند"
+      },
+      "evidence": "Sahih al-Bukhari 137; exceptions noted in the school sections",
+      "points": [
+        {
+          "arabic": "الأكل والشرب والكلام والضحك خارج الصلاة لا تنقض الوضوء بمجردها، مع مراعاة مسألة لحم الإبل والخلاف المذكور.",
+          "english": "Eating, drinking, speaking, and laughing outside prayer do not by themselves invalidate wudu, subject to the camel-meat issue and school-specific details above.",
+          "pashto": "خوړل، څښل، خبرې کول او له لمانځه بهر خندل په خپله اودس نه ماتوي؛ د اوښ د غوښې او پورته اختلافونو ته پام وکړئ.",
+          "dari": "خوردن، نوشیدن، سخن‌گفتن و خندیدن خارج نماز به‌تنهایی وضو را باطل نمی‌کند؛ مسئلهٔ گوشت شتر و اختلاف‌های بالا استثناست.",
+          "status": "general rule with exceptions"
+        },
+        {
+          "arabic": "قص الشعر أو الأظافر، الاستحمام العادي، تبديل الثياب ولمس الأشياء الطاهرة لا تنقض الوضوء بذاتها.",
+          "english": "Cutting hair or nails, taking an ordinary shower, changing clothes, and touching clean objects do not by themselves invalidate wudu.",
+          "pashto": "د ویښتانو یا نوکانو پرې کول، عادي حمام، جامې بدلول او د پاکو شیانو لمس کول په خپله اودس نه ماتوي.",
+          "dari": "کوتاه‌کردن مو یا ناخن، حمام عادی، تعویض لباس و لمس اشیای پاک به‌خودی‌خود وضو را باطل نمی‌کند.",
+          "status": "general rule"
+        },
+        {
+          "arabic": "مجرد الشك أو الإحساس بحركة في البطن لا ينقض الوضوء ما لم يتيقن خروج الحدث.",
+          "english": "A mere doubt or feeling of movement in the abdomen does not invalidate wudu unless you are sure something actually exited.",
+          "pashto": "یوازې شک یا په ګېډه کې د حرکت احساس اودس نه ماتوي، تر څو د وتلو یقین نه وي.",
+          "dari": "صرف شک یا احساس حرکت در شکم وضو را باطل نمی‌کند، مگر به خروج چیزی یقین داشته باشید.",
+          "status": "certainty principle",
+          "evidence": "Sahih al-Bukhari 137"
+        },
+        {
+          "arabic": "البكاء والتفكير والوسوسة لا تنقض الوضوء بذاتها.",
+          "english": "Crying, thinking, distraction, and intrusive doubts do not by themselves invalidate wudu.",
+          "pashto": "ژړا، فکر، حواس‌پرتي او وسواسي شکونه په خپله اودس نه ماتوي.",
+          "dari": "گریه، فکر، حواس‌پرتی و شک‌های وسواسی به‌تنهایی وضو را باطل نمی‌کند.",
+          "status": "general rule"
+        }
+      ]
+    },
+    {
+      "id": "ghusl",
+      "section": "When ghusl is required instead of wudu",
+      "section_titles": {
+        "arabic": "متى يلزم الغسل بدل الوضوء؟",
+        "english": "When ghusl is required instead of wudu",
+        "pashto": "کله د اوداسه پر ځای غسل لازمېږي؟",
+        "dari": "چه زمانی به‌جای وضو غسل لازم می‌شود؟"
+      },
+      "evidence": "Qur’an 5:6; Sahih al-Bukhari 269, 282, 291, 331",
+      "points": [
+        {
+          "arabic": "الجنابة تحصل بالجماع الموجب للغسل أو بخروج المني؛ ويجب الغسل قبل الصلاة.",
+          "english": "Janabah occurs through penetrative intercourse or ejaculation. A person in janabah must perform ghusl before prayer; wudu alone is insufficient.",
+          "pashto": "جنابت د جماع د دخول یا د مني د وتلو له امله رامنځته کېږي؛ جنب کس باید له لمانځه مخکې غسل وکړي.",
+          "dari": "جنابت با دخول در رابطهٔ جنسی یا خروج منی پدید می‌آید؛ شخص جنب باید پیش از نماز غسل کند.",
+          "status": "major purification",
+          "evidence": "Qur’an 5:6; Bukhari 291"
+        },
+        {
+          "arabic": "المذي سائل يخرج غالباً عند الإثارة ولا يوجب الغسل الكامل؛ يُغسل موضعه ويُتوضأ منه.",
+          "english": "Madhy is pre-seminal fluid that may appear with arousal. It requires washing the affected area and wudu, not full ghusl.",
+          "pashto": "مذي هغه مایع ده چې عموماً د تحریک پر مهال راوځي؛ لګېدلی ځای ومینځئ او اودس وکړئ، بشپړ غسل نه غواړي.",
+          "dari": "مذی مایعی است که معمولاً هنگام تحریک خارج می‌شود؛ محل آلوده را بشویید و وضو بگیرید، نه غسل کامل.",
+          "status": "important distinction",
+          "evidence": "Sahih al-Bukhari 269"
+        },
+        {
+          "arabic": "الاحتلام لا يوجب الغسل لمجرد تذكر المنام؛ يجب إذا وُجد المني بعد الاستيقاظ.",
+          "english": "A remembered dream alone does not require ghusl. Ghusl is required if semen is actually found after waking.",
+          "pashto": "یوازې د خوب یادول غسل نه لازموي؛ که له ویښېدو وروسته مني وموندل شي غسل لازم دی.",
+          "dari": "صرف به‌یادآوردن خواب غسل را واجب نمی‌کند؛ اگر پس از بیداری منی دیده شود غسل لازم است.",
+          "status": "practical ruling",
+          "evidence": "Sahih al-Bukhari 282"
+        },
+        {
+          "arabic": "إذا وقع الإيلاج وجب الغسل ولو لم يحصل إنزال.",
+          "english": "Penetrative intercourse requires ghusl even without ejaculation.",
+          "pashto": "که دخول وشي غسل لازم دی، که مني هم نه وي وتلې.",
+          "dari": "با دخول، غسل واجب است حتی اگر انزال رخ ندهد.",
+          "status": "practical ruling",
+          "evidence": "Sahih al-Bukhari 291"
+        },
+        {
+          "arabic": "بعد انقطاع الحيض أو النفاس يجب الغسل قبل الصلاة؛ أما الاستحاضة فليست حيضاً ولها أحكامها الخاصة.",
+          "english": "After menstruation or postnatal bleeding ends, ghusl is required before prayer. Istihada is not menstruation and has separate purification rules.",
+          "pashto": "د حیض یا نفاس د وینې له بندېدو وروسته د لمانځه مخکې غسل لازم دی؛ استحاضه حیض نه دی او جلا احکام لري.",
+          "dari": "پس از پایان حیض یا نفاس، پیش از نماز غسل لازم است؛ استحاضه حیض نیست و احکام جداگانه دارد.",
+          "status": "special ruling",
+          "evidence": "Bukhari 331, 306"
+        },
+        {
+          "arabic": "قد يغني الغسل الكامل الصحيح عن الوضوء في بعض الصور؛ وتفصيل النية وما يقع أثناء الغسل يختلف بالمذهب.",
+          "english": "A properly performed full ghusl may also remove minor impurity in some schools and circumstances. Intention and events during ghusl have school-specific details.",
+          "pashto": "سم بشپړ غسل په ځینو مذهبونو او حالاتو کې کوچنی حدث هم لرې کوي؛ د نیت او د غسل پر مهال د پېښو جزئیات توپیر لري.",
+          "dari": "غسل کامل و صحیح در برخی مذاهب و شرایط می‌تواند حدث اصغر را نیز برطرف کند؛ جزئیات نیت و رخدادهای هنگام غسل متفاوت است.",
+          "status": "school-specific detail"
+        }
+      ]
+    },
+    {
+      "id": "women",
+      "section": "Menstruation, postnatal bleeding, and istihada",
+      "section_titles": {
+        "arabic": "الحيض والنفاس والاستحاضة",
+        "english": "Menstruation, postnatal bleeding, and istihada",
+        "pashto": "حیض، نفاس او استحاضه",
+        "dari": "حیض، نفاس و استحاضه"
+      },
+      "evidence": "Sahih al-Bukhari 228, 306, 331",
+      "points": [
+        {
+          "arabic": "أثناء الحيض أو النفاس المعتبر شرعاً لا تؤدى الصلاة؛ وبعد انقطاع الدم تغتسل المرأة قبل استئناف الصلاة.",
+          "english": "During legally recognised menstruation or postnatal bleeding, the prescribed prayers are not performed. After bleeding ends, ghusl is required before prayer resumes.",
+          "pashto": "د شرعي حیض یا نفاس پر مهال فرض لمونځ نه کېږي؛ د وینې له بندېدو وروسته ښځه د لمانځه مخکې غسل کوي.",
+          "dari": "در مدت حیض یا نفاسِ معتبر شرعی نماز واجب انجام نمی‌شود؛ پس از پایان خون، پیش از نماز غسل لازم است.",
+          "status": "special ruling",
+          "evidence": "Sahih al-Bukhari 331"
+        },
+        {
+          "arabic": "الاستحاضة نزف خارج عن الحيض؛ لا تترك المرأة الصلاة لمجرده، ولها أحكام خاصة للوضوء والتحفظ.",
+          "english": "Istihada is bleeding outside the legally defined menstrual period. It does not automatically excuse a woman from prayer; special rules govern wudu and protection from ongoing blood.",
+          "pashto": "استحاضه د شرعي حیض له مودې بهر وینه ده؛ یوازې د دې له امله ښځه لمونځ نه پرېږدي، د اوداسه او ساتنې ځانګړي احکام لري.",
+          "dari": "استحاضه خون‌ریزی بیرون از دورهٔ شرعی حیض است؛ زن صرفاً به این دلیل نماز را ترک نمی‌کند و برای وضو و جلوگیری از آلودگی احکام خاص دارد.",
+          "status": "special ruling",
+          "evidence": "Bukhari 228, 306"
+        },
+        {
+          "arabic": "ورد في الحديث الوضوء لكل صلاة للمستحاضة؛ وتفاصيل صاحب العذر ومدة الوضوء تختلف بين المذاهب.",
+          "english": "A report mentions wudu for each prayer for a woman with istihada. The technical rules for chronic excuses and the duration of wudu differ by school.",
+          "pashto": "په روایت کې د استحاضې لرونکې ښځې لپاره د هر لمانځه اودس یاد شوی؛ د دوامدار عذر او د اوداسه د اعتبار موده د مذهبونو له مخې توپیر لري.",
+          "dari": "در روایت برای زن مستحاضه وضو برای هر نماز ذکر شده؛ قواعد عذر مزمن و مدت اعتبار وضو میان مذاهب تفاوت دارد.",
+          "status": "school-specific detail",
+          "evidence": "Sahih al-Bukhari 228"
+        },
+        {
+          "arabic": "الإفرازات المهبلية المعتادة ومسائل الطهارة والنجاسة ونقض الوضوء فيها خلاف وتفصيل؛ لا يعطى فيها حكم واحد لكل حالة.",
+          "english": "Ordinary vaginal discharge raises separate questions of purity, impurity, and whether wudu is affected. Details differ; do not apply one blanket ruling to every case.",
+          "pashto": "عادي مهبلي ترشحات د پاکوالي، نجاست او د اوداسه ماتولو جلا مسئلې لري؛ هر حالت ته یو واحد حکم مه ورکوئ.",
+          "dari": "ترشحات معمول واژن از نظر پاکی، نجاست و تأثیر بر وضو جزئیات و اختلاف دارد؛ برای همهٔ موارد یک حکم کلی ندهید.",
+          "status": "disputed; ask according to school"
+        }
+      ]
+    },
+    {
+      "id": "khuffs",
+      "section": "Wiping over khuffs and socks",
+      "section_titles": {
+        "arabic": "المسح على الخفين والجوارب",
+        "english": "Wiping over khuffs and socks",
+        "pashto": "پر خفونو او جرابو مسح",
+        "dari": "مسح بر خف و جوراب"
+      },
+      "evidence": "Sahih Muslim 276a",
+      "points": [
+        {
+          "arabic": "ثبت المسح على الخفين؛ المدة للمقيم يوم وليلة، وللمسافر ثلاثة أيام بلياليها.",
+          "english": "Wiping over khuffs is established. The reported maximum is one day and night for a resident and three days and nights for a traveller.",
+          "pashto": "پر خفونو مسح ثابت دی؛ د مقیم لپاره یوه ورځ او شپه، د مسافر لپاره درې ورځې او شپې روایت شوې دي.",
+          "dari": "مسح بر خف ثابت است؛ برای مقیم یک شبانه‌روز و برای مسافر سه شبانه‌روز روایت شده است.",
+          "status": "established concession",
+          "evidence": "Sahih Muslim 276a"
+        },
+        {
+          "arabic": "يلبس الخفين بعد طهارة كاملة تشمل غسل القدمين، ويجب أن يستوفيا شروط المذهب من التغطية والثبات وإمكان المشي.",
+          "english": "Wear khuffs after complete purification including washing the feet. They must meet the school’s conditions for coverage, durability, and walking.",
+          "pashto": "خفونه د بشپړ اوداسه وروسته واغوندئ چې پښې پکې مینځل شوې وي؛ د پوښښ، ټینګښت او تګ شرایط باید پوره کړي.",
+          "dari": "خف‌ها را پس از طهارت کامل و شستن پاها بپوشید؛ شرایط پوشش، استحکام و راه‌رفتن باید رعایت شود.",
+          "status": "conditions differ by school"
+        },
+        {
+          "arabic": "لا تفترض أن كل جورب رقيق يجزئ؛ شروط الجوارب العادية محل خلاف، وبخاصة في الفقه الحنفي.",
+          "english": "Do not assume every thin everyday sock qualifies. Conditions for ordinary fabric socks are disputed and particularly specific in Hanafi law.",
+          "pashto": "دا مه ګڼئ چې هره نرۍ عادي جرابه د مسح لپاره بس ده؛ د عادي جرابو شرطونه اختلافي دي او په حنفي فقه کې ځانګړي دي.",
+          "dari": "تصور نکنید هر جوراب نازک معمولی برای مسح کافی است؛ شرایط جوراب معمولی اختلافی و در فقه حنفی خاص‌تر است.",
+          "status": "important caution"
+        },
+        {
+          "arabic": "يمسح على أعلى الخف، لا على أسفله بوصفه موضع المسح المعتاد.",
+          "english": "The usual prescribed wiping is over the upper surface of the khuff, not its sole.",
+          "pashto": "د مسح معمول ټاکل شوې برخه د خف پاسنۍ سطحه ده، تله یې نه ده.",
+          "dari": "محل معمول مسح سطح بالایی خف است، نه کف آن.",
+          "status": "method summary"
+        },
+        {
+          "arabic": "المسح رخصة في الحدث الأصغر ولا يغني عن غسل القدمين في غسل الجنابة.",
+          "english": "Wiping is a concession for minor ritual impurity; it does not replace washing the feet during obligatory ghusl for janabah.",
+          "pashto": "مسح د کوچني حدث لپاره رخصت دی؛ د جنابت په فرض غسل کې د پښو مینځلو ځای نه نیسي.",
+          "dari": "مسح رخصتی برای حدث اصغر است و در غسل واجب جنابت جای شستن پاها را نمی‌گیرد.",
+          "status": "important distinction"
+        },
+        {
+          "arabic": "بداية المدة، ونزع الخف، وانتهاء الوقت مسائل لها تفصيل مذهبي؛ لا تحكم ببطلان الوضوء كله بلا تفصيل.",
+          "english": "When the time limit begins, and what happens if footwear is removed or the period expires, are school-specific. Do not automatically claim the entire wudu is invalid in every school.",
+          "pashto": "د مودې پیل، د خف ایستل او د مودې ختمېدل فقهي تفصیل لري؛ بې له تفصیل څخه مه وایئ چې ټول اودس باطل شو.",
+          "dari": "آغاز مدت، درآوردن خف و پایان زمان جزئیات مذهبی دارد؛ بدون بررسی نگویید که تمام وضو در همه مذاهب باطل است.",
+          "status": "school-specific detail"
+        }
+      ]
+    },
+    {
+      "id": "tayammum",
+      "section": "Tayammum: when and how",
+      "section_titles": {
+        "arabic": "التيمم: متى وكيف؟",
+        "english": "Tayammum: when and how",
+        "pashto": "تیمم: کله او څنګه؟",
+        "dari": "تیمم: چه وقت و چگونه؟"
+      },
+      "evidence": "Qur’an 5:6 and 4:43; Sahih al-Bukhari 338–339",
+      "points": [
+        {
+          "arabic": "يشرع التيمم عند فقد الماء بعد طلبه المعتاد، أو تعذر استعماله أو خوف ضرر معتبر من استعماله بحسب الشروط.",
+          "english": "Tayammum is permitted when water cannot be found after reasonable search, or when using it is genuinely harmful or impracticable under the legal conditions.",
+          "pashto": "له مناسبې پلټنې وروسته د اوبو نه موندلو، یا د اوبو د زیانمن/ناشوني استعمال په صورت کې د شرعي شرطونو له مخې تیمم روا دی.",
+          "dari": "اگر پس از جست‌وجوی متعارف آب یافت نشود یا استفاده از آن زیان‌بار یا ناممکن باشد، با شرایط شرعی تیمم جایز است.",
+          "status": "conditional concession",
+          "evidence": "Qur’an 5:6; Bukhari 338"
+        },
+        {
+          "arabic": "من الأعذار: مرض أو خوف زيادة المرض وتأخر الشفاء، أو برد شديد مع العجز عن تسخين الماء والوقاية، أو حاجة حقيقية للماء للشرب؛ يقدر كل حال بقدره.",
+          "english": "Possible excuses include illness, a serious risk of worsening illness or delaying recovery, severe cold when water cannot be safely warmed, or a genuine need to reserve water for drinking. Assess the actual circumstances.",
+          "pashto": "عذرونه کې ناروغي، د ناروغۍ د زیاتېدو یا رغېدو د ځنډ وېره، سخت یخ چې اوبه خوندي ګرمول ناشوني وي، او د څښلو لپاره د اوبو اړتیا شامل دي؛ هر حالت جلا ارزول کېږي.",
+          "dari": "از عذرها بیماری، ترس جدی از تشدید یا تأخیر بهبودی، سرمای شدید با ناتوانی از گرم‌کردن امن آب، یا نیاز واقعی به آب برای نوشیدن است؛ هر مورد جداگانه سنجیده می‌شود.",
+          "status": "examples, not automatic permission"
+        },
+        {
+          "arabic": "يكون التيمم بصعيد طيب أو مادة أرضية معتبرة بالمذهب؛ والمواد المقبولة فيها خلاف.",
+          "english": "Tayammum uses clean earth or an earth-derived surface accepted by the school followed. Which materials qualify is disputed.",
+          "pashto": "تیمم په پاکه خاوره یا د خپل مذهب له مخې په منل شوې ځمکنۍ سطحه کېږي؛ د موادو په اړه اختلاف شته.",
+          "dari": "تیمم با خاک پاک یا سطحهٔ زمینیِ پذیرفته‌شده در مذهب انجام می‌شود؛ دربارهٔ مواد مجاز اختلاف است.",
+          "status": "school-specific materials"
+        },
+        {
+          "arabic": "في حديث عمار وصف النبي ﷺ ضربة خفيفة ثم مسح الوجه والكفين؛ وتفاصيل الضربات وحدود اليد تختلف.",
+          "english": "In the report of ‘Ammar, the Prophet ﷺ demonstrated a light strike on earth followed by wiping the face and hands. Number of strikes and hand limits differ among schools.",
+          "pashto": "د عمار په روایت کې یو سپک ګوزار او د مخ او لاسونو مسح بیان شوې؛ د ګوزارونو شمېر او د لاسونو حدونه توپیر لري.",
+          "dari": "در روایت عمار، یک ضربهٔ سبک بر خاک و مسح صورت و دست‌ها آمده؛ تعداد ضربه‌ها و حدود دست‌ها میان مذاهب متفاوت است.",
+          "status": "hadith method; details differ",
+          "evidence": "Bukhari 338–339"
+        },
+        {
+          "arabic": "يجوز التيمم عن الحدث الأصغر والجنابة عند تحقق عذره؛ ينتهي بزوال العذر أو القدرة على استعمال الماء وفق التفصيل المذهبي.",
+          "english": "Tayammum can substitute for minor purification and janabah when its conditions are met. It ends when the excuse ends or usable water becomes available, subject to school details.",
+          "pashto": "د عذر په صورت کې تیمم د کوچني حدث او جنابت دواړو بدیل کېدای شي؛ د عذر په ختمېدو یا د کارېدونکو اوبو په موندلو پای ته رسېږي.",
+          "dari": "با تحقق عذر، تیمم می‌تواند جایگزین طهارت اصغر و جنابت شود؛ با پایان عذر یا دسترسی به آب قابل استفاده پایان می‌یابد.",
+          "status": "ending conditions differ"
+        }
+      ]
+    },
+    {
+      "id": "wounds",
+      "section": "Wounds, dressings, illness, and inability",
+      "section_titles": {
+        "arabic": "الجروح والجبائر والمرض",
+        "english": "Wounds, dressings, illness, and inability",
+        "pashto": "ټپونه، پټۍ، ناروغي او ناتواني",
+        "dari": "زخم‌ها، پانسمان، بیماری و ناتوانی"
+      },
+      "evidence": "Qur’an 5:6; school-specific law on dressings and harm",
+      "points": [
+        {
+          "arabic": "اغسل الأعضاء السليمة التي لا يضرها الماء؛ ولا تكشف جرحاً أو تنزع ضماداً طبياً إذا كان ذلك يضر.",
+          "english": "Wash sound areas that can safely be washed. Do not expose a wound or remove a medically necessary dressing if doing so could cause harm.",
+          "pashto": "هغه سالم غړي ومینځئ چې اوبه ورته زیان نه رسوي؛ ټپ مه لوڅوئ او طبي پټۍ مه لرې کوئ که زیان رسوي.",
+          "dari": "بخش‌های سالمی را که شستن‌شان بی‌ضرر است بشویید؛ اگر بازکردن زخم یا برداشتن پانسمان آسیب می‌زند، انجام ندهید.",
+          "status": "harm prevention"
+        },
+        {
+          "arabic": "في الجبيرة أو الضماد قد يشرع المسح على الغطاء أو التيمم أو الجمع بينهما بحسب الضرر والمذهب؛ اسأل عالماً في الحالة الواقعية.",
+          "english": "For a cast, splint, or dressing, the ruling may involve wiping over the covering, tayammum, or combining methods depending on harm and school. Ask a qualified scholar about the actual injury.",
+          "pashto": "د پلستر یا پانسمان په حالت کې د زیان او مذهب له مخې پر پوښ مسح، تیمم یا دواړه لازم کېدای شي؛ د واقعي ټپ په اړه له باوري عالم څخه پوښتنه وکړئ.",
+          "dari": "در صورت گچ یا پانسمان، با توجه به آسیب و مذهب ممکن است مسح بر پوشش، تیمم یا هر دو لازم شود؛ دربارهٔ زخم واقعی از عالم واجد صلاحیت بپرسید.",
+          "status": "school-specific; medical circumstances"
+        },
+        {
+          "arabic": "إذا كان الماء يسبب ضرراً محققاً أو غالب الظن، لا تعرض نفسك للأذى؛ واستعمل الرخصة بحسب القدرة.",
+          "english": "If water would cause real or strongly expected harm, do not injure yourself to perform wudu. Use the relevant concession according to your ability.",
+          "pashto": "که اوبه په رښتیا یا د قوي ګومان له مخې زیان رسوي، ځان مه زیانمنوئ؛ د خپل توان له مخې شرعي رخصت وکاروئ.",
+          "dari": "اگر آب واقعاً یا به احتمال قوی زیان می‌رساند، برای وضو به خود آسیب نزنید؛ مطابق توان از رخصت شرعی استفاده کنید.",
+          "status": "harm prevention"
+        },
+        {
+          "arabic": "كبير السن أو من لا يستطيع الحركة يستعين بغيره عند الحاجة؛ وتؤدى الأفعال بقدر الاستطاعة.",
+          "english": "An elderly or disabled person may receive help with wudu. The acts are performed to the extent the person is able.",
+          "pashto": "مشر یا معلول کس د اړتیا پر مهال د بل چا مرسته اخیستلای شي؛ عملونه د خپل توان په اندازه ترسره کوي.",
+          "dari": "سالمند یا فرد دارای ناتوانی می‌تواند کمک بگیرد؛ اعمال طهارت به اندازهٔ توان انجام می‌شود.",
+          "status": "ability principle"
+        }
+      ]
+    },
+    {
+      "id": "certainty",
+      "section": "Doubt, misgivings, and certainty",
+      "section_titles": {
+        "arabic": "الشك والوسوسة واليقين",
+        "english": "Doubt, misgivings, and certainty",
+        "pashto": "شک، وسوسه او یقین",
+        "dari": "شک، وسواس و یقین"
+      },
+      "evidence": "Sahih al-Bukhari 137",
+      "points": [
+        {
+          "arabic": "من تيقن الوضوء ثم شك في الحدث، فالأصل بقاء الطهارة حتى يتيقن الناقض.",
+          "english": "If you are certain you made wudu and later doubt whether it broke, presume it remains until you are sure a nullifier occurred.",
+          "pashto": "که مو په یقین اودس کړی وي او وروسته د ماتېدو شک پیدا شي، اصل دا دی چې اودس پر ځای دی تر څو ماتونکی کار یقیني نه شي.",
+          "dari": "اگر به وضو یقین دارید و بعداً در باطل‌شدن آن شک می‌کنید، اصل بر باقی‌بودن طهارت است تا ناقض را یقین کنید.",
+          "status": "certainty principle",
+          "evidence": "Sahih al-Bukhari 137"
+        },
+        {
+          "arabic": "من تيقن الحدث وشك هل توضأ بعده، فالأصل بقاء الحدث حتى يتيقن الوضوء.",
+          "english": "If you are certain wudu broke but unsure whether you renewed it, presume you remain without wudu until certain.",
+          "pashto": "که د اوداسه په ماتېدو یقین لرئ او شک کوئ چې وروسته مو اودس کړی که نه، بې‌اودسه پاتې کېدل اصل دی تر څو یقین وکړئ.",
+          "dari": "اگر به شکستن وضو یقین دارید و در وضوی بعدی شک می‌کنید، اصل بر باقی‌بودن حدث است تا وضو را یقین کنید.",
+          "status": "certainty principle"
+        },
+        {
+          "arabic": "لا تلتفت إلى الشكوك المتكررة بلا دليل، ولا تكرر الوضوء بسبب الوسواس.",
+          "english": "Do not follow repeated baseless doubts or keep repeating wudu because of obsessive misgivings. Apply the certainty principle and seek help if persistent.",
+          "pashto": "بې‌دلیله تکراري شکونه مه منئ او د وسواس له امله اودس بیا بیا مه کوئ؛ د یقین قاعده عملي کړئ.",
+          "dari": "به شک‌های تکراری و بی‌دلیل اعتنا نکنید و به‌سبب وسواس وضو را تکرار نکنید؛ قاعدهٔ یقین را به‌کار ببرید.",
+          "status": "practical guidance",
+          "evidence": "Sahih al-Bukhari 137"
+        },
+        {
+          "arabic": "ذكر الحديث سماع الصوت أو وجود الرائحة مثالاً لليقين بخروج الريح، وليس شرطاً أن يصحب كل ناقض صوت أو رائحة.",
+          "english": "The hadith mentions sound or smell as examples of certainty about passing wind; it does not mean every nullifier must produce sound or smell.",
+          "pashto": "حدیث د باد د وتلو د یقین لپاره غږ یا بوی د بېلګې په توګه یادوي؛ هر ماتونکی کار غږ یا بوی ته اړتیا نه لري.",
+          "dari": "حدیث صدا یا بو را نمونهٔ یقین دربارهٔ خروج باد می‌آورد؛ هر ناقض وضو لازم نیست صدا یا بو داشته باشد.",
+          "status": "clarification",
+          "evidence": "Sahih al-Bukhari 137"
+        }
+      ]
+    },
+    {
+      "id": "chronic_excuse",
+      "section": "Incontinence and chronic excuses",
+      "section_titles": {
+        "arabic": "السلس وأصحاب الأعذار",
+        "english": "Incontinence and chronic excuses",
+        "pashto": "بې‌اختیاري او د عذر خاوندان",
+        "dari": "بی‌اختیاری و صاحبان عذر"
+      },
+      "evidence": "Sahih al-Bukhari 228; school-specific chapters",
+      "points": [
+        {
+          "arabic": "من ابتلي بسلس البول أو الريح المستمرة أو نزف لا ينقطع قد يكون من أصحاب الأعذار، وله أحكام تختلف عن الحدث العارض.",
+          "english": "A person with urinary incontinence, persistent wind, or ongoing bleeding may qualify as a person with a chronic excuse. The rules differ from occasional episodes.",
+          "pashto": "د متیازو بې‌اختیاري، دوامدار باد یا نه بندېدونکې وینه لرونکی کس شرعي معذور کېدای شي؛ حکم یې له کله ناکله پېښې توپیر لري.",
+          "dari": "فرد دارای بی‌اختیاری ادرار، باد پیوسته یا خون‌ریزی قطع‌نشدنی ممکن است صاحب عذر باشد؛ حکم او با حالت گاه‌به‌گاه تفاوت دارد.",
+          "status": "special case"
+        },
+        {
+          "arabic": "ثبوت العذر ووقت الوضوء ومدى بقائه تختلف بين المذاهب؛ لا توجد قاعدة زمنية واحدة لكل مريض.",
+          "english": "The criteria for establishing the excuse, timing of wudu, and how long it lasts differ by school; there is no single timing rule for every patient.",
+          "pashto": "د عذر ثابتېدل، د اوداسه وخت او د اعتبار موده د مذهبونو ترمنځ توپیر لري؛ د هر ناروغ لپاره یوه قاعده نشته.",
+          "dari": "شرایط اثبات عذر، زمان وضو و مدت اعتبار آن میان مذاهب متفاوت است؛ برای همه بیماران یک قاعده زمانی وجود ندارد.",
+          "status": "school-specific detail"
+        },
+        {
+          "arabic": "لا تترك الصلاة بسبب الحرج؛ تعلم من عالم موثوق كيفية التحفظ والوضوء والصلاة في حالتك.",
+          "english": "Do not abandon prayer because of hardship. Learn from a qualified scholar how to protect yourself, make wudu, and pray with your condition.",
+          "pashto": "د ستونزې له امله لمونځ مه پرېږدئ؛ له باوري عالم څخه زده کړئ چې څنګه ځان پاک وساتئ، اودس وکړئ او لمونځ وکړئ.",
+          "dari": "به‌سبب دشواری نماز را ترک نکنید؛ از عالم واجد صلاحیت بیاموزید چگونه پاکی را حفظ کنید، وضو بگیرید و نماز بخوانید.",
+          "status": "practical guidance"
+        }
+      ]
+    },
+    {
+      "id": "wudu_usage",
+      "section": "When wudu is required",
+      "section_titles": {
+        "arabic": "متى يحتاج المسلم إلى الوضوء؟",
+        "english": "When wudu is required",
+        "pashto": "مسلمان کله اودس ته اړتیا لري؟",
+        "dari": "چه زمانی به وضو نیاز است؟"
+      },
+      "evidence": "Qur’an 5:6; classical juristic rulings",
+      "points": [
+        {
+          "arabic": "الوضوء شرط للصلاة عند الحدث الأصغر، ولا يلزم تجديده إذا بقيت الطهارة.",
+          "english": "Wudu is required for prayer when a person is in minor ritual impurity. It need not be renewed if valid purification remains.",
+          "pashto": "کله چې کوچنی حدث وي، د لمانځه لپاره اودس لازم دی؛ که طهارت پر ځای وي بیا اودس لازم نه دی.",
+          "dari": "هنگام وجود حدث اصغر، وضو برای نماز لازم است؛ اگر طهارت باقی باشد تجدید آن واجب نیست.",
+          "status": "core rule",
+          "evidence": "Qur’an 5:6; Bukhari 135"
+        },
+        {
+          "arabic": "مس المصحف الورقي مباشرةً تشترط له الطهارة عند جمهور الفقهاء، وفي التفاصيل والاستثناءات خلاف.",
+          "english": "The majority of classical jurists require ritual purity to touch a physical Qur’an codex directly. Details and exceptions are discussed by schools.",
+          "pashto": "د ډېرو کلاسیکو فقهاوو له نظره د چاپي قرآن مستقیم لمس طهارت غواړي؛ جزئیات او استثناوې د مذهبونو له مخې دي.",
+          "dari": "به نظر بیشتر فقیهان کلاسیک، لمس مستقیم مصحف چاپی نیازمند طهارت است؛ جزئیات و استثناها میان مذاهب مطرح است.",
+          "status": "majority view with details"
+        },
+        {
+          "arabic": "قراءة القرآن من الحفظ لا تشترط لها الطهارة الصغرى عموماً؛ وللجنابة والحيض أحكام أخرى.",
+          "english": "Reciting Qur’an from memory generally does not require minor ritual purity. Separate rulings apply to janabah and menstruation.",
+          "pashto": "له حافظې د قرآن لوستل عموماً کوچنی طهارت نه غواړي؛ د جنابت او حیض جلا احکام شته.",
+          "dari": "خواندن قرآن از حفظ عموماً نیازمند طهارت اصغر نیست؛ برای جنابت و حیض احکام جداگانه وجود دارد.",
+          "status": "general rule; details apply"
+        },
+        {
+          "arabic": "الوضوء ليس شرطاً لمجرد دخول المسجد أو الكلام أو قراءة الأذكار اليومية.",
+          "english": "Wudu is not required merely to enter a mosque, speak, or recite ordinary daily remembrances.",
+          "pashto": "یوازې جومات ته ننوتل، خبرې کول یا ورځني اذکار لوستل اودس نه غواړي.",
+          "dari": "صرف ورود به مسجد، سخن‌گفتن یا خواندن اذکار روزانه نیازمند وضو نیست.",
+          "status": "general rule"
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "section": "Common mistakes and corrections",
+      "section_titles": {
+        "arabic": "أخطاء شائعة وتصحيحات",
+        "english": "Common mistakes and corrections",
+        "pashto": "عامې تېروتنې او سمونونه",
+        "dari": "اشتباه‌های رایج و اصلاح آن‌ها"
+      },
+      "evidence": "Bukhari 157–159; Muslim 241a–242a; source audit",
+      "points": [
+        {
+          "arabic": "الأصل غسل القدمين لا مسحهما وهما مكشوفتان؛ والرخصة في المسح على خفين مستوفيين للشروط.",
+          "english": "The ordinary Qur’anic method is washing bare feet, not simply wiping them. The concession is wiping over qualifying khuffs under its conditions.",
+          "pashto": "د لوڅو پښو اصل مینځل دي، یوازې مسح نه ده؛ رخصت د شرایطو وړ خفونو پر مسح دی.",
+          "dari": "روش عادی قرآنی شستن پاهای برهنه است، نه صرف مسح؛ رخصت مربوط به مسح بر خف واجد شرایط است.",
+          "status": "correction",
+          "evidence": "Qur’an 5:6"
+        },
+        {
+          "arabic": "نسيان الكعبين أو العقبين أو موضع بين الأصابع يترك جزءاً واجب الغسل جافاً.",
+          "english": "Missing the ankles, heels, or spaces between toes may leave a required area dry and compromise wudu.",
+          "pashto": "د ګټو، پوندو یا د ګوتو ترمنځ ځای هېرول لازم ځای وچ پرېږدي او اودس اغېزمنوي.",
+          "dari": "فراموشی قوزک، پاشنه یا میان انگشتان ممکن است بخش واجب را خشک بگذارد و وضو را دچار اشکال کند.",
+          "status": "correction",
+          "evidence": "Sahih Muslim 241a–242a"
+        },
+        {
+          "arabic": "غسل كل عضو ثلاثاً ليس فرضاً؛ الغسل الكامل مرة واحدة يحقق أصل الواجب، والتثليث سنة للأعضاء المغسولة.",
+          "english": "Washing every limb three times is not a universal fard. One complete wash fulfils the basic washing obligation; three is sunnah for washed limbs.",
+          "pashto": "د هر غړي درې ځله مینځل فرض نه دي؛ یو بشپړ ځل د اصل فرض لپاره بس دی، درې ځله مینځل سنت دي.",
+          "dari": "سه بار شستن هر عضو فرض نیست؛ یک بار شستن کامل برای اصل واجب کافی است و سه بار برای اعضای شستنی سنت است.",
+          "status": "correction",
+          "evidence": "Bukhari 157–159"
+        },
+        {
+          "arabic": "مسح الرأس ليس غسل الرأس ثلاثاً؛ يمسح الرأس بيدين مبللتين، والأصل مرة.",
+          "english": "Wiping the head is not washing it three times. Wipe with wet hands; the standard practice is once.",
+          "pashto": "د سر مسح د سر درې ځله مینځل نه دي؛ سر په لندو لاسونو عموماً یو ځل مسح کېږي.",
+          "dari": "مسح سر به معنای سه بار شستن آن نیست؛ سر با دست تر معمولاً یک بار مسح می‌شود.",
+          "status": "correction"
+        },
+        {
+          "arabic": "ترك المرفقين أو الكعبين خارج الغسل خطأ؛ الآية تشمل المرفقين والكعبين.",
+          "english": "Leaving elbows or ankles out is incorrect; the verse includes them in the washing area.",
+          "pashto": "څنګلې یا ګټې له مینځلو بهر پرېښودل تېروتنه ده؛ آیت یې په حدودو کې شاملوي.",
+          "dari": "بیرون‌گذاشتن آرنج یا قوزک از شستن نادرست است؛ آیه آن‌ها را در محدوده می‌آورد.",
+          "status": "correction",
+          "evidence": "Qur’an 5:6"
+        },
+        {
+          "arabic": "لا تنسب أدعية لكل عضو أو حديث النهر الجاري إلى النبي ﷺ بلا تثبت من صحة المصدر.",
+          "english": "Do not attribute limb-by-limb supplications or the popular “even at a flowing river” wording to the Prophet ﷺ without verifying the source.",
+          "pashto": "د هر غړي دعاګانې یا د روان سیند ترڅنګ د اسراف مشهوره جمله له کره ثبوت پرته رسول الله ﷺ ته مه منسوبوئ.",
+          "dari": "دعاهای هر عضو یا عبارت مشهور رود جاری را بدون بررسی منبع به پیامبر ﷺ نسبت ندهید.",
+          "status": "source correction"
+        },
+        {
+          "arabic": "تكرار الوضوء بسبب احتمال مجرد يخالف قاعدة اليقين؛ لا تجعل العبادة باباً للحرج.",
+          "english": "Restarting wudu because of a bare possibility conflicts with the certainty principle; avoid unnecessary hardship.",
+          "pashto": "یوازې د احتمال له امله اودس بیا کول د یقین له قاعدې سره مخالف دي؛ ځان ته بې‌ځایه سختي مه جوړوئ.",
+          "dari": "تکرار وضو به‌دلیل احتمال صرف با قاعده یقین سازگار نیست؛ دشواری غیرضروری ایجاد نکنید.",
+          "status": "correction",
+          "evidence": "Sahih al-Bukhari 137"
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "section": "Frequently asked practical questions",
+      "section_titles": {
+        "arabic": "أسئلة عملية متكررة",
+        "english": "Frequently asked practical questions",
+        "pashto": "عامې عملي پوښتنې",
+        "dari": "پرسش‌های عملی پرتکرار"
+      },
+      "evidence": "Qur’anic rule and recognised school differences",
+      "points": [
+        {
+          "arabic": "هل يكفي غسل كل عضو مرة؟ نعم إذا وصل الماء إلى جميع الموضع الواجب؛ والتثليث سنة للأعضاء المغسولة.",
+          "english": "Is washing each limb once enough? Yes, if water reaches the whole required area. Three washes are sunnah for washed limbs.",
+          "pashto": "ایا د هر غړي یو ځل مینځل بس دي؟ هو، که اوبه ټول لازم ځای ته ورسېږي؛ درې ځله مینځل سنت دي.",
+          "dari": "آیا یک بار شستن هر عضو کافی است؟ بله، اگر آب به تمام محل واجب برسد؛ سه بار شستن سنت است.",
+          "status": "answer"
+        },
+        {
+          "arabic": "هل أحتاج إلى الاستنجاء قبل كل وضوء؟ لا؛ إنما لإزالة النجاسة بعد خروج البول أو الغائط أو ما يوجب إزالتها.",
+          "english": "Must I perform istinja before every wudu? No. It removes impurity after urination, defecation, or a discharge that requires cleaning.",
+          "pashto": "ایا له هر اوداسه مخکې استنجاء لازم دی؟ نه؛ یوازې د متیازو، غایط یا اړوند نجاست له وتلو وروسته دی.",
+          "dari": "آیا پیش از هر وضو استنجا لازم است؟ نه؛ برای پاک‌کردن نجاست پس از ادرار، مدفوع یا خروج مربوط است.",
+          "status": "answer"
+        },
+        {
+          "arabic": "هل ينقض الوضوء مجرد الشك في خروج الريح؟ لا؛ لا ينتقل عن اليقين بمجرد الشك.",
+          "english": "Does a mere doubt that wind passed break wudu? No. Certainty is not removed by mere doubt.",
+          "pashto": "ایا یوازې شک چې باد وتلی وي اودس ماتوي؟ نه؛ یقین یوازې په شک نه له منځه ځي.",
+          "dari": "آیا صرف شک در خروج باد وضو را باطل می‌کند؟ نه؛ یقین با شک تنها از بین نمی‌رود.",
+          "status": "answer",
+          "evidence": "Sahih al-Bukhari 137"
+        },
+        {
+          "arabic": "هل ينقض الوضوء لمس الزوج أو الزوجة؟ الجواب بحسب المذهب؛ لا تعتمد حكماً عاماً واحداً.",
+          "english": "Does touching a spouse invalidate wudu? The answer depends on the school followed; there is no single ruling common to all schools.",
+          "pashto": "ایا د مېړه یا مېرمنې لمس اودس ماتوي؟ ځواب د مذهب له مخې دی؛ یو حکم د ټولو لپاره مه کاروئ.",
+          "dari": "آیا لمس همسر وضو را باطل می‌کند؟ پاسخ به مذهب بستگی دارد؛ یک حکم را به همه تعمیم ندهید.",
+          "status": "disputed"
+        },
+        {
+          "arabic": "هل ينقض الوضوء نزف الأنف أو الجرح أو القيء؟ يختلف الحكم؛ وللحنفية تفاصيل للدم السائل والقيء ملء الفم.",
+          "english": "Do nosebleeds, wound bleeding, or vomiting invalidate wudu? The schools differ. Hanafi law has specific rules for flowing blood and a mouthful of vomit.",
+          "pashto": "ایا د پوزې یا ټپ وینه او کانګې اودس ماتوي؟ د مذهبونو حکم توپیر لري؛ حنفي فقه کې روانه وینه او د خولې ډکې کانګې ځانګړي حکمونه لري.",
+          "dari": "آیا خون‌دماغ، خون زخم یا استفراغ وضو را باطل می‌کند؟ مذاهب اختلاف دارند؛ در فقه حنفی خون جاری و استفراغ به اندازه دهان حکم خاص دارد.",
+          "status": "disputed"
+        },
+        {
+          "arabic": "هل يجب الوضوء بعد الاستحمام؟ ليس دائماً؛ الغسل الصحيح قد يكفي في بعض المذاهب والصور إذا لم يقع ناقض، والتفاصيل تختلف.",
+          "english": "Is separate wudu always needed after showering? Not always; a valid ghusl may suffice in some schools and cases if no nullifier occurs. Details differ.",
+          "pashto": "ایا له حمام وروسته جلا اودس تل لازم دی؟ نه؛ صحیح غسل په ځینو مذهبونو او حالاتو کې بس کېدای شي که ماتونکی کار نه وي شوی.",
+          "dari": "آیا پس از حمام همیشه وضوی جدا لازم است؟ نه؛ غسل صحیح در برخی مذاهب و شرایط کافی می‌شود، اگر ناقضی رخ نداده باشد.",
+          "status": "school-specific"
+        },
+        {
+          "arabic": "هل يؤثر طلاء الأظافر؟ إذا كان طبقة تمنع الماء عن موضع واجب الغسل وجب إزالته؛ أما اللون بلا طبقة فلا يمنع.",
+          "english": "Does nail polish affect wudu? Remove a coating that blocks water from a required area; colour that forms no barrier does not prevent water reaching the nail.",
+          "pashto": "ایا د نوک رنګ اودس اغېزمنوي؟ که پوښ اوبه بندوي لرې یې کړئ؛ یوازې رنګ چې خنډ نه جوړوي ستونزه نه ده.",
+          "dari": "آیا لاک ناخن بر وضو اثر دارد؟ لایه مانع آب باید برداشته شود؛ رنگِ بدون لایه مانع نیست.",
+          "status": "answer"
+        },
+        {
+          "arabic": "هل يجوز أن أصلي عدة صلوات بوضوء واحد؟ نعم ما دام لم يقع ناقض معتبر.",
+          "english": "May I pray several prayers with one wudu? Yes, as long as no recognised nullifier occurs.",
+          "pashto": "ایا په یوه اودس څو لمونځونه کولای شم؟ هو، تر څو معتبر ماتونکی کار نه وي شوی.",
+          "dari": "آیا می‌توانم با یک وضو چند نماز بخوانم؟ بله، تا ناقض معتبر رخ نداده باشد.",
+          "status": "answer"
+        },
+        {
+          "arabic": "هل يجب غسل الموضع بعد خروج الريح؟ لا؛ الريح تنقض الوضوء لكنها لا توجب الاستنجاء.",
+          "english": "Must I wash the private area after passing wind? No. Wind breaks wudu but does not require istinja.",
+          "pashto": "ایا د باد له وتلو وروسته د شرمګاه مینځل لازم دي؟ نه؛ باد اودس ماتوي خو استنجاء نه غواړي.",
+          "dari": "آیا پس از خروج باد شستن محل لازم است؟ نه؛ باد وضو را باطل می‌کند اما استنجا نمی‌خواهد.",
+          "status": "answer"
         }
       ]
     }
   ],
+  "school_differences": [
+    {
+      "school": "Hanafi",
+      "arabic": "الحنفي",
+      "pashto": "حنفي",
+      "dari": "حنفی",
+      "summary": {
+        "english": "Four fard: wash face; wash arms including elbows; wipe at least one-quarter of head; wash feet including ankles. Intention, order, and continuity are sunnah in the standard Hanafi listing; mouth/nose rinsing is sunnah. Touching spouse or private parts alone does not invalidate wudu. Flowing blood, mouthful vomiting, certain sleep, and loud laughter during qualifying prayer have specific Hanafi rules.",
+        "pashto": "څلور فرضونه: مخ؛ لاسونه له څنګلو؛ لږ تر لږه د سر څلورمه برخه مسح؛ پښې له ګټو سره مینځل. نیت، ترتیب او پرله‌پسې والی په مشهور حنفي لړلیک کې سنت دي؛ د خولې او پوزې مینځل هم سنت دي. د مېرمنې یا شرمګاه یوازې لمس اودس نه ماتوي. روانه وینه، د خولې ډکې کانګې، ځینې خوبونه او په ځانګړي لمانځه کې لوړ غږ خندا ځانګړي حکمونه لري.",
+        "dari": "چهار فرض: شستن صورت؛ دست‌ها تا آرنج؛ مسح دست‌کم یک‌چهارم سر؛ شستن پاها تا قوزک. نیت، ترتیب و پیوستگی در فهرست مشهور حنفی سنت‌اند؛ شستن دهان و بینی نیز سنت است. لمس همسر یا شرمگاه به‌تنهایی وضو را باطل نمی‌کند. خون جاری، استفراغ به اندازه دهان، برخی حالت‌های خواب و خنده بلند در نماز احکام خاص دارند."
+      },
+      "source": "MuftiOnline Hanafi fard list; SeekersGuidance Hanafi nullifiers"
+    },
+    {
+      "school": "Shafi‘i",
+      "arabic": "الشافعي",
+      "pashto": "شافعي",
+      "dari": "شافعی",
+      "summary": {
+        "english": "Six integrals: intention at the start of washing the face; wash face; wash arms to elbows; wipe part of head; wash feet to ankles; observe order. Rinsing mouth/nose is sunnah in the standard summary. Qualifying direct skin contact with an opposite-sex person one could marry and specified direct touching of private parts invalidate wudu.",
+        "pashto": "شپږ رکنونه: د مخ مینځلو پر پیل نیت؛ مخ؛ لاسونه تر څنګلو؛ د سر یوه برخه مسح؛ پښې تر ګټو؛ ټاکلی ترتیب. د خولې او پوزې مینځل په مشهور قول کې سنت دي. د نکاح وړ مخالف جنس ټاکلی مستقیم پوستکیز تماس او د شرمګاه ځانګړی مستقیم لمس اودس ماتوي.",
+        "dari": "شش رکن: نیت هنگام آغاز شستن صورت؛ شستن صورت؛ دست‌ها تا آرنج؛ مسح بخشی از سر؛ شستن پاها تا قوزک؛ رعایت ترتیب. شستن دهان و بینی در خلاصه مشهور سنت است. تماس پوستی مشخص با جنس مخالفی که ازدواج با او جایز است و لمس مستقیم مشخص شرمگاه وضو را باطل می‌کند."
+      },
+      "source": "SeekersGuidance Shafi‘i answer; Safinat al-Naja"
+    },
+    {
+      "school": "Maliki",
+      "arabic": "المالكي",
+      "pashto": "مالکي",
+      "dari": "مالکی",
+      "summary": {
+        "english": "The relied-upon Maliki treatment includes intention, washing face and arms, wiping the whole head, washing feet, rubbing the washed limbs, and continuity, with detailed conditions. Touching with pleasure and the minimum extent of head-wiping have particular rules. Consult a Maliki manual for exact details.",
+        "pashto": "په مشهور مالکي حکم کې نیت، مخ او لاسونه مینځل، د ټول سر مسح، د پښو مینځل، د مینځل شوو غړو موښل او پرله‌پسې والی له شرطونو سره شامل دي. د شهوت لمس او د سر د مسح اندازه ځانګړي احکام لري. د دقیقو جزئیاتو لپاره مالکي معتبر متن وګورئ.",
+        "dari": "در قول مشهور مالکی، نیت، شستن صورت و دست‌ها، مسح تمام سر، شستن پاها، مالیدن اعضای شسته‌شده و پیوستگی با شرایط معین مطرح است. لمس همراه شهوت و اندازه مسح سر احکام خاص دارد. برای جزئیات به متن معتبر مالکی مراجعه کنید."
+      },
+      "source": "Ibn Abi Zayd al-Qayrawani, al-Risala; Maliki manuals"
+    },
+    {
+      "school": "Hanbali",
+      "arabic": "الحنبلي",
+      "pashto": "حنبلي",
+      "dari": "حنبلی",
+      "summary": {
+        "english": "The relied-upon Hanbali formulation includes intention, washing face including mouth and nose, washing arms, wiping the whole head including ears, washing feet, order, and continuity. The school generally requires wudu after camel meat and has detailed rules for sleep and touching. Consult a Hanbali manual for exact exceptions.",
+        "pashto": "په مشهور حنبلي حکم کې نیت، د خولې او پوزې په ګډون د مخ مینځل، لاسونه، د غوږونو په ګډون د ټول سر مسح، پښې، ترتیب او پرله‌پسې والی شامل دي. عموماً د اوښ د غوښې وروسته اودس لازم ګڼي او د خوب او لمس تفصیل لري. د دقیقو استثناوو لپاره حنبلي معتبر متن وګورئ.",
+        "dari": "در صورت‌بندی مشهور حنبلی، نیت، شستن صورت همراه دهان و بینی، دست‌ها، مسح تمام سر همراه گوش‌ها، شستن پاها، ترتیب و پیوستگی مطرح است. عموماً پس از گوشت شتر وضو را لازم می‌داند و درباره خواب و لمس جزئیات دارد. برای استثناها به متن معتبر حنبلی مراجعه کنید."
+      },
+      "source": "Hanbali manuals; Sahih Muslim 360a"
+    }
+  ],
   "key_hadith_references": [
-    "Qur'an 5:6: https://quran.com/5/6",
-    "Sahih al-Bukhari 159 — narrated description of wudu: https://sunnah.com/bukhari:159",
-    "Sahih al-Bukhari 338 — tayammum, one strike and wiping face and hands: https://sunnah.com/bukhari:338",
-    "Sahih Muslim 360 — report on wudu after camel meat; juristic application differs: https://sunnah.com/muslim:360",
-    "Sahih Muslim 612a — prayer times: https://sunnah.com/muslim:612a",
-    "Sahih Muslim 234a — testimony after wudu: https://sunnah.com/muslim:234a",
-    "Sahih Muslim 276a — time limit for wiping over khuffs: https://sunnah.com/muslim:276a"
+    "Al-Ma’idah 5:6 — Wudu body areas, janabah, tayammum: https://quran.com/5/6",
+    "An-Nisa 4:43 — Purification and tayammum: https://quran.com/4/43",
+    "Sahih al-Bukhari 135 — Wudu after hadath: https://sunnah.com/bukhari:135",
+    "Sahih al-Bukhari 137 — Certainty and doubt about passing wind: https://sunnah.com/bukhari:137",
+    "Sahih al-Bukhari 157 — Wudu washing body parts once: https://sunnah.com/bukhari:157",
+    "Sahih al-Bukhari 158 — Wudu washing body parts twice: https://sunnah.com/bukhari:158",
+    "Sahih al-Bukhari 159 — Uthman’s detailed description of wudu: https://sunnah.com/bukhari:159",
+    "Sahih al-Bukhari 228 — Istihada and continuing bleeding: https://sunnah.com/bukhari:228",
+    "Sahih al-Bukhari 269 — Madhy: wash affected area and perform wudu: https://sunnah.com/bukhari:269",
+    "Sahih al-Bukhari 282 — Ghusl after wet dream if discharge is found: https://sunnah.com/bukhari:282",
+    "Sahih al-Bukhari 291 — Ghusl after penetrative intercourse: https://sunnah.com/bukhari:291",
+    "Sahih al-Bukhari 306 — Istihada is not menstruation: https://sunnah.com/bukhari:306",
+    "Sahih al-Bukhari 331 — Ghusl when menstruation ends: https://sunnah.com/bukhari:331",
+    "Sahih Muslim 234a — Remembrance after wudu and two rak‘ahs: https://sunnah.com/muslim:234a",
+    "Sahih Muslim 241a — Thorough washing of feet and heels: https://sunnah.com/muslim:241a",
+    "Sahih Muslim 242a — Warning about leaving heels unwashed: https://sunnah.com/muslim:242a",
+    "Sahih Muslim 276a — Time limits for wiping over khuffs: https://sunnah.com/muslim:276a",
+    "Sahih Muslim 360a — Camel meat and wudu; application differs by school: https://sunnah.com/muslim:360a",
+    "Sahih al-Bukhari 338–339 — Tayammum demonstration: https://sunnah.com/bukhari:338",
+    "Sunan Abi Dawud 101 — Bismillah at beginning of wudu; legal status is discussed: https://sunnah.com/abudawud:101",
+    "Jami at-Tirmidhi 55 — Additional post-wudu supplication: https://sunnah.com/tirmidhi:55",
+    "Sahih al-Bukhari 887 — Siwak before prayer: https://sunnah.com/bukhari:887"
+  ],
+  "source_register": [
+    {
+      "id": "source_1",
+      "type": "Qur’an",
+      "reference": "Al-Ma’idah 5:6",
+      "topic": "Wudu body areas, janabah, tayammum",
+      "url": "https://quran.com/5/6"
+    },
+    {
+      "id": "source_2",
+      "type": "Qur’an",
+      "reference": "An-Nisa 4:43",
+      "topic": "Purification and tayammum",
+      "url": "https://quran.com/4/43"
+    },
+    {
+      "id": "source_3",
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 135",
+      "topic": "Wudu after hadath",
+      "url": "https://sunnah.com/bukhari:135"
+    },
+    {
+      "id": "source_4",
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 137",
+      "topic": "Certainty and doubt about passing wind",
+      "url": "https://sunnah.com/bukhari:137"
+    },
+    {
+      "id": "source_5",
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 157",
+      "topic": "Wudu washing body parts once",
+      "url": "https://sunnah.com/bukhari:157"
+    },
+    {
+      "id": "source_6",
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 158",
+      "topic": "Wudu washing body parts twice",
+      "url": "https://sunnah.com/bukhari:158"
+    },
+    {
+      "id": "source_7",
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 159",
+      "topic": "Uthman’s detailed description of wudu",
+      "url": "https://sunnah.com/bukhari:159"
+    },
+    {
+      "id": "source_8",
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 228",
+      "topic": "Istihada and continuing bleeding",
+      "url": "https://sunnah.com/bukhari:228"
+    },
+    {
+      "id": "source_9",
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 269",
+      "topic": "Madhy: wash affected area and perform wudu",
+      "url": "https://sunnah.com/bukhari:269"
+    },
+    {
+      "id": "source_10",
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 282",
+      "topic": "Ghusl after wet dream if discharge is found",
+      "url": "https://sunnah.com/bukhari:282"
+    },
+    {
+      "id": "source_11",
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 291",
+      "topic": "Ghusl after penetrative intercourse",
+      "url": "https://sunnah.com/bukhari:291"
+    },
+    {
+      "id": "source_12",
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 306",
+      "topic": "Istihada is not menstruation",
+      "url": "https://sunnah.com/bukhari:306"
+    },
+    {
+      "id": "source_13",
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 331",
+      "topic": "Ghusl when menstruation ends",
+      "url": "https://sunnah.com/bukhari:331"
+    },
+    {
+      "id": "source_14",
+      "type": "Hadith",
+      "reference": "Sahih Muslim 234a",
+      "topic": "Remembrance after wudu and two rak‘ahs",
+      "url": "https://sunnah.com/muslim:234a"
+    },
+    {
+      "id": "source_15",
+      "type": "Hadith",
+      "reference": "Sahih Muslim 241a",
+      "topic": "Thorough washing of feet and heels",
+      "url": "https://sunnah.com/muslim:241a"
+    },
+    {
+      "id": "source_16",
+      "type": "Hadith",
+      "reference": "Sahih Muslim 242a",
+      "topic": "Warning about leaving heels unwashed",
+      "url": "https://sunnah.com/muslim:242a"
+    },
+    {
+      "id": "source_17",
+      "type": "Hadith",
+      "reference": "Sahih Muslim 276a",
+      "topic": "Time limits for wiping over khuffs",
+      "url": "https://sunnah.com/muslim:276a"
+    },
+    {
+      "id": "source_18",
+      "type": "Hadith",
+      "reference": "Sahih Muslim 360a",
+      "topic": "Camel meat and wudu; application differs by school",
+      "url": "https://sunnah.com/muslim:360a"
+    },
+    {
+      "id": "source_19",
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 338–339",
+      "topic": "Tayammum demonstration",
+      "url": "https://sunnah.com/bukhari:338"
+    },
+    {
+      "id": "source_20",
+      "type": "Hadith",
+      "reference": "Sunan Abi Dawud 101",
+      "topic": "Bismillah at beginning of wudu; legal status is discussed",
+      "url": "https://sunnah.com/abudawud:101"
+    },
+    {
+      "id": "source_21",
+      "type": "Hadith",
+      "reference": "Jami at-Tirmidhi 55",
+      "topic": "Additional post-wudu supplication",
+      "url": "https://sunnah.com/tirmidhi:55"
+    },
+    {
+      "id": "source_22",
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 887",
+      "topic": "Siwak before prayer",
+      "url": "https://sunnah.com/bukhari:887"
+    },
+    {
+      "id": "source_23",
+      "type": "Fiqh",
+      "reference": "MuftiOnline: Fardh and sunnah acts of wudhu",
+      "topic": "Hanafi four fard acts; sequence and continuity",
+      "url": "https://islamqa.org/hanafi/muftionline/129942/fardh-and-sunnah-acts-of-wudhu/"
+    },
+    {
+      "id": "source_24",
+      "type": "Fiqh",
+      "reference": "SeekersGuidance: Hanafi nullifiers of wudu",
+      "topic": "Hanafi details: blood, vomit, sleep, loss of consciousness, laughter",
+      "url": "https://seekersguidance.org/answers/hanafi-fiqh/could-you-please-list-all-the-nullifiers-of-ablution-according-to-the-hanafi-school/"
+    },
+    {
+      "id": "source_25",
+      "type": "Fiqh",
+      "reference": "SeekersGuidance: Shafi‘i sequence and integrals",
+      "topic": "Shafi‘i six integrals and order",
+      "url": "https://seekersguidance.org/answers/purity-shafii-fiqh/is-sequence-tartib-of-the-sunna-elements-of-ablution/"
+    },
+    {
+      "id": "source_26",
+      "type": "Fiqh",
+      "reference": "IslamQA: Is istinja required before wudu?",
+      "topic": "Istinja removes impurity and is not itself a wudu pillar",
+      "url": "https://islamqa.info/en/answers/1170"
+    },
+    {
+      "id": "source_27",
+      "type": "Fiqh",
+      "reference": "IslamQA: Du’a after wudu",
+      "topic": "Post-wudu remembrance and unverified limb-by-limb supplications",
+      "url": "https://islamqa.info/en/answers/45730"
+    },
+    {
+      "id": "source_28",
+      "type": "Fiqh",
+      "reference": "Ibn Abi Zayd al-Qayrawani, al-Risala",
+      "topic": "Maliki wudu and istinja",
+      "url": "https://damas-original.nur.nu/00_DATA/Kutub/English/Qayrawani_Risala-Maliki-Fiqh-eng.pdf#page=42"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "وضوء / wudu",
+      "english": "Ritual ablution using water on specified body parts.",
+      "pashto": "اودس؛ د ځانګړو غړو په اوبو پاکول.",
+      "dari": "وضو؛ پاک‌کردن اعضای معین با آب."
+    },
+    {
+      "term": "حدث أصغر / minor hadath",
+      "english": "A state requiring wudu before prayer.",
+      "pashto": "کوچنی شرعي حدث چې د لمانځه لپاره اودس غواړي.",
+      "dari": "حدث اصغر که برای نماز وضو می‌خواهد."
+    },
+    {
+      "term": "حدث أكبر / major hadath",
+      "english": "A state requiring ghusl, or tayammum when its conditions apply.",
+      "pashto": "لوی شرعي حدث چې غسل غواړي؛ د عذر پر مهال تیمم.",
+      "dari": "حدث اکبر که غسل می‌خواهد؛ در عذر تیمم."
+    },
+    {
+      "term": "استنجاء / istinja",
+      "english": "Removing impurity from the private area with water.",
+      "pashto": "د شرمګاه نجاست په اوبو پاکول.",
+      "dari": "پاک‌کردن نجاست محل با آب."
+    },
+    {
+      "term": "استجمار / istijmar",
+      "english": "Removing impurity with clean dry material under legal conditions.",
+      "pashto": "د شرعي شرطونو له مخې په پاکې وچې وسیلې د نجاست لرې کول.",
+      "dari": "برطرف‌کردن نجاست با ماده پاک و خشک طبق شرایط شرعی."
+    },
+    {
+      "term": "مذي / madhy",
+      "english": "Pre-seminal fluid; wash the area and make wudu, not full ghusl.",
+      "pashto": "مذي؛ ځای ومینځئ او اودس وکړئ، بشپړ غسل نه غواړي.",
+      "dari": "مذی؛ محل را بشویید و وضو بگیرید، نه غسل کامل."
+    },
+    {
+      "term": "ودي / wadi",
+      "english": "A discharge often associated with urination; it generally requires cleaning and wudu.",
+      "pashto": "ودي؛ عموماً له متیازو سره تړلې مایع، پاکول او اودس غواړي.",
+      "dari": "وَدی؛ ترشح همراه ادرار که پاک‌سازی و وضو می‌خواهد."
+    },
+    {
+      "term": "مني / mani",
+      "english": "Semen; ejaculation requires ghusl.",
+      "pashto": "مني؛ وتل یې غسل لازموي.",
+      "dari": "منی؛ خروج آن غسل را واجب می‌کند."
+    },
+    {
+      "term": "جنابة / janabah",
+      "english": "Major ritual impurity from qualifying intercourse or ejaculation.",
+      "pashto": "جنابت؛ لوی حدث د اړوند جماع یا مني له امله.",
+      "dari": "جنابت؛ حدث اکبر ناشی از دخول یا خروج منی."
+    },
+    {
+      "term": "خف / khuff",
+      "english": "Footwear that meets legal conditions for wiping.",
+      "pashto": "خف؛ هغه پښوپوښ چې د مسح شرعي شرطونه پوره کړي.",
+      "dari": "خف؛ پاافزاری که شرایط شرعی مسح را دارد."
+    },
+    {
+      "term": "تيمم / tayammum",
+      "english": "Dry purification using qualifying clean earth when water is unavailable or harmful.",
+      "pashto": "تیمم؛ د عذر پر مهال په پاکه خاوره وچ طهارت.",
+      "dari": "تیمم؛ طهارت خشک با خاک پاک در عذر شرعی."
+    },
+    {
+      "term": "استحاضة / istihada",
+      "english": "Irregular or non-menstrual bleeding with distinct purification rules.",
+      "pashto": "استحاضه؛ غیرحیضي وینه د طهارت له ځانګړو احکامو سره.",
+      "dari": "استحاضه؛ خون‌ریزی غیرحیضی با احکام جداگانه."
+    },
+    {
+      "term": "ترتيب / tartib",
+      "english": "Performing required acts in prescribed order.",
+      "pashto": "ترتیب؛ لازم کارونه په ټاکلي نظم کول.",
+      "dari": "ترتیب؛ انجام اعمال واجب به نظم مقرر."
+    },
+    {
+      "term": "موالاة / muwalah",
+      "english": "Continuity without a long break, as defined by the school.",
+      "pashto": "پرله‌پسې والی؛ د مذهب له مخې له اوږدې وقفې پرته عمل.",
+      "dari": "پیوستگی؛ انجام بدون فاصله طولانی طبق مذهب."
+    },
+    {
+      "term": "مسح / masah",
+      "english": "Wiping with a wet hand rather than washing.",
+      "pashto": "مسح؛ په لوند لاس تېرول، نه مینځل.",
+      "dari": "مسح؛ کشیدن دست تر، نه شستن."
+    }
   ],
   "notes": {
-    "english": "This is an educational overview, not a fatwa. The Qur'anic requirements and sound hadith reports are distinguished from juristic classifications, which sometimes vary among the Hanafi, Maliki, Shafi'i, and Hanbali schools. Hadith numbering can differ between editions; follow the linked text and consult a qualified scholar for a ruling in a particular circumstance.",
-    "pashto": "دا د زده کړې لارښود دی، فتوا نه ده. د قرآني بنسټ او صحیح روایتونو تر څنګ هغه فقهي جزئیات هم جلا ښيي چې د حنفي، مالکي، شافعي او حنبلي مذهبونو ترمنځ اختلاف لري. د ځانګړي حالت لپاره له باوري عالم سره مشوره وکړئ.",
-    "dari": "این متن راهنمای آموزشی است، نه فتوا. مبنای قرآنی و روایت‌های صحیح را از جزئیات اختلافی میان مذاهب حنفی، مالکی، شافعی و حنبلی جدا می‌کند. برای مورد مشخص با عالم واجد صلاحیت مشورت کنید."
+    "english": "Educational cross-school reference, not a fatwa and not an exhaustive treatment of every rare case. Qur’anic requirements and primary hadith reports are distinguished from juristic classifications. The four madhhabs differ on intention, order, continuity, mouth/nose rinsing, the amount of head wiped, and several nullifiers. Follow one recognised school for practical worship and consult a qualified local scholar for chronic illness, pregnancy/postnatal issues, unusual discharge, injuries, or recurring doubts. Hadith numbering can vary by edition; use linked texts, not numbering alone. Pashto and Dari explanations are practical translations, not independently certified scholarly editions.",
+    "pashto": "دا د زده کړې لپاره د څلورو فقهي مذهبونو ګډ لارښود دی، فتوا نه ده او د هر نادر حالت بشپړ بحث نه دی. د قرآن حکمونه او اصلي حدیثونه له فقهي تعبیرونو جلا ښيي. د نیت، ترتیب، پرله‌پسې والي، د خولې او پوزې مینځلو، د سر د مسح د اندازې او ځینو اوداسه ماتوونکو په اړه اختلاف شته. د عملي عبادت لپاره یو معتبر مذهب تعقیب کړئ او د دوامدارې ناروغۍ، امیندوارۍ/نفاس، غیرعادي ترشحاتو، ټپونو یا تکراري وسوسو په اړه له باوري محلي عالم څخه مشوره واخلئ. د حدیث شمېرې په چاپونو کې توپیر لرلای شي؛ تړلی متن وګورئ. پښتو او دري تشریحات عملي ژباړې دي، تصدیق شوې علمي نسخې نه دي.",
+    "dari": "این متن راهنمای آموزشی میان چهار مذهب است، فتوا نیست و بررسی همهٔ موارد نادر به‌شمار نمی‌رود. احکام قرآنی و روایت‌های اصلی را از صورت‌بندی‌های فقهی جدا می‌کند. دربارهٔ نیت، ترتیب، پیوستگی، شستن دهان و بینی، اندازهٔ مسح سر و برخی ناقض‌های وضو اختلاف وجود دارد. برای عبادت عملی از یک مذهب معتبر پیروی کنید و دربارهٔ بیماری مزمن، بارداری/نفاس، ترشحات غیرمعمول، زخم یا وسواس با عالم واجد صلاحیت مشورت کنید. شماره حدیث ممکن است میان چاپ‌ها متفاوت باشد؛ متن پیوندشده را ببینید. توضیحات پشتو و دری ترجمه‌های آموزشی‌اند و نسخه علمی تأییدشده نیستند."
   }
 }

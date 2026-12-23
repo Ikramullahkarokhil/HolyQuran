@@ -2,132 +2,156 @@
   "title": {
     "arabic": "كتاب الصلاة",
     "english": "The Book of Prayer (Kitab as-Salah)",
-    "pashto": "د لمونځ کتاب",
+    "pashto": "د لمانځه کتاب",
     "dari": "کتاب نماز"
   },
   "description": {
-    "arabic": "دليل شامل لأحكام الصلاة: شروطها وأركانها وسننها ومبطلاتها وعدد ركعاتها وأوقاتها وصفة أدائها، مع الأدلة من الصحيحين والسنن.",
-    "english": "A practical guide to the five prayers, their times, a step-by-step description, and commonly discussed conditions and acts. Jurists differ on several detailed classifications and congregational recitation rules.",
-    "pashto": "د پنځو لمونځونو عملي لارښود: وختونه، ګام په ګام طریقه او هغه شرطونه او کړنې چې د فقهي مذهبونو ترمنځ یې ځینې جزئیات توپیر لري.",
-    "dari": "راهنمای عملی نمازهای پنج‌گانه: اوقات، روش گام‌به‌گام و شرایط و اعمالی که برخی جزئیات‌شان میان مذاهب فقهی متفاوت است."
+    "arabic": "دليل تعليمي عملي للصلاة: شروطها وأعمالها وأوقاتها وقراءاتها، وصلاة الجماعة والجمعة والسفر والمرض وسجود السهو وقضاء الفوائت، مع توثيق الآيات والأحاديث والتنبيه على اختلاف المذاهب.",
+    "english": "A practical, sourced guide to the five daily prayers: prerequisites, essential acts, timings, recitations, prayer patterns, congregation, Jumu'ah, travel, illness, forgetfulness, and missed prayers. School-specific rulings are identified rather than presented as universal.",
+    "pashto": "د پنځو ورځنیو لمونځونو عملي او سرچینه‌لرونکی لارښود: شرطونه، مهم عملونه، وختونه، قرائتونه، د جماعت او جمعې لمونځ، سفر، ناروغي، سهوه او قضا. د فقهي مذهبونو اختلافونه په څرګنده ښودل شوي دي.",
+    "dari": "راهنمای عملی و مستند نمازهای پنج‌گانه: شرایط، ارکان و واجبات، اوقات، قرائت‌ها، نماز جماعت و جمعه، سفر، بیماری، سهو و نمازهای فوت‌شده. موارد اختلاف مذاهب به‌روشنی مشخص شده‌اند."
   },
   "main_sections": [
     {
       "section": "شروط الصلاة (Conditions of Prayer)",
-      "evidence": "قال تعالى: ﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا﴾ (النساء: 103)، وقال: ﴿فَاغْسِلُوا وُجُوهَكُمْ...﴾ (المائدة: 6). وتفاصيل الشروط الفقهية تُراجع في المذاهب.",
+      "evidence": "قال تعالى: ﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا﴾ (النساء 4:103)، وقال تعالى في الوضوء والغسل والتيمم: ﴿فَاغْسِلُوا وُجُوهَكُمْ...﴾ (المائدة 5:6)، وقال في استقبال القبلة: (البقرة 2:144). تختلف بعض تفاصيل الشروط والأعذار بين المذاهب.",
       "points": [
         {
-          "arabic": "الطهارة من الحدث الأكبر والأصغر",
-          "english": "Ritual purity: wudu for minor impurity and ghusl when major impurity requires it. Tayammum is a Qur'anic substitute in its conditions (Qur'an 5:6).",
-          "pashto": "د لوی او کوچني حدث څخه پاکي",
-          "dari": "پاکی از حدث اکبر و اصغر"
+          "arabic": "الطهارة من الحدث الأصغر والأكبر",
+          "english": "Be in a state of ritual purity: wudu for minor hadath and ghusl when major ritual impurity requires it. Tayammum is permitted under the Qur'anic conditions when water cannot be used or found (Qur'an 5:6; 4:43).",
+          "pashto": "له کوچني حدث څخه د اوداسه او له هغه لوی حدث څخه چې غسل غواړي، پاکوالی ضروري دی. د قرآن د شرطونو له مخې د اوبو د نشتون یا نه‌کارېدو په حالت کې تیمم روا دی (مائده ۵:۶؛ نساء ۴:۴۳).",
+          "dari": "پاکی از حدث کوچک با وضو و از حدث بزرگ در موارد لازم با غسل واجب است. در شرایط قرآنی، هنگام نبودن آب یا ناتوانی از استفادهٔ آن تیمم جایگزین می‌شود (مائده ۵:۶؛ نساء ۴:۴۳)."
         },
         {
           "arabic": "طهارة البدن والثوب والمكان من النجاسة",
-          "english": "Remove known physical impurity from the body, clothing, and prayer place as required; the treatment of excused or uncertain impurity has juristic detail.",
-          "pashto": "د بدن، جامو او ځای پاکي له نجاست څخه",
-          "dari": "پاکی بدن، لباس و محل از نجاست"
+          "english": "Remove known physical impurity from the body, clothing, and prayer place according to the school followed. Excused amounts, uncertainty, and unavoidable cases have detailed rulings; mere doubt is not the same as confirmed impurity.",
+          "pashto": "د بدن، جامو او د لمانځه ځای څخه معلوم نجاست د خپل فقهي مذهب له حکم سره سم لرې کړئ. د معاف شوي مقدار، شک او نه‌مخنیوي وړ حالتونو جزئیات شته؛ یوازې شک د نجاست د یقین معنا نه لري.",
+          "dari": "نجاستِ معلوم را از بدن، لباس و محل نماز مطابق مذهب مورد پیروی برطرف کنید. دربارهٔ مقدار معاف‌شده، شک و حالت‌های اجتناب‌ناپذیر جزئیات فقهی وجود دارد؛ صرف شک، یقین به نجاست نیست."
         },
         {
-          "arabic": "ستر العورة على الوجه المعتبر في المذهب المتبع؛ وتفاصيل حدها وشروط اللباس فيها اختلاف فقهي",
-          "english": "Cover the awrah according to the applicable school. The boundaries and details for men and women are juristic matters; do not present one school-specific formulation as universal.",
-          "pashto": "عورت د خپل فقهي مذهب له لارښوونې سره سم پټول؛ د نارینه او ښځې د حدودو او جامو جزئیات د علماوو ترمنځ توپیر لري.",
-          "dari": "پوشاندن عورت بر اساس مذهب فقهی مورد پیروی؛ حدود و جزئیات پوشش مرد و زن میان فقها متفاوت است."
+          "arabic": "ستر العورة",
+          "english": "Cover the required awrah with opaque clothing that remains in place. The boundaries for men and women, and details such as what is excused if briefly exposed, differ among schools. Do not treat one school's boundary as universal.",
+          "pashto": "عورت په داسې غیرشفافو جامو پټ کړئ چې د لمانځه پر مهال پر ځای پاتې شي. د نارینه او ښځې د عورت حدود او د لنډمهاله ښکاره کېدو حکم د مذهبونو ترمنځ توپیر لري.",
+          "dari": "عورت را با پوشش غیرشفاف و ثابت بپوشانید. حدود عورت مرد و زن و حکم آشکارشدن کوتاه‌مدت میان مذاهب فقهی تفاوت دارد؛ حکم یک مذهب را حکم همگانی معرفی نکنید."
         },
         {
           "arabic": "استقبال القبلة",
-          "english": "Face the direction of the Ka'bah when able; concessions and how to determine direction in cases of uncertainty are addressed in Qur'an 2:144 and juristic guidance.",
-          "pashto": "د قبلې طرف ته مخ کول",
-          "dari": "رو به قبله بودن"
+          "english": "Face the direction of the Ka'bah when able (Qur'an 2:144). A person who cannot determine the direction should make a reasonable effort based on available reliable information; concessions apply when genuinely unable.",
+          "pashto": "د توان په صورت کې د کعبې لوري ته مخ کړئ (بقره ۲:۱۴۴). که د قبلې لوری نه شئ معلومولای، د شته باوري معلوماتو له مخې هڅه وکړئ؛ د رښتینې ناتوانۍ لپاره رخصتونه شته.",
+          "dari": "در صورت توان رو به کعبه بایستید (بقره ۲:۱۴۴). اگر جهت قبله را نمی‌دانید، با استفاده از اطلاعات معتبر موجود کوشش کنید؛ برای ناتوانی واقعی رخصت‌هایی وجود دارد."
         },
         {
-          "arabic": "دخول الوقت (فرضية الصلاة)",
-          "english": "The prayer must be within its prescribed time (Qur'an 4:103; Sahih Muslim 612a).",
-          "pashto": "د لمونځ وخت داخلېدل",
-          "dari": "داخل شدن وقت نماز"
+          "arabic": "دخول الوقت",
+          "english": "The prescribed prayer time must have begun (Qur'an 4:103). A prayer performed before its time does not count as that obligatory prayer; local prayer timetables should use a reliable method and account for local horizons.",
+          "pashto": "د فرض لمانځه ټاکلی وخت باید داخل شوی وي (نساء ۴:۱۰۳). له وخته مخکې ادا شوی لمونځ د هماغه فرض لمانځه ځای نه نیسي. د خپل ځای لپاره له باوري تقویم او طریقې کار واخلئ.",
+          "dari": "وقت شرعی نماز باید داخل شده باشد (نساء ۴:۱۰۳). نمازی که پیش از وقت خوانده شود جای نماز فرض را نمی‌گیرد. از تقویم و روش معتبر متناسب با محل خود استفاده کنید."
         },
         {
-          "arabic": "النية محلها القلب ولا يلزم النطق بها",
-          "english": "Intend the specific prayer in the heart; no spoken formula is required. Its exact legal classification and detail differ among schools.",
-          "pashto": "نیت (زړه کې، په ټنګار نه وايي)",
-          "dari": "نیت در قلب، بیان آن لازم نیست"
+          "arabic": "النية محلها القلب",
+          "english": "Intend in the heart which prayer you are performing. A spoken formula is not required for validity in the mainstream schools; do not mistake a customary verbal formula for a universal condition.",
+          "pashto": "نیت د زړه عمل دی او په زړه کې معلومه کړئ چې کوم لمونځ کوئ. په مشهورو فقهي مذهبونو کې د نیت د صحت لپاره په ژبه ځانګړې جمله ویل شرط نه دي.",
+          "dari": "نیت در قلب است و در دل مشخص کنید کدام نماز را می‌خوانید. در مذاهب مشهور، گفتن عبارت خاص با زبان شرط صحت نیت نیست."
+        },
+        {
+          "arabic": "العقل والتمييز والقدرة",
+          "english": "Prayer is an obligation upon a legally responsible person. A child should be taught and encouraged before puberty; the precise rules of legal capacity and exceptions are discussed in fiqh. Ability affects how prayer is performed, not whether a person should abandon it.",
+          "pashto": "لمونځ پر شرعاً مکلف انسان فرض دی. ماشوم باید له بلوغ مخکې وروزل شي او هڅول شي. د شرعي مکلفیت او استثناوو جزئیات په فقه کې بیانېږي. ناتواني د لمانځه طریقه بدلوي، نه دا چې لمونځ دې پرېښودل شي.",
+          "dari": "نماز بر شخصِ دارای تکلیف شرعی واجب است. کودک باید پیش از بلوغ آموزش ببیند. جزئیات اهلیت و استثناها در فقه آمده است. ناتوانی شیوهٔ نماز را تغییر می‌دهد، نه اصل آن را."
         }
       ]
     },
     {
-      "section": "أركان الصلاة (Pillars of Prayer)",
-      "evidence": "قال ﷺ: «لا صلاة لمن لم يقرأ بفاتحة الكتاب» (صحيح البخاري 756)، وحديث المسيء صلاته يأمر بالطمأنينة في الركوع والسجود والجلوس (صحيح البخاري 757؛ صحيح مسلم 397a). وتفاصيل قراءة المأموم خلف الإمام محل خلاف فقهي.",
+      "section": "الطهارة قبل الصلاة: الوضوء والغسل والتيمم (Purification Before Prayer)",
+      "evidence": "أصل الوضوء والغسل والتيمم في القرآن الكريم، المائدة 5:6 والنساء 4:43. وتفاصيل فرائض الوضوء ونواقضه تختلف في بعض الجزئيات بين المذاهب.",
       "points": [
         {
-          "arabic": "القيام مع القدرة",
-          "english": "Stand for an obligatory prayer when able; a person unable to stand prays according to their ability. The legal schools discuss details of ability and sitting.",
-          "pashto": "ولاړه کېدل (که توان ولري)",
-          "dari": "ایستادن (در صورت توانایی)"
+          "arabic": "الوضوء باختصار",
+          "english": "A basic wudu sequence is: intend purification; wash the hands; rinse the mouth and nose; wash the face; wash both arms including elbows; wipe the head; wash both feet including ankles. Qur'an 5:6 states the core limbs. Intention, order, continuity, repetitions, and some details are classified differently among schools, so learn the exact fard/wajib list of your madhhab.",
+          "pashto": "د اوداسه لنډ ترتیب: د پاکوالي نیت؛ لاسونه مینځل؛ خوله او پوزه مینځل؛ مخ مینځل؛ دواړه لاسونه له څنګلو سره مینځل؛ د سر مسح؛ دواړه پښې له بجلکو سره مینځل. د قرآن ۵:۶ بنسټیز غړي بیان کړي دي. نیت، ترتیب، پرله‌پسې‌والی، تکرار او ځینې جزئیات د مذهبونو له مخې توپیر لري؛ د خپل مذهب فرض او واجب زده کړئ.",
+          "dari": "ترتیب کوتاه وضو: نیت طهارت؛ شستن دست‌ها؛ شستن دهان و بینی؛ شستن صورت؛ شستن هر دو دست تا آرنج؛ مسح سر؛ شستن هر دو پا تا قوزک. قرآن ۵:۶ اعضای اصلی را بیان می‌کند. نیت، ترتیب، پیوستگی، تکرار و برخی جزئیات میان مذاهب تفاوت دارد؛ فهرست فرض و واجب مذهب خود را بیاموزید."
+        },
+        {
+          "arabic": "الغسل من الحدث الأكبر",
+          "english": "When ghusl is required, water must reach the whole body, and the required acts of ghusl must be fulfilled according to the school followed. Learn the causes requiring ghusl and its exact integrals from a reliable purification manual; a quick shower is not automatically sufficient if a required condition is missed.",
+          "pashto": "کله چې غسل لازم شي، اوبه باید ټول بدن ته ورسېږي او د خپل مذهب اړین عملونه پوره شي. د غسل سببونه او دقیق فرضونه له باوري کتاب څخه زده کړئ؛ که اړین شرط پاتې شي، عادي شاور په خپله کافي نه دی.",
+          "dari": "هنگامی که غسل لازم شود، آب باید به تمام بدن برسد و اعمال لازم غسل مطابق مذهب انجام شود. اسباب و ارکان دقیق غسل را از کتاب معتبر طهارت بیاموزید؛ اگر شرطی لازم انجام نشود، دوش معمولی خودبه‌خود کافی نیست."
+        },
+        {
+          "arabic": "التيمم عند العذر",
+          "english": "Tayammum is a Qur'anic substitute when water is unavailable or cannot be used because of a valid hardship or harm, subject to its conditions (Qur'an 5:6; 4:43). It is not simply an optional shortcut; the qualifying material, method, and what ends its validity have school-specific details.",
+          "pashto": "تیمم د قرآن له مخې هغه مهال بدیل دی چې اوبه نه وي یا د معتبرې سختۍ او زیان له امله کارول یې ممکن نه وي، او خپل شرطونه لري (مائده ۵:۶؛ نساء ۴:۴۳). دا یوازې اسانه اختیاري بدیل نه دی؛ د پاکې خاورې/موادو، طریقې او د پای ته رسېدو حکم یې د مذهب له مخې تفصیل لري.",
+          "dari": "تیمم طبق قرآن هنگامی جایگزین می‌شود که آب موجود نباشد یا استفاده از آن به‌سبب عذر معتبر و زیان ممکن نباشد و شرایط آن تحقق یابد (مائده ۵:۶؛ نساء ۴:۴۳). تیمم راه سادهٔ اختیاری نیست؛ مادهٔ مجاز، روش و موارد پایان اعتبار آن میان مذاهب جزئیات دارد."
+        }
+      ]
+    },
+    {
+      "section": "أركان الصلاة وواجباتها (Essential Acts and School-Specific Classifications)",
+      "evidence": "حديث المسيء صلاته يأمر بالطمأنينة في القيام والركوع والسجود والجلوس (صحيح البخاري 757؛ صحيح مسلم 397a). وحديث الفاتحة في صحيح البخاري 756. أما تصنيف بعض الأعمال أركاناً أو واجبات أو شروطاً فتختلف فيه المذاهب.",
+      "points": [
+        {
+          "arabic": "القيام في الفرض مع القدرة",
+          "english": "Stand for an obligatory prayer when physically able. If unable, pray sitting; if unable to sit, pray lying on the side, making movements or gestures as ability permits (Bukhari 1117). Details of partial ability are school-specific.",
+          "pashto": "په فرض لمانځه کې که توان وي ولاړ شئ. که نه شئ ولاړېدای، ناست لمونځ وکړئ؛ او که ناسته هم نه شئ کولای، پر اړخ پروت د خپل توان له مخې اشاره وکړئ (بخاري ۱۱۱۷). د جزوي توان جزئیات د مذهب له مخې توپیر لري.",
+          "dari": "در نماز فرض، اگر توان دارید ایستاده نماز بخوانید. اگر نمی‌توانید، نشسته و اگر آن هم ممکن نیست، به پهلو و با اشاره به اندازهٔ توان نماز بخوانید (بخاری ۱۱۱۷). جزئیات توانایی نسبی میان مذاهب تفاوت دارد."
         },
         {
           "arabic": "تكبيرة الإحرام",
-          "english": "Opening Takbir (Allahu Akbar) — separates the prayer from ordinary life",
-          "pashto": "د افتتاح تکبیر",
-          "dari": "تکبیرة الاحرام"
+          "english": "Begin the prayer with the opening takbir, saying Allahu Akbar. Its status as a pillar/condition and the exact requirements are discussed in the legal schools; it is indispensable in normal prayer practice.",
+          "pashto": "لمونځ د تحریمه په تکبیر، یعنې «الله اکبر»، پیل کړئ. د دې د رکن یا شرط په توګه طبقه‌بندي او ځینې جزئیات د فقهي مذهبونو په کتابونو کې بیان شوي؛ په عادي لمانځه کې دا لازمي پیل دی.",
+          "dari": "نماز را با تکبیرة‌الاحرام، یعنی «الله اکبر»، آغاز کنید. طبقه‌بندی آن به‌عنوان رکن یا شرط و برخی جزئیات در مذاهب فقهی بررسی می‌شود؛ در نماز معمول، آغاز ضروری نماز است."
         },
         {
-          "arabic": "قراءة الفاتحة في كل ركعة",
-          "english": "Recite al-Fatihah. The hadith strongly establishes its importance; jurists differ over the follower's recitation behind an imam, particularly in audible prayers.",
-          "pashto": "په هر رکعت کې فاتحه لوستل (بخاري ۷۵۶)",
-          "dari": "خواندن فاتحه در هر رکعت (بخاری ۷۵۶)"
+          "arabic": "قراءة القرآن والفاتحة",
+          "english": "The hadith says, 'There is no prayer for the one who does not recite the Opening of the Book' (Bukhari 756). Schools differ on the legal classification and on the follower's recitation behind an imam. In Hanafi practice, the imam/individual recites Qur'an and the follower does not recite behind the imam; other schools have their own rules.",
+          "pashto": "حدیث وایي: «د هغه چا لمونځ نشته چې فاتحة‌الکتاب ونه لولي» (بخاري ۷۵۶). د فاتحې فقهي درجه او د امام تر شا د مقتدي قرائت د مذهبونو ترمنځ اختلاف لري. په حنفي طریقه کې امام او یوازې لمونځ کوونکی قرائت کوي، خو مقتدي د امام تر شا قرائت نه کوي؛ نور مذهبونه خپل تفصیل لري.",
+          "dari": "حدیث می‌گوید: «نماز کسی که فاتحة‌الکتاب را نخواند کامل/صحیح نیست» (بخاری ۷۵۶). درجهٔ فقهی فاتحه و قرائت مأموم پشت سر امام اختلافی است. در روش حنفی، امام و نمازگزارِ تنها قرائت می‌کنند و مأموم پشت سر امام قرائت نمی‌کند؛ مذاهب دیگر تفصیل خود را دارند."
         },
         {
-          "arabic": "الركوع وطمأنينته",
-          "english": "Ruku with tranquility — 'bow until you are tranquil in bowing' (Muslim 397)",
-          "pashto": "رکوع او د هغه سکون (مسلم ۳۹۷)",
-          "dari": "رکوع با آرامش (مسلم ۳۹۷)"
+          "arabic": "الركوع والرفع منه",
+          "english": "Bow (ruku) and then rise fully upright before going into prostration. Maintain stillness in both positions; the hadith of the person who prayed badly specifically teaches this (Bukhari 757; Muslim 397a).",
+          "pashto": "رکوع وکړئ، بیا په بشپړه توګه نېغ ودرېږئ او وروسته سجدې ته ولاړ شئ. په دواړو حالتونو کې سکون وساتئ؛ د ناسم لمانځه کوونکي په حدیث کې دا لارښوونه شوې ده (بخاري ۷۵۷؛ مسلم ۳۹۷a).",
+          "dari": "رکوع کنید و سپس کاملاً راست بایستید و بعد به سجده بروید. در هر دو حالت آرامش و مکث داشته باشید؛ در حدیثِ آموزش نماز به شخصی که درست نماز نخوانده بود، این دستور آمده است (بخاری ۷۵۷؛ مسلم ۳۹۷a)."
         },
         {
-          "arabic": "الرفع من الركوع والاعتدال قائماً",
-          "english": "Rising from ruku and standing upright (i'tidal)",
-          "pashto": "د رکوع څخه پورته کېدل او مستقیم ولاړېدل",
-          "dari": "برخاستن از رکوع و ایستادن مستقیم"
+          "arabic": "السجود مرتين",
+          "english": "Perform two prostrations in every rak'ah, with a sitting between them and tranquillity in each posture. The Prophet ﷺ was instructed to prostrate on seven body parts: forehead (with the nose), two hands, two knees, and the toes of both feet (Bukhari 809, 812; Muslim 490a).",
+          "pashto": "په هر رکعت کې دوه سجدې وکړئ او د دواړو ترمنځ کېنئ؛ په هر حالت کې سکون وساتئ. په سجده کې اووه غړي یاد شوي: تندی له پوزې سره، دواړه لاسونه، دواړه زنګونونه او د دواړو پښو ګوتې (بخاري ۸۰۹، ۸۱۲؛ مسلم ۴۹۰a).",
+          "dari": "در هر رکعت دو سجده انجام دهید و میان آن دو بنشینید؛ در هر حالت آرامش داشته باشید. اعضای سجده هفت‌گانه‌اند: پیشانی همراه بینی، دو دست، دو زانو و انگشتان هر دو پا (بخاری ۸۰۹ و ۸۱۲؛ مسلم ۴۹۰a)."
         },
         {
-          "arabic": "السجود مرتين مع الطمأنينة",
-          "english": "Perform two prostrations in each rak'ah, with tranquility in each posture (Sahih al-Bukhari 757; Sahih Muslim 397a).",
-          "pashto": "دوه سجدې په سکون سره",
-          "dari": "دو سجده با آرامش"
+          "arabic": "الطمأنينة وترتيب الأفعال",
+          "english": "Do not rush. Allow each posture to settle, and perform the prayer in its prescribed order. The schools differ in how they classify some of these elements, but hurried movements that omit tranquillity are contrary to the Prophetic teaching (Bukhari 757; Muslim 397a).",
+          "pashto": "په لمانځه کې بیړه مه کوئ. هر حالت ته د سکون وخت ورکړئ او عملونه په خپل ټاکلي ترتیب وکړئ. د ځینو برخو فقهي درجه توپیر لري، خو داسې چټک حرکتونه چې سکون له منځه وړي د نبوي لارښوونې خلاف دي (بخاري ۷۵۷؛ مسلم ۳۹۷a).",
+          "dari": "در نماز شتاب نکنید. بگذارید هر حالت آرام بگیرد و اعمال را به ترتیب انجام دهید. طبقه‌بندی برخی اجزا میان مذاهب متفاوت است، اما حرکت شتاب‌زده‌ای که آرامش را از بین ببرد با آموزش نبوی سازگار نیست (بخاری ۷۵۷؛ مسلم ۳۹۷a)."
         },
         {
-          "arabic": "الجلوس بين السجدتين مع الطمأنينة",
-          "english": "Sitting between the two prostrations",
-          "pashto": "د دوو سجدو تر منځ ناسته",
-          "dari": "نشستن بین دو سجده"
+          "arabic": "التشهد الأخير والجلوس له",
+          "english": "Sit for the final tashahhud. The wording is transmitted in authentic reports (Bukhari 831). The legal classification of the final sitting and its minimum duration differs among schools.",
+          "pashto": "د وروستي تشهد لپاره کېنئ. د تشهد متن په صحیح روایتونو کې راغلی دی (بخاري ۸۳۱). د وروستۍ ناستې او لږ تر لږه مودې فقهي حکم د مذهبونو ترمنځ توپیر لري.",
+          "dari": "برای تشهد پایانی بنشینید. متن تشهد در روایت‌های صحیح آمده است (بخاری ۸۳۱). حکم فقهی نشستن پایانی و حداقل مدت آن میان مذاهب تفاوت دارد."
         },
         {
-          "arabic": "الطمأنينة في جميع الأركان",
-          "english": "Tranquility (tuma'ninah) in all pillars — 'then be calm' (Muslim 397)",
-          "pashto": "په ټولو ارکانو کې سکون",
-          "dari": "آرامش در همه ارکان"
-        },
-        {
-          "arabic": "التشهد الأخير",
-          "english": "Sit for the final tashahhud. Its exact legal status and some of its details differ among the legal schools.",
-          "pashto": "وروستی تشهد (بخاري ۸۳۱)",
-          "dari": "تشهد آخر (بخاری ۸۳۱)"
-        },
-        {
-          "arabic": "الصلاة على النبي ﷺ في التشهد الأخير",
-          "english": "Send blessings upon the Prophet ﷺ. The wording is established in hadith; whether it is a validity condition of prayer differs among jurists. Qur'an 33:56 commands believers to send blessings.",
-          "pashto": "په وروستي تشهد کې درود",
-          "dari": "صلوات در تشهد آخر"
+          "arabic": "الصلاة على النبي ﷺ",
+          "english": "Send blessings upon the Prophet ﷺ in the final sitting. The Ibrahimiyya wording is narrated in Bukhari 3370. Whether this is a validity condition, an obligation, or a sunnah differs among jurists.",
+          "pashto": "په وروستۍ ناسته کې پر رسول الله ﷺ درود ووایئ. د درود ابراهیمي متن په بخاري ۳۳۷۰ کې روایت شوی دی. د دې د شرط، واجب یا سنت په توګه حکم د علماوو ترمنځ توپیر لري.",
+          "dari": "در نشستن پایانی بر پیامبر ﷺ صلوات بفرستید. متن صلوات ابراهیمی در بخاری ۳۳۷۰ روایت شده است. اینکه شرط صحت، واجب یا سنت باشد میان فقها اختلاف دارد."
         },
         {
           "arabic": "التسليم",
-          "english": "End the prayer with taslim. The number and wording are established in reports; the legal classification of one or two salams differs among jurists.",
-          "pashto": "سلام ويل دواړو خواوو ته",
-          "dari": "سلام دادن به هر دو سمت"
+          "english": "End the prayer with taslim. One or two salams and their legal classification have school-specific detail. Follow the recognised practice of the school you follow.",
+          "pashto": "لمونځ په سلام ګرځولو پای ته ورسوئ. د یوه یا دوو سلامونو شمېر او فقهي درجه د مذهب له مخې تفصیل لري. د خپل منل شوي فقهي مذهب طریقه تعقیب کړئ.",
+          "dari": "نماز را با سلام پایان دهید. تعداد یک یا دو سلام و حکم فقهی آن میان مذاهب تفاوت دارد. روش مذهب معتبر مورد پیروی خود را انجام دهید."
+        },
+        {
+          "arabic": "النية والموالاة",
+          "english": "The intention and continuity/order of the prayer are essential in the legal frameworks, but terminology and classification differ. The intention is in the heart; do not assume a spoken formula is required.",
+          "pashto": "نیت او د لمانځه د عملونو پرله‌پسې او مرتب ترسره کول مهم دي، خو اصطلاحات او طبقه‌بندي توپیر لري. نیت په زړه کې وي؛ په ژبه ځانګړې جمله ویل شرط مه ګڼئ.",
+          "dari": "نیت و پیوستگی و ترتیب اعمال نماز مهم است، اما اصطلاح و طبقه‌بندی میان مذاهب متفاوت است. نیت در قلب است؛ گفتن عبارت خاص با زبان را شرط ندانید."
         }
       ]
     },
     {
-      "section": "السنن المؤكدة والمستحبة (Emphasized Sunnahs)",
+      "section": "السنن والهيئات المستحبة (Sunnahs and Recommended Postures)",
       "points": [
         {
           "arabic": "رفع اليدين عند تكبيرة الإحرام وعند الركوع وعند الرفع منه",
@@ -142,10 +166,10 @@
           "dari": "هنگام ایستادن دست راست را روی دست چپ بگذارید؛ دربارهٔ محل قرارگرفتن دست‌ها میان مذاهب فقهی اختلاف است."
         },
         {
-          "arabic": "دعاء الاستفتاح: «سبحانك اللهم وبحمدك وتبارك اسمك وتعالى جدك ولا إله غيرك» وما شابهه",
-          "english": "An opening supplication is recommended; several authentic wordings are reported. This wording is one known formula, but do not attribute it to Sahih Muslim 771 without checking the edition.",
-          "pashto": "د افتتاح دعا",
-          "dari": "دعای استفتاح"
+          "arabic": "دعاء الاستفتاح، ومن ألفاظه الواردة: «اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ...»",
+          "english": "An opening supplication after the first takbir is recommended. One authentic wording begins 'Allahumma ba'id bayni wa bayna khatayaya...' (Bukhari 744). Other reported wordings also exist; the opening supplication is not a condition for validity.",
+          "pashto": "له لومړي تکبیر وروسته د استفتاح دعا ویل مستحب دي. یوه صحیح روایت شوې دعا په «اللهم باعد بيني وبين خطاياي...» پیلېږي (بخاري ۷۴۴). نورې دعاګانې هم روایت شوې دي؛ دا دعا د لمانځه د صحت شرط نه ده.",
+          "dari": "پس از تکبیر نخست، خواندن دعای استفتاح مستحب است. یکی از عبارت‌های روایت‌شده با «اللهم باعد بيني وبين خطاياي...» آغاز می‌شود (بخاری ۷۴۴). عبارت‌های دیگری نیز نقل شده‌اند؛ این دعا شرط صحت نماز نیست."
         },
         {
           "arabic": "التعوذ والبسملة، والتأمين بعد الفاتحة",
@@ -178,257 +202,375 @@
           "dari": "دعا بین دو سجده"
         },
         {
-          "arabic": "الجلوس للتشهد الأول في الصلاة الثلاثية والرباعية",
-          "english": "Sit for the first tashahhud in prayers of three or four rak'ahs; it is not necessary to prolong the sitting.",
-          "pashto": "په لومړي تشهد کې اوږده ناسته",
-          "dari": "نشستن طولانی در تشهد اول"
+          "arabic": "الجلوس للتشهد الأول في الصلاة الثلاثية والرباعية بعد الركعتين الأوليين",
+          "english": "In a three- or four-rak'ah prayer, sit after the second rak'ah for the first tashahhud, then stand for the remaining rak'ahs. Do not deliberately prolong it beyond the prescribed recitation.",
+          "pashto": "په درې یا څلور رکعته لمانځه کې له دویم رکعت وروسته د لومړي تشهد لپاره کېنئ، بیا پاتې رکعتونو ته ودرېږئ.",
+          "dari": "در نماز سه یا چهار رکعتی، پس از رکعت دوم برای تشهد اول بنشینید و سپس برای رکعت‌های باقی‌مانده برخیزید."
         },
         {
           "arabic": "الدعاء في السجود وبعد التشهد الأخير قبل السلام",
           "english": "Make supplication in prostration and after the final tashahhud before taslim, using a reported supplication or a sound personal supplication in a language permitted by the school followed.",
           "pashto": "په سجده او د وروستي تشهد وروسته، له سلام مخکې دعا وکړئ؛ د دعا د ژبې او الفاظو جزئیات د فقهي مذهب له لارښوونې سره سم دي.",
           "dari": "در سجده و پس از تشهد پایانی و پیش از سلام دعا کنید؛ دربارهٔ زبان و عبارت دعا از راهنمایی مذهب فقهی پیروی شود."
-        }
-      ]
-    },
-    {
-      "section": "نص التشهد (Text of the Tashahhud)",
-      "points": [
-        {
-          "arabic": "«التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ» ثم يصلي على النبي ﷺ",
-          "english": "At-tahiyyatu lillahi was-salawatu wat-tayyibat. As-salamu 'alayka ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu 'alayna wa 'ala 'ibadillahis-salihin. Ash-hadu an la ilaha illallah wa ash-hadu anna Muhammadan 'abduhu wa rasuluh — then send salawat: 'Allahumma salli 'ala Muhammad wa 'ala ali Muhammad kama sallayta 'ala Ibrahim wa 'ala ali Ibrahim innaka Hamidun Majid...' (Bukhari 831)",
-          "pashto": "د تشهد متن: «ټول تعریفونه، درودونه او پاکې پraises الله لپاره دي...» بیا درود شریف",
-          "dari": "متن تشهد: «التحیات لله...» سپس صلوات"
-        }
-      ]
-    },
-    {
-      "section": "مبطلات الصلاة (Nullifiers of Prayer)",
-      "points": [
-        {
-          "arabic": "الكلام العمد مع العلم",
-          "english": "Intentional speech with knowledge — 'a man said: I speak in prayer... he said: that is a habit of Shaytan' (Muslim 404); 'I did not command you to speak during prayer' (Bukhari 1209)",
-          "pashto": "په قصد او پوهېدا سره خبرې کول",
-          "dari": "صحبت عمدی با آگاهی"
         },
         {
-          "arabic": "القهقهة قد تبطل الصلاة عند الفقهاء؛ ولا تبطل الوضوء عند جمهورهم، والتفاصيل خلافية",
-          "english": "Loud laughter may invalidate the prayer according to juristic rulings, but it does not automatically invalidate wudu according to the established majority position. Reports claiming it breaks wudu are disputed.",
-          "pashto": "خندل (قهقهه)",
-          "dari": "خندیدن (قهقهه)"
+          "arabic": "التسبيح في الركوع والسجود",
+          "english": "A commonly taught sunnah is to say 'Subhana Rabbiyal-'Azim' in ruku and 'Subhana Rabbiyal-A'la' in sujud, often three times. The exact minimum, repetition, and legal status differ among schools; maintain stillness.",
+          "pashto": "په رکوع کې «سبحان ربي العظيم» او په سجده کې «سبحان ربي الأعلى» ویل له عامو سنتو څخه دي؛ ډېر خلک یې درې ځله وایي. د شمېر او فقهي درجې جزئیات توپیر لري؛ سکون مهم دی.",
+          "dari": "در رکوع «سبحان ربي العظيم» و در سجده «سبحان ربي الأعلى» گفته می‌شود؛ معمولاً سه بار. دربارهٔ حداقل و تعداد تکرار و حکم فقهی جزئیات اختلافی است؛ آرامش را حفظ کنید."
+        },
+        {
+          "arabic": "جلسة الاستراحة وهيئة الجلوس",
+          "english": "There are transmitted descriptions of sitting styles and a brief sitting before standing after certain rak'ahs. Their use and details differ among schools; do not argue over a recognised posture.",
+          "pashto": "د ناستې او له ځینو رکعتونو وروسته د لنډې استراحت ناستې په اړه روایتونه شته. د دې طریقې او جزئیاتو په اړه د مذهبونو نظرونه توپیر لري؛ د منل شوې طریقې پر سر شخړه مه کوئ.",
+          "dari": "دربارهٔ شیوه‌های نشستن و نشستن کوتاه پیش از برخاستن در برخی رکعت‌ها روایت‌هایی وجود دارد. جزئیات و عمل به آن میان مذاهب متفاوت است؛ بر سر روش معتبر اختلاف و نزاع نکنید."
+        }
+      ]
+    },
+    {
+      "section": "نصوص التشهد والذكر في الصلاة (Core Recitations)",
+      "points": [
+        {
+          "arabic": "سورة الفاتحة",
+          "english": "Recite al-Fatihah in the place required by the school you follow. The following is the Arabic text; 'Amin' is said after it and is not part of the surah.",
+          "pashto": "فاتحه د خپل فقهي مذهب د لارښوونې له مخې په اړوند ځای کې ولولئ. لاندې عربي متن د سورت دی؛ «آمین» تر سورت وروسته ویل کېږي او د سورت برخه نه ده.",
+          "dari": "فاتحه را در جای لازم مطابق مذهب خود بخوانید. متن عربی در زیر آمده است؛ «آمین» پس از سوره گفته می‌شود و بخشی از سوره نیست.",
+          "transliteration": "Bismillahir-Rahmanir-Rahim. Al-hamdu lillahi rabbil-'alamin. Ar-Rahmanir-Rahim. Maliki yawmid-din. Iyyaka na'budu wa iyyaka nasta'in. Ihdinas-siratal-mustaqim. Siratal-ladhina an'amta 'alayhim ghayril-maghdubi 'alayhim wa lad-dallin. Amin.",
+          "full_arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+          "meaning_english": "In the name of Allah, the Most Merciful, the Especially Merciful. All praise belongs to Allah, Lord of all worlds... Guide us to the straight path, the path of those You have favoured, not those who incurred anger, nor those who went astray.",
+          "meaning_pashto": "د الله په نوم چې ډېر مهربان او تل رحم کوونکی دی. ټولې ستاینې د ټولو جهانونو د پالونکي الله لپاره دي... موږ ته نېغه لار وښیه؛ د هغو کسانو لار چې تا پرې نعمت کړی، نه د هغو چې غضب پرې شوی او نه د ګمراهانو.",
+          "meaning_dari": "به نام خداوند بخشنده و مهربان. همه ستایش‌ها از آنِ خداوند، پروردگار جهانیان است... ما را به راه راست هدایت کن؛ راه کسانی که به آنان نعمت داده‌ای، نه کسانی که مورد خشم قرار گرفته‌اند و نه گمراهان."
+        },
+        {
+          "arabic": "دعاء الاستفتاح (مثال صحيح)",
+          "english": "One authentic opening supplication is below (Bukhari 744). It is recited after the opening takbir and before Qur'an recitation; other authentic wordings exist.",
+          "pashto": "د استفتاح یوه صحیح دعا لاندې ده (بخاري ۷۴۴). دا له لومړي تکبیر وروسته او د قرآن له قرائت مخکې ویل کېږي؛ نورې صحیحې دعاګانې هم شته.",
+          "dari": "یکی از دعاهای صحیح استفتاح در زیر آمده است (بخاری ۷۴۴). این دعا پس از تکبیر آغاز و پیش از قرائت قرآن خوانده می‌شود؛ عبارت‌های صحیح دیگری نیز وجود دارد.",
+          "transliteration": "Allahumma ba'id bayni wa bayna khatayaya kama ba'adta bayna al-mashriqi wal-maghrib. Allahumma naqqini min khatayaya kama yunaqqa ath-thawb al-abyadu min ad-danas. Allahumma ighsil khatayaya bil-ma'i wath-thalji wal-barad.",
+          "full_arabic": "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللَّهُمَّ نَقِّنِي مِنْ خَطَايَايَ كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْ خَطَايَايَ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ"
+        },
+        {
+          "arabic": "الذكر في الركوع والرفع منه والسجود",
+          "english": "Common reported phrases: in ruku, 'Subhana Rabbiyal-'Azim'; when rising, 'Sami'a Allahu liman hamidah' and 'Rabbana wa laka al-hamd' (the wording and who says each vary by role/school); in sujud, 'Subhana Rabbiyal-A'la'.",
+          "pashto": "عام اذکار: په رکوع کې «سبحان ربي العظيم»؛ له رکوعه د پورته کېدو پر مهال «سمع الله لمن حمده» او «ربنا ولك الحمد» (د امام، مقتدي او یوازې لمونځ کوونکي تفصیل توپیر لري)؛ په سجده کې «سبحان ربي الأعلى».",
+          "dari": "اذکار رایج: در رکوع «سبحان ربي العظيم»؛ هنگام برخاستن «سمع الله لمن حمده» و «ربنا ولك الحمد» (اینکه چه کسی کدام را بگوید بر اساس نقش و مذهب تفاوت دارد)؛ در سجده «سبحان ربي الأعلى».",
+          "full_arabic": "سُبْحَانَ رَبِّيَ الْعَظِيمِ — سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ — رَبَّنَا وَلَكَ الْحَمْدُ — سُبْحَانَ رَبِّيَ الْأَعْلَى",
+          "transliteration": "Subhana Rabbiyal-'Azim. Sami'a Allahu liman hamidah. Rabbana wa laka al-hamd. Subhana Rabbiyal-A'la."
+        },
+        {
+          "arabic": "الدعاء بين السجدتين",
+          "english": "A short supplication transmitted between the two prostrations is 'Rabbighfir li' (My Lord, forgive me). Longer transmitted wordings also exist.",
+          "pashto": "د دوو سجدو ترمنځ یوه لنډه روایت شوې دعا «رب اغفر لي» ده، یعنې: اې زما ربه، ما وبخښه. اوږدې روایت شوې دعاګانې هم شته.",
+          "dari": "دعای کوتاه روایت‌شده میان دو سجده «رب اغفر لي» است؛ یعنی پروردگارا مرا بیامرز. عبارت‌های طولانی‌تر نیز نقل شده‌اند.",
+          "full_arabic": "رَبِّ اغْفِرْ لِي",
+          "transliteration": "Rabbighfir li."
+        },
+        {
+          "arabic": "التشهد",
+          "english": "This is the well-known Ibn Mas'ud wording reported in Bukhari 831. Authentic variants exist; learn one wording from a reliable teacher and use it consistently.",
+          "pashto": "دا د ابن مسعود رضي الله عنه مشهوره وینا ده چې په بخاري ۸۳۱ کې روایت شوې ده. نور صحیح الفاظ هم شته؛ یوه بڼه له باوري ښوونکي زده او په دوامداره توګه یې وکاروئ.",
+          "dari": "این متنِ مشهور از ابن مسعود رضی‌الله‌عنه در بخاری ۸۳۱ روایت شده است. عبارت‌های صحیح دیگری نیز وجود دارد؛ یک صورت را از آموزگار معتبر بیاموزید و پیوسته همان را بخوانید.",
+          "full_arabic": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+          "transliteration": "At-tahiyyatu lillahi was-salawatu wat-tayyibat. As-salamu 'alayka ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu 'alayna wa 'ala 'ibadillahis-salihin. Ash-hadu an la ilaha illallah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh.",
+          "meaning_english": "All greetings, prayers, and good words belong to Allah. Peace be upon you, O Prophet, and Allah's mercy and blessings. Peace be upon us and the righteous servants of Allah. I testify that there is no god but Allah, and I testify that Muhammad is His servant and messenger.",
+          "meaning_pashto": "ټولې درناوي، عبادتونه او پاکې خبرې الله ته دي. اې نبي، پر تا دې سلام، د الله رحمت او برکتونه وي. پر موږ او د الله پر نېکو بندګانو دې سلام وي. شاهدي ورکوم چې له الله پرته بل معبود نشته او محمد د هغه بنده او رسول دی.",
+          "meaning_dari": "همه درودها، عبادت‌ها و سخنان پاک از آنِ خداست. ای پیامبر، سلام و رحمت و برکت خدا بر تو باد. سلام بر ما و بندگان صالح خدا. گواهی می‌دهم که معبودی جز خدا نیست و گواهی می‌دهم که محمد بنده و فرستادهٔ اوست."
+        },
+        {
+          "arabic": "الصلاة الإبراهيمية",
+          "english": "A well-known wording of salawat after the tashahhud is reported in Bukhari 3370. Some details of the exact form differ in transmitted wordings.",
+          "pashto": "له تشهد وروسته د درود ابراهیمي مشهوره بڼه په بخاري ۳۳۷۰ کې روایت شوې ده. په روایتونو کې د الفاظو ځینې کوچني توپیرونه شته.",
+          "dari": "صورت مشهور صلوات ابراهیمی پس از تشهد در بخاری ۳۳۷۰ روایت شده است. در نقل‌ها برخی تفاوت‌های لفظی جزئی وجود دارد.",
+          "full_arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
+          "transliteration": "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallayta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid. Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad, kama barakta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid."
+        },
+        {
+          "arabic": "الدعاء قبل السلام",
+          "english": "After the final tashahhud and salawat, supplicate before taslim. Choose an authentic supplication or another sound supplication that is permitted in the school followed; do not treat one optional wording as mandatory.",
+          "pashto": "له وروستي تشهد او درود وروسته، له سلام مخکې دعا وکړئ. یوه صحیح دعا یا د خپل فقهي مذهب له مخې روا دعا وټاکئ؛ یوه مستحبه دعا فرض مه ګڼئ.",
+          "dari": "پس از تشهد پایانی و صلوات، پیش از سلام دعا کنید. دعای صحیح یا دعای مجاز مطابق مذهب خود را بخوانید؛ یک عبارت مستحب را واجب ندانید.",
+          "example": "Seek refuge from the punishment of the Fire, the punishment of the grave, the trials of life and death, and the trial of the False Messiah; see Sahih Muslim 588."
+        }
+      ]
+    },
+    {
+      "section": "مبطلات الصلاة وما يؤثر في صحتها (Nullifiers and Validity Issues)",
+      "points": [
+        {
+          "arabic": "الكلام العمد بغير مصلحة الصلاة",
+          "english": "Ordinary intentional speech during prayer invalidates it according to the recognised schools, subject to details such as mistake, ignorance, and necessity. Bukhari 4534 reports that the Companions were instructed not to speak during prayer.",
+          "pashto": "د لمانځه پر مهال عادي قصدي خبرې د معتبرو مذهبونو له مخې لمونځ باطلوي؛ د تېروتنې، ناپوهۍ او ضرورت جزئیات جلا دي. بخاري ۴۵۳۴ د لمانځه پر مهال د خبرو د منع کېدو روایت کوي.",
+          "dari": "صحبت عمدیِ عادی در نماز، طبق مذاهب معتبر، نماز را باطل می‌کند؛ دربارهٔ اشتباه، ناآگاهی و ضرورت جزئیات وجود دارد. بخاری ۴۵۳۴ منع سخن گفتن در نماز را نقل می‌کند."
+        },
+        {
+          "arabic": "القهقهة والضحك",
+          "english": "Loud laughter generally invalidates the prayer. The Hanafi school also treats qualifying loud laughter during prayer as invalidating wudu; the other major schools generally do not regard laughter alone as breaking wudu. Smiling and quiet laughter have separate details.",
+          "pashto": "په لوړ غږ قهقهه عموماً لمونځ باطلوي. په حنفي مذهب کې د ځانګړو شرطونو لرونکې لوړه قهقهه اودس هم ماتوي؛ د نورو مشهورو مذهبونو له مخې یوازې خندا اودس نه ماتوي. موسکا او ټیټه خندا جلا احکام لري.",
+          "dari": "خندهٔ بلند معمولاً نماز را باطل می‌کند. در مذهب حنفی، خندهٔ بلند با شرایط خاص وضو را نیز باطل می‌کند؛ در مذاهب مشهور دیگر، خنده به‌تنهایی وضو را باطل نمی‌سازد. لبخند و خندهٔ آهسته حکم جداگانه دارند.",
+          "school_note": "Hanafi detail: SeekersGuidance, 'Does Laughing in Prayer Break Wudu?' (2014). This is a school-specific rule; do not generalise it."
         },
         {
           "arabic": "الأكل أو الشرب عمداً",
-          "english": "Intentional eating or drinking (excluding forgetfulness or swallowing saliva/residue)",
-          "pashto": "په قصد سره خوړل یا څښل",
-          "dari": "خوردن یا نوشیدن عمدی"
+          "english": "Deliberate eating or drinking during prayer invalidates it. Accidental swallowing of ordinary saliva is not eating or drinking; minute remnants and unavoidable cases have detailed rulings.",
+          "pashto": "په لمانځه کې قصداً خوراک یا څښاک لمونځ باطلوي. د عادي لاړو تېرول خوراک یا څښاک نه دی؛ د غاښونو ترمنځ د پاتې شونو او نه‌مخنیوي وړ حالتونو جزئیات شته.",
+          "dari": "خوردن یا نوشیدن عمدی در نماز آن را باطل می‌کند. فروبردن بزاق معمولی خوردن و نوشیدن نیست؛ دربارهٔ باقی‌ماندهٔ بسیار اندک و موارد اجتناب‌ناپذیر جزئیات وجود دارد."
         },
         {
-          "arabic": "العمل الكثير الذي ليس من أعمال الصلاة",
-          "english": "Deliberate, substantial unrelated movement may invalidate prayer; there is no universal 'three consecutive movements' rule. The assessment depends on amount, need, and school.",
-          "pashto": "ډېر حرکت چې له لمونځ نه وي",
-          "dari": "حرکت زیاد غیر از اعمال نماز"
+          "arabic": "العمل الكثير الأجنبي عن الصلاة",
+          "english": "A substantial amount of unrelated movement may invalidate prayer. There is no universally agreed rule that exactly three movements always invalidate it; amount, appearance, need, and school matter.",
+          "pashto": "له لمانځه سره د تړاو نه لرونکي ډېر حرکتونه لمونځ باطلولای شي. داسې نړیواله قاعده نشته چې دقیقاً درې حرکتونه تل لمونځ باطلوي؛ اندازه، بڼه، اړتیا او مذهب مهم دي.",
+          "dari": "حرکت زیاد و نامربوط به نماز ممکن است آن را باطل کند. قاعدهٔ همگانی وجود ندارد که دقیقاً سه حرکت همیشه نماز را باطل سازد؛ مقدار، ظاهر عمل، ضرورت و مذهب مهم است."
         },
         {
-          "arabic": "انتقاض الطهارة",
-          "english": "Breaking of wudu — 'no prayer for one who has hadath until he performs wudu' (Bukhari 135)",
-          "pashto": "د طهارت ماتېدل",
-          "dari": "باطل شدن طهارت"
+          "arabic": "انتقاض الوضوء أو الطهارة",
+          "english": "If wudu is broken during prayer, the prayer cannot continue as though purity remained. The person must stop and renew purification; how to resume or repeat depends on the school and circumstance (Bukhari 135; Muslim 225).",
+          "pashto": "که د لمانځه پر مهال اودس مات شي، لمونځ د پخواني اوداسه په حالت کې نه شي دوام کولای. پاکوالی تازه کړئ؛ د بېرته پیل یا بیا ادا کولو جزئیات د مذهب او حالت له مخې دي (بخاري ۱۳۵؛ مسلم ۲۲۵).",
+          "dari": "اگر وضو در جریان نماز باطل شود، نمی‌توان نماز را با همان وضو ادامه داد. باید طهارت تجدید شود؛ چگونگی آغاز دوباره یا اعاده به مذهب و وضعیت بستگی دارد (بخاری ۱۳۵؛ مسلم ۲۲۵)."
         },
         {
           "arabic": "انكشاف العورة",
-          "english": "Uncovering the required awrah may affect validity; the area, duration, and whether it was deliberate are treated with detail by the legal schools.",
-          "pashto": "د عورت ښکاره کېدل",
-          "dari": "کشف عورت"
+          "english": "Uncovering the required awrah may invalidate prayer. The area exposed, duration, whether it was deliberate, and whether it was immediately covered have school-specific consequences.",
+          "pashto": "د لازم عورت ښکاره کېدل لمونځ اغېزمنولای یا باطلولای شي. د ښکاره شوې برخې، مودې، قصدي‌والي او سمدستي پټولو حکم د مذهب له مخې توپیر لري.",
+          "dari": "آشکارشدن عورتِ لازم ممکن است نماز را باطل کند. مقدار و مدت آشکارشدن، عمدی‌بودن و پوشاندن فوری آن پیامدهای فقهی متفاوت دارد."
         },
         {
-          "arabic": "الانحراف عن القبلة عمداً",
-          "english": "Deliberately turning away from the Qiblah",
-          "pashto": "په قصد سره د قبلې نه مخ اړول",
-          "dari": "انحراف عمدی از قبله"
+          "arabic": "الانحراف عن القبلة",
+          "english": "Deliberately turning the torso away from the Qiblah without a valid excuse may invalidate prayer. Turning only the eyes or head is not automatically the same ruling; details depend on the movement and school.",
+          "pashto": "بې له شرعي عذر څخه قصداً د بدن سینه او تنه له قبلې اړول لمونځ باطلولای شي. یوازې د سترګو یا سر اړول هماغه حکم نه لري؛ د حرکت او مذهب جزئیات مهم دي.",
+          "dari": "چرخاندن عمدیِ تنه از قبله بدون عذر شرعی ممکن است نماز را باطل کند. صرف چرخاندن چشم یا سر همان حکم را ندارد؛ نوع حرکت و مذهب مهم است."
         },
         {
-          "arabic": "الانشغال الذهني وحده لا يبطل الصلاة؛ وإنما تُبحث الأفعال أو الأقوال الخارجية بحسب نوعها وقدرها",
-          "english": "Distraction or thinking about worldly matters does not by itself invalidate prayer. Actions or speech are assessed by their kind and extent; ordinary thoughts are not a nullifier.",
-          "pashto": "په بل شیزان مشغول کېدل",
-          "dari": "مشغولیت به غیر ذکر الله"
+          "arabic": "الانشغال الذهني",
+          "english": "Ordinary distracting thoughts do not by themselves invalidate prayer, although they can reduce concentration and reward. Physical acts or spoken words are assessed separately.",
+          "pashto": "د دنیا په اړه عادي فکرونه په یوازې ځان لمونځ نه باطلوي، خو خشوع او اجر کمولای شي. بدني حرکتونه او خبرې جلا ارزول کېږي.",
+          "dari": "فکرهای عادی دربارهٔ امور دنیا به‌تنهایی نماز را باطل نمی‌کنند، هرچند حضور قلب و پاداش را کاهش می‌دهند. اعمال بدنی و گفتار جداگانه بررسی می‌شوند."
+        },
+        {
+          "arabic": "انتهاء الوقت",
+          "english": "The end of a prayer's time does not itself make a prayer already validly completed invalid. However, delaying an obligatory prayer until its time exits without excuse is a serious sin; make-up and repentance rules should be learned from a qualified scholar.",
+          "pashto": "د لمانځه د وخت پای ته رسېدل هغه لمونځ نه باطلوي چې مخکې په صحیح ډول بشپړ شوی وي. خو بې عذره د فرض لمانځه تر وخت تېرولو ځنډول لویه ګناه ده؛ د قضا او توبې حکم له باوري عالم څخه زده کړئ.",
+          "dari": "پایان وقت، نمازی را که پیش‌تر درست انجام شده باطل نمی‌کند. اما به‌تأخیر انداختن نماز فرض تا پس از خروج وقت بدون عذر گناه بزرگی است؛ احکام قضا و توبه را از عالم معتبر بیاموزید."
         }
       ]
     },
     {
-      "section": "أوقات الصلاة (Times of the Five Daily Prayers)",
-      "evidence": "حديث عبد الله بن عمرو في أوقات الصلوات الخمس: صحيح مسلم 612a. وتفاصيل بداية الوقت والعذر والجمع تُرجع إلى النصوص والفقه المعتمد.",
+      "section": "أوقات الصلوات الخمس (Times of the Five Daily Prayers)",
+      "evidence": "حديث عبد الله بن عمرو في أوقات الصلوات الخمس: صحيح مسلم 612a. والقرآن يقرر أن الصلاة كتاب موقوت (النساء 4:103). وتختلف بعض معايير الحساب الفقهي، ولا سيما وقت العصر والعشاء.",
       "points": [
         {
-          "arabic": "الفجر: من طلوع الفجر الصادق إلى طلوع الشمس",
-          "english": "Fajr: from true dawn until sunrise",
-          "pashto": "فجر: د صادق فجر څخه تر لمر پاڅېدو",
-          "dari": "فجر: از طلوع فجر صادق تا طلوع آفتاب"
+          "arabic": "الفجر: من الفجر الصادق إلى طلوع الشمس",
+          "english": "Fajr begins at true dawn (the horizontal light spreading across the horizon) and ends at sunrise. It does not begin at the earlier false dawn.",
+          "pashto": "د سهار لمونځ د صادق فجر، یعنې د افق پر اوږدو د رڼا خپرېدو، له راختلو پیلېږي او د لمر په راختلو پای ته رسېږي. د کاذب فجر له وخته نه پیلېږي.",
+          "dari": "وقت فجر با طلوع فجر صادق، یعنی روشنایی افقی در افق، آغاز و با طلوع آفتاب پایان می‌یابد. با سپیدهٔ کاذب آغاز نمی‌شود."
         },
         {
-          "arabic": "الظهر: من زوال الشمس إلى صلاة العصر",
-          "english": "Dhuhr: from zenith (zawal) until the time of Asr begins",
-          "pashto": "ظهر: د لمر له زوال وروسته تر هغه چې د عصر وخت داخل شي",
-          "dari": "ظهر: از زوال آفتاب"
+          "arabic": "الظهر: من زوال الشمس إلى دخول العصر",
+          "english": "Dhuhr begins after the sun passes its zenith (zawal) and ends when Asr begins according to the calculation of the school followed.",
+          "pashto": "د ماسپښین لمونځ د لمر له زوال وروسته پیلېږي او د خپل فقهي مذهب د عصر د وخت په داخلېدو پای ته رسېږي.",
+          "dari": "ظهر پس از زوال خورشید آغاز می‌شود و با داخل‌شدن وقت عصر مطابق معیار مذهب مورد پیروی پایان می‌یابد."
         },
         {
-          "arabic": "العصر: ما لم تصفر الشمس (وعند الجمهور إلى الغروب مع الكراهة)",
-          "english": "Asr begins when its juristic shadow criterion is met. A report names yellowing of the sun as a time limit; delaying until then is blameworthy, and jurists explain the valid end time and necessity cases differently.",
-          "pashto": "د عصر د وخت پیل د فقهي سیوري له مخې ټاکل کېږي؛ د لمر ژېړېدل د ځنډولو د ناپسند وخت په توګه په روایت کې یاد شوي، او د پای جزئیات فقهي توپیر لري.",
-          "dari": "آغاز عصر بر اساس معیار سایه در فقه تعیین می‌شود؛ زردشدن آفتاب در روایت حدّ تأخیر ناپسند دانسته شده و جزئیات پایان وقت اختلافی است."
+          "arabic": "العصر: من تحقق معيار الظل إلى الغروب",
+          "english": "Asr begins when an object's shadow, measured after subtracting its shortest midday shadow, reaches the school's criterion. Most schools use one object-length; the relied-upon Hanafi calculation is commonly two lengths, although a one-length view is also recognised within Hanafi scholarship. Asr's time extends to sunset, but deliberately delaying until the sun yellows is blameworthy (Muslim 612a).",
+          "pashto": "د عصر وخت هغه مهال پیلېږي چې د شي سیوری، د نیمې ورځې د تر ټولو لنډ سیوري له منفي کولو وروسته، د مذهب ټاکلي اندازې ته ورسېږي. ډېری مذهبونه د شي د یوه اوږدوالي سیوری کاروي؛ په حنفي فقه کې مشهور معیار دوه اوږدوالی دی، خو د یوه اوږدوالي نظر هم په حنفي علماوو کې شته. وخت تر لمر لوېدو رسېږي، خو تر ژېړېدو ځنډول ناپسند دي (مسلم ۶۱۲a).",
+          "dari": "عصر هنگامی آغاز می‌شود که سایهٔ جسم، پس از کسر کوتاه‌ترین سایهٔ ظهر، به معیار مذهب برسد. بیشتر مذاهب یک برابر طول جسم را معیار می‌گیرند؛ معیار مشهور حنفی دو برابر است، هرچند نظر یک‌برابری نیز در میان علمای حنفی شناخته شده است. وقت عصر تا غروب ادامه دارد، اما تأخیر عمدی تا زردشدن آفتاب نکوهیده است (مسلم ۶۱۲a).",
+          "school_note": "For the one-shadow/two-shadow difference, see MJC Fatawa (2022) and SeekersGuidance (Hanafi Asr Time). Follow a locally approved timetable for your school/community."
         },
         {
-          "arabic": "المغرب: من الغروب إلى دخول وقت العشاء",
-          "english": "Maghrib: from sunset until Isha time",
-          "pashto": "مغرب: د لمر د لوېدو څخه",
-          "dari": "مغرب: از غروب آفتاب"
+          "arabic": "المغرب: من غروب الشمس إلى زوال الشفق",
+          "english": "Maghrib begins at sunset. Its time ends when the relevant twilight disappears. The majority identify this as the disappearance of the red twilight; the classical Hanafi position associated with Imam Abu Hanifa uses the disappearance of the remaining white twilight, while Hanafi authorities also discuss the red-twilight view.",
+          "pashto": "د ماښام لمونځ د لمر په لوېدو پیلېږي. د هغه پای د اړوند شفق په ورکېدو دی. د ډېرو مذهبونو له مخې سور شفق ختمېدل معیار دی؛ د امام ابوحنیفه مشهور کلاسیک نظر د پاتې سپین شفق ورکېدل ګڼي، خو په حنفي فقه کې د سور شفق نظر هم څېړل شوی.",
+          "dari": "مغرب با غروب آفتاب آغاز می‌شود و با ناپدیدشدن شفق مربوط پایان می‌یابد. معیار بیشتر مذاهب ناپدیدشدن سرخیِ شفق است؛ نظر کلاسیک مشهور امام ابوحنیفه ناپدیدشدن سفیدیِ باقی‌مانده را معیار می‌گیرد، هرچند دیدگاه شفق سرخ نیز در فقه حنفی مطرح شده است.",
+          "school_note": "See the cited fiqh discussions on the definition of shafaq. This affects calculated Maghrib/Isha timetables; do not rely on a fixed number of minutes after sunset."
         },
         {
-          "arabic": "العشاء: إلى منتصف الليل (ومدّته عند الحنفية إلى طلوع الفجر)",
-          "english": "Isha has an preferred time and an extended time whose details differ among jurists. Sahih Muslim 612a mentions half the night; do not summarize this as a simple Hanafi-versus-majority split.",
-          "pashto": "د عشا لپاره غوره او پراخ وخت شته؛ د صحیح مسلم ۶۱۲a روایت نیمه شپه یادوي او د نورو جزئیاتو په اړه د مذهبونو نظرونه توپیر لري.",
-          "dari": "برای عشا وقت فضیلت و وقت گسترده‌تری مطرح است؛ روایت صحیح مسلم ۶۱۲a نیمه‌شب را ذکر می‌کند و جزئیات دیگر میان مذاهب متفاوت است."
+          "arabic": "العشاء: بعد زوال الشفق",
+          "english": "Isha begins after the relevant twilight disappears. Sahih Muslim 612a describes its time up to the middle of the night. Jurists distinguish the preferred/choice time from an extended or necessity time: many schools allow a necessity extension to true dawn with conditions, while Hanafi fiqh commonly treats true dawn as the legal end but strongly discourages unjustified delay beyond the middle of the night. Follow your school and local timetable.",
+          "pashto": "د ماخوستن لمونځ د اړوند شفق له ورکېدو وروسته پیلېږي. صحیح مسلم ۶۱۲a یې وخت د شپې تر منځه بیانوي. فقهاء د غوره/اختیاري وخت او د ضرورت د پراخ وخت ترمنځ توپیر کوي: په ډېرو مذهبونو کې د شرطونو له مخې تر صادق فجره د ضرورت پراختیا شته؛ په حنفي فقه کې عموماً شرعي پای صادق فجر ګڼل کېږي، خو له نیمې شپې وروسته بې عذره ځنډ سخت ناپسند دی. د خپل مذهب او سیمه‌ییز تقویم پیروي وکړئ.",
+          "dari": "عشا پس از ناپدیدشدن شفق مربوط آغاز می‌شود. صحیح مسلم ۶۱۲a وقت آن را تا نیمه‌شب بیان می‌کند. فقها میان وقت فضیلت/اختیار و وقت گسترده یا ضرورت تفاوت می‌گذارند: بسیاری از مذاهب با شرایطی امتداد ضرورت تا فجر صادق را می‌پذیرند؛ در فقه حنفی معمولاً پایان شرعی فجر صادق دانسته می‌شود، اما تأخیر بی‌عذر پس از نیمه‌شب به‌شدت نکوهیده است. از مذهب و تقویم معتبر محل خود پیروی کنید."
+        },
+        {
+          "arabic": "الليل الشرعي ومنتصفه",
+          "english": "For rulings that refer to 'Islamic midnight', calculate the midpoint of the night from sunset (Maghrib) to true dawn (Fajr), not automatically 12:00 a.m. The exact consequences for Isha and voluntary night prayer depend on the school and ruling being discussed.",
+          "pashto": "د «شرعي نیمې شپې» د حساب لپاره د ماښام له لمر لوېدو څخه تر صادق فجر پورې موده نیمه کړئ؛ دا لازماً د شپې ۱۲ بجې نه دي. د عشا او نفلي شپني لمانځه حکم د مسئلې او مذهب له مخې توپیر لري.",
+          "dari": "برای محاسبهٔ «نیمه‌شب شرعی»، فاصلهٔ غروب تا فجر صادق را نصف کنید؛ این زمان لزوماً ساعت ۱۲ شب نیست. حکم آن برای عشا و نماز شب به مسئله و مذهب بستگی دارد."
         }
       ]
     },
     {
-      "section": "عدد الركعات (Rak'ah Counts)",
+      "section": "عدد ركعات الفرائض والسنن (Rak'ah Counts)",
       "points": [
         {
           "arabic": "الفجر: ركعتان فرض",
-          "english": "Fajr: 2 obligatory rak'ahs. The two before it are a strongly emphasized sunnah, not part of the obligatory count.",
-          "pashto": "فجر: دوه فرض رکعته؛ دوه مخکیني رکعته ټینګار شوی سنت دي او د فرضو په شمېر کې نه راځي.",
-          "dari": "فجر: دو رکعت فرض؛ دو رکعت پیش از آن سنت مؤکد است و جزو تعداد فرض نیست."
+          "english": "Fajr: 2 obligatory rak'ahs. The 2 before Fajr are a strongly emphasised Sunnah and are additional to the fard.",
+          "pashto": "فجر: دوه فرض رکعته. تر فرض مخکې دوه رکعته ټینګار شوی سنت دي او له فرضو جلا دي.",
+          "dari": "فجر: دو رکعت فرض. دو رکعت پیش از آن سنت مؤکد است و جدا از فرض به‌شمار می‌رود."
         },
         {
           "arabic": "الظهر: أربع ركعات فرض",
-          "english": "Dhuhr: 4 obligatory rak'ahs. Sunnah prayers before and after are additional and reported in more than one form; they are not part of the fard count.",
-          "pashto": "ظهر: څلور فرض رکعته؛ مخکیني او وروستي سنتونه جلا دي او په بېلابېلو بڼو روایت شوي.",
-          "dari": "ظهر: چهار رکعت فرض؛ سنت‌های پیش و پس از آن جدا هستند و در چند صورت روایت شده‌اند."
+          "english": "Dhuhr: 4 obligatory rak'ahs. Sunnah prayers before and after are additional; their recommended arrangements are transmitted in more than one form.",
+          "pashto": "ظهر: څلور فرض رکعته. مخکیني او وروستي سنتونه جلا دي؛ د هغو مستحب ترتیب په روایتونو کې په څو بڼو راغلی.",
+          "dari": "ظهر: چهار رکعت فرض. سنت‌های پیش و پس از آن جدا هستند و صورت‌های مستحب آن در روایت‌ها به چند شکل آمده است."
         },
         {
           "arabic": "العصر: أربع ركعات فرض",
-          "english": "Asr: 4 obligatory rak'ahs. Voluntary prayers before it are reported but are not part of its obligatory count.",
-          "pashto": "عصر: څلور فرض رکعته؛ مخکیني نفلي رکعتونه د فرضو په شمېر کې نه دي.",
-          "dari": "عصر: چهار رکعت فرض؛ رکعت‌های مستحب پیش از آن جزو فرض نیستند."
+          "english": "Asr: 4 obligatory rak'ahs. Voluntary prayer before it is additional and not part of the fard count.",
+          "pashto": "عصر: څلور فرض رکعته. تر دې مخکې نفلي لمونځ جلا دی او د فرضو په شمېر کې نه راځي.",
+          "dari": "عصر: چهار رکعت فرض. نماز مستحب پیش از آن جداست و جزو تعداد فرض نیست."
         },
         {
           "arabic": "المغرب: ثلاث ركعات فرض",
-          "english": "Maghrib: 3 obligatory rak'ahs. Additional sunnah prayers are separate.",
-          "pashto": "مغرب: درې فرض رکعته؛ ورپسې سنتونه جلا دي.",
-          "dari": "مغرب: سه رکعت فرض؛ سنت‌های پس از آن جدا هستند."
+          "english": "Maghrib: 3 obligatory rak'ahs. The Sunnah prayer after it is additional.",
+          "pashto": "مغرب: درې فرض رکعته. ورپسې سنت لمونځ جلا دی.",
+          "dari": "مغرب: سه رکعت فرض. نماز سنت پس از آن جداست."
         },
         {
           "arabic": "العشاء: أربع ركعات فرض",
-          "english": "Isha: 4 obligatory rak'ahs. Sunnah prayers and Witr are additional; the number and form of Witr have more than one reported practice.",
-          "pashto": "عشا: څلور فرض رکعته؛ سنتونه او وتر جلا دي، او د وتر د رکعتونو شمېر او طریقه په روایتونو کې بېلابېل دي.",
-          "dari": "عشا: چهار رکعت فرض؛ سنت و وتر جدا هستند و تعداد و روش وتر در روایت‌ها متفاوت است."
+          "english": "Isha: 4 obligatory rak'ahs. Sunnah prayers and Witr are additional; Witr's legal status and number vary by school.",
+          "pashto": "عشا: څلور فرض رکعته. سنتونه او وتر جلا دي؛ د وتر فقهي درجه او د رکعتونو شمېر د مذهبونو له مخې توپیر لري.",
+          "dari": "عشا: چهار رکعت فرض. سنت‌ها و وتر جدا هستند؛ حکم فقهی و تعداد رکعت‌های وتر میان مذاهب تفاوت دارد."
         },
         {
-          "arabic": "الجمعة: ركعتان فرض بعد الخطبة لمن وجبت عليه بشروطها",
-          "english": "Jumu'ah: 2 obligatory rak'ahs after the khutbah for those on whom it is due. Its conditions and the number of voluntary prayers around it differ in the legal literature.",
-          "pashto": "جمعه: دوه فرض",
-          "dari": "جمعه: دو رکعت فرض"
+          "arabic": "الجمعة: ركعتان فرض بعد الخطبة لمن وجبت عليه",
+          "english": "Jumu'ah: 2 obligatory rak'ahs after the khutbah for a person who is legally required and meets its conditions. Jumu'ah replaces Dhuhr for those for whom it is validly obligatory; detailed eligibility and conditions vary.",
+          "pashto": "جمعه: د خطبې وروسته دوه فرض رکعته د هغه چا لپاره چې پرې جمعه واجب وي او شرطونه پوره کړي. د داسې کس لپاره جمعه د ظهر ځای نیسي؛ د وجوب او شرطونو جزئیات توپیر لري.",
+          "dari": "جمعه: دو رکعت فرض پس از خطبه برای کسی که جمعه بر او واجب است و شرایط را دارد. برای چنین شخصی جمعه جای ظهر را می‌گیرد؛ شرایط و اهلیت جزئیات فقهی دارد."
         }
       ]
     },
     {
-      "section": "صفة أداء الصلاة خطوة بخطوة (How to Pray — Step by Step)",
+      "section": "صفة أداء الصلاة خطوة بخطوة (How to Perform the Prayer)",
       "points": [
         {
-          "arabic": "1- الوضوء والطهارة والاستقبال القبلة",
-          "english": "1- Purify with wudu, face the Qiblah, cover the awrah",
-          "pashto": "1- وضو، قبلې ته مخ، د عورت پټول",
-          "dari": "1- وضو، رو به قبله، پوشاندن عورت"
+          "arabic": "1- التطهر والاستعداد واستقبال القبلة",
+          "english": "Make wudu or ghusl as required; ensure clothing and the place are clean, cover the awrah, check that the prayer time has begun, and face the Qiblah.",
+          "pashto": "د اړتیا له مخې اودس یا غسل وکړئ؛ جامې او ځای پاک وساتئ، عورت پټ کړئ، د لمانځه وخت وګورئ او قبلې ته مخ کړئ.",
+          "dari": "مطابق نیاز وضو یا غسل کنید؛ پاکی لباس و محل را بررسی کنید، عورت را بپوشانید، داخل‌شدن وقت را مطمئن شوید و رو به قبله بایستید."
         },
         {
-          "arabic": "2- تكبيرة الإحرام مع رفع اليدين",
-          "english": "2- Say Allahu Akbar; raising the hands is reported. Place the right hand over the left while standing, following the placement taught by your school.",
-          "pashto": "2- تکبیر او د لاسونو ایښودل",
-          "dari": "2- تکبیر و بالا بردن دست‌ها"
+          "arabic": "2- النية وتكبيرة الإحرام",
+          "english": "Intend the specific prayer in your heart, then say 'Allahu Akbar' to begin. Raising the hands at this point is a well-established Sunnah reported in Bukhari 735.",
+          "pashto": "په زړه کې د لمانځه نیت وکړئ، بیا د پیل لپاره «الله اکبر» ووایئ. د دې تکبیر پر مهال د لاسونو پورته کول په بخاري ۷۳۵ کې روایت شوی سنت دی.",
+          "dari": "نماز مورد نظر را در قلب نیت کنید و سپس برای آغاز «الله اکبر» بگویید. بالا بردن دست‌ها هنگام این تکبیر سنتی مستند در بخاری ۷۳۵ است."
         },
         {
-          "arabic": "3- دعاء الاستفتاح ثم التعوذ وقراءة الفاتحة وما تيسر من القرآن",
-          "english": "3- Optionally recite an opening supplication; seek refuge in Allah; recite al-Fatihah, then additional Qur'an in the first two rak'ahs. Follower recitation rules differ among schools.",
-          "pashto": "3- افتتاح دعا، فاتحه او بله سوره",
-          "dari": "3- استفتاح، فاتحه و سوره"
+          "arabic": "3- القيام والقراءة",
+          "english": "Stand calmly. Place the hands according to the school you follow. Optionally read an opening supplication; then seek refuge in Allah, recite the Basmalah according to your school, al-Fatihah, and additional Qur'an in the first two rak'ahs of the obligatory prayers. Follower recitation rules differ.",
+          "pashto": "په سکون ودرېږئ. لاسونه د خپل مذهب له طریقې سره سم کېږدئ. که غواړئ د استفتاح دعا ووایئ؛ بیا استعاذه، بسم الله د خپل مذهب له مخې، فاتحه او د فرض لمانځه په لومړیو دوو رکعتونو کې بله قرآني برخه ولولئ. د مقتدي د قرائت حکم توپیر لري.",
+          "dari": "با آرامش بایستید. دست‌ها را مطابق مذهب خود قرار دهید. در صورت تمایل دعای استفتاح بخوانید؛ سپس استعاذه، بسم‌الله مطابق مذهب، فاتحه و در دو رکعت نخست نماز فرض مقداری قرآن دیگر بخوانید. حکم قرائت مأموم اختلافی است."
         },
         {
-          "arabic": "4- الركوع مع الطمأنينة ثم «سمع الله لمن حمده ربنا ولك الحمد»",
-          "english": "4- Bow with tranquility. Rise fully upright; the imam and person praying alone say 'Sami'a Allahu liman hamidah', followed by a reported praise such as 'Rabbana wa laka al-hamd'.",
-          "pashto": "4- رکوع، بیا پورته کېدل",
-          "dari": "4- رکوع و برخاستن"
+          "arabic": "4- الركوع",
+          "english": "Say 'Allahu Akbar' and bow. Place the hands on the knees in the usual manner, keep still, and say 'Subhana Rabbiyal-'Azim'. The number of repetitions is a Sunnah detail.",
+          "pashto": "«الله اکبر» ووایئ او رکوع ته ولاړ شئ. لاسونه پر زنګونونو کېږدئ، سکون وساتئ او «سبحان ربي العظيم» ووایئ. د تکرار شمېر د سنتو له جزئیاتو څخه دی.",
+          "dari": "«الله اکبر» بگویید و به رکوع بروید. دست‌ها را بر زانو بگذارید، آرامش داشته باشید و «سبحان ربي العظيم» بگویید. تعداد تکرار از جزئیات سنت است."
         },
         {
-          "arabic": "5- السجود مع جبهة وأنف والكفين والركبتين وأطراف القدمين",
-          "english": "5- Prostrate with the seven body parts named in the hadith: forehead (including the nose), both hands, both knees, and the toes of both feet; maintain tranquility.",
-          "pashto": "5- سجده",
-          "dari": "5- سجده"
+          "arabic": "5- الرفع من الركوع والاعتدال",
+          "english": "Rise fully upright. The imam and person praying alone say 'Sami'a Allahu liman hamidah'; the praise 'Rabbana wa laka al-hamd' is also said, with role-specific details differing by school.",
+          "pashto": "له رکوعه بشپړ نېغ پورته شئ. امام او یوازې لمونځ کوونکی «سمع الله لمن حمده» وایي؛ «ربنا ولك الحمد» هم ویل کېږي، خو د امام او مقتدي تفصیل د مذهب له مخې توپیر لري.",
+          "dari": "از رکوع کاملاً برخیزید. امام و نمازگزار تنها «سمع الله لمن حمده» می‌گویند؛ «ربنا ولك الحمد» نیز گفته می‌شود، اما جزئیات برای امام و مأموم میان مذاهب تفاوت دارد."
         },
         {
-          "arabic": "6- الجلوس بين السجدتين ثم السجدة الثانية",
-          "english": "6- Sit with tranquility between the two prostrations, then perform the second prostration.",
-          "pashto": "6- د سجدو تر منځ ناسته",
-          "dari": "6- نشست بین سجدات"
+          "arabic": "6- السجدة الأولى",
+          "english": "Say 'Allahu Akbar' and prostrate. Place the body as taught, using the seven prostration parts described in the hadith; maintain tranquillity and say 'Subhana Rabbiyal-A'la'.",
+          "pashto": "«الله اکبر» ووایئ او سجده وکړئ. بدن د نبوي لارښوونې له مخې کېږدئ او د حدیث اووه غړي وکاروئ؛ سکون وساتئ او «سبحان ربي الأعلى» ووایئ.",
+          "dari": "«الله اکبر» بگویید و سجده کنید. بدن را مطابق آموزش نبوی قرار دهید و اعضای هفت‌گانهٔ سجده را به کار برید؛ آرامش داشته باشید و «سبحان ربي الأعلى» بگویید."
         },
         {
-          "arabic": "7- الوقوف للركعة الثانية ونحوها",
-          "english": "7- Stand for the second rak'ah and repeat",
-          "pashto": "7- دویم رکعت",
-          "dari": "7- رکعت دوم"
+          "arabic": "7- الجلوس بين السجدتين ثم السجدة الثانية",
+          "english": "Rise and sit with tranquillity between the two prostrations; say a supplication such as 'Rabbighfir li'. Then say 'Allahu Akbar' and perform the second prostration.",
+          "pashto": "پورته شئ او د دوو سجدو ترمنځ په سکون کېنئ؛ لکه «رب اغفر لي» دعا ووایئ. بیا «الله اکبر» ووایئ او دویمه سجده وکړئ.",
+          "dari": "برخیزید و میان دو سجده با آرامش بنشینید؛ دعایی مانند «رب اغفر لي» بخوانید. سپس «الله اکبر» بگویید و سجدهٔ دوم را انجام دهید."
         },
         {
-          "arabic": "8- بعد الركعة الثانية الجلوس للتشهد الأول في الصلاة الثلاثية أو الرباعية ثم القيام",
-          "english": "8- After the second rak'ah, sit for the first tashahhud in prayers with three or four rak'ahs, then stand for the remaining rak'ahs. The exact sitting details vary by prayer and school.",
-          "pashto": "8- دویم رکعت کې لومړی تشهد",
-          "dari": "8- تشهد اول در رکعت دوم"
+          "arabic": "8- الركعة التالية والتشهد الأول",
+          "english": "Stand for the next rak'ah and repeat the sequence. In a three- or four-rak'ah prayer, sit after the second rak'ah for the first tashahhud, then stand for the remaining rak'ahs.",
+          "pashto": "د بل رکعت لپاره ودرېږئ او همدا ترتیب تکرار کړئ. په درې یا څلور رکعته لمانځه کې له دویم رکعت وروسته د لومړي تشهد لپاره کېنئ، بیا پاتې رکعتونو ته ودرېږئ.",
+          "dari": "برای رکعت بعدی برخیزید و همین ترتیب را تکرار کنید. در نماز سه یا چهار رکعتی، پس از رکعت دوم برای تشهد اول بنشینید و سپس برای رکعت‌های باقی‌مانده برخیزید."
         },
         {
-          "arabic": "9- في الركعة الأخيرة التشهد والصلاة على النبي ﷺ والدعاء ثم التسليم يميناً ويساراً",
-          "english": "9- In the final sitting, recite tashahhud and blessings upon the Prophet ﷺ; supplicate, then end with taslim. The legal status and exact forms have school-specific detail.",
-          "pashto": "9- وروستی تشهد، درود، دعا او سلام",
-          "dari": "9- تشهد آخر، صلوات، دعا و سلام"
+          "arabic": "9- التشهد الأخير والدعاء والتسليم",
+          "english": "In the final sitting, recite the tashahhud, send blessings upon the Prophet ﷺ, and make a supplication before ending. Finish with taslim in the form taught by your school.",
+          "pashto": "په وروستۍ ناسته کې تشهد ولولئ، پر رسول الله ﷺ درود ووایئ او له پای ته رسولو مخکې دعا وکړئ. بیا د خپل مذهب د طریقې له مخې سلام وګرځوئ.",
+          "dari": "در نشستن پایانی تشهد بخوانید، بر پیامبر ﷺ صلوات بفرستید و پیش از پایان دعا کنید. سپس مطابق روش مذهب خود سلام دهید."
         }
       ]
     },
     {
-      "section": "أحكام خاصة (Special Rulings)",
+      "section": "أحكام خاصة (Special Situations and Other Prayers)",
       "points": [
         {
-          "arabic": "صلاة الجنازة: أربع تكبيرات بلا ركوع ولا سجود",
-          "english": "Funeral prayer: four takbirs, no ruku or sujud (Bukhari 1333)",
-          "pashto": "جنازه: څلور تکبیرونه، بې له رکوع او سجده",
-          "dari": "نماز میت: چهار تکبیر، بدون رکوع و سجده"
+          "arabic": "صلاة الجنازة",
+          "english": "Funeral prayer is performed standing, with four takbirs in the well-known Prophetic practice, and has no ruku or sujud (Bukhari 1333). Recitations, supplication, and details vary by school.",
+          "pashto": "د جنازې لمونځ په ولاړه ادا کېږي؛ په مشهوره نبوي طریقه کې څلور تکبیرونه لري او رکوع او سجده نه لري (بخاري ۱۳۳۳). قرائت، دعا او جزئیات د مذهب له مخې توپیر لري.",
+          "dari": "نماز جنازه ایستاده و در روش مشهور نبوی با چهار تکبیر خوانده می‌شود و رکوع و سجده ندارد (بخاری ۱۳۳۳). قرائت، دعا و جزئیات میان مذاهب تفاوت دارد."
         },
         {
-          "arabic": "قيام رمضان سنة، وقد وردت صفات وأعداد متعددة في الروايات والفقه",
-          "english": "Night prayer in Ramadan is a confirmed sunnah. Reports describe different numbers and formats; do not state that Taraweeh has one universally fixed number. Sahih al-Bukhari 1147 describes the Prophet's usual night prayer.",
-          "pashto": "د رمضان د شپې لمونځ سنت دی؛ په روایتونو کې د رکعتونو بېلابېل شمېر او طریقې راغلي، نو یو شمېر د ټولو لپاره لازمي مه ګڼئ.",
-          "dari": "نماز شب رمضان سنت است؛ در روایت‌ها تعداد و صورت‌های مختلفی آمده و نباید یک تعداد را برای همه الزامی دانست."
+          "arabic": "قيام رمضان والتراويح",
+          "english": "Night prayer in Ramadan is a confirmed Sunnah. Reports describe different numbers and formats. Bukhari 1147 records the Prophet's usual night prayer; it should not be used alone to declare one universally compulsory Taraweeh count.",
+          "pashto": "د رمضان د شپې لمونځ ټینګار شوی سنت دی. په روایتونو کې د رکعتونو شمېر او طریقې بېلابېلې دي. بخاري ۱۱۴۷ د رسول الله ﷺ د معمول شپني لمانځه روایت دی؛ یوازې پر دې روایت د ټولو لپاره د تراویحو یو لازمي شمېر نه شي ټاکل کېدای.",
+          "dari": "نماز شب رمضان سنت مؤکد است. در روایت‌ها تعداد و صورت‌های مختلفی آمده است. بخاری ۱۱۴۷ نماز شب معمول پیامبر ﷺ را گزارش می‌کند؛ این روایت به‌تنهایی تعداد الزام‌آور و یگانه‌ای برای تراویح همه تعیین نمی‌کند."
         },
         {
-          "arabic": "الصلوات النافلة: راتبة الفجر خير من الدنيا، وقيام الليل «أفضل الصلاة بعد الفريضة صلاة الليل» (رواه مسلم، 1163)",
-          "english": "Nafl prayers: the Fajr sunnahs are better than the world; night prayer is the best prayer after the obligatory ones (Muslim 1163)",
-          "pashto": "نافله لمونځونه: د شپې لمونځ غوره نافله ده",
-          "dari": "نوافل: نماز شب بهترین نافله است"
+          "arabic": "الوتر والنوافل والرواتب",
+          "english": "Witr is prayed after Isha and before true dawn. The Hanafi school classifies it as wajib and commonly performs three rak'ahs; other schools classify it as a strongly emphasised Sunnah and recognise more than one format. Regular Sunnah prayers (rawatib) are additional to the five fard prayers; Muslim 728b reports the virtue of twelve voluntary rak'ahs in a day and night.",
+          "pashto": "وتر د عشا وروسته او د صادق فجر مخکې ادا کېږي. حنفي مذهب یې واجب ګڼي او عموماً درې رکعته کوي؛ نور مذهبونه یې ټینګار شوی سنت بولي او څو طریقې مني. رواتب سنتونه له پنځو فرضو جلا دي؛ مسلم ۷۲۸b د ورځې او شپې د دولسو نفلي رکعتونو فضیلت بیانوي.",
+          "dari": "وتر پس از عشا و پیش از فجر صادق خوانده می‌شود. مذهب حنفی آن را واجب می‌داند و معمولاً سه رکعت می‌خواند؛ مذاهب دیگر آن را سنت مؤکد دانسته و صورت‌های مختلفی می‌پذیرند. سنت‌های راتبه جدا از پنج نماز فرض‌اند؛ مسلم ۷۲۸b فضیلت دوازده رکعت نافله در شبانه‌روز را گزارش می‌کند."
         },
         {
-          "arabic": "صلاة الخوف والسفر",
-          "english": "Prayer while traveling and prayer in danger have specific concessions. Travel distance, duration, combining, and fear-prayer formats have juristic detail; Qur'an 4:101-103 and 4:102 are key references.",
-          "pashto": "د سفر او وېرې لمونځ ځانګړي رخصتونه لري؛ د سفر واټن، موده، جمع او د وېرې طریقې د فقهي مذهبونو جزئیات لري.",
-          "dari": "نماز سفر و خوف رخصت‌های ویژه دارد؛ مسافت و مدت سفر، جمع نمازها و روش نماز خوف جزئیات فقهی دارد."
+          "arabic": "صلاة السفر وقصر الرباعية",
+          "english": "A qualifying traveller shortens the four-rak'ah obligatory prayers (Dhuhr, Asr, Isha) to two according to the rules of their school; Fajr remains two and Maghrib three. In Hanafi law, shortening during qualifying travel is generally treated as wajib; other schools generally describe it as a confirmed concession/Sunnah, with details. The qualifying distance, intended stay, and conditions differ among schools (Qur'an 4:101; Bukhari 1089-1090).",
+          "pashto": "هغه مسافر چې د خپل مذهب شرطونه پوره کړي، د څلور رکعته فرض لمونځونه (ظهر، عصر او عشا) دوه رکعته کوي؛ فجر دوه او مغرب درې رکعته پاتې کېږي. په حنفي فقه کې د معتبر سفر پر مهال قصر عموماً واجب ګڼل کېږي؛ نور مذاهب یې عموماً ټینګار شوی رخصت/سنت بولي، له جزئیاتو سره. د سفر واټن، د پاتې کېدو نیت او شرطونه د مذهبونو ترمنځ توپیر لري (نساء ۴:۱۰۱؛ بخاري ۱۰۸۹–۱۰۹۰).",
+          "dari": "مسافری که شرایط مذهب خود را داشته باشد، نمازهای فرض چهار رکعتی (ظهر، عصر و عشا) را دو رکعت می‌خواند؛ فجر دو و مغرب سه رکعت باقی می‌ماند. در فقه حنفی، قصر در سفر واجد شرایط عموماً واجب دانسته می‌شود؛ مذاهب دیگر عموماً آن را رخصت/سنت مؤکد می‌دانند، با جزئیات خاص خود. مسافت سفر، نیت مدت اقامت و شرایط آن میان مذاهب تفاوت دارد (نساء ۴:۱۰۱؛ بخاری ۱۰۸۹–۱۰۹۰)."
         },
         {
-          "arabic": "يصلي المريض قائماً إن استطاع، فإن عجز فقاعداً، فإن عجز فعلى جنبه، بحسب القدرة",
-          "english": "A person who cannot stand prays sitting; if unable to sit, they pray lying on their side, doing what they can without harm. The Prophetic instruction is in Sahih al-Bukhari 1117; details for specific conditions should be discussed with a clinician and qualified scholar.",
-          "pashto": "ناروغ که ولاړېدای شي ولاړ دې لمونځ وکړي؛ که نه شي کولای، ناست او که دا هم نه شي کولای، پر اړخ دې د خپل توان له مخې لمونځ وکړي. د ځانګړي حالت لپاره له ډاکټر او باوري عالم سره سلا وکړئ.",
-          "dari": "بیمار اگر می‌تواند ایستاده نماز بخواند؛ اگر نمی‌تواند نشسته و اگر آن هم ممکن نیست، به پهلو و به اندازهٔ توان نماز بخواند. دربارهٔ وضعیت خاص با پزشک و عالم واجد صلاحیت مشورت کنید."
+          "arabic": "الجمع بين الصلاتين",
+          "english": "Combining Dhuhr with Asr or Maghrib with Isha is permitted only in situations and under conditions recognised by the school followed (for example, certain travel, pilgrimage, rain, or hardship cases). The Hanafi school is more restrictive than the other major schools. Do not assume every traveller may combine in every circumstance.",
+          "pashto": "د ظهر او عصر، یا د مغرب او عشا یوځای کول یوازې په هغو حالتونو او شرطونو کې روا دي چې ستاسې فقهي مذهب یې مني؛ لکه ځینې سفرونه، حج، باران یا سختي. حنفي مذهب د نورو مشهورو مذهبونو په پرتله محدود نظر لري. هر مسافر دې په هر حالت کې جمع نه کوي.",
+          "dari": "جمع‌کردن ظهر با عصر یا مغرب با عشا تنها در وضعیت‌ها و شرایطی جایز است که مذهب مورد پیروی می‌پذیرد؛ مانند برخی سفرها، حج، باران یا دشواری. مذهب حنفی از مذاهب مشهور دیگر محدودتر است. هر مسافری در هر وضعیتی مجاز به جمع نیست."
         },
         {
-          "arabic": "من نام عن صلاة أو نسيها يصليها حين يذكرها؛ أما المتعمد فتفصيل القضاء بحسب المذهب",
-          "english": "If sleep or forgetfulness causes a prayer to be missed, pray it when you remember (Sahih al-Bukhari 597). The ruling and repentance for deliberately missing a prayer require qualified, school-specific guidance.",
-          "pashto": "که څوک د خوب یا هېرېدو له امله لمونځ پرېږدي، چې یاد یې شي ادا دې کړي (صحیح بخاري ۵۹۷). د قصداً پرېښودل شوي لمانځه د قضا او توبې حکم له باوري عالم او خپل مذهب سره وڅېړئ.",
-          "dari": "اگر نماز به‌سبب خواب یا فراموشی فوت شود، هنگام یادآوری ادا شود (صحیح بخاری ۵۹۷). حکم قضا و توبه برای ترک عمدی را با عالم واجد صلاحیت و مطابق مذهب خود بررسی کنید."
+          "arabic": "صلاة المريض والعاجز",
+          "english": "A person prays standing if able; if unable, sitting; if unable to sit, lying on the side. Use gestures for bowing and prostration when needed and do not cause serious harm (Bukhari 1117). Detailed alternatives depend on actual ability and the school followed.",
+          "pashto": "ناروغ که توان ولري ولاړ لمونځ کوي؛ که نه، ناست؛ او که ناسته هم نه شي کولای، پر اړخ پروت. د اړتیا پر مهال د رکوع او سجدو لپاره اشاره کوي او ځان ته جدي زیان نه رسوي (بخاري ۱۱۱۷). تفصیل د واقعي توان او مذهب له مخې دی.",
+          "dari": "بیمار اگر توان دارد ایستاده نماز بخواند؛ اگر نه، نشسته و اگر نشستن ممکن نیست، به پهلو. در صورت نیاز برای رکوع و سجده اشاره کند و به خود آسیب جدی نرساند (بخاری ۱۱۱۷). جزئیات به توان واقعی و مذهب بستگی دارد."
+        },
+        {
+          "arabic": "صلاة الخوف",
+          "english": "Prayer during danger has specific formats described in Qur'an 4:102. Its form depends on the nature of danger and circumstances; learn it from a qualified scholar rather than improvising from a short summary.",
+          "pashto": "د خطر پر مهال د لمانځه ځانګړې طریقې په قرآن ۴:۱۰۲ کې بیان شوې دي. طریقه د خطر او حالت له مخې بدلېږي؛ یوازې له لنډ متن څخه خپله طریقه مه جوړوئ، بلکې له باوري عالم څخه یې زده کړئ.",
+          "dari": "برای نماز در حالت خطر، صورت‌های خاصی در قرآن ۴:۱۰۲ بیان شده است. روش آن به نوع خطر و شرایط بستگی دارد؛ از خلاصهٔ کوتاه خودسرانه روش نسازید و از عالم معتبر بیاموزید."
+        },
+        {
+          "arabic": "من نام عن صلاة أو نسيها",
+          "english": "Whoever misses a prayer through sleep or forgetfulness should pray it when they remember (Bukhari 597). This report concerns sleep and forgetfulness; it should not be used to erase the separate seriousness of deliberately missing prayer.",
+          "pashto": "څوک چې د خوب یا هېرېدو له امله لمونځ له لاسه ورکړي، چې یاد یې شي ادا دې کړي (بخاري ۵۹۷). دا روایت د خوب او هېرېدو په اړه دی؛ قصداً د لمانځه پرېښودلو جدي حکم ترې مه لرې کوئ.",
+          "dari": "کسی که به‌سبب خواب یا فراموشی نمازی را از دست دهد، هنگام یادآوری آن را بخواند (بخاری ۵۹۷). این روایت دربارهٔ خواب و فراموشی است و نباید جدیت ترک عمدی نماز را نادیده بگیرد."
+        },
+        {
+          "arabic": "الجمعة",
+          "english": "Jumu'ah consists of a khutbah followed by two obligatory rak'ahs for those who meet its conditions. Qur'an 62:9 commands believers to respond to the Friday call. Eligibility and valid-congregation conditions have detailed rulings; a person excused from Jumu'ah prays Dhuhr instead.",
+          "pashto": "جمعه د خطبې او ورپسې د دوو فرض رکعتونو لمونځ دی، د هغو کسانو لپاره چې شرطونه پوره کړي. قرآن ۶۲:۹ د جمعې د اذان پر مهال د الله ذکر ته د تګ امر کوي. د وجوب او جماعت شرطونه تفصیل لري؛ څوک چې شرعي عذر ولري، د ظهر لمونځ کوي.",
+          "dari": "نماز جمعه شامل خطبه و سپس دو رکعت فرض برای کسانی است که شرایط آن را دارند. قرآن ۶۲:۹ به پاسخ‌دادن به ندای نماز جمعه فرمان می‌دهد. شرایط وجوب و جماعت معتبر جزئیات فقهی دارد؛ فرد معذور به‌جای آن ظهر می‌خواند."
+        },
+        {
+          "arabic": "صلاة العيد",
+          "english": "Eid prayer is a congregational prayer of two rak'ahs with additional takbirs. The number and placement of additional takbirs, its legal status, and its conditions differ among schools; learn the local recognised method.",
+          "pashto": "د اختر لمونځ دوه رکعته د جماعت لمونځ دی چې اضافي تکبیرونه لري. د اضافي تکبیرونو شمېر او ځای، فقهي حکم او شرطونه د مذهبونو ترمنځ توپیر لري؛ د خپل ځای منل شوې طریقه زده کړئ.",
+          "dari": "نماز عید دو رکعت نماز جماعت با تکبیرهای اضافی است. تعداد و جای تکبیرهای اضافی، حکم فقهی و شرایط میان مذاهب تفاوت دارد؛ روش معتبر محل خود را بیاموزید."
+        },
+        {
+          "arabic": "السنن الرواتب اليومية",
+          "english": "One well-known twelve-rak'ah rawatib pattern is 2 before Fajr, 4 before Dhuhr, 2 after Dhuhr, 2 after Maghrib, and 2 after Isha (Jami' at-Tirmidhi 415). Sahih Muslim 728b reports the virtue of maintaining twelve voluntary rak'ahs daily. Other transmitted arrangements and school practices also exist; do not treat one timetable as the only valid Sunnah. These prayers are separate from the fard counts.",
+          "pashto": "د دولسو ورځنیو رواتبو یوه مشهوره بڼه دا ده: له فجر مخکې ۲، له ظهر مخکې ۴، له ظهر وروسته ۲، له مغرب وروسته ۲ او له عشا وروسته ۲ رکعته (جامع الترمذي ۴۱۵). په صحیح مسلم ۷۲۸b کې د ورځنیو دولسو نفلي رکعتونو د پابندۍ فضیلت راغلی. نور روایت شوي ترتیبونه او د مذهبونو طریقې هم شته؛ یو ترتیب یوازینۍ معتبره سنت مه ګڼئ. دا لمونځونه له فرضو جلا دي.",
+          "dari": "یکی از صورت‌های مشهور دوازده رکعت سنن روزانه چنین است: ۲ پیش از فجر، ۴ پیش از ظهر، ۲ پس از ظهر، ۲ پس از مغرب و ۲ پس از عشا (جامع ترمذی ۴۱۵). در صحیح مسلم ۷۲۸b فضیلت پایبندی به دوازده رکعت نافلهٔ روزانه آمده است. ترتیب‌های روایت‌شده و روش‌های مذاهب دیگر نیز وجود دارد؛ یک برنامه را تنها صورت معتبر سنت ندانید. این نمازها از فرض جدا هستند."
+        },
+        {
+          "arabic": "من تلزمه صلاة الجمعة",
+          "english": "The duty of Jumu'ah is not imposed on everyone in the same way. Classical fiqh generally exempts women, minors, travellers, and those with qualifying illness or hardship from the obligation, while allowing them to attend. The exact conditions for residents, congregation, location, and excuses differ by school.",
+          "pashto": "جمعه پر د ټولو خلکو حکم یو شان نه دی. په کلاسیکه فقه کې عموماً ښځې، نابالغان، مسافر او هغه ناروغان یا کسان چې معتبر عذر لري، د وجوب څخه معاف دي، خو ګډون کولای شي. د اوسېدونکي، جماعت، ځای او عذر دقیق شرطونه د مذهب له مخې توپیر لري.",
+          "dari": "وجوب جمعه برای همه یکسان نیست. در فقه کلاسیک، زنان، نابالغان، مسافران و بیمارانی که عذر معتبر دارند عموماً از وجوب معاف‌اند، ولی می‌توانند شرکت کنند. شرایط دقیق اقامت، جماعت، محل و عذر میان مذاهب تفاوت دارد."
         }
       ]
     },
@@ -460,26 +602,546 @@
           "dari": "نماز با لباس یا محل نجس"
         }
       ]
+    },
+    {
+      "section": "صلاة الجماعة والإمامة (Congregational Prayer and Following an Imam)",
+      "evidence": "أحاديث متابعة الإمام وتسوية الصفوف في صحيح البخاري وصحيح مسلم؛ وتفاصيل حكم الجماعة وقراءة المأموم خلف الإمام تختلف بين المذاهب.",
+      "points": [
+        {
+          "arabic": "حكم صلاة الجماعة",
+          "english": "Congregational prayer has a highly emphasised status. Whether it is individually obligatory, a communal duty, or an emphasised Sunnah for men differs among jurists and schools. Attend the mosque when reasonably able and follow local recognised guidance.",
+          "pashto": "د جماعت لمونځ ډېر ټینګار شوی فضیلت لري. د نارینه‌وو لپاره د عین فرض، فرض کفایه یا ټینګار شوي سنت په توګه حکم د علماوو او مذهبونو ترمنځ توپیر لري. د توان په صورت کې جماعت ته حاضر شئ او د خپل ځای له باوري لارښوونې پیروي وکړئ.",
+          "dari": "نماز جماعت جایگاه بسیار مؤکدی دارد. اینکه برای مردان فرض عین، فرض کفایی یا سنت مؤکد باشد میان فقها و مذاهب تفاوت دارد. در صورت توان در جماعت شرکت کنید و از راهنمایی معتبر محل خود پیروی نمایید."
+        },
+        {
+          "arabic": "متابعة الإمام",
+          "english": "The follower follows the imam and should not intentionally move ahead of him. Takbir and movements are made in coordination with the imam. If you arrive late, join the imam in the position he is in; do not wait for the next rak'ah.",
+          "pashto": "مقتدي د امام پیروي کوي او قصداً تر هغه مخکې حرکت نه کوي. تکبیرونه او حرکتونه له امام سره سم ترسره کېږي. که ناوخته ورسېږئ، په هماغه حالت کې له امام سره یوځای شئ؛ راتلونکي رکعت ته انتظار مه کوئ.",
+          "dari": "مأموم از امام پیروی می‌کند و عمداً پیش از او حرکت نمی‌کند. تکبیرها و حرکت‌ها هماهنگ با امام انجام می‌شود. اگر دیر رسیدید، در همان حالتی که امام است به او ملحق شوید و منتظر رکعت بعد نمانید."
+        },
+        {
+          "arabic": "قراءة المأموم خلف الإمام",
+          "english": "This is a major recognised difference. In the Hanafi school, the follower does not recite Qur'an behind the imam in either audible or silent prayers; in other schools the follower's al-Fatihah recitation is treated differently. Do not combine rules from different schools without guidance.",
+          "pashto": "دا لوی فقهي اختلاف دی. په حنفي مذهب کې مقتدي د امام تر شا په جهر او پټه دواړو لمونځونو کې قرآن نه لولي؛ په نورو مذهبونو کې د مقتدي د فاتحې حکم توپیر لري. د لارښوونې پرته د بېلابېلو مذهبونو احکام مه ګډوئ.",
+          "dari": "این اختلاف فقهی مهم است. در مذهب حنفی، مأموم پشت سر امام در نمازهای جهری و سری قرآن نمی‌خواند؛ در مذاهب دیگر حکم قرائت فاتحه توسط مأموم متفاوت است. بدون راهنمایی احکام مذاهب را با هم تلفیق نکنید."
+        }
+      ]
+    },
+    {
+      "section": "سجود السهو والشك في الصلاة (Prostration for Forgetfulness and Doubt)",
+      "evidence": "ورد سجود السهو في أحاديث صحيحة، منها صحيح البخاري 1232، وأحاديث السهو في البخاري ومسلم بأسباب وصور متعددة.",
+      "points": [
+        {
+          "arabic": "متى يشرع سجود السهو",
+          "english": "Sujud al-sahw addresses certain mistakes or forgetfulness in prayer, such as specified omissions, additions, or doubts. It does not repair every invalidating act; if a pillar is omitted or wudu breaks, the remedy may be different.",
+          "pashto": "سجده سهو د لمانځه د ځینو تېروتنو او هېرېدو لپاره ده؛ لکه د ځانګړو واجباتو پرېښودل، زیاتوالی یا شک. دا د هر باطلونکي عمل درملنه نه ده؛ که رکن پاتې شي یا اودس مات شي، حکم بل ډول کېدای شي.",
+          "dari": "سجدهٔ سهو برای برخی اشتباه‌ها و فراموشی‌های نماز است؛ مانند ترک برخی واجبات، افزودن عمل یا شک. این سجده هر عمل باطل‌کننده را اصلاح نمی‌کند؛ اگر رکنی ترک شود یا وضو باطل گردد، حکم دیگری دارد."
+        },
+        {
+          "arabic": "موضع سجود السهو",
+          "english": "Whether the two prostrations are performed before or after taslim depends on the cause and the school. Do not teach one timing as universal. Follow a practical ruling from the school you follow.",
+          "pashto": "د سهو دوې سجدې له سلام مخکې یا وروسته کول د تېروتنې او مذهب له مخې توپیر لري. یوه طریقه د ټولو لپاره نړیواله مه ګڼئ؛ د خپل مذهب عملي حکم تعقیب کړئ.",
+          "dari": "اینکه دو سجدهٔ سهو پیش یا پس از سلام انجام شود به سبب اشتباه و مذهب بستگی دارد. یک روش را برای همه همگانی معرفی نکنید و حکم عملی مذهب خود را دنبال کنید."
+        },
+        {
+          "arabic": "الشك في عدد الركعات",
+          "english": "If uncertain how many rak'ahs were prayed, the Prophetic reports direct the worshipper to resolve the doubt and perform sujud al-sahw (Bukhari 1232). The exact method—building on certainty or a stronger likelihood—and the placement of sujud differ among schools.",
+          "pashto": "که د رکعتونو په شمېر کې شک پیدا شي، په روایتونو کې د شک د حل او د سهو د سجدو لارښوونه شوې ده (بخاري ۱۲۳۲). د یقین یا غالب ګومان پر بنسټ عمل او د سهو سجدو وخت د مذهبونو له مخې توپیر لري.",
+          "dari": "اگر در شمار رکعت‌ها شک کردید، روایت‌ها به رفع شک و انجام سجدهٔ سهو راهنمایی می‌کنند (بخاری ۱۲۳۲). روش عمل بر یقین یا گمان غالب و زمان سجدهٔ سهو میان مذاهب متفاوت است."
+        }
+      ]
+    },
+    {
+      "section": "قضاء الصلاة الفائتة (Missed and Make-up Prayers)",
+      "evidence": "قال النبي ﷺ: «من نسي صلاة فليصل إذا ذكرها» (صحيح البخاري 597). أما تعمد ترك الصلاة وحكم قضاء الفوائت ففيه تفصيل فقهي معتبر.",
+      "points": [
+        {
+          "arabic": "النوم والنسيان",
+          "english": "If sleep or forgetfulness causes a prayer to be missed, perform it when you remember or wake up (Bukhari 597). Do not deliberately delay it further.",
+          "pashto": "که د خوب یا هېرېدو له امله لمونځ پاتې شي، د یادېدو یا راویښېدو سره سم یې ادا کړئ (بخاري ۵۹۷). نور یې قصداً مه ځنډوئ.",
+          "dari": "اگر نماز به علت خواب یا فراموشی فوت شد، به محض یادآوری یا بیدارشدن آن را بخوانید (بخاری ۵۹۷). عمداً بیشتر به تأخیر نیندازید."
+        },
+        {
+          "arabic": "ترك الصلاة عمداً",
+          "english": "Deliberately abandoning an obligatory prayer is a grave matter requiring sincere repentance. The obligation and method of making up deliberately missed prayers are discussed differently by scholars; the majority require qada, while some scholars hold a different view. Obtain a specific ruling from a qualified scholar and do not neglect current prayers.",
+          "pashto": "قصداً د فرض لمانځه پرېښودل ډېره جدي ګناه ده او رښتینې توبې ته اړتیا لري. د قصداً پاتې شوو لمونځونو د قضا د وجوب او طریقې په اړه د علماوو نظرونه توپیر لري؛ د اکثرو له مخې قضا لازمه ده، خو ځینې نور نظرونه هم شته. له باوري عالم څخه ځانګړې لارښوونه واخلئ او اوسني لمونځونه مه پرېږدئ.",
+          "dari": "ترک عمدی نماز فرض گناهی بسیار بزرگ است و توبهٔ صادقانه می‌خواهد. دربارهٔ وجوب و روش قضای نمازهای عمداً ترک‌شده میان علما اختلاف وجود دارد؛ اکثریت قضا را لازم می‌دانند و برخی عالمان دیدگاه دیگری دارند. از عالم واجد صلاحیت حکم مشخص بگیرید و نمازهای فعلی را ترک نکنید."
+        },
+        {
+          "arabic": "ترتيب قضاء الفوائت",
+          "english": "How to order multiple missed prayers, what to do when current prayer time is short, and whether a person is excused by a large backlog differ by school. Keep a written record and ask a qualified scholar for a manageable plan.",
+          "pashto": "د څو پاتې لمونځونو ترتیب، د اوسني لمانځه د وخت د تنګوالي پر مهال عمل، او د ډېرو پاتې لمونځونو عذر د مذهبونو له مخې توپیر لري. د پاتې لمونځونو یادښت وساتئ او له عالم څخه د عملي پلان غوښتنه وکړئ.",
+          "dari": "ترتیب چند نماز فوت‌شده، حکم زمانی که وقت نماز حاضر تنگ است و معذوریت به‌سبب تعداد زیاد نمازهای قضا میان مذاهب تفاوت دارد. فهرست نمازهای فوت‌شده را نگه دارید و از عالم برای برنامه‌ای عملی راهنمایی بخواهید."
+        }
+      ]
+    },
+    {
+      "section": "أحكام الحيض والنفاس (Menstruation and Postnatal Bleeding)",
+      "evidence": "ثبت عن عائشة رضي الله عنها أن النساء لم يكنّ يقضين الصلوات التي فاتتهن زمن الحيض (صحيح البخاري 321). وتفاصيل الحيض والنفاس ومددهما وأحكام الانقطاع تحتاج إلى فقه المذهب.",
+      "points": [
+        {
+          "arabic": "الصلاة زمن الحيض والنفاس",
+          "english": "A woman does not perform the obligatory prayer during menstruation or postnatal bleeding. She does not make up the prayers missed during menstruation (Bukhari 321). The detailed rules of the start/end of bleeding and postnatal duration differ among schools.",
+          "pashto": "ښځه د حیض او نفاس پر مهال فرض لمونځ نه کوي. د حیض پر مهال پاتې شوي لمونځونه بېرته قضا نه کوي (بخاري ۳۲۱). د وینې د پیل، پای او د نفاس د مودې جزئیات د مذهبونو له مخې توپیر لري.",
+          "dari": "زن در دوران حیض و نفاس نماز فرض نمی‌خواند. نمازهایی را که در دوران حیض فوت شده قضا نمی‌کند (بخاری ۳۲۱). جزئیات آغاز و پایان خون‌ریزی و مدت نفاس میان مذاهب تفاوت دارد."
+        },
+        {
+          "arabic": "العودة إلى الصلاة بعد الطهر",
+          "english": "When bleeding has ended according to the rules of the school followed, perform ghusl and resume prayer. Do not rely on a fixed number of days without learning the applicable rules, because menstruation and postnatal bleeding have detailed classifications.",
+          "pashto": "کله چې د خپل فقهي مذهب له مخې وینه پای ته ورسېږي، غسل وکړئ او لمونځ بېرته پیل کړئ. یوازې پر ثابتو ورځو تکیه مه کوئ؛ د حیض او نفاس احکام تفصیل لري.",
+          "dari": "پس از پایان خون‌ریزی مطابق احکام مذهب خود، غسل کنید و نماز را از سر بگیرید. تنها به تعداد ثابت روزها تکیه نکنید؛ احکام حیض و نفاس جزئیات دارد."
+        }
+      ]
+    },
+    {
+      "section": "أوقات النهي عن الصلاة (Times When Voluntary Prayer Is Restricted)",
+      "evidence": "ورد النهي عن الصلاة عند طلوع الشمس واستوائها وغروبها في أحاديث صحيحة، وتختلف الاستثناءات المتعلقة بالقضاء والجنازة وسجود التلاوة بين المذاهب.",
+      "points": [
+        {
+          "arabic": "الأوقات الثلاثة الشديدة النهي",
+          "english": "Voluntary prayer is generally restricted after the Fajr obligatory prayer until the sun has risen sufficiently, and after the Asr obligatory prayer until sunset (Bukhari 581, 586). Three especially restricted moments are sunrise until it has risen, the brief zenith period before Dhuhr, and the sun's final approach to setting (Muslim 831). Exact margins and exceptions differ among schools.",
+          "pashto": "نفلي لمونځ عموماً د فجر له فرض وروسته تر هغه منع دی چې لمر ښه لوړ شي، او د عصر له فرض وروسته تر لمر لوېدو پورې (بخاري ۵۸۱، ۵۸۶). درې ډېر ځانګړي منع شوي وختونه د لمر راختل تر لوړوالي پورې، د ظهر مخکې د زوال لنډه شېبه، او د لمر د لوېدو وروستۍ شېبې دي (مسلم ۸۳۱). دقیقې پولې او استثناوې د مذهبونو له مخې توپیر لري.",
+          "dari": "نماز نافله عموماً پس از فرض فجر تا بالا آمدن کافیِ آفتاب و پس از فرض عصر تا غروب منع شده است (بخاری ۵۸۱ و ۵۸۶). سه زمان بسیار محدودتر عبارت‌اند از هنگام طلوع تا بالا آمدن آفتاب، لحظهٔ کوتاه زوال پیش از ظهر، و نزدیک‌شدن نهایی آفتاب به غروب (مسلم ۸۳۱). مرز دقیق و استثناها میان مذاهب تفاوت دارد."
+        },
+        {
+          "arabic": "القضاء والاستثناءات",
+          "english": "Whether a missed obligatory prayer, funeral prayer, prostration of recitation, or other prayer may be performed in these periods has school-specific exceptions. Ask for the ruling that applies to the prayer in question.",
+          "pashto": "په دې وختونو کې د قضا فرض، جنازې، د تلاوت سجده یا نورو لمونځونو د ادا کولو لپاره د مذهبونو ځانګړي استثناوې شته. د هماغه لمانځه حکم جلا وپوښتئ.",
+          "dari": "برای قضای نماز فرض، نماز جنازه، سجدهٔ تلاوت یا نمازهای دیگر در این وقت‌ها استثناهای مذهبی وجود دارد. حکم همان نماز مشخص را جداگانه بپرسید."
+        }
+      ]
+    },
+    {
+      "section": "الأذان والإقامة (Adhan and Iqamah)",
+      "evidence": "ثبت أصل الأذان في الصحيحين، ومن ذلك صحيح البخاري 604. تفاصيل الصيغ وتكرار ألفاظ الإقامة فيها اختلاف فقهي معروف.",
+      "points": [
+        {
+          "arabic": "الأذان",
+          "english": "Adhan is the public call announcing the prayer time. Its use and who calls it are governed by communal practice and school rules. The Fajr adhan includes 'as-salatu khayrun min an-nawm' (Prayer is better than sleep) in the recognised form.",
+          "pashto": "اذان د لمانځه د وخت د اعلان لپاره عام غږ دی. د اذان طریقه او څوک یې وایي د جماعت او فقهي مذهب له لارښوونې سره تړاو لري. د فجر په اذان کې «الصلاة خير من النوم» ویل کېږي.",
+          "dari": "اذان اعلام عمومی داخل‌شدن وقت نماز است. شیوهٔ آن و اینکه چه کسی آن را بگوید تابع سنت جماعت و مذهب است. در صورت شناخته‌شدهٔ اذان فجر عبارت «الصلاة خير من النوم» گفته می‌شود."
+        },
+        {
+          "arabic": "الإقامة",
+          "english": "Iqamah announces that the congregational prayer is about to begin. The number of repetitions in its phrases differs by school and community. A person praying alone should follow the practical guidance of their school.",
+          "pashto": "اقامت د جماعت د لمانځه د پیل اعلان دی. د اقامت د جملو د تکرار شمېر د مذهب او ټولنې له مخې توپیر لري. یوازې لمونځ کوونکی دې د خپل مذهب عملي لارښوونه تعقیب کړي.",
+          "dari": "اقامت اعلام می‌کند که نماز جماعت به‌زودی آغاز می‌شود. تعداد تکرار عبارت‌های آن میان مذاهب و جوامع تفاوت دارد. نمازگزار تنها باید راهنمایی عملی مذهب خود را دنبال کند."
+        }
+      ]
     }
   ],
   "key_hadith_references": [
-    "Qur'an 4:103 (prayer times): https://quran.com/4/103",
-    "Qur'an 5:6 (purification): https://quran.com/5/6",
-    "Qur'an 2:144 (qiblah): https://quran.com/2/144",
-    "Qur'an 4:101-103 (travel prayer and prayer times): https://quran.com/4/101-103",
-    "Sahih al-Bukhari 757 — prayer taught step by step and tranquility: https://sunnah.com/bukhari:757",
+    "Qur'an 2:144 (Qiblah): https://quran.com/2/144",
+    "Qur'an 4:43 (tayammum): https://quran.com/4/43",
+    "Qur'an 4:101-103 (shortening prayer, prayer of fear, appointed prayer times): https://quran.com/4/101-103",
+    "Qur'an 5:6 (wudu, ghusl, tayammum): https://quran.com/5/6",
+    "Qur'an 17:78 (prayer times): https://quran.com/17/78",
+    "Qur'an 33:56 (sending blessings upon the Prophet): https://quran.com/33/56",
+    "Qur'an 62:9 (Friday prayer call): https://quran.com/62/9",
+    "Sahih al-Bukhari 135 — prayer requires purification: https://sunnah.com/bukhari:135",
+    "Sahih al-Bukhari 321 — menstruating women do not make up missed prayers: https://sunnah.com/bukhari:321",
+    "Sahih al-Bukhari 597 — make up a prayer missed through sleep or forgetfulness when remembered: https://sunnah.com/bukhari:597",
+    "Sahih al-Bukhari 604 — origin of the adhan: https://sunnah.com/bukhari:604",
+    "Sahih al-Bukhari 735 — raising hands at opening takbir and ruku: https://sunnah.com/bukhari:735",
+    "Sahih al-Bukhari 739 — raising hands when rising for the third rak'ah: https://sunnah.com/bukhari:739",
+    "Sahih al-Bukhari 740 — placing the right hand over the left forearm: https://sunnah.com/bukhari:740",
+    "Sahih al-Bukhari 744 — authentic opening supplication: https://sunnah.com/bukhari:744",
     "Sahih al-Bukhari 756 — report on al-Fatihah: https://sunnah.com/bukhari:756",
-    "Sahih al-Bukhari 780 — saying Ameen with the imam: https://sunnah.com/bukhari:780",
+    "Sahih al-Bukhari 757 — prayer taught step by step and tranquillity: https://sunnah.com/bukhari:757",
+    "Sahih al-Bukhari 780 — saying Amin with the imam: https://sunnah.com/bukhari:780",
+    "Sahih al-Bukhari 809 and 812 — prostrating on seven body parts: https://sunnah.com/bukhari:809 ; https://sunnah.com/bukhari:812",
+    "Sahih al-Bukhari 831 — tashahhud: https://sunnah.com/bukhari:831",
+    "Sahih al-Bukhari 1089-1090 — shortening prayer while travelling: https://sunnah.com/bukhari/18/10",
     "Sahih al-Bukhari 1117 — prayer according to one's ability during illness: https://sunnah.com/bukhari:1117",
-    "Sahih al-Bukhari 597 — making up a prayer missed through sleep or forgetfulness: https://sunnah.com/bukhari:597",
-    "Sahih Muslim 397a — prayer taught step by step and tranquility: https://sunnah.com/muslim:397a",
+    "Sahih al-Bukhari 1147 — report about the Prophet's night prayer; not a universal Taraweeh count: https://sunnah.com/bukhari:1147",
+    "Sahih al-Bukhari 1232 — prostration for forgetfulness when uncertain about rak'ahs: https://sunnah.com/bukhari:1232",
+    "Sahih al-Bukhari 1333 — four takbirs in the funeral prayer: https://sunnah.com/bukhari:1333",
+    "Sahih al-Bukhari 3370 — Ibrahimiyya salawat: https://sunnah.com/bukhari:3370",
+    "Sahih al-Bukhari 4534 — prohibition of ordinary speech during prayer: https://sunnah.com/bukhari:4534",
+    "Sahih Muslim 225 — prayer is not accepted in a state of hadath until purification: https://sunnah.com/muslim:225",
+    "Sahih Muslim 397a — prayer taught step by step and tranquillity: https://sunnah.com/muslim:397a",
+    "Sahih Muslim 401 — right hand over left in prayer: https://sunnah.com/muslim:401",
+    "Sahih Muslim 490a — prostration on seven body parts: https://sunnah.com/muslim:490",
+    "Sahih Muslim 580a — sitting in tashahhud: https://sunnah.com/muslim:580",
+    "Sahih Muslim 588 — supplication before taslim: https://sunnah.com/muslim:588",
     "Sahih Muslim 612a — times of the five prayers: https://sunnah.com/muslim:612a",
-    "Sahih al-Bukhari 159 — wudu description: https://sunnah.com/bukhari:159",
-    "Hadith numbering varies among editions; rulings on disputed details should be checked against a recognized school."
+    "Sahih Muslim 728b — virtue of regular voluntary prayers: https://sunnah.com/muslim:728b",
+    "Sahih Muslim 1163b — virtue of night prayer after obligatory prayer: https://sunnah.com/muslim:1163b",
+    "Hadith numbering can vary by edition and database; check the book/chapter and wording when citing.",
+    "Sahih al-Bukhari 159 — description of wudu: https://sunnah.com/bukhari:159",
+    "Sahih al-Bukhari 581 and 586 — voluntary prayer restricted after Fajr and Asr: https://sunnah.com/bukhari:581",
+    "Sahih Muslim 831 — three restricted periods for prayer: https://sunnah.com/muslim:831",
+    "Jami' at-Tirmidhi 415 — a reported twelve-rak'ah daily rawatib pattern: https://sunnah.com/tirmidhi:415",
+    "Sunan an-Nasa'i 1801 — another reported arrangement of voluntary prayers: https://sunnah.com/nasai:1801"
   ],
   "notes": {
-    "english": "Educational overview, not a fatwa. The five obligatory counts are separated from voluntary prayers. Prayer descriptions and legal classifications have recognized differences among schools; this guide avoids treating a disputed detail as universal. Follow a qualified teacher or the school you practice.",
-    "pashto": "دا د زده کړې لارښود دی، فتوا نه ده. د پنځو فرضو شمېر له نفلي لمونځونو جلا ښيي. د لمانځه د طریقې او فقهي حکمونو په ځینو جزئیاتو کې د معتبرو مذهبونو ترمنځ اختلاف شته؛ له باوري ښوونکي یا خپل فقهي مذهب سره سم عمل وکړئ.",
-    "dari": "این متن راهنمای آموزشی است، نه فتوا. تعداد نمازهای فرض را از نوافل جدا می‌کند. در برخی جزئیات روش و احکام نماز میان مذاهب معتبر اختلاف وجود دارد؛ از آموزگار واجد صلاحیت یا مذهب فقهی خود پیروی کنید."
-  }
+    "english": "Educational reference, not a fatwa. It separates the five obligatory prayer counts from voluntary prayers; gives core recitations and practical steps; and flags recognised differences among the Hanafi, Maliki, Shafi'i, and Hanbali schools. Some points are concise summaries, not exhaustive school manuals. Use a reliable local timetable for prayer times and learn personal or complex cases from a qualified scholar in the school you follow. Hadith numbering may vary by edition.",
+    "pashto": "دا تعلیمي لارښود دی، فتوا نه ده. د پنځو فرضو رکعتونه له نفلي لمونځونو جلا ښيي، مهم اذکار او عملي ګامونه بیانوي، او د حنفي، مالکي، شافعي او حنبلي مذهبونو منل شوي اختلافونه په نښه کوي. ځینې برخې لنډیز دی، د ټولو مذهبونو بشپړ کتاب نه دی. د لمانځه لپاره د خپل ځای باوري تقویم وکاروئ او شخصي یا پېچلې مسئلې له خپل مذهب د باوري عالم څخه وپوښتئ. د حدیث شمېرې د نسخو له مخې توپیر کولای شي.",
+    "dari": "این متن مرجع آموزشی است، نه فتوا. تعداد نمازهای فرض را از نوافل جدا می‌کند، اذکار اصلی و مراحل عملی را می‌آورد و اختلاف‌های شناخته‌شدهٔ مذاهب حنفی، مالکی، شافعی و حنبلی را مشخص می‌سازد. برخی مطالب خلاصه‌اند و جای کتاب کامل هر مذهب را نمی‌گیرند. برای اوقات نماز از تقویم معتبر محل خود استفاده کنید و مسائل شخصی یا پیچیده را از عالم واجد صلاحیت در مذهب مورد پیروی بپرسید. شمارهٔ احادیث ممکن است میان چاپ‌ها تفاوت داشته باشد."
+  },
+  "review": {
+    "reviewed_on": "2026-12-23",
+    "review_type": "Editorial and source-reference audit; not a binding fatwa or a substitute for scholarly review.",
+    "scope": [
+      "Checked the cited Qur'an passages and hadith identifiers against linked source pages.",
+      "Corrected a mis-cited hadith about speech in prayer.",
+      "Separated broadly agreed practical guidance from disputed school-specific classifications.",
+      "Added practical topics missing from the original outline.",
+      "Expanded Arabic, English, Pashto, and Dari guidance; translations are explanatory, not independent legal rulings."
+    ],
+    "important_limit": "No single short guide can contain every rule, exception, circumstance, or all four schools' detailed positions. For a personal ruling, use one recognised madhhab consistently with a qualified local scholar.",
+    "source_methodology": "Primary textual references are linked where available. Hadith numbering can vary by edition and database. School-specific rulings are labelled as such; this overview does not replace a full manual or a qualified scholar's ruling."
+  },
+  "practical_checklist": {
+    "english": [
+      "Check the prayer time.",
+      "Perform wudu or ghusl as required; use tayammum only when its conditions apply.",
+      "Ensure body, clothes, and prayer place meet the purity requirements; cover the awrah.",
+      "Face the Qiblah and intend the specific prayer in the heart.",
+      "Begin with Allahu Akbar; perform the prayer with calmness and the correct number of rak'ahs.",
+      "Use the recitations and follower/Imam rules taught by a reliable teacher from the school you follow.",
+      "Complete the final sitting, tashahhud, salawat, supplication, and taslim.",
+      "If a mistake, missed prayer, travel, illness, or menstrual/postnatal issue arises, check the relevant section and ask a qualified scholar when the case is personal or complex."
+    ],
+    "pashto": [
+      "د لمانځه وخت وګورئ.",
+      "د اړتیا له مخې اودس یا غسل وکړئ؛ تیمم یوازې د هغه د شرطونو په پوره کېدو کې وکړئ.",
+      "د بدن، جامو او ځای پاکوالی ډاډمن کړئ او عورت پټ کړئ.",
+      "قبلې ته مخ کړئ او په زړه کې د لمانځه نیت وکړئ.",
+      "په «الله اکبر» پیل وکړئ؛ په سکون او د رکعتونو په سم شمېر لمونځ وکړئ.",
+      "د خپل فقهي مذهب د باوري ښوونکي له مخې اذکار او د مقتدي/امام احکام عملي کړئ.",
+      "وروستۍ ناسته، تشهد، درود، دعا او سلام بشپړ کړئ.",
+      "د سهوې، قضا، سفر، ناروغۍ، حیض یا نفاس په ځانګړي حالت کې اړوند برخه وګورئ او له باوري عالم څخه پوښتنه وکړئ."
+    ],
+    "dari": [
+      "وقت نماز را بررسی کنید.",
+      "مطابق نیاز وضو یا غسل کنید؛ تیمم تنها در صورت تحقق شرایط آن جایگزین می‌شود.",
+      "پاکی بدن، لباس و محل را بررسی کنید و عورت را بپوشانید.",
+      "رو به قبله بایستید و نماز مشخص را در قلب نیت کنید.",
+      "با «الله اکبر» آغاز کنید؛ با آرامش و تعداد درست رکعت‌ها نماز بخوانید.",
+      "اذکار و احکام مأموم/امام را مطابق آموزش معتبر مذهب خود انجام دهید.",
+      "نشستن پایانی، تشهد، صلوات، دعا و سلام را کامل کنید.",
+      "در صورت سهو، قضا، سفر، بیماری، حیض یا نفاس، بخش مربوط را ببینید و در حالت شخصی یا پیچیده از عالم واجد صلاحیت بپرسید."
+    ]
+  },
+  "schema_version": "2.0",
+  "language_order": [
+    "arabic",
+    "english",
+    "pashto",
+    "dari"
+  ],
+  "content_status": "Expanded educational guide; scholarly review of translations and local madhhab application recommended.",
+  "sources": [
+    {
+      "type": "Qur'an",
+      "reference": "4:103",
+      "topic": "Prayer is prescribed at appointed times",
+      "url": "https://quran.com/4/103"
+    },
+    {
+      "type": "Qur'an",
+      "reference": "5:6",
+      "topic": "Wudu, ghusl, and tayammum",
+      "url": "https://quran.com/5/6"
+    },
+    {
+      "type": "Qur'an",
+      "reference": "2:144",
+      "topic": "Facing the Qiblah",
+      "url": "https://quran.com/2/144"
+    },
+    {
+      "type": "Qur'an",
+      "reference": "4:101-102",
+      "topic": "Travel prayer and prayer during danger",
+      "url": "https://quran.com/4/101-102"
+    },
+    {
+      "type": "Qur'an",
+      "reference": "62:9",
+      "topic": "Friday prayer call",
+      "url": "https://quran.com/62/9"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 135",
+      "topic": "Prayer requires purification",
+      "url": "https://sunnah.com/bukhari:135"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 321",
+      "topic": "No make-up of prayers missed during menstruation",
+      "url": "https://sunnah.com/bukhari:321"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 597",
+      "topic": "Make up a prayer missed through sleep or forgetfulness when remembered",
+      "url": "https://sunnah.com/bukhari:597"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 735, 739, 740",
+      "topic": "Raising and placing hands in prayer; Bukhari 740 does not specify chest placement",
+      "url": "https://sunnah.com/bukhari/10"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 744",
+      "topic": "Opening supplication",
+      "url": "https://sunnah.com/bukhari:744"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 756-757; Sahih Muslim 397a",
+      "topic": "Al-Fatihah and the Prophetic teaching to pray with tranquillity",
+      "url": "https://sunnah.com/bukhari:756"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 809, 812; Sahih Muslim 490a",
+      "topic": "Seven body parts used in prostration",
+      "url": "https://sunnah.com/bukhari:812"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 831",
+      "topic": "Tashahhud wording",
+      "url": "https://sunnah.com/bukhari:831"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 3370",
+      "topic": "Full Ibrahimiyya salawat",
+      "url": "https://sunnah.com/bukhari:3370"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 4534",
+      "topic": "Ordinary speech is not part of prayer",
+      "url": "https://sunnah.com/bukhari:4534"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih Muslim 612a",
+      "topic": "Times of the five daily prayers",
+      "url": "https://sunnah.com/muslim:612a"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih Muslim 728b",
+      "topic": "Virtue of twelve regular voluntary rak'ahs",
+      "url": "https://sunnah.com/muslim:728b"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 1089-1090",
+      "topic": "Shortening prayers during travel",
+      "url": "https://sunnah.com/bukhari/18/10"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 1117",
+      "topic": "Prayer according to physical ability",
+      "url": "https://sunnah.com/bukhari:1117"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 1147",
+      "topic": "The Prophet's night prayer; not a universal Taraweeh count",
+      "url": "https://sunnah.com/bukhari:1147"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 1232",
+      "topic": "Sujud al-sahw when uncertain about rak'ahs",
+      "url": "https://sunnah.com/bukhari:1232"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 1333",
+      "topic": "Four takbirs in funeral prayer",
+      "url": "https://sunnah.com/bukhari:1333"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 4534",
+      "topic": "Speech in prayer was prohibited",
+      "url": "https://sunnah.com/bukhari:4534"
+    },
+    {
+      "type": "Fiqh reference",
+      "reference": "MJC Fatawa (30 March 2022)",
+      "topic": "Hanafi and Shafi'i Asr shadow criteria; notes Hanafi internal disagreement",
+      "url": "https://mjc.org.za/fatwa/%E1%B8%A5anafi-and-shafi%CA%BFi-%CA%BFa%E1%B9%A3r-time/"
+    },
+    {
+      "type": "Fiqh reference",
+      "reference": "SeekersGuidance (3 November 2009)",
+      "topic": "Hanafi Asr time and recognised one-shadow/two-shadow views within Hanafi scholarship",
+      "url": "https://seekersguidance.org/answers/hanafi-fiqh/the-hanafi-asr-time/"
+    },
+    {
+      "type": "Fiqh reference",
+      "reference": "SeekersGuidance (29 September 2023)",
+      "topic": "Difference regarding red and white twilight for Isha, including Hanafi internal views",
+      "url": "https://seekersguidance.org/answers/hanafi-fiqh/is-there-a-difference-of-opinion-on-the-entrance-of-isha-time/"
+    },
+    {
+      "type": "Fiqh reference",
+      "reference": "Askimam Hanafi answer",
+      "topic": "Hanafi follower's recitation behind the imam; representative school-specific explanation",
+      "url": "https://islamqa.org/hanafi/askimam/126318/"
+    },
+    {
+      "type": "Fiqh reference",
+      "reference": "SeekersGuidance (10 September 2014)",
+      "topic": "Hanafi classification of smiling, quiet laughter, and loud laughter during prayer",
+      "url": "https://seekersguidance.org/answers/hanafi-fiqh/does-laughing-in-prayer-break-wudu/"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 159",
+      "topic": "Description of wudu",
+      "url": "https://sunnah.com/bukhari:159"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih al-Bukhari 581 and 586",
+      "topic": "Voluntary prayer restricted after Fajr and Asr",
+      "url": "https://sunnah.com/bukhari:581"
+    },
+    {
+      "type": "Hadith",
+      "reference": "Sahih Muslim 831",
+      "topic": "Three periods when prayer is restricted",
+      "url": "https://sunnah.com/muslim:831"
+    }
+  ],
+  "adhan_text": {
+    "note_english": "This is a common adhan wording. In Fajr, the phrase 'Prayer is better than sleep' is said twice after 'Come to success'. Iqamah wording and repetition differ among schools and communities.",
+    "note_pashto": "دا د اذان یوه مشهوره بڼه ده. د فجر په اذان کې د «حَيَّ عَلَى الْفَلَاحِ» وروسته «الصلاة خير من النوم» دوه ځله ویل کېږي. د اقامت الفاظ او تکرار د مذهبونو او ټولنو له مخې توپیر لري.",
+    "note_dari": "این صورت مشهور اذان است. در اذان فجر پس از «حَيَّ عَلَى الْفَلَاحِ» عبارت «الصلاة خير من النوم» دو بار گفته می‌شود. عبارت‌ها و تکرار اقامت میان مذاهب و جوامع تفاوت دارد.",
+    "arabic_lines": [
+      "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ",
+      "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ",
+      "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ",
+      "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ",
+      "أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
+      "أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
+      "حَيَّ عَلَى الصَّلَاةِ",
+      "حَيَّ عَلَى الصَّلَاةِ",
+      "حَيَّ عَلَى الْفَلَاحِ",
+      "حَيَّ عَلَى الْفَلَاحِ",
+      "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ",
+      "لَا إِلَهَ إِلَّا اللَّهُ"
+    ],
+    "fajr_addition": "الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ (مرتين بعد حي على الفلاح)"
+  },
+  "editorial_corrections": [
+    {
+      "original_issue": "The original cited Sahih al-Bukhari 1209 as a report prohibiting speech during prayer.",
+      "correction": "Bukhari 1209 is actually about the Prophet ﷺ adjusting his position around A'ishah's legs. It has been removed as evidence for speech prohibition and replaced by Bukhari 4534, which reports that the Companions were instructed not to speak during prayer.",
+      "source": "https://sunnah.com/bukhari:1209 ; https://sunnah.com/bukhari:4534"
+    },
+    {
+      "original_issue": "The original section titled 'Pillars of Prayer' treated al-Fatihah, final tashahhud, salawat, and taslim as though every school classified them identically.",
+      "correction": "The section now distinguishes essential prayer acts from their different legal classifications and explicitly notes the Hanafi rule for the follower behind an imam.",
+      "source": "https://sunnah.com/bukhari:756 ; https://islamqa.org/hanafi/askimam/126318/"
+    },
+    {
+      "original_issue": "The original time descriptions were too compressed, especially for Asr, Maghrib, and Isha.",
+      "correction": "The revised text distinguishes Asr shadow criteria, red versus white twilight, and preferred versus extended Isha time; it warns that local timetables depend on the calculation method and the school followed.",
+      "source": "https://sunnah.com/muslim:612a ; https://mjc.org.za/fatwa/%E1%B8%A5anafi-and-shafi%CA%BFi-%CA%BFa%E1%B9%A3r-time/ ; https://seekersguidance.org/answers/hanafi-fiqh/is-there-a-difference-of-opinion-on-the-entrance-of-isha-time/"
+    },
+    {
+      "original_issue": "The original description of loud laughter did not clearly state the Hanafi exception concerning wudu.",
+      "correction": "It now states that qualifying loud laughter during prayer invalidates wudu in Hanafi fiqh, while the other major schools generally do not treat laughter alone as breaking wudu.",
+      "source": "https://seekersguidance.org/answers/hanafi-fiqh/does-laughing-in-prayer-break-wudu/"
+    },
+    {
+      "original_issue": "The original tashahhud section gave an incomplete salawat ending in an ellipsis.",
+      "correction": "The complete Ibrahimiyya salawat wording is now included and attributed to Bukhari 3370.",
+      "source": "https://sunnah.com/bukhari:3370"
+    },
+    {
+      "original_issue": "The original file lacked practical guidance for sujud al-sahw, congregation, travel shortening, menstruation, make-up prayers, and restricted prayer times.",
+      "correction": "Dedicated sections have been added, while school-specific details are explicitly marked rather than flattened into one ruling.",
+      "source": "https://sunnah.com/bukhari:1232 ; https://sunnah.com/bukhari:1089 ; https://sunnah.com/bukhari:321 ; https://sunnah.com/bukhari:597"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Fard",
+      "arabic": "فرض",
+      "english": "An obligatory act; technical distinctions from wajib can vary between schools.",
+      "pashto": "فرض؛ عمل لازمي دی، خو له واجب سره یې اصطلاحي توپیر د مذهب له مخې کېدای شي.",
+      "dari": "فرض؛ عمل الزامی است و تفاوت اصطلاحی آن با واجب می‌تواند میان مذاهب فرق کند."
+    },
+    {
+      "term": "Wajib",
+      "arabic": "واجب",
+      "english": "An obligatory or binding act; its technical relation to fard differs, especially in Hanafi terminology.",
+      "pashto": "واجب؛ لازم عمل، او له فرض سره یې اصطلاحي اړیکه په ځانګړي ډول په حنفي فقه کې توپیر لري.",
+      "dari": "واجب؛ عمل لازم که رابطهٔ اصطلاحی آن با فرض، به‌ویژه در فقه حنفی، تفاوت دارد."
+    },
+    {
+      "term": "Sunnah",
+      "arabic": "سنة",
+      "english": "A practice established from the Prophet ﷺ; legal strength and classification vary.",
+      "pashto": "سنت؛ هغه عمل چې له رسول الله ﷺ څخه ثابت وي؛ د ټینګار او حکم درجه یې توپیر لري.",
+      "dari": "سنت؛ عملی که از پیامبر ﷺ ثابت شده است؛ درجهٔ تأکید و حکم آن تفاوت دارد."
+    },
+    {
+      "term": "Rak'ah",
+      "arabic": "ركعة",
+      "english": "One unit of prayer, containing standing/recitation, bowing, and two prostrations.",
+      "pashto": "رکعت؛ د لمانځه یو واحد چې ولاړه او قرائت، رکوع او دوه سجدې لري.",
+      "dari": "رکعت؛ یک واحد نماز شامل قیام و قرائت، رکوع و دو سجده."
+    },
+    {
+      "term": "Ruku",
+      "arabic": "ركوع",
+      "english": "The bowing posture in prayer.",
+      "pashto": "رکوع؛ د لمانځه ټیټېدل او کږېدل.",
+      "dari": "رکوع؛ حالت خم‌شدن در نماز."
+    },
+    {
+      "term": "Sujud",
+      "arabic": "سجود",
+      "english": "Prostration in prayer.",
+      "pashto": "سجده؛ د لمانځه د تندي پر ځمکه اېښودل.",
+      "dari": "سجده؛ گذاشتن پیشانی بر زمین در نماز."
+    },
+    {
+      "term": "Tuma'ninah",
+      "arabic": "طمأنينة",
+      "english": "Stillness and settledness in each prayer posture.",
+      "pashto": "طمأنینه؛ په هر حالت کې سکون او ډاډمن تم کېدل.",
+      "dari": "طمأنینه؛ آرامش و مکث در هر حالت نماز."
+    },
+    {
+      "term": "Qasr",
+      "arabic": "قصر",
+      "english": "Shortening specified four-rak'ah obligatory prayers to two during qualifying travel.",
+      "pashto": "قصر؛ په شرعي سفر کې د څلور رکعته فرضو دوه رکعته کول.",
+      "dari": "قصر؛ کوتاه‌کردن نمازهای فرض چهار رکعتی به دو رکعت در سفر واجد شرایط."
+    },
+    {
+      "term": "Sujud al-sahw",
+      "arabic": "سجود السهو",
+      "english": "Two prostrations prescribed for certain prayer mistakes or forgetfulness.",
+      "pashto": "سجده سهو؛ د لمانځه د ځینو تېروتنو او هېرېدو لپاره دوې سجدې.",
+      "dari": "سجدهٔ سهو؛ دو سجده برای برخی اشتباه‌ها یا فراموشی در نماز."
+    },
+    {
+      "term": "Imam / Ma'mum",
+      "arabic": "إمام / مأموم",
+      "english": "The person leading the congregation / the person following the imam.",
+      "pashto": "امام: د جماعت مخکښ؛ مقتدي: د امام پیرو.",
+      "dari": "امام: پیش‌نماز؛ مأموم: پیرو امام."
+    }
+  ]
 }

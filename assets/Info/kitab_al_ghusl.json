@@ -6,221 +6,954 @@
     "dari": "کتاب غسل"
   },
   "description": {
-    "arabic": "دليل شامل لأحكام الغسل: موجباته وصفة أدائه الكاملة والمجزئة وغسل الميت وغسل الحيض، مع الأدلة.",
-    "english": "A practical guide to ritual bathing: when it is required, a reported Prophetic method, menstruation-related basics, and care of the deceased. Some detailed requirements differ among the schools of Islamic law.",
-    "pashto": "د غسل عملي لارښود: د غسل د اړتیا موارد، نبوي طریقه، د حیض اړوند بنسټیز احکام او د مړي غسل. ځینې جزئیات د فقهي مذهبونو ترمنځ توپیر لري.",
-    "dari": "راهنمای عملی غسل: موارد وجوب، روش نقل‌شده از پیامبر، مبانی احکام حیض و غسل میت. برخی جزئیات میان مذاهب فقهی متفاوت است."
+    "arabic": "مرجع تعليمي عملي لأحكام الغسل: موجباته وما لا يوجبه، صفته الكاملة والمجزئة، اختلاف المذاهب الأربعة، الحيض والنفاس والاستحاضة، التيمم، والمسائل اليومية وغسل الميت، مع النصوص والمراجع.",
+    "english": "A practical educational reference to ritual bathing: when it is required and when it is not, the complete and minimum methods, the four Sunni schools' differences, menstruation, post-partum bleeding, istihadah, tayammum, everyday questions, and washing the deceased, with primary texts and fiqh references.",
+    "pashto": "د غسل عملي تعلیمي مرجع: د غسل د لازمېدو او نه لازمېدو حالتونه، بشپړه او لږ تر لږه طریقه، د څلورو سني مذهبونو اختلافونه، حیض، نفاس، استحاضه، تیمم، ورځنۍ پوښتنې او د مړي غسل، له قرآني او حدیثي دلیلونو او فقهي سرچینو سره.",
+    "dari": "مرجع آموزشی و عملی احکام غسل: موارد وجوب و عدم وجوب، روش کامل و حداقل، اختلاف چهار مذهب اهل سنت، حیض، نفاس، استحاضه، تیمم، پرسش‌های روزمره و غسل میت، همراه با متون اصلی و منابع فقهی."
+  },
+  "quick_reference": {
+    "arabic": "الخلاصة: يجب الغسل بعد الإيلاج، وخروج المني بشروطه، وانتهاء الحيض أو النفاس. ولا يجب بعد الاحتلام إلا مع وجود الأثر، ولا يوجبه المذي أو الودي. يجب إيصال الماء إلى جميع المواضع اللازمة واتباع شروط مذهب معتبر واحد.",
+    "english": "Most important: ghusl is required after penetration, qualifying semen emission, and the end of menstruation or post-partum bleeding. A wet dream requires ghusl only when discharge is found. Madhy and wady do not require ghusl. Make sure water reaches every required area, and follow the minimum-validity rules of one recognized school.",
+    "pashto": "تر ټولو مهم: له دخول، د مني د اړین وتلو، او د حیض یا نفاس تر پای وروسته غسل لازمېږي. له احتلام وروسته یوازې هغه وخت غسل لازم دی چې مایع وموندل شي. مذي او ودي غسل نه لازموي. اوبه ټولو اړینو ځایونو ته ورسوئ او د یوه معتبر فقهي مذهب د صحت شرطونه تعقیب کړئ.",
+    "dari": "مهم‌ترین نکته: پس از دخول، خروج منی با شرایط لازم، و پایان حیض یا نفاس غسل واجب می‌شود. پس از احتلام فقط در صورت مشاهدهٔ ترشح غسل لازم است. مذی و ودی غسل را لازم نمی‌کنند. آب باید به همه بخش‌های لازم برسد و شرایط صحت یک مذهب معتبر رعایت شود."
   },
   "main_sections": [
     {
-      "section": "موجبات الغسل (What Necessitates Ghusl)",
-      "evidence": "قال تعالى: ﴿وَإِنْ كُنْتُمْ جُنُبًا فَاطَّهَّرُوا﴾ (المائدة: 6). وحديث أم سليم: «نعم، إذا رأت الماء» (صحيح البخاري 282). وحديث «الماء من الماء» في صحيح مسلم 343a يذكر حكمًا سابقًا نُسخ؛ وثبت وجوب الغسل بالجماع ولو لم يحصل إنزال (صحيح البخاري 291).",
+      "section": "معنى الغسل وأساسه (Meaning and Basis of Ghusl)",
+      "evidence": "قال تعالى: ﴿وَإِنْ كُنْتُمْ جُنُبًا فَاطَّهَّرُوا﴾ (المائدة: 6).",
       "points": [
         {
-          "arabic": "خروج المني (بالاحتلام أو غيره) عمداً أو غير عمد",
-          "english": "Emission of semen. After a wet dream, ghusl is required when fluid is found; a dream without discharge does not by itself require ghusl. Do not rely on the older 'water is from water' report alone without its context.",
-          "pashto": "د مني وتل غسل لازموي؛ له احتلام وروسته که مایع ونه موندل شي، یوازې خوب غسل نه لازموي.",
-          "dari": "خروج منی غسل را لازم می‌کند؛ پس از احتلام اگر مایعی دیده نشود، صرف خواب غسل را واجب نمی‌کند."
+          "arabic": "الغُسل الشرعي: تعميم البدن بالماء على وجه مخصوص لرفع الحدث الأكبر.",
+          "english": "Ritual ghusl is a prescribed washing of the body to remove major ritual impurity. Its validity requirements are not identical in every school.",
+          "pashto": "شرعي غسل د لوی حدث د لرې کولو لپاره د بدن په اوبو مینځل دي؛ د صحت شرطونه یې په ټولو فقهي مذهبونو کې یو شان نه دي.",
+          "dari": "غسل شرعی شستن بدن با آب برای رفع حدث اکبر است؛ شرایط صحت آن در همه مذاهب یکسان نیست."
         },
         {
-          "arabic": "الجماع وإن لم ينزل",
-          "english": "Sexual intercourse even without ejaculation — the two private parts meeting obligates ghusl",
-          "pashto": "جماع، که څه هم مني ونه وځي",
-          "dari": "جماع حتی بدون انزال"
+          "arabic": "الغسل التعبدي غير الاستحمام المعتاد للنظافة؛ وقد يجزئ الاستحمام إذا تحققت شروط الغسل في المذهب المتبع.",
+          "english": "A normal shower for hygiene is not automatically a valid ritual ghusl in every school. It may count if the person fulfills that school's requirements, including intention where required and any required mouth/nose rinsing.",
+          "pashto": "د عادي نظافت غسل په خپله په ټولو مذهبونو کې شرعي غسل نه ګڼل کېږي؛ هغه وخت بسنه کوي چې د خپل مذهب شرطونه پوره شي، لکه نیت او د خولې او پوزې مینځل چېرې چې لازم وي.",
+          "dari": "حمام معمولی برای نظافت در همه مذاهب خودبه‌خود غسل شرعی محسوب نمی‌شود؛ باید شرایط مذهب، از جمله نیت و شستن دهان و بینی در موارد لازم، رعایت شود."
         },
         {
-          "arabic": "انقطاع الحيض وتمام النفاس",
-          "english": "When menstrual bleeding has ended, ghusl is required before resuming prayer. Ghusl is also required when post-partum bleeding ends; exact rulings and maximum durations are juristic matters and are not uniform.",
-          "pashto": "د حیض د وینې تر بندېدو وروسته د لمانځه لپاره غسل وکړئ؛ د نفاس د پای او اعظمي مودې فقهي جزئیات یو شان نه دي.",
-          "dari": "پس از پایان خون حیض برای نماز غسل کنید؛ جزئیات پایان نفاس و حداکثر مدت آن در مذاهب یکسان نیست."
-        },
-        {
-          "arabic": "إذا تعذر استعمال الماء شُرع التيمم مؤقتاً، وعند القدرة على الماء يُغتسل من الجنابة",
-          "english": "If water cannot be used, tayammum is a temporary substitute; when water becomes usable, a person in janabah performs ghusl. This is not established by Muslim 316, which describes the method of ghusl.",
-          "pashto": "که اوبه نه وي یا کارول یې زیان ولري، تیمم لنډمهالی بدیل دی؛ کله چې اوبه کارېدلی شي، د جنابت غسل وکړئ. مسلم ۳۱۶ د غسل طریقه بیانوي، نه د اوبو موندلو حکم.",
-          "dari": "اگر آب در دسترس نباشد یا استفاده از آن زیان داشته باشد، تیمم جایگزین موقت است؛ با امکان استفاده از آب، غسل جنابت انجام می‌شود. مسلم ۳۱۶ روش غسل را بیان می‌کند، نه حکم یافتن آب."
+          "arabic": "الماء الطهور يجب أن يصل إلى المواضع الظاهرة التي يجب غسلها، ولا يكفي مجرد البلل مع بقاء موضع واجب جافاً.",
+          "english": "Use purifying water and ensure it reaches all required external areas. A required area left dry means the bath has not fulfilled the washing requirement.",
+          "pashto": "پاکې اوبه وکاروئ او اوبه ټولو اړینو ظاهري ځایونو ته ورسوئ؛ که کوم لازم ځای وچ پاتې شي، د مینځلو شرط نه دی پوره شوی.",
+          "dari": "از آب پاک‌کننده استفاده کنید و آن را به همه بخش‌های بیرونیِ لازم برسانید؛ اگر بخشی که باید شسته شود خشک بماند، شرط شستن کامل نشده است."
         }
       ]
     },
     {
-      "section": "صفة الغسل الكامل (Complete Ghusl — the Prophet's Way)",
-      "evidence": "حديث عائشة رضي الله عنها في صفة غسل النبي ﷺ من الجنابة (صحيح مسلم 316a): غسل اليدين والفرج، ثم الوضوء، وتخليل أصول الشعر، وصب ثلاث حفنات على الرأس، ثم إفاضة الماء على سائر الجسد وغسل القدمين. والروايات والأرقام قد تختلف بين الطبعات.",
+      "section": "موجبات الغسل (When Ghusl Becomes Obligatory)",
+      "evidence": "المائدة: 6؛ صحيح البخاري 282 و291؛ صحيح مسلم 348a.",
       "points": [
         {
-          "arabic": "1- النية في القلب",
-          "english": "1- Intention in the heart: to remove major ritual impurity",
-          "pashto": "1- په زړه کې نیت",
-          "dari": "1- نیت در قلب"
+          "arabic": "الجماع بالإيلاج: يجب الغسل على الزوجين إذا حصل الإيلاج، ولو لم يحصل إنزال.",
+          "english": "Penetrative sexual intercourse makes ghusl obligatory for both spouses even if there is no ejaculation (Sahih al-Bukhari 291; Sahih Muslim 348a).",
+          "pashto": "که دخول/ایلاج وشي، پر دواړو غسل لازمېږي، که انزال هم نه وي شوی (بخاري ۲۹۱؛ مسلم ۳۴۸a).",
+          "dari": "با دخول، بر هر دو غسل واجب می‌شود، حتی اگر انزال رخ نداده باشد (بخاری ۲۹۱؛ مسلم ۳۴۸a)."
         },
         {
-          "arabic": "2- غسل الفرج وإزالة الأذى",
-          "english": "2- Wash the private parts and remove any impurity from the body",
-          "pashto": "2- د شرمګاه وینځل او نجاست لرې کول",
-          "dari": "2- شستن شرمگاه و زدودن نجاست"
+          "arabic": "خروج المني المصحوب باللذة المعتادة في اليقظة يوجب الغسل في الجملة؛ أما الإفرازات غير المعتادة أو الناتجة عن مرض أو إصابة ففيها تفصيل فقهي.",
+          "english": "Emission of semen with the usual sexual climax while awake generally requires ghusl. Unusual discharge, illness-related fluid, or injury-related emission can have school-specific rulings and should not be classified from appearance alone.",
+          "pashto": "په ویښه د عادي جنسي اوج/انزال سره د مني وتل عموماً غسل لازموي؛ د ناروغۍ، ټپ یا غیرعادي مایع حکم تفصیل لري او یوازې د بڼې له مخې دې نه ټاکل کېږي.",
+          "dari": "خروج منی همراه با اوج معمول جنسی در بیداری، در اصل غسل را لازم می‌کند؛ ترشحات غیرمعمول یا ناشی از بیماری و آسیب، جزئیات فقهی دارد و تنها بر اساس ظاهر نباید حکم شود."
         },
         {
-          "arabic": "3- الوضوء كما للصلاة (أو استحب الكمال)",
-          "english": "3- Perform wudu as for prayer (washing each part once is the minimum for this step; three times is mustahabb)",
-          "pashto": "3- د لمونځ لپاره په ډول وضو کول",
-          "dari": "3- انجام وضو مانند نماز"
+          "arabic": "الاحتلام: إذا رأى النائم أثراً للمني وجب الغسل، سواء تذكّر حلماً أم لم يتذكر؛ ومجرد الحلم بلا أثر لا يوجب الغسل.",
+          "english": "After a wet dream, ghusl is required if semen/discharge is found, even if the dream is not remembered. A dream without any discharge does not by itself require ghusl (Bukhari 282).",
+          "pashto": "له احتلام وروسته که د مني نښه وموندل شي غسل لازم دی، که خوب په یاد وي او که نه؛ یوازې خوب، بې له مایع څخه، غسل نه لازموي (بخاري ۲۸۲).",
+          "dari": "پس از احتلام، اگر اثر منی دیده شود غسل لازم است، چه خواب به یاد باشد و چه نباشد؛ صرف خواب بدون خروج مایع غسل را لازم نمی‌کند (بخاری ۲۸۲)."
         },
         {
-          "arabic": "4- صب الماء على الرأس ثلاثاً مع تخليل الشعر",
-          "english": "4- Work water through the hair to the roots, then pour three handfuls over the head, as in the report of 'A'ishah (Sahih Muslim 316a). Ensure the scalp is wetted; this does not mean every hair must be washed three times.",
-          "pashto": "4- په سر باندې درې ځله اوبه تویول او د ویښتانو خلال",
-          "dari": "4- ریختن سه پیمانه آب روی سر با خلال مو"
+          "arabic": "انقطاع الحيض: إذا ثبت انتهاء الحيض وجب الغسل قبل استئناف الصلاة والصوم الواجب.",
+          "english": "When menstruation has definitely ended, ghusl is required before resuming prayer. A woman does not pray while menstruating and makes up obligatory fasts, not missed prayers (Bukhari 321).",
+          "pashto": "کله چې حیض په یقین پای ته ورسېږي، د لمانځه د بېرته پیلولو مخکې غسل لازم دی. د حیض پر مهال لمونځ نه کېږي؛ فرض روژې قضا کېږي، خو لمونځونه نه (بخاري ۳۲۱).",
+          "dari": "پس از پایان قطعی حیض، پیش از ازسرگیری نماز غسل لازم است. در زمان حیض نماز خوانده نمی‌شود؛ روزه‌های واجب قضا می‌شود، نه نمازها (بخاری ۳۲۱)."
         },
         {
-          "arabic": "5- غسل سائر الجسد مع البدء باليمين ثم اليسار",
-          "english": "5- Pour water over the entire body, ensuring no area remains dry. Washing the right side before the left is recommended in reports, but the essential point is that the required areas are washed.",
-          "pashto": "5- د ټول بدن وینځل، ښي خوا لومړی",
-          "dari": "5- شستن بقیه بدن، ابتدا از راست"
+          "arabic": "انقطاع النفاس: إذا انتهى دم النفاس وجب الغسل قبل الصلاة؛ وتفاصيل مدته وحدوده تختلف بين المذاهب.",
+          "english": "When post-partum bleeding (nifas) ends, ghusl is required before prayer. Maximum durations and intermittent-bleeding rules differ among legal schools.",
+          "pashto": "کله چې د نفاس وینه بنده شي، د لمانځه مخکې غسل لازم دی؛ د مودې او د وینې د بیا راتلو احکام د مذهبونو ترمنځ توپیر لري.",
+          "dari": "پس از پایان خون نفاس، پیش از نماز غسل لازم است؛ حداکثر مدت و احکام قطع‌و‌وصل خون میان مذاهب متفاوت است."
         },
         {
-          "arabic": "6- المضمضة والاستنشاق إذا لم تُفعلا في الوضوء",
-          "english": "6- Rinse mouth and nose if not already done in the wudu step",
-          "pashto": "6- مضمضه او استنشاق",
-          "dari": "6- مضمضه و استنشاق"
+          "arabic": "الإسلام بعد الكفر: ورد الأمر بالغسل لمن أراد الدخول في الإسلام، كما في حديث قيس بن عاصم؛ وحكم الوجوب أو الاستحباب وتفصيل الحال فيه خلاف فقهي.",
+          "english": "A report instructs a person entering Islam to bathe (Abu Dawud 355). Whether this is obligatory in every case or recommended, especially where no prior janabah exists, is discussed differently by jurists.",
+          "pashto": "د قیس بن عاصم په روایت کې اسلام منونکي ته د غسل امر راغلی (ابوداود ۳۵۵)؛ په هر حالت کې د غسل واجب یا مستحب ګڼلو په اړه فقهي اختلاف شته.",
+          "dari": "در روایت قیس بن عاصم به فردی که اسلام می‌آورد دستور غسل داده شده است (ابوداود ۳۵۵)؛ دربارهٔ وجوب آن در همه حالت‌ها یا مستحب‌بودن آن، به‌ویژه بدون جنابت قبلی، اختلاف فقهی وجود دارد."
+        },
+        {
+          "arabic": "الولادة بلا دم، والإسقاط، وبعض صور خروج المني غير المعتاد: لا تُعطى حكماً واحداً هنا؛ تتوقف التفاصيل على صورة الواقعة والمذهب.",
+          "english": "Childbirth without bleeding, miscarriage, and atypical semen-like discharge cannot be assigned one universal ruling. Gestational development, the type of bleeding, and the school followed can change the ruling; ask a qualified scholar with the relevant details.",
+          "pashto": "له وینې پرته زېږون، سقط او د مني غیرمعمولي مایعات یو واحد حکم نه لري؛ د حمل پړاو، د وینې ډول او فقهي مذهب حکم بدلولای شي. له باوري عالم سره د دقیقو جزئیاتو له مخې مشوره وکړئ.",
+          "dari": "زایمان بدون خون‌ریزی، سقط و ترشحات غیرمعمول شبیه منی حکم واحدی ندارند؛ مرحلهٔ رشد جنین، نوع خون‌ریزی و مذهب فقهی می‌تواند حکم را تغییر دهد. جزئیات را با عالم واجد صلاحیت در میان بگذارید."
         }
       ]
     },
     {
-      "section": "الغسل المجزئ (Minimum Valid Ghusl)",
+      "section": "ما لا يوجب الغسل (What Does Not, by Itself, Require Ghusl)",
       "points": [
         {
-          "arabic": "أصل الغسل: تعميم الماء على البدن مع النية. وتفاصيل الفرض في الفم والأنف والنية تختلف بين المذاهب؛ وحديث عائشة في صحيح مسلم 316a يصف الغسل النبوي ولا يحدد وحده جميع شروط الصحة.",
-          "english": "At minimum, intend the purification and ensure water reaches the whole body, including the scalp and areas easily missed. Whether mouth and nose rinsing, intention, and other details are validity conditions differs among legal schools. Muslim 316a describes the Prophetic method; it does not by itself settle every school's minimum-validity rules.",
-          "pashto": "لږ تر لږه د پاکوالي نیت وکړئ او اوبه ټول بدن ته ورسوئ، د سر پوستکي او پټو ځایونو په ګډون. د خولې او پوزې مینځل، نیت او نور جزئیات د صحت شرطونه دي که نه، د فقهي مذهبونو ترمنځ اختلاف لري. مسلم ۳۱۶a نبوي طریقه بیانوي، خو د ټولو مذهبونو د لږ تر لږه شرطونو یوازینی دلیل نه دی.",
-          "dari": "حداقل قصد پاکی کنید و آب را به تمام بدن، از جمله پوست سر و نقاطی که معمولاً جا می‌مانند، برسانید. واجب‌بودن شستن دهان و بینی، نیت و جزئیات دیگر میان مذاهب فقهی اختلافی است. مسلم ۳۱۶a روش نبوی را توصیف می‌کند و به‌تنهایی همه شرایط صحت مذاهب را تعیین نمی‌کند."
+          "arabic": "مجرد الاحتلام أو الحلم الجنسي بلا العثور على مني لا يوجب الغسل.",
+          "english": "A sexual dream without finding semen/discharge does not require ghusl.",
+          "pashto": "یوازې جنسي خوب، که مني ونه موندل شي، غسل نه لازموي.",
+          "dari": "صرف خواب جنسی، اگر منی دیده نشود، غسل را لازم نمی‌کند."
+        },
+        {
+          "arabic": "المذي: سائل يخرج غالباً عند الإثارة دون ذروة الإنزال؛ يغسل موضعه وما أصاب الثوب، ويُتوضأ منه، ولا يوجب الغسل.",
+          "english": "Madhy (pre-ejaculatory fluid) generally comes with arousal without climax. Wash the affected area/clothing and perform wudu; it does not require ghusl (Bukhari 269).",
+          "pashto": "مذي هغه مایع ده چې عموماً د شهوت پر مهال بې له انزال څخه وځي؛ ځای او جامې پاکې کړئ او اودس وکړئ؛ غسل نه لازموي (بخاري ۲۶۹).",
+          "dari": "مذی معمولاً هنگام تحریک و بدون اوج انزال خارج می‌شود؛ محل و لباس آلوده را بشویید و وضو بگیرید؛ غسل لازم نیست (بخاری ۲۶۹)."
+        },
+        {
+          "arabic": "الودي والبول: لا يوجبان الغسل؛ يُغسل موضع النجاسة ويُتوضأ للصلاة.",
+          "english": "Wady and urine do not require ghusl. Clean the impurity and renew wudu for prayer.",
+          "pashto": "ودي او بول غسل نه لازموي؛ نجاست پاکه کړئ او د لمانځه لپاره اودس وکړئ.",
+          "dari": "ودی و ادرار غسل را لازم نمی‌کنند؛ نجاست را پاک کنید و برای نماز وضو بگیرید."
+        },
+        {
+          "arabic": "الإثارة أو التقبيل أو اللمس من غير إيلاج ولا خروج مني لا يوجب الغسل بذاته؛ وقد يلزم الوضوء أو غسل المذي بحسب ما وقع.",
+          "english": "Arousal, kissing, or touching without penetration or semen emission does not by itself require ghusl. Wudu or cleaning may still be required depending on any fluid and the school followed.",
+          "pashto": "یوازې شهوت، ښکلول یا لمس، که دخول او د مني وتل نه وي، غسل نه لازموي؛ خو د مایع او مذهب له مخې اودس یا پاکول لازمېدای شي.",
+          "dari": "صرف تحریک، بوسیدن یا لمس بدون دخول و خروج منی به‌خودی‌خود غسل را لازم نمی‌کند؛ با توجه به ترشح و مذهب، وضو یا شستن محل ممکن است لازم باشد."
+        },
+        {
+          "arabic": "الإفرازات المهبلية المعتادة ليست منياً بالضرورة؛ لا يُحكم بوجوب الغسل لمجرد وجود رطوبة غير مرتبطة بالذروة الجنسية.",
+          "english": "Ordinary vaginal moisture is not automatically semen. Do not assume ghusl is required merely because normal moisture is noticed; unusual symptoms or uncertainty need case-specific advice.",
+          "pashto": "عادي مهبلي رطوبت په خپله مني نه ده؛ یوازې د عادي رطوبت له امله غسل مه لازم ګڼئ. د غیرعادي نښو یا شک لپاره د حالت له مخې پوښتنه وکړئ.",
+          "dari": "رطوبت معمول واژینال خودبه‌خود منی نیست؛ صرف مشاهدهٔ رطوبت معمول، غسل را لازم نمی‌کند. برای نشانه‌های غیرمعمول یا تردید، راهنمایی متناسب با وضعیت بگیرید."
         }
       ]
     },
     {
-      "section": "أحكام خاصة بالحيض والنفاس (Rulings Specific to Menstruation & Nifas)",
-      "evidence": "قال تعالى: ﴿وَيَسْأَلُونَكَ عَنِ الْمَحِيضِ﴾ (البقرة: 222). وحديث عائشة يبين أن الحائض لا تقضي الصلاة التي فاتتها (صحيح البخاري 321)، وحديث فاطمة بنت أبي حبيش يفرق بين الحيض والاستحاضة (صحيح البخاري 228).",
+      "section": "تمييز السوائل (Distinguishing Common Fluids)",
       "points": [
         {
-          "arabic": "تغتسل المرأة عند انقطاع دم الحيض",
-          "english": "After menstruation ends, perform ghusl before resuming prayer. See Qur'an 2:222 and the reports concerning menstruation; the length and signs used to establish a period's end involve juristic detail.",
-          "pashto": "ښځه د حیض ختمېدو سره غسل کوي",
-          "dari": "زن هنگام قطع خون حیض غسل می‌کند"
+          "arabic": "المني: يخرج عادة مع ذروة الشهوة ويعقبه فتور؛ صفاته تختلف بين الرجال والنساء، ولا تكفي علامة واحدة دائماً للتشخيص.",
+          "english": "Maniy (semen): usually exits with sexual climax and is followed by a sense of release/relaxation. Its appearance differs between people and sexes, so no single visual feature is decisive in every case.",
+          "pashto": "مني عموماً د جنسي اوج پر مهال وځي او وروسته د شهوت کمښت/آرام راځي؛ بڼه یې د کسانو او جنسونو له مخې توپیر لري، نو یوه نښه تل د تشخیص لپاره بسنه نه کوي.",
+          "dari": "منی معمولاً همراه با اوج جنسی خارج می‌شود و پس از آن احساس فروکش‌کردن میل پدید می‌آید؛ ظاهر آن در افراد و جنس‌ها متفاوت است و یک نشانه به‌تنهایی همیشه کافی نیست."
         },
         {
-          "arabic": "لا يثبت حد موحد لأقصى مدة الحيض أو النفاس بإجماع؛ تختلف التقديرات الفقهية، ويُرجع في الحالة الخاصة إلى أهل العلم والطبيب عند الحاجة",
-          "english": "There is no single agreed maximum duration for menstruation or post-partum bleeding across the legal schools. Do not state 16 or 40 days as consensus; seek qualified advice for prolonged or medically concerning bleeding.",
-          "pashto": "د حیض او نفاس د اعظمي مودې په اړه د ټولو فقهي مذهبونو یو ګډ حد نشته. ۱۶ یا ۴۰ ورځې د اجماع په توګه مه وړاندې کوئ؛ د اوږدې یا د روغتیا له پلوه اندېښمنوونکې وینې لپاره له باوري عالم او روغتیاپال سره مشوره وکړئ.",
-          "dari": "در مذاهب فقهی دربارهٔ حداکثر مدت حیض یا نفاس یک حد مورد اتفاق وجود ندارد. ۱۶ یا ۴۰ روز را اجماعی معرفی نکنید؛ در خون‌ریزی طولانی یا نگران‌کننده از عالم واجد صلاحیت و پزشک مشورت بگیرید."
+          "arabic": "المذي: رقيق أو لزج غالباً، يخرج مع التفكير أو الإثارة ولا تصحبه ذروة الإنزال؛ حكمه الوضوء وغسل ما أصاب.",
+          "english": "Madhy is often thin or sticky and appears with sexual thoughts/arousal without orgasm. Its general ruling is washing the affected place and wudu, not ghusl.",
+          "pashto": "مذي اکثر نری یا سریښناک وي او د فکر یا شهوت پر مهال بې له انزال څخه وځي؛ حکم یې د ځای مینځل او اودس دی، نه غسل.",
+          "dari": "مذی غالباً رقیق یا چسبناک است و با فکر یا تحریک، بدون اوج انزال، خارج می‌شود؛ حکم معمول آن شستن محل و وضو است، نه غسل."
         },
         {
-          "arabic": "الاستحاضة نزيف غير الحيض؛ تواصل المرأة الصلاة مع أحكام خاصة للطهارة، وتختلف تفاصيلها بحسب الحال والمذهب (حديث فاطمة بنت أبي حبيش، البخاري 228)",
-          "english": "Istihadah (irregular or ongoing bleeding) is distinguished from menstruation in the report of Fatimah bint Abi Hubaysh (Sahih al-Bukhari 228). Prayer continues with specific purification rulings; the details depend on the situation and school. Do not prescribe a full ghusl for every prayer.",
-          "pashto": "استحاضه (غیر حیضي یا دوامداره وینه) له حیض څخه جلا ده؛ د فاطمې بنت ابي حبیبش روایت (بخاري ۲۲۸) یې توپیر بیانوي. لمونځ دوام کوي او د پاکوالي ځانګړي احکام لري؛ جزئیات د حالت او فقهي مذهب له مخې توپیر لري. د هر لمانځه لپاره بشپړ غسل مه لازم ګڼئ.",
-          "dari": "استحاضه (خون‌ریزی غیرحیضی یا مداوم) از حیض جداست؛ روایت فاطمه بنت ابی‌حبیبش این تفاوت را بیان می‌کند (بخاری ۲۲۸). نماز ادامه می‌یابد و احکام ویژهٔ طهارت دارد؛ جزئیات به وضعیت و مذهب بستگی دارد. برای هر نماز غسل کامل را لازم ندانید."
+          "arabic": "الودي: إفراز أبيض أو عكر قد يخرج بعد البول؛ لا يوجب الغسل، ويعامل معاملة النجاسة الخارجة من السبيل.",
+          "english": "Wady is a cloudy or whitish discharge that may occur after urination. It does not require ghusl and is treated as an impurity that requires cleaning and wudu.",
+          "pashto": "ودي سپین یا خړ رنګه مایع ده چې کله له ادرار وروسته وځي؛ غسل نه لازموي، بلکې د نجاست په توګه پاکول او اودس غواړي.",
+          "dari": "ودی ترشحی سفید یا کدر است که ممکن است پس از ادرار خارج شود؛ غسل را لازم نمی‌کند و مانند نجاست نیازمند شستن محل و وضو است."
         },
         {
-          "arabic": "في الحيض لا تصلي المرأة وتقضي الصوم الواجب دون الصلاة (البخاري 321). ويحرم الجماع حتى ينقطع الدم ويحصل التطهر (البقرة 2:222). أما التلاوة ومس المصحف والطواف ففي تفاصيلها خلاف فقهي.",
-          "english": "During menstruation, prayer is not performed and obligatory fasts are made up later, not prayers (Sahih al-Bukhari 321). Sexual intercourse is prohibited until bleeding ends and purification occurs (Qur'an 2:222). Details about Qur'an recitation, touching a mushaf, and tawaf have juristic differences; do not state a single ruling for all.",
-          "pashto": "د حیض پر مهال لمونځ نه ادا کېږي او فرض روژې وروسته قضا کېږي، نه لمونځونه. د قرآن تلاوت، مصحف لمس او طواف په جزئیاتو کې فقهي اختلاف شته.",
-          "dari": "در حیض نماز خوانده نمی‌شود و روزه‌های واجب بعداً قضا می‌شوند، نه نمازها. دربارهٔ تلاوت قرآن، لمس مصحف و طواف اختلاف فقهی وجود دارد."
+          "arabic": "عند الاشتباه المستمر أو وجود ألم أو دم أو إفراز غير معتاد، لا تُشخّص الحالة ذاتياً؛ اسأل طبيباً وعالماً مؤهلاً عند الحاجة.",
+          "english": "For persistent uncertainty, pain, blood, or unusual discharge, do not self-diagnose. Seek medical advice and a qualified scholar for the ritual ruling.",
+          "pashto": "که دوامدار شک، درد، وینه یا غیرعادي مایع وي، خپله تشخیص مه کوئ؛ د اړتیا پر مهال له ډاکټر او باوري عالم سره مشوره وکړئ.",
+          "dari": "در صورت تردید مداوم، درد، خون یا ترشح غیرمعمول، خودتشخیصی نکنید؛ برای جنبهٔ پزشکی به پزشک و برای حکم عبادی به عالم واجد صلاحیت مراجعه کنید."
         }
       ]
     },
     {
-      "section": "أحكام الجنابة (Rulings of Janabah)",
+      "section": "الحد الأدنى الصحيح واختلاف المذاهب (Minimum Valid Ghusl and School Differences)",
+      "evidence": "تختلف أركان الغسل وشروطه بين المذاهب الأربعة؛ راجع المصادر الفقهية المذكورة في سجل المصادر، ولا تجمع تفاصيل المذاهب في طريقة واحدة دون علم.",
       "points": [
         {
-          "arabic": "لا يصلي الجنب حتى يتطهر (المائدة 5:6)؛ وتفاصيل أحكام المسجد والتلاوة والطواف تراجع في المذهب المتبع.",
-          "english": "A person in janabah does not pray until purified (Qur'an 5:6). Ghusl is required before prayer; consult the relevant school for related details such as mosque presence, recitation, and tawaf.",
-          "pashto": "د جنابت په حالت کې تر پاکوالي مخکې لمونځ مه کوئ (قرآن ۵:۶)؛ د نورو اړوندو مسایلو جزئیات له خپل فقهي مذهب سره سم وګورئ.",
-          "dari": "در حالت جنابت پیش از پاکی نماز نخوانید (قرآن ۵:۶)؛ جزئیات دیگر را بر اساس مذهب فقهی خود بررسی کنید."
+          "arabic": "لا تُعرض النية أو المضمضة أو الاستنشاق أو الدلك أو الموالاة على أنها شروط متفق عليها؛ فلكل مذهب تحريره.",
+          "english": "Intention, mouth/nose rinsing, rubbing, and continuity are not all treated identically by every school. Do not label one school's minimum as the universal minimum.",
+          "pashto": "نیت، مضمضه، استنشاق، د بدن موښل او پرله‌پسې مینځل په ټولو مذهبونو کې یو شان شرطونه نه دي؛ د یوه مذهب لږ تر لږه شرطونه د ټولو لپاره مه ګڼئ.",
+          "dari": "نیت، شستن دهان و بینی، مالیدن بدن و پیوستگی در همه مذاهب حکم یکسان ندارند؛ حداقلِ یک مذهب را حکم همگانی معرفی نکنید."
         },
         {
-          "arabic": "يجوز للجنب الذكر والدعاء؛ أما قراءة القرآن للجنب ففيها خلاف فقهي، فلا تُعرض الإباحة أو المنع على أنهما محل اتفاق",
-          "english": "General remembrance and supplication are distinct from Qur'an recitation. Whether a person in janabah may recite Qur'an is disputed among jurists; do not present unrestricted permission as consensus.",
-          "pashto": "د جنابت په حالت کې عمومي ذکر او دعا د قرآن له تلاوت سره توپیر لري. د جنابت پر مهال د قرآن تلاوت د علماوو ترمنځ اختلافي دی؛ بې‌قیده اجازه د اجماع په توګه مه وړاندې کوئ.",
-          "dari": "ذکر و دعا با تلاوت قرآن یکسان نیست. جواز تلاوت قرآن در حالت جنابت میان فقها اختلافی است؛ اجازهٔ مطلق را اجماعی معرفی نکنید."
+          "arabic": "عند الحنفية: فرائض الغسل ثلاثة: المضمضة، والاستنشاق، وتعميم ظاهر البدن بالماء. النية والترتيب والدلك من السنن لا من شروط صحة الغسل في المعتمد.",
+          "english": "Hanafi: the three obligatory acts are rinsing the mouth, rinsing the nose, and washing the entire external body. Intention, order, and rubbing are Sunnah rather than validity conditions in the standard Hanafi presentation.",
+          "pashto": "حنفي: د غسل درې فرضونه مضمضه، استنشاق او د ټول ظاهري بدن مینځل دي. نیت، ترتیب او موښل د عام معتمد حنفي بیان له مخې سنت دي، نه د صحت شرطونه.",
+          "dari": "حنفی: سه فرض غسل عبارت‌اند از شستن دهان، بینی و تمام ظاهر بدن. نیت، ترتیب و مالیدن بدن در بیان مشهور حنفی سنت‌اند، نه شرط صحت."
+        },
+        {
+          "arabic": "عند المالكية: من فرائضه النية، وتعميم الجسد، والدلك، والموالاة، وتخليل الشعر؛ وتفاصيل الفرض والسنة تُراجع في المذهب.",
+          "english": "Maliki: core obligations include intention, covering the body with water, rubbing the body, continuity, and working water through the hair. Details and exceptions should be learned from a Maliki teacher or manual.",
+          "pashto": "مالکي: له مهمو فرضونو څخه نیت، ټول بدن ته اوبه رسول، د بدن موښل، پرله‌پسې مینځل او د ویښتانو خلال دي. جزئیات او استثناوې له مالکي استاد یا کتابه زده کړئ.",
+          "dari": "مالکی: از واجبات اصلی غسل نیت، رساندن آب به تمام بدن، مالیدن بدن، پیوستگی در شستن و خلال‌کردن مو است. جزئیات و استثناها را از استاد یا متن مالکی بیاموزید."
+        },
+        {
+          "arabic": "عند الشافعية: النية عند أول غسل الجزء الواجب، وتعميم ظاهر البدن والشعر بالماء؛ المضمضة والاستنشاق والدلك والترتيب سنن لا أركان صحة.",
+          "english": "Shafi‘i: the essentials are intention when the first required part is washed and water reaching the entire outward body and hair. Mouth/nose rinsing, rubbing, and a particular order are Sunnah, not validity pillars.",
+          "pashto": "شافعي: د لومړي لازم غړي د مینځلو پر مهال نیت او د ټول ظاهري بدن او ویښتانو ته د اوبو رسول اساسي شرطونه دي. مضمضه، استنشاق، موښل او ځانګړی ترتیب سنت دي، نه د صحت ارکان.",
+          "dari": "شافعی: ارکان اصلی نیت هنگام شستن نخستین بخش لازم و رسیدن آب به تمام ظاهر بدن و مو است. شستن دهان و بینی، مالیدن بدن و ترتیب خاص سنت‌اند، نه رکن صحت."
+        },
+        {
+          "arabic": "عند الحنابلة: النية شرط، ويجب تعميم البدن بالماء مع المضمضة والاستنشاق؛ وتفاصيل التسمية والشعر ونقض الضفائر تُراجع في كتب المذهب.",
+          "english": "Hanbali: intention is a condition, and the body must be washed completely, including mouth and nose. Consult a Hanbali manual for detailed rulings on saying Bismillah, hair, and undoing braids.",
+          "pashto": "حنبلي: نیت شرط دی او ټول بدن، د خولې او پوزې په ګډون، باید ومینځل شي. د بسم الله، ویښتانو او د کوڅو د خلاصولو جزئیات په حنبلي کتاب کې وګورئ.",
+          "dari": "حنبلی: نیت شرط است و تمام بدن، از جمله دهان و بینی، باید شسته شود. جزئیات تسمیه، مو و بازکردن بافت‌ها را در متن حنبلی بررسی کنید."
+        },
+        {
+          "arabic": "لمن لا يعرف التفصيل: تعلّم طريقة واحدة كاملة من عالم موثوق في المذهب الذي تتبعه، ولا تكرر الغسل لمجرد الوسواس.",
+          "english": "For a practical routine, learn one complete method from a trusted teacher in the school you follow. Do not repeatedly repeat ghusl because of intrusive doubts.",
+          "pashto": "د عملي طریقې لپاره د خپل فقهي مذهب له باوري عالمه بشپړه طریقه زده کړئ؛ یوازې د وسوسې له امله غسل بیا بیا مه کوئ.",
+          "dari": "برای عمل روزمره، یک روش کامل را از عالم مورد اعتمادِ مذهب خود بیاموزید؛ تنها به‌سبب وسواس غسل را پی‌درپی تکرار نکنید."
+        }
+      ]
+    },
+    {
+      "section": "صفة الغسل الكامل خطوة بخطوة (Complete Prophetic Method, Step by Step)",
+      "evidence": "حديث عائشة رضي الله عنها: صحيح مسلم 316a؛ وحديث أم سلمة في الضفائر: صحيح مسلم 330a.",
+      "points": [
+        {
+          "arabic": "1- استحضر نية رفع الحدث الأكبر في القلب؛ ولا يلزم التلفظ بها. وهي شرط عند جمهور الفقهاء، وسنة عند الحنفية.",
+          "english": "1. Make the intention in the heart to perform the required purification; no spoken formula is required. It is a validity condition in most schools and Sunnah in the Hanafi school.",
+          "pashto": "۱- په زړه کې د لوی حدث د لرې کولو نیت وکړئ؛ په ژبه یې ویل لازم نه دي. د ډېرو مذهبونو له مخې د صحت شرط او په حنفي مذهب کې سنت دی.",
+          "dari": "۱- در دل قصد رفع حدث اکبر کنید؛ گفتن آن با زبان لازم نیست. نزد بیشتر مذاهب شرط صحت و در مذهب حنفی سنت است."
+        },
+        {
+          "arabic": "2- اغسل يديك، ثم اغسل موضع الأذى والنجاسة وأزل ما على البدن من نجاسة.",
+          "english": "2. Wash your hands, then wash the private area and remove any physical impurity from the body.",
+          "pashto": "۲- لاسونه ومینځئ، بیا د شرمګاه ځای او د بدن نجاست پاک کړئ.",
+          "dari": "۲- دست‌ها را بشویید، سپس محل شرمگاه و هر نجاست روی بدن را پاک کنید."
+        },
+        {
+          "arabic": "3- توضأ وضوء الصلاة؛ واغسل الفم والأنف على وجه يحقق المطلوب في مذهبك. إن كان الماء يتجمع عند القدمين فأخّر غسلهما إلى آخر الغسل.",
+          "english": "3. Perform wudu as for prayer, including mouth and nose in a way that satisfies your school. If water pools around your feet, leave washing the feet until the end.",
+          "pashto": "۳- د لمانځه په شان اودس وکړئ او خوله او پوزه د خپل مذهب له مخې ومینځئ. که د پښو لاندې اوبه جمع کېږي، د پښو مینځل تر پای پورې وځنډوئ.",
+          "dari": "۳- مانند وضوی نماز وضو بگیرید و دهان و بینی را مطابق مذهب خود بشویید. اگر آب زیر پا جمع می‌شود، شستن پاها را به پایان غسل موکول کنید."
+        },
+        {
+          "arabic": "4- أدخل أصابعك المبللة في أصول الشعر حتى يصل الماء إلى فروة الرأس، ثم صب الماء على الرأس ثلاث مرات في الصفة الواردة.",
+          "english": "4. Work wet fingers through the hair to the scalp so the roots are wetted, then pour water over the head three times as described in the report.",
+          "pashto": "۴- لندې ګوتې د ویښتانو تر ریښو ورسوئ څو د سر پوستکي لوند شي، بیا د روایت شوې طریقې له مخې پر سر درې ځله اوبه تویې کړئ.",
+          "dari": "۴- انگشتان خیس را میان موها تا پوست سر ببرید تا ریشه‌ها خیس شوند؛ سپس مطابق روایت سه بار بر سر آب بریزید."
+        },
+        {
+          "arabic": "5- اغسل الجانب الأيمن من البدن ثم الأيسر، مع تعميم الماء على جميع الجسد وإمرار اليد حيث يحتاج الأمر إلى ذلك.",
+          "english": "5. Wash the right side and then the left, making water reach the entire body; use your hand where needed to ensure coverage.",
+          "pashto": "۵- لومړی د بدن ښي او بیا کيڼ اړخ ومینځئ؛ اوبه ټول بدن ته ورسوئ او چې اړتیا وي په لاس یې خپرې کړئ.",
+          "dari": "۵- نخست سمت راست و سپس سمت چپ بدن را بشویید؛ آب را به همه بدن برسانید و هرجا لازم است با دست پخش کنید."
+        },
+        {
+          "arabic": "6- اعتنِ بالمواضع الخفية والثنيات، ثم اغسل القدمين إن كنت أخّرتهما. تحقق من عدم بقاء موضع واجب جاف.",
+          "english": "6. Pay attention to hidden areas and skin folds, then wash the feet if you postponed them. Check that no required area remains dry.",
+          "pashto": "۶- پټو ځایونو او د پوستکي پوټونو ته پام وکړئ؛ که پښې مو ځنډولې وې، په پای کې یې ومینځئ. ډاډ ترلاسه کړئ چې کوم لازم ځای وچ نه دی پاتې.",
+          "dari": "۶- به بخش‌های پنهان و چین‌های پوست توجه کنید؛ اگر شستن پاها را عقب انداخته‌اید، در پایان بشویید. مطمئن شوید هیچ محل واجبی خشک نمانده است."
+        },
+        {
+          "arabic": "يكفي في عدد الغسلات تعميم الماء مرة واحدة على جميع المواضع الواجبة؛ والتثليث سنة في الصفة الواردة وليس شرطاً عاماً للصحة.",
+          "english": "One complete washing that reaches every required area is sufficient for the washing itself; repeating three times is part of the reported Sunnah method, not a universal validity condition.",
+          "pashto": "د ټولو اړینو ځایونو یو بشپړ مینځل د مینځلو لپاره بسنه کوي؛ درې ځله مینځل د نبوي طریقې سنت دی، د صحت عمومي شرط نه دی.",
+          "dari": "یک بار شستن کامل همه بخش‌های لازم برای اصل شستن کافی است؛ سه بار شستن بخشی از روش سنت است، نه شرط عمومی صحت."
+        }
+      ]
+    },
+    {
+      "section": "مواضع يجب الانتباه لوصول الماء إليها (Areas Commonly Missed)",
+      "points": [
+        {
+          "arabic": "من المواضع التي تُنسى: السرة، وتحت الإبطين، وخلف الأذنين، وثنيات الجلد، وبين الأصابع، وتحت الثديين، وما بين الفخذين.",
+          "english": "Commonly missed areas include the navel, armpits, behind the ears, skin folds, between fingers and toes, beneath the breasts, and inner-thigh folds.",
+          "pashto": "هغه ځایونه چې ډېر وخت هېرېږي: نامه، د تخرګونو لاندې، د غوږونو شاته، د پوستکي پوټونه، د ګوتو منځ، د سینو لاندې او د ورنونو منځ.",
+          "dari": "جاهایی که معمولاً فراموش می‌شوند: ناف، زیر بغل، پشت گوش، چین‌های پوست، میان انگشتان، زیر سینه‌ها و چین‌های داخل ران."
+        },
+        {
+          "arabic": "يجب إيصال الماء إلى ظاهر الجلد والشعر الواجب غسله، لا إلى داخل تجاويف الجسم العميقة التي لا تُعد من ظاهر البدن.",
+          "english": "Water must reach the external skin and hair that the school requires to be washed; this does not mean forcing water into deep internal body cavities.",
+          "pashto": "اوبه باید د پوستکي او هغو ویښتانو ظاهري برخو ته ورسېږي چې مینځل یې لازم دي؛ ژورو داخلي تشو ته د اوبو زورول لازم نه دي.",
+          "dari": "آب باید به پوست و موهای ظاهری که شستنشان لازم است برسد؛ این به معنای واردکردن اجباری آب به حفره‌های عمیق داخلی بدن نیست."
+        },
+        {
+          "arabic": "حرّك الخاتم أو الساعة أو ما يمنع وصول الماء، وأزل الطلاء أو المادة التي تكوّن طبقة عازلة؛ أما اللون الذي لا يشكل حاجزاً فلا يمنع الماء.",
+          "english": "Move rings or accessories that block water and remove nail polish, glue, or another substance that forms a waterproof barrier. Mere color that does not form a layer is not a barrier.",
+          "pashto": "ګوتمه او نور شیان وخوځوئ چې اوبه بندوي؛ د نوک رنګ یا داسې ماده لرې کړئ چې د اوبو مخنیوی کوونکې طبقه جوړوي. یوازې رنګ چې پوښ نه جوړوي خنډ نه دی.",
+          "dari": "انگشتر و وسیله‌ای را که مانع رسیدن آب است حرکت دهید و لاک یا مادهٔ لایه‌سازِ ضدآب را بردارید؛ رنگی که لایهٔ مانع ایجاد نمی‌کند، مانع آب نیست."
+        },
+        {
+          "arabic": "لا تضر بنفسك بإزالة ضماد طبي لازم أو حكّ جلد متأذٍ؛ اغسل ما تستطيع بلا ضرر، واسأل عن حكم المسح على الضماد أو التيمم.",
+          "english": "Do not remove a medically necessary dressing or injure skin to complete ghusl. Wash what can safely be washed and ask a qualified scholar about wiping over a dressing or tayammum.",
+          "pashto": "د اړینې طبي پټۍ د لرې کولو یا د ټپي پوستکي د زیانمنولو هڅه مه کوئ؛ هغه ځایونه ومینځئ چې بې‌ضرره کېدای شي او د پټۍ پر مسح یا تیمم حکم وپوښتئ.",
+          "dari": "برای تکمیل غسل پانسمان ضروری را برندارید و به پوست آسیب‌دیده صدمه نزنید؛ بخش‌های بی‌خطر را بشویید و دربارهٔ مسح بر پانسمان یا تیمم از عالم واجد صلاحیت بپرسید."
+        }
+      ]
+    },
+    {
+      "section": "الشعر والضفائر (Hair, Braids, and Ghusl)",
+      "evidence": "صحيح مسلم 330a و331؛ وتفاصيل الشعر تختلف في بعض المسائل بين المذاهب.",
+      "points": [
+        {
+          "arabic": "المقصود إيصال الماء إلى فروة الرأس وجذور الشعر وإلى ما يجب غسله من الشعر بحسب المذهب؛ لا يلزم غسل كل شعرة ثلاث مرات.",
+          "english": "The aim is to get water to the scalp and hair roots and to the hair that your school requires to be washed. Each individual hair does not have to be washed three times.",
+          "pashto": "موخه د سر پوستکي او د ویښتانو ریښو ته اوبه رسول دي، او د خپل مذهب له مخې اړین ویښتان مینځل دي؛ هر ویښته درې ځله مینځل لازم نه دي.",
+          "dari": "هدف رساندن آب به پوست سر و ریشهٔ مو و شستن بخش‌هایی از موست که مطابق مذهب لازم است؛ لازم نیست هر تار مو سه بار شسته شود."
+        },
+        {
+          "arabic": "ورد في صحيح مسلم أن أم سلمة رضي الله عنها لم تؤمر بنقض ضفائرها لغسل الجنابة، بل بصب ثلاث حفنات ثم إفاضة الماء؛ مع وجوب تحقق وصول الماء المطلوب.",
+          "english": "Sahih Muslim reports that Umm Salamah was not told to undo her braids for ghusl from janabah; she was told to pour three handfuls over the head and then water over the body. The required water coverage still has to be achieved.",
+          "pashto": "په صحیح مسلم کې راغلي چې ام سلمه رضي الله عنها ته د جنابت د غسل لپاره د کوڅو د خلاصولو امر ونه شو؛ بلکې پر سر درې لپې اوبه او بیا پر بدن اوبه تویول یاد شول. بیا هم اړین ځایونو ته د اوبو رسېدل لازم دي.",
+          "dari": "در صحیح مسلم آمده است که به ام‌سلمه برای غسل جنابت دستور بازکردن بافت مو داده نشد؛ بلکه سه مشت آب بر سر و سپس آب بر بدن کافی دانسته شد. با این حال، آب باید به بخش‌های واجب برسد."
+        },
+        {
+          "arabic": "غسل الحيض والنفاس قد تكون له تفاصيل أشد في بعض المذاهب بشأن نقض الضفائر وإيصال الماء إلى الشعر؛ فلا تعمم حكم ضفائر غسل الجنابة على كل غسل.",
+          "english": "Some schools give additional requirements for undoing braids or wetting the hair in ghusl after menstruation or nifas. Do not automatically apply the janabah-braid ruling to every type of ghusl.",
+          "pashto": "په ځینو مذهبونو کې د حیض او نفاس د غسل لپاره د کوڅو د خلاصولو یا ویښتانو ته د اوبو رسولو اضافي شرطونه شته؛ د جنابت د کوڅو حکم پر هر غسل مه تطبیقوئ.",
+          "dari": "در برخی مذاهب برای غسل پس از حیض یا نفاس دربارهٔ بازکردن بافت مو یا رساندن آب به مو شرایط بیشتری وجود دارد؛ حکم بافت مو در غسل جنابت را به همه غسل‌ها تعمیم ندهید."
+        }
+      ]
+    },
+    {
+      "section": "الغسل والوضوء (Does Ghusl Also Count as Wudu?)",
+      "points": [
+        {
+          "arabic": "الغسل الصحيح من الجنابة يرفع الحدث الأكبر، وقد يرفع الحدث الأصغر أيضاً إذا استوفى شروط المذهب ولم يقع ناقض للوضوء أثناءه أو بعده؛ والتفصيل ليس واحداً في كل الصور.",
+          "english": "A valid ghusl from janabah removes major impurity and may also remove minor impurity when performed in accordance with the relevant school's rules and no wudu-nullifier occurs during or afterward. Details vary by case.",
+          "pashto": "صحیح د جنابت غسل لوی حدث لرې کوي او د مذهب د شرطونو په پوره کولو سره کوچنی حدث هم لرې کولای شي، که د غسل پر مهال یا وروسته اودس ماتوونکی کار نه وي شوی؛ جزئیات په ټولو حالاتو کې یو شان نه دي.",
+          "dari": "غسل صحیح جنابت حدث اکبر را برطرف می‌کند و در صورت رعایت شرایط مذهب و رخ‌ندادن ناقض وضو در حین یا پس از آن، ممکن است حدث اصغر را نیز برطرف کند؛ جزئیات در همه حالت‌ها یکسان نیست."
+        },
+        {
+          "arabic": "الاستحمام العادي أو غسل الجمعة أو غسل النظافة لا يُعد تلقائياً بديلاً عن الوضوء أو الغسل الواجب؛ النية وشروط المذهب معتبرة.",
+          "english": "An ordinary shower, Friday bath, or hygiene bath does not automatically replace wudu or an obligatory ghusl. Intention and the requirements of the school matter.",
+          "pashto": "عادي حمام، د جمعې غسل یا د نظافت غسل په خپله د اودس یا واجب غسل بدیل نه دی؛ نیت او د مذهب شرطونه مهم دي.",
+          "dari": "حمام معمولی، غسل جمعه یا غسل نظافت خودبه‌خود جای وضو یا غسل واجب را نمی‌گیرد؛ نیت و شرایط مذهب اهمیت دارد."
+        },
+        {
+          "arabic": "إذا أحدثت أثناء الغسل أو بعده بناقض للوضوء، فالغسل من الجنابة لا يبطل لمجرد ذلك، لكن يلزم الوضوء للصلاة.",
+          "english": "If a wudu-nullifier occurs during or after ghusl, the ghusl from janabah is not automatically invalidated, but wudu is needed before prayer.",
+          "pashto": "که د غسل پر مهال یا وروسته د اودس ماتوونکی کار وشي، د جنابت غسل یوازې له دې امله نه باطلېږي؛ خو د لمانځه لپاره اودس لازم دی.",
+          "dari": "اگر در حین غسل یا پس از آن ناقض وضو رخ دهد، غسل جنابت صرفاً به این دلیل باطل نمی‌شود، اما برای نماز وضو لازم است."
+        }
+      ]
+    },
+    {
+      "section": "أحكام الجنب اليومية والصلاة والصيام (Daily Life, Prayer, and Fasting in Janabah)",
+      "evidence": "المائدة: 6؛ صحيح البخاري 288 و1925.",
+      "points": [
+        {
+          "arabic": "لا تصح الصلاة مع بقاء الجنابة؛ يجب الاغتسال أو التيمم عند العذر الشرعي قبل الصلاة، مع عدم إخراج الصلاة عن وقتها.",
+          "english": "Prayer is not valid while major impurity remains. Perform ghusl, or tayammum when legally excused, before prayer and do not let the prayer time expire.",
+          "pashto": "د جنابت په حالت کې لمونځ صحیح نه دی؛ د شرعي عذر په صورت کې د لمانځه مخکې غسل یا تیمم وکړئ او د لمانځه وخت مه تېروئ.",
+          "dari": "نماز با باقی‌بودن جنابت صحیح نیست؛ پیش از نماز غسل کنید یا در صورت عذر شرعی تیمم نمایید و نگذارید وقت نماز بگذرد."
+        },
+        {
+          "arabic": "يجوز تأخير الغسل مدةً يسيرة للنوم أو الحاجة ما دام لا يؤدي إلى تفويت الصلاة؛ ويستحب للجنب إذا أراد النوم أن يغسل فرجه ويتوضأ.",
+          "english": "Ghusl may be delayed for sleep or a practical need provided this does not cause a prayer to be missed. Before sleeping while junub, washing the private parts and performing wudu is reported Sunnah (Bukhari 288).",
+          "pashto": "د خوب یا اړتیا لپاره غسل لږ ځنډولای شئ، خو لمونځ باید قضا نه شي. د جنابت په حالت کې د خوب مخکې د شرمګاه مینځل او اودس کول سنت دي (بخاري ۲۸۸).",
+          "dari": "برای خواب یا نیاز عملی می‌توان غسل را کمی به تأخیر انداخت، به شرط آن‌که نماز فوت نشود. شستن شرمگاه و وضو پیش از خواب در حالت جنابت، سنتِ روایت‌شده است (بخاری ۲۸۸)."
+        },
+        {
+          "arabic": "من أصبح جنباً بعد جماع وقع قبل الفجر فصومه صحيح؛ وقد ثبت أن النبي ﷺ كان يصبح جنباً ثم يغتسل ويصوم (البخاري 1925). ويجب الغسل لأداء صلاة الفجر.",
+          "english": "A person who reaches dawn in janabah because intercourse occurred before dawn may still fast; the Prophet ﷺ was reported to begin the day junub, then bathe and fast (Bukhari 1925). Ghusl is still needed for Fajr prayer.",
+          "pashto": "که د سهار له اذان مخکې جماع شوی وي او څوک په جنابت کې سهار کړي، روژه یې صحیح ده؛ روایت دی چې رسول الله ﷺ به جنابت کې سهار کړ، بیا به یې غسل او روژه کوله (بخاري ۱۹۲۵). خو د سهار لمانځه لپاره غسل لازم دی.",
+          "dari": "اگر نزدیکی پیش از سپیده‌دم رخ داده و شخص با جنابت وارد صبح شود، روزه‌اش صحیح است؛ روایت شده پیامبر ﷺ در حالت جنابت صبح می‌کردند، سپس غسل و روزه می‌گرفتند (بخاری ۱۹۲۵). برای نماز صبح همچنان غسل لازم است."
+        },
+        {
+          "arabic": "الذكر والدعاء والاستغفار ليست هي الصلاة؛ أما قراءة القرآن ومس المصحف ودخول المسجد والطواف فلها تفصيل فقهي، فلا تُعرض أحكامها المختلف فيها على أنها إجماع.",
+          "english": "General remembrance, supplication, and seeking forgiveness are distinct from prayer. Qur'an recitation, touching a mushaf, mosque entry, and tawaf have detailed school rulings; do not present disputed rules as unanimous.",
+          "pashto": "عمومي ذکر، دعا او استغفار له لمانځه جلا دي. د قرآن تلاوت، د مصحف لمس، جومات ته ننوتل او طواف فقهي تفصیل لري؛ اختلافي حکمونه د اجماع په توګه مه وړاندې کوئ.",
+          "dari": "ذکر عمومی، دعا و استغفار با نماز تفاوت دارد. تلاوت قرآن، لمس مصحف، ورود به مسجد و طواف احکام تفصیلی فقهی دارند؛ احکام اختلافی را اجماعی معرفی نکنید."
+        }
+      ]
+    },
+    {
+      "section": "غسل الحيض (Ghusl After Menstruation)",
+      "evidence": "البقرة: 222؛ صحيح البخاري 321؛ صحيح مسلم 332c؛ سنن أبي داود 307؛ موطأ مالك 124.",
+      "points": [
+        {
+          "arabic": "تتحقق المرأة من انتهاء الحيض بعلامة الطهر المعتادة لها: القَصّة البيضاء عند من تراها، أو الجفاف التام عند من لا تراها؛ وتفاصيل التمييز ترجع إلى المذهب والعادة.",
+          "english": "A woman should identify the end of menstruation by her usual sign of purity: the characteristic white discharge if she normally sees it, or complete dryness for one whose sign is dryness. School rules and personal cycle patterns matter.",
+          "pashto": "ښځه دې د خپل معمول د پاکۍ نښې ته وګوري: که سپینه نښه ویني، هغه؛ او که یې نه ویني، بشپړ وچوالی. د مذهب احکام او د هغې عادت مهم دي.",
+          "dari": "زن باید نشانهٔ معمول پاکی خود را تشخیص دهد: ترشح سفید مشخص در کسی که آن را می‌بیند، یا خشکی کامل در کسی که نشانه‌اش خشکی است. احکام مذهب و عادت چرخه اهمیت دارد."
+        },
+        {
+          "arabic": "لا تتعجل المرأة في الحكم بالطهر قبل ظهور علامته المعتادة؛ وقد ورد عن عائشة رضي الله عنها: لا تعجلن حتى ترين القصة البيضاء.",
+          "english": "Do not declare menstruation ended before the person's usual sign of purity appears. A report from A'ishah advises women not to rush before seeing the characteristic white discharge; complete dryness is also used in juristic guidance.",
+          "pashto": "د خپلې معمولې نښې له راښکاره کېدو مخکې د حیض د پای حکم مه کوئ. له عائشې رضي الله عنها څخه روایت دی چې تر سپینې نښې مخکې بیړه مه کوئ؛ بشپړ وچوالی هم د فقهي لارښوونو له مخې نښه کېدای شي.",
+          "dari": "پیش از ظاهرشدن نشانهٔ معمول پاکی، پایان حیض را اعلام نکنید. از عایشه رضی‌الله‌عنها نقل شده که تا دیدن ترشح سفید شتاب نکنند؛ خشکی کامل نیز در راهنمایی‌های فقهی نشانهٔ پاکی است."
+        },
+        {
+          "arabic": "الكُدرة والصفرة قبل ثبوت الطهر قد تكونان من الحيض بحسب الوقت والعادة والمذهب؛ أما بعد ثبوت الطهر فورد عدم اعتبارهما في حديث أم عطية، مع مراعاة التفصيل الفقهي.",
+          "english": "Brown or yellow discharge before purity is established may be treated as part of menstruation depending on timing, habit, and school. After purity is established, a report from Umm 'Atiyyah says such discharge was not counted as menstruation; apply the school-specific details.",
+          "pashto": "د پاکۍ تر ثبوت مخکې نسواري یا ژېړ رطوبت د وخت، عادت او مذهب له مخې د حیض برخه کېدای شي. له پاکۍ وروسته د ام عطیه روایت کې دا رطوبت حیض نه ګڼل کېږي؛ د مذهب تفصیل مراعات کړئ.",
+          "dari": "ترشح قهوه‌ای یا زرد پیش از اثبات پاکی، با توجه به زمان، عادت و مذهب ممکن است بخشی از حیض باشد. پس از اثبات پاکی، در روایت ام‌عطیه چنین ترشحی حیض شمرده نشده است؛ جزئیات مذهب را رعایت کنید."
+        },
+        {
+          "arabic": "إذا انتهى الحيض، تغتسل المرأة وتعود إلى الصلاة والصوم وسائر العبادات التي كانت ممنوعة منها زمن الحيض؛ ولا تقضي الصلوات التي فاتتها أثناء الحيض.",
+          "english": "After menstruation ends, perform ghusl and resume prayer, fasting, and other acts of worship that were suspended. Missed prayers during menstruation are not made up; obligatory fasts are made up later (Bukhari 321).",
+          "pashto": "د حیض له پای وروسته ښځه غسل کوي او لمونځ، روژه او نور عبادتونه بېرته پیلوي. د حیض د ورځو لمونځونه قضا نه لري؛ فرض روژې وروسته قضا کېږي (بخاري ۳۲۱).",
+          "dari": "پس از پایان حیض، زن غسل می‌کند و نماز، روزه و دیگر عبادت‌هایی را که در دوران حیض انجام نمی‌شد از سر می‌گیرد. نمازهای فوت‌شده قضا ندارد؛ روزه‌های واجب بعداً قضا می‌شود (بخاری ۳۲۱)."
+        },
+        {
+          "arabic": "لا يوجد حد أقصى واحد لمدة الحيض متفق عليه بين المذاهب الأربعة؛ تتفاوت الحدود والتفاصيل، ولا يجوز بناء الحكم على رقم واحد دون معرفة المذهب والعادة.",
+          "english": "There is no single maximum menstruation duration agreed upon by all four Sunni schools. Limits and details differ, so do not apply one number without considering the school and the person's established pattern.",
+          "pashto": "د څلورو سني مذهبونو ترمنځ د حیض د اعظمي مودې یو واحد متفق علیه حد نشته؛ حدود او جزئیات توپیر لري. د مذهب او عادت له پېژندلو پرته یو شمېر مه تطبیقوئ.",
+          "dari": "میان چهار مذهب اهل سنت دربارهٔ حداکثر مدت حیض عدد واحد مورد اتفاق وجود ندارد؛ حدود و جزئیات متفاوت است. بدون درنظرگرفتن مذهب و عادت فرد، یک عدد را تطبیق نکنید."
+        },
+        {
+          "arabic": "لا يلزم استخدام السدر أو المسك لصحة أصل الغسل؛ ورد استعمال السدر والتنظيف، واستعمال قطعة ممسوكة بالمسك في حديث غسل الحيض على جهة الإرشاد والاستحباب.",
+          "english": "Sidr or musk is not a validity requirement for ghusl. Reports describe using cleansing material and a musk-scented cloth after menstruation as guidance/recommendation, not as a condition of validity.",
+          "pashto": "د غسل د صحت لپاره سدر یا مشک لازم نه دي. په روایتونو کې د پاکولو مواد او له مشک سره لمده ټوټه د لارښوونې او استحباب په توګه راغلي، نه د صحت شرط.",
+          "dari": "برای صحت غسل، سدر یا مشک شرط نیست. در روایت‌ها استفاده از مادهٔ پاک‌کننده و پارچهٔ آغشته به مشک پس از حیض به‌عنوان راهنمایی و استحباب آمده، نه شرط صحت."
+        }
+      ]
+    },
+    {
+      "section": "النفاس والاستحاضة والإسقاط (Post-partum Bleeding, Istihadah, and Miscarriage)",
+      "evidence": "صحيح البخاري 228؛ وأحكام النفاس والإسقاط ذات تفصيل واسع بين المذاهب.",
+      "points": [
+        {
+          "arabic": "النفاس هو الدم المرتبط بالولادة؛ إذا انقطع وتحقق الطهر وجب الغسل، ولو قبل انتهاء المدة القصوى التي يذكرها المذهب.",
+          "english": "Nifas is bleeding associated with childbirth. Once it ends and purity is established, ghusl is required even if the school's maximum period has not been reached.",
+          "pashto": "نفاس د زېږون اړوند وینه ده؛ کله چې بنده شي او پاکي ثابته شي، غسل لازم دی، که د مذهب اعظمي موده لا نه وي پوره شوې.",
+          "dari": "نفاس خون مرتبط با زایمان است؛ هنگامی که قطع شود و پاکی ثابت گردد، غسل لازم است، حتی اگر حداکثر مدتِ مقرر در مذهب نرسیده باشد."
+        },
+        {
+          "arabic": "تأخذ النفساء في أصل أحكام الصلاة والصوم حكم الحائض؛ فلا تصلي ولا تصوم زمن النفاس، وتقضي الصوم الواجب ولا تقضي الصلاة.",
+          "english": "With respect to the basic rules of prayer and fasting, nifas is treated like menstruation: no prayer or fasting during the bleeding; make up obligatory fasts later, but not the prayers.",
+          "pashto": "د لمانځه او روژې په بنسټیزو احکامو کې نفاس د حیض په شان دی: د وینې پر مهال لمونځ او روژه نه کېږي؛ فرض روژې وروسته قضا کېږي، خو لمونځونه نه.",
+          "dari": "در احکام پایهٔ نماز و روزه، نفاس مانند حیض است: در زمان خون‌ریزی نماز و روزه انجام نمی‌شود؛ روزه‌های واجب بعداً قضا می‌شود، اما نمازها قضا نمی‌شود."
+        },
+        {
+          "arabic": "الحد الأقصى للنفاس ليس واحداً بين المذاهب، كما تختلف أحكام الدم المتقطع وعودته؛ فاستفتي عالماً موثوقاً مع ذكر التواريخ والعادة.",
+          "english": "The maximum nifas duration is not identical across schools, and interrupted or returning bleeding has detailed rules. Give a qualified scholar the dates and usual pattern when seeking a ruling.",
+          "pashto": "د نفاس اعظمي موده په مذهبونو کې یو شان نه ده؛ د وینې د بندېدو او بېرته راتلو حکمونه هم تفصیل لري. د پوښتنې پر مهال نېټې او عادت باوري عالم ته ووایئ.",
+          "dari": "حداکثر مدت نفاس میان مذاهب یکسان نیست و خون‌ریزی منقطع یا بازگشتی نیز احکام تفصیلی دارد. هنگام پرسش، تاریخ‌ها و عادت معمول را به عالم واجد صلاحیت بگویید."
+        },
+        {
+          "arabic": "الاستحاضة نزيف ليس حيضاً؛ لا يمنع الصلاة والصوم كالحَيض، ولا يوجب غسلًا كاملاً لكل صلاة. لها أحكام وضوء خاصة بحسب المذهب.",
+          "english": "Istihadah is abnormal/ongoing bleeding that is not treated as menstruation. It does not suspend prayer and fasting like menstruation and does not require a full ghusl for every prayer; special wudu rules apply by school.",
+          "pashto": "استحاضه غیر له حیض څخه وینه ده؛ د حیض په شان لمونځ او روژه نه بندوي او د هر لمانځه لپاره بشپړ غسل نه لازموي؛ د اودس ځانګړي احکام د مذهب له مخې لري.",
+          "dari": "استحاضه خون‌ریزی‌ای است که حیض محسوب نمی‌شود؛ مانند حیض نماز و روزه را متوقف نمی‌کند و برای هر نماز غسل کامل لازم ندارد؛ احکام خاص وضو بر اساس مذهب دارد."
+        },
+        {
+          "arabic": "بعد الإسقاط قد يكون الدم نفاساً أو حيضاً أو استحاضة بحسب مرحلة نمو الجنين وتفاصيل المذهب؛ لا تعتمد على عدد أسابيع وحده دون استفتاء.",
+          "english": "After miscarriage, bleeding may be classified as nifas, menstruation, or istihadah depending on fetal development and the school. Do not decide from the number of pregnancy weeks alone; obtain a case-specific ruling.",
+          "pashto": "له سقط وروسته وینه د جنین د ودې پړاو او مذهب له مخې نفاس، حیض یا استحاضه کېدای شي؛ یوازې د حمل د اونیو له شمېر څخه حکم مه کوئ، ځانګړې فتوا واخلئ.",
+          "dari": "پس از سقط، خون‌ریزی با توجه به رشد جنین و مذهب ممکن است نفاس، حیض یا استحاضه باشد؛ تنها بر اساس تعداد هفته‌های بارداری حکم نکنید و فتوا متناسب با مورد بگیرید."
+        },
+        {
+          "arabic": "إن كانت الدماء غزيرة جداً أو مصحوبة بدوار شديد أو ألم أو حمى أو رائحة غير معتادة، فاطلبي رعاية طبية عاجلة؛ الحكم الفقهي لا يغني عن التقييم الطبي.",
+          "english": "Very heavy bleeding, faintness, severe pain, fever, or unusual odor warrants prompt medical assessment. A religious ruling does not replace medical care.",
+          "pashto": "که وینه ډېره زیاته وي، سخت سرګرځېدل، درد، تبه یا غیرعادي بوی ورسره وي، ژر طبي مرسته وغواړئ؛ فقهي حکم د طبي ارزونې بدیل نه دی.",
+          "dari": "اگر خون‌ریزی بسیار شدید، سرگیجهٔ شدید، درد، تب یا بوی غیرمعمول وجود دارد، فوراً مراقبت پزشکی بگیرید؛ حکم فقهی جای ارزیابی پزشکی را نمی‌گیرد."
+        }
+      ]
+    },
+    {
+      "section": "التيمم عند تعذر الغسل (Tayammum When Ghusl Cannot Be Performed)",
+      "evidence": "المائدة: 6؛ النساء: 43.",
+      "points": [
+        {
+          "arabic": "إذا لم يوجد الماء، أو كان استعماله يسبب ضرراً معتبراً أو يعجز الشخص عن استعماله، شُرع التيمم وفق شروطه.",
+          "english": "If water is unavailable, using it is medically harmful, or the person is genuinely unable to use it, tayammum is permitted under its conditions.",
+          "pashto": "که اوبه نه وي، یا کارول یې د پام وړ زیان لري، یا انسان یې د کارولو توان نه لري، د خپلو شرطونو له مخې تیمم روا دی.",
+          "dari": "اگر آب در دسترس نباشد، استفاده از آن زیان قابل‌اعتنا داشته باشد یا شخص واقعاً قادر به استفاده نباشد، با رعایت شرایط تیمم جایز است."
+        },
+        {
+          "arabic": "التيمم بدل مؤقت عن الغسل عند العذر، وليس إلغاءً لأصل وجوب الغسل؛ فإذا زال العذر وأمكن استعمال الماء وجب الاغتسال.",
+          "english": "Tayammum is a temporary substitute for ghusl while a valid excuse remains; it does not permanently cancel the obligation. When water can safely be used, perform ghusl.",
+          "pashto": "تیمم د عذر پر مهال د غسل موقتي بدیل دی؛ د غسل اصل وجوب نه ختموي. کله چې اوبه په خوندي ډول کارېدلی شي، غسل وکړئ.",
+          "dari": "تیمم در زمان وجود عذر، جایگزین موقت غسل است و اصل وجوب را از میان نمی‌برد؛ هنگامی که استفادهٔ بی‌ضرر از آب ممکن شد، غسل کنید."
+        },
+        {
+          "arabic": "طريقة التيمم وتحديد الصعيد والمسح وعدد الضربات فيها تفصيل فقهي؛ اتبع الطريقة المعتمدة في مذهبك، ولا تستخدم التراب الملوث أو الضار.",
+          "english": "The material used, how to strike/wipe, and the number of movements have juristic detail. Follow the recognized method of your school and use clean, suitable earth/dust.",
+          "pashto": "د تیمم د خاورې ډول، د لاس وهلو او مسح طریقه او شمېر فقهي تفصیل لري؛ د خپل مذهب طریقه تعقیب کړئ او پاکه مناسبه خاوره وکاروئ.",
+          "dari": "نوع خاک، شیوهٔ زدن دست و مسح و تعداد آن جزئیات فقهی دارد؛ روش معتبر مذهب خود را رعایت کنید و از خاک پاک و مناسب استفاده نمایید."
+        },
+        {
+          "arabic": "من كان بعض بدنه معذوراً بضماد أو جرح يغسل ما يستطيع بلا ضرر، ويسأل عن المسح على الضماد أو التيمم عن الجزء المتعذر.",
+          "english": "With a wound or dressing, wash what can be washed safely and ask about wiping over the dressing or using tayammum for the area that cannot be washed.",
+          "pashto": "د ټپ یا پټۍ په صورت کې هغه ځایونه ومینځئ چې بې‌ضرره کېدای شي؛ د پټۍ پر مسح یا د نه مینځل کېدونکي ځای لپاره د تیمم حکم وپوښتئ.",
+          "dari": "در صورت زخم یا پانسمان، بخش‌هایی را که بی‌ضرر است بشویید و دربارهٔ مسح بر پانسمان یا تیمم برای بخش غیرقابل‌شست‌وشو سؤال کنید."
+        }
+      ]
+    },
+    {
+      "section": "الأغسال المستحبة أو المختلف في حكمها (Recommended or Disputed Occasions for Ghusl)",
+      "points": [
+        {
+          "arabic": "غسل الجمعة مؤكد في السنة؛ ورد لفظ الوجوب في الحديث، وفهم جمهور الفقهاء ذلك على التأكيد والاستحباب، وخالف من أخذ بظاهره في بعض الأحوال.",
+          "english": "Friday ghusl is strongly emphasized. A hadith uses the wording 'obligatory'; the majority of jurists understood it as strong recommendation, while some scholars take the wording more literally in particular circumstances.",
+          "pashto": "د جمعې غسل په سنتو کې ډېر ټینګار شوی. په حدیث کې د وجوب لفظ راغلی؛ د ډېرو فقهاوو له مخې قوي استحباب دی، خو ځینو علماوو په ځانګړو حالاتو کې لفظي وجوب منلی.",
+          "dari": "غسل جمعه در سنت بسیار مورد تأکید است. در حدیث لفظ وجوب آمده؛ بیشتر فقیهان آن را استحباب مؤکد دانسته‌اند، اما برخی علما در شرایطی ظاهر لفظ را پذیرفته‌اند."
+        },
+        {
+          "arabic": "تُذكر في كتب الفقه أغسال العيدين والإحرام ودخول مكة والوقوف بعرفة؛ وهي أغسال مستحبة لا ترفع جنابة قائمة إلا إذا نوى الشخص وحقق شروط الغسل الواجب.",
+          "english": "Fiqh manuals commonly recommend ghusl for the two Eids, entering ihram, entering Makkah, and standing at Arafah. These recommended baths do not automatically remove an existing janabah unless the required ghusl conditions are met.",
+          "pashto": "په فقهي کتابونو کې د دواړو اخترونو، احرام، مکې ته د ننوتلو او عرفات د درېدو غسلونه مستحب ګڼل شوي. دا مستحب غسلونه موجود جنابت په خپله نه لرې کوي، مګر دا چې د واجب غسل شرطونه پوره شي.",
+          "dari": "در کتاب‌های فقه برای دو عید، احرام، ورود به مکه و وقوف عرفه غسل مستحب ذکر شده است. این غسل‌های مستحب خودبه‌خود جنابت موجود را برطرف نمی‌کنند مگر شرایط غسل واجب نیز رعایت شود."
+        },
+        {
+          "arabic": "الغسل بعد غسل الميت أو بعد الإسلام وردت فيه نصوص وآثار، لكن درجة الطلب وحكم الوجوب فيها خلاف فقهي؛ لا تخلطها بأسباب الغسل المتفق عليها.",
+          "english": "Reports and juristic manuals mention ghusl after washing a deceased person and after accepting Islam, but the degree of recommendation/obligation is disputed. Do not equate these with the clearest agreed causes.",
+          "pashto": "د مړي له غسل ورکولو او اسلام راوړلو وروسته غسل په روایتونو او فقهي کتابونو کې یاد شوی، خو د وجوب او استحباب حکم یې اختلافي دی؛ له روښانه متفقو موجباتو سره یې مه ګډوئ.",
+          "dari": "غسل پس از غسل‌دادن میت و پس از اسلام‌آوردن در روایت‌ها و متون فقهی آمده، اما میزان استحباب یا وجوب آن اختلافی است؛ آن را با اسباب روشن و مورد اتفاق غسل یکی ندانید."
         }
       ]
     },
     {
       "section": "غسل الميت (Washing the Deceased)",
+      "evidence": "حديث أم عطية رضي الله عنها في صحيح البخاري 1253.",
       "points": [
         {
-          "arabic": "يغسل ثلاثاً أو خمساً أو أكثر من ذلك بطيب",
-          "english": "The report about washing the Prophet's daughter says to wash three or five times, or more if needed, with water and lote leaves, and use camphor in the final wash (Sahih al-Bukhari 1253). Details of the funeral washing are a communal duty and are taught separately.",
-          "pashto": "د ام عطیه په روایت کې د رسول الله ﷺ د لور د غسل لپاره درې یا پنځه ځله، یا د اړتیا پر مهال زیات، د اوبو او سدر کارول او په وروستي ځل کې کافور راغلی (بخاري ۱۲۵۳).",
-          "dari": "در روایت ام عطیه دربارهٔ غسل دختر پیامبر ﷺ شستن سه یا پنج بار یا بیشتر در صورت نیاز با آب و سدر، و استفاده از کافور در شست‌وشوی پایانی آمده است (بخاری ۱۲۵۳)."
+          "arabic": "غسل المسلم الميت فرض كفاية على المجتمع المسلم، ويستثنى من ذلك من ثبت له حكم شهيد المعركة الذي لا يُغسل؛ وتفاصيل الاستثناء ليست لكل من مات في حادث أو حرب.",
+          "english": "Washing a deceased Muslim is generally a communal obligation. A battlefield martyr has a specific exception, but not everyone who dies in an accident or conflict automatically falls into that category.",
+          "pashto": "د مسلمان مړي غسل ورکول عموماً فرض کفايي دی. د جګړې شهید ځانګړی استثنا لري، خو هر څوک چې په پېښه یا جګړه کې مړ شي په خپله په دې حکم کې نه راځي.",
+          "dari": "غسل‌دادن میت مسلمان در اصل فرض کفایی است. شهید میدان نبرد استثنای مشخصی دارد، اما هر فردی که در حادثه یا درگیری بمیرد خودبه‌خود مشمول آن حکم نیست."
         },
         {
-          "arabic": "يستر العورة ولا يكشف إلا عند الحاجة",
-          "english": "Keep the awrah covered, uncovering only when necessary (Bukhari 1202)",
-          "pashto": "د مړي عورت پټ ساتل",
-          "dari": "پوشاندن عورت میت"
+          "arabic": "ورد غسل بنت النبي ﷺ ثلاثاً أو خمساً أو أكثر عند الحاجة بالماء والسدر، وجعل الكافور في الغسلة الأخيرة (البخاري 1253).",
+          "english": "The report about the Prophet's daughter describes washing three or five times, or more if needed, with water and lote leaves, and using camphor in the final wash (Bukhari 1253).",
+          "pashto": "د رسول الله ﷺ د لور په اړه روایت کې درې یا پنځه ځله، یا د اړتیا پر مهال زیات، په اوبو او سدر غسل او په وروستي ځل کې کافور راغلی (بخاري ۱۲۵۳).",
+          "dari": "در روایت مربوط به دختر پیامبر ﷺ شستن سه یا پنج بار یا بیشتر در صورت نیاز با آب و سدر، و استفاده از کافور در شست‌وشوی پایانی آمده است (بخاری ۱۲۵۳)."
         },
         {
-          "arabic": "المرأة تغسل المرأة والرجل يغسل الرجل",
-          "english": "The deceased is ordinarily washed by a person of the same sex, with recognized exceptions (including spouses) discussed by jurists. Bukhari 1253 describes women washing the Prophet's daughter; it is not the cited proof for an absolute sex rule.",
-          "pashto": "معمولاً د مړي د همجنس کس له خوا غسل ورکول کېږي؛ د مېړه او مېرمنې په څېر استثناوې فقهي بحث لري.",
-          "dari": "معمولاً میت را فرد هم‌جنس غسل می‌دهد؛ استثناهایی مانند همسران در فقه بررسی شده‌اند."
+          "arabic": "يُحفظ ستر الميت وكرامته، ولا يُكشف من عورته إلا بقدر الحاجة، ويُغسل برفق مع صيانة الجسد.",
+          "english": "Preserve the deceased person's dignity and cover the awrah; uncover only what is necessary and wash gently, protecting the body.",
+          "pashto": "د مړي پرده او عزت وساتئ؛ عورت یوازې د اړتیا تر کچې ښکاره کړئ او بدن په نرمه توګه ومینځئ.",
+          "dari": "پوشش و کرامت میت را حفظ کنید؛ عورت را جز به اندازهٔ نیاز آشکار نکنید و بدن را با نرمی و احترام بشویید."
+        },
+        {
+          "arabic": "الأصل أن يغسل الرجال الرجال والنساء النساء، وللزوجين استثناءات وتفاصيل معروفة في الفقه؛ تُتبع تعليمات أهل العلم المحليين.",
+          "english": "The general rule is that men wash men and women wash women. Spousal exceptions and detailed rules are discussed in fiqh; follow qualified local funeral guidance.",
+          "pashto": "عمومي اصل دا دی چې نارینه نارینه او ښځې ښځې غسلوي. د مېړه او مېرمنې استثناوې او نور جزئیات په فقه کې شته؛ د سیمه‌ییزو باوري علماوو لارښوونې تعقیب کړئ.",
+          "dari": "قاعدهٔ عمومی این است که مردان مردان و زنان زنان را غسل دهند. استثناهای همسران و جزئیات دیگر در فقه مطرح است؛ از راهنمایی علمای واجد صلاحیت محل پیروی کنید."
+        },
+        {
+          "arabic": "حكم الغسل على من غسل الميت نفسه مختلف فيه؛ فلا تُعرض عبارة «من غسل ميتاً فليغتسل» على أنها إجماع على الوجوب.",
+          "english": "Whether the person who washes the deceased must perform ghusl is disputed. Do not present the report 'whoever washes a dead person should bathe' as unanimous proof of obligation.",
+          "pashto": "د مړي غسل ورکوونکي ته خپله غسل لازم دی که نه، اختلافي دی؛ د «چا چې مړی غسل کړ، هغه دې غسل وکړي» روایت د وجوب د اجماع په توګه مه وړاندې کوئ.",
+          "dari": "این‌که غسل‌دهندهٔ میت خودش باید غسل کند اختلافی است؛ روایت «هرکس میتی را غسل داد، غسل کند» را دلیل اجماع بر وجوب معرفی نکنید."
         }
       ]
     },
     {
-      "section": "مسائل عملية شائعة (Common Practical Questions)",
+      "section": "أخطاء شائعة وآداب الغسل (Common Mistakes and Etiquette)",
       "points": [
         {
-          "arabic": "إذا اشتمل الغسل الكامل على الوضوء ولم يقع ناقض بعده، فلا يلزم تجديد الوضوء عند كثير من الفقهاء؛ والتفاصيل بحسب المذهب",
-          "english": "If your complete ghusl included wudu and no nullifier occurred afterward, many jurists do not require a separate wudu before prayer. Details differ among schools; follow the rule you practice.",
-          "pashto": "که په بشپړ غسل کې اودس هم شوی وي او وروسته اودس ماتوونکی کار نه وي شوی، د ډېرو فقیهانو له نظره د لمانځه لپاره جلا اودس ته اړتیا نشته؛ د مذهب تفصیل تعقیب کړئ.",
-          "dari": "اگر در غسل کامل وضو هم انجام شده و پس از آن ناقض وضو رخ نداده باشد، نزد بسیاری از فقیهان وضوی جداگانه برای نماز لازم نیست؛ جزئیات را مطابق مذهب خود رعایت کنید."
+          "arabic": "اعتقاد أن الصابون أو الشامبو شرط لصحة الغسل: غير صحيح؛ المطلوب وصول الماء الطهور، والمنظفات للنظافة لا لشرط العبادة.",
+          "english": "Believing soap or shampoo is required for ritual validity is incorrect. The requirement is purifying water reaching the required areas; cleaning products are optional hygiene aids.",
+          "pashto": "دا باور چې د غسل د صحت لپاره صابون یا شامپو حتمي دي، سم نه دی؛ اړین کار د پاکو اوبو رسول دي، صابون یوازې د نظافت وسیله ده.",
+          "dari": "این باور که صابون یا شامپو برای صحت غسل لازم است، درست نیست؛ شرط، رسیدن آب پاک‌کننده به بخش‌های لازم است و مواد شوینده فقط برای نظافت‌اند."
         },
         {
-          "arabic": "إذا تعذر استعمال الماء أو خيف الضرر منه، فالتيمم رخصة مؤقتة بنص القرآن، ويعاد الغسل عند القدرة",
-          "english": "When water is unavailable or using it would cause harm, tayammum is a temporary Qur'anic concession. Perform ghusl when water can safely be used; seek medical advice for health risks.",
-          "pashto": "که اوبه نه وي یا کارول یې زیان لري، تیمم د قرآن له مخې موقتي رخصت دی. کله چې اوبه په خوندي ډول کارېدلی شي غسل وکړئ؛ د روغتیايي خطر په اړه له ډاکټر سره سلا وکړئ.",
-          "dari": "اگر آب در دسترس نیست یا استفاده از آن زیان دارد، تیمم رخصت موقت قرآنی است. هنگامی که آب را بتوان بی‌ضرر به‌کار برد غسل کنید؛ دربارهٔ خطر صحی با پزشک مشورت کنید."
+          "arabic": "اعتقاد أن كل عضو يجب غسله ثلاث مرات فرضاً: التثليث من صفة السنة، أما تعميم الماء الواجب مرةً فيكفي في أصل الغسل.",
+          "english": "Believing every part must be washed three times as an obligation is incorrect. Threefold washing is part of the Sunnah method; one complete coverage is sufficient for the washing requirement.",
+          "pashto": "دا ګڼل چې هر غړی درې ځله مینځل فرض دي، سم نه دي. درې ځله مینځل سنت طریقه ده؛ د اړینو ځایونو یو بشپړ مینځل بسنه کوي.",
+          "dari": "این باور که شستن هر عضو سه بار واجب است، درست نیست. سه بار شستن بخشی از روش سنت است؛ یک بار شستن کاملِ همه بخش‌های لازم کفایت می‌کند."
+        },
+        {
+          "arabic": "لا يلزم تكرار الغسل بسبب الشك بعد إتمامه بيقين؛ لا تلتفت إلى الوسواس المتكرر، واسأل عالماً إذا كان هناك موضع متيقن لم يصله الماء.",
+          "english": "Do not repeat a completed ghusl because of a mere doubt. Ignore recurring waswas; seek guidance only if you know a required area was actually left dry.",
+          "pashto": "د بشپړ شوي غسل وروسته یوازې د شک له امله غسل مه تکراروئ؛ تکراري وسوسې ته پام مه کوئ. که په یقین پوهېږئ چې لازم ځای وچ پاتې شوی، له عالمه لارښوونه واخلئ.",
+          "dari": "پس از غسل کامل، تنها به‌سبب شک آن را تکرار نکنید؛ به وسواس تکراری اعتنا نکنید. تنها اگر یقین دارید محل واجبی خشک مانده، از عالم راهنمایی بگیرید."
+        },
+        {
+          "arabic": "يُستحب الستر والخصوصية والاقتصاد في الماء، ولا يلزم التلفظ بدعاء مخصوص بعد الغسل ما لم يثبت بدليل صحيح.",
+          "english": "Observe privacy, modesty, and water conservation. No specific post-ghusl supplication should be presented as established unless supported by sound evidence.",
+          "pashto": "پرده، محرمیت او په اوبو کې سپما مراعات کړئ. له غسل وروسته کومه ځانګړې دعا د صحیح دلیل له پرته ثابته مه ګڼئ.",
+          "dari": "پوشش، حریم خصوصی و صرفه‌جویی در آب را رعایت کنید. دعای خاص پس از غسل را بدون دلیل معتبر، سنت ثابت معرفی نکنید."
         }
       ]
     },
     {
-      "section": "أخطاء شائعة في الغسل (Common Mistakes)",
+      "section": "أحكام الحيض المتعلقة بالعبادة والعلاقة الزوجية (Menstruation: Worship and Marital Relations)",
+      "evidence": "البقرة: 222؛ صحيح البخاري 321.",
       "points": [
         {
-          "arabic": "اعتقاد ضرورة غسل كل شعرة ثلاثاً",
-          "english": "Believing each hair must be washed three times. The report describes working water through the hair roots and pouring three handfuls over the head; it does not prescribe washing each hair three times (Sahih Muslim 316a).",
-          "pashto": "د هر ویښته درې ځله وینځل فرض نه دی",
-          "dari": "شستن هر موی سه بار واجب نیست"
+          "arabic": "لا تصلي الحائض ولا تصوم أثناء الحيض؛ تقضي الصوم الواجب بعد رمضان ولا تقضي الصلوات الفائتة بسبب الحيض.",
+          "english": "A menstruating woman does not pray or fast during menstruation. She makes up obligatory fasts later, but does not make up the prayers missed during menstruation.",
+          "pashto": "حایضه ښځه د حیض پر مهال لمونځ او روژه نه کوي؛ فرض روژې وروسته قضا کوي، خو د حیض د ورځو لمونځونه نه قضا کوي.",
+          "dari": "زن در دوران حیض نماز و روزه انجام نمی‌دهد؛ روزه‌های واجب را بعداً قضا می‌کند، اما نمازهای فوت‌شدهٔ دوران حیض را قضا نمی‌کند."
         },
         {
-          "arabic": "ترك المضمضة والاستنشاق مع إطالة أمد الجنابة",
-          "english": "Whether rinsing the mouth and nose is a validity condition of ghusl differs among schools. Follow the practice taught by your school; rinsing them is a prudent way to include the reported purification practice.",
-          "pashto": "د مضمضې او استنشاق هېرول",
-          "dari": "ترک مضمضه و استنشاق"
+          "arabic": "يحرم الجماع المهبلي زمن الحيض حتى ينقطع الدم وتحصل الطهارة؛ وتفاصيل المباشرة دون الجماع يراجع فيها المذهب.",
+          "english": "Vaginal intercourse is prohibited during menstruation until bleeding stops and purification occurs. Details about other forms of intimacy should be learned from the school followed.",
+          "pashto": "د حیض پر مهال تر هغه چې وینه بنده او پاکي حاصله نه شي، مهبلي جماع حرام دی؛ د جماع پرته د نورو نږدې اړیکو جزئیات د خپل مذهب له مخې زده کړئ.",
+          "dari": "رابطهٔ جنسی واژینال در زمان حیض تا قطع خون و حصول پاکی ممنوع است؛ جزئیات سایر شکل‌های صمیمیت را مطابق مذهب خود بیاموزید."
         },
         {
-          "arabic": "الغسل أكثر من مرة بعد احتلام واحد دون حاجة",
-          "english": "Repeating ghusl multiple times for one episode without need",
-          "pashto": "یو احتلام لپاره ډېر ځله غسل",
-          "dari": "تکرار بی‌دلیل غسل"
+          "arabic": "قراءة القرآن ومس المصحف ودخول المسجد والطواف أثناء الحيض مسائل ذات خلاف وتفصيل؛ اسأل عن الحكم وفق المذهب الذي تتبعه.",
+          "english": "Qur'an recitation, touching the mushaf, mosque entry, and tawaf during menstruation involve juristic differences and detailed conditions. Ask according to the school you follow.",
+          "pashto": "د حیض پر مهال د قرآن تلاوت، د مصحف لمس، جومات ته ننوتل او طواف اختلافي او تفصیلي مسائل دي؛ د خپل مذهب له مخې حکم وپوښتئ.",
+          "dari": "تلاوت قرآن، لمس مصحف، ورود به مسجد و طواف در دوران حیض مسائل اختلافی و دارای جزئیات‌اند؛ حکم را مطابق مذهب خود بپرسید."
         }
       ]
     }
   ],
+  "school_comparison": [
+    {
+      "school": "Hanafi",
+      "arabic": "الحنفية",
+      "english": "Three obligatory acts: rinsing the mouth, rinsing the nose, and washing the entire external body. Intention is Sunnah, not a validity condition in the standard Hanafi position.",
+      "pashto": "درې فرضونه: مضمضه، استنشاق او د ټول ظاهري بدن مینځل. نیت د عام حنفي قول له مخې سنت دی، د صحت شرط نه دی.",
+      "dari": "سه فرض: شستن دهان، بینی و تمام ظاهر بدن. نیت در قول مشهور حنفی سنت است، نه شرط صحت.",
+      "source_urls": [
+        "https://seekersguidance.org/answers/hanafi-fiqh/the-ritual-bath-ghusl-obligatory-recommended-and-disliked-acts/"
+      ]
+    },
+    {
+      "school": "Maliki",
+      "arabic": "المالكية",
+      "english": "Core obligations include intention, washing the whole body, rubbing the body, continuity, and working water through the hair. Mouth and nose rinsing are generally Sunnah in the standard presentation.",
+      "pashto": "له مهمو فرضونو څخه نیت، د ټول بدن مینځل، موښل، پرله‌پسې مینځل او د ویښتانو خلال دي. مضمضه او استنشاق عموماً سنت ګڼل کېږي.",
+      "dari": "از واجبات اصلی نیت، شستن تمام بدن، مالیدن، پیوستگی و خلال مو است. شستن دهان و بینی در بیان مشهور عموماً سنت دانسته می‌شود.",
+      "source_urls": [
+        "https://www.arabic-keyboard.info/books/ar/read-book/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%20%D9%88%D8%A3%D8%AF%D9%84%D8%AA%D9%87%20%D9%84%D9%84%D8%B2%D8%AD%D9%8A%D9%84%D9%8A",
+        "https://premium.malikimadhab.org/learn-maliki-fiqh/how-to-perform-ghusl-maliki-fiqh/"
+      ]
+    },
+    {
+      "school": "Shafi'i",
+      "arabic": "الشافعية",
+      "english": "The essentials are intention when the first required part is washed and water reaching the entire outward body and hair. Mouth/nose rinsing, rubbing, and a particular order are Sunnah, not validity pillars.",
+      "pashto": "اساسي شرطونه د مینځلو په پیل کې نیت او ټول ظاهري بدن او ویښتانو ته د اوبو رسول دي. مضمضه، استنشاق، موښل او ځانګړی ترتیب سنت دي، نه د صحت ارکان.",
+      "dari": "ارکان اصلی نیت هنگام شستن نخستین بخش لازم و رسیدن آب به تمام ظاهر بدن و مو است. شستن دهان و بینی، مالیدن بدن و ترتیب خاص سنت‌اند، نه رکن صحت.",
+      "source_urls": [
+        "https://seekersguidance.org/answers/shafii-fiqh/what-are-the-requirements-of-an-obligatory-purificatory-bath/"
+      ]
+    },
+    {
+      "school": "Hanbali",
+      "arabic": "الحنابلة",
+      "english": "Intention is a condition, and the body must be washed completely, including mouth and nose. Consult a Hanbali manual for detailed rulings on saying Bismillah, hair, and undoing braids.",
+      "pashto": "نیت شرط دی او ټول بدن، د خولې او پوزې په ګډون، باید ومینځل شي. د بسم الله، ویښتانو او د کوڅو د خلاصولو جزئیات په حنبلي کتاب کې وګورئ.",
+      "dari": "نیت شرط است و تمام بدن، از جمله دهان و بینی، باید شسته شود. جزئیات تسمیه، مو و بازکردن بافت‌ها را در متن حنبلی بررسی کنید.",
+      "source_urls": [
+        "https://www.arabic-keyboard.info/books/ar/read-book/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%20%D9%88%D8%A3%D8%AF%D9%84%D8%AA%D9%87%20%D9%84%D9%84%D8%B2%D8%AD%D9%8A%D9%84%D9%8A"
+      ]
+    }
+  ],
+  "frequently_asked_questions": [
+    {
+      "arabic": "هل يجب الغسل إذا حلمت ولم أجد بللاً؟",
+      "english": "No. A dream without finding discharge does not require ghusl.",
+      "pashto": "نه؛ که مایع ونه موندل شي، یوازې خوب غسل نه لازموي.",
+      "dari": "خیر؛ اگر ترشحی دیده نشود، صرف خواب غسل را لازم نمی‌کند."
+    },
+    {
+      "arabic": "هل يجب الغسل بعد المذي؟",
+      "english": "No. Wash the affected area and perform wudu; madhy does not require ghusl.",
+      "pashto": "نه؛ ځای پاک کړئ او اودس وکړئ؛ مذي غسل نه لازموي.",
+      "dari": "خیر؛ محل را بشویید و وضو بگیرید؛ مذی غسل را لازم نمی‌کند."
+    },
+    {
+      "arabic": "هل يجب الغسل بعد الجماع دون إنزال؟",
+      "english": "Yes, if penetration occurred; ejaculation is not required.",
+      "pashto": "هو، که دخول شوی وي؛ انزال شرط نه دی.",
+      "dari": "بله، اگر دخول رخ داده باشد؛ انزال شرط نیست."
+    },
+    {
+      "arabic": "هل يكفي الاستحمام السريع؟",
+      "english": "It can, if it fulfills the requirements of the school followed, including intention where required and mouth/nose rinsing where required.",
+      "pashto": "هو، که د خپل مذهب شرطونه پوره کړي؛ د اړتیا پر مهال نیت او د خولې او پوزې مینځل هم پکې شامل وي.",
+      "dari": "بله، اگر شرایط مذهب مورد پیروی را برآورده کند؛ از جمله نیت و شستن دهان و بینی در موارد لازم."
+    },
+    {
+      "arabic": "هل يجب استعمال الصابون؟",
+      "english": "No. Water is the purifying medium; soap is optional.",
+      "pashto": "نه؛ پاکې اوبه اصل دي، صابون اختیاري دی.",
+      "dari": "خیر؛ آب وسیلهٔ پاک‌کننده است و صابون اختیاری است."
+    },
+    {
+      "arabic": "هل يجب غسل الشعر ثلاث مرات؟",
+      "english": "No. Three pours over the head are reported in the method; each hair does not need three separate washes.",
+      "pashto": "نه؛ پر سر درې ځله اوبه تویول په طریقه کې راغلي، هر ویښته جلا درې ځله نه مینځل کېږي.",
+      "dari": "خیر؛ سه بار آب‌ریختن بر سر در روش روایت شده، اما هر تار مو نیاز به سه شست‌وشوی جداگانه ندارد."
+    },
+    {
+      "arabic": "هل يصح الصوم إذا أصبحت جنباً؟",
+      "english": "Yes, when the cause occurred before dawn; ghusl is still required for prayer.",
+      "pashto": "هو، که د جنابت سبب له سهار مخکې شوی وي؛ خو د لمانځه لپاره غسل لازم دی.",
+      "dari": "بله، اگر سبب جنابت پیش از سپیده‌دم رخ داده باشد؛ اما برای نماز غسل لازم است."
+    },
+    {
+      "arabic": "هل أعيد الغسل إذا شككت بعده؟",
+      "english": "Not for a mere doubt after completing it with certainty; do not follow recurring waswas.",
+      "pashto": "نه، یوازې د وروسته شک له امله یې مه تکراروئ؛ وسوسې مه تعقیبوئ.",
+      "dari": "خیر، صرفاً به‌سبب شک بعدی تکرار نکنید؛ از وسواس پیروی نکنید."
+    },
+    {
+      "arabic": "هل يلزم غسل مستقل بعد غسل الجنابة للوضوء؟",
+      "english": "Often not when the ghusl is valid and no wudu-nullifier occurred, but school-specific conditions matter.",
+      "pashto": "اکثره نه، که غسل صحیح وي او اودس ماتوونکی کار نه وي شوی؛ خو د مذهب شرطونه مهم دي.",
+      "dari": "اغلب خیر، اگر غسل صحیح باشد و ناقض وضو رخ نداده باشد؛ اما شرایط مذهب مهم است."
+    },
+    {
+      "arabic": "هل يلزم الغسل لكل صلاة في الاستحاضة؟",
+      "english": "No. Istihadah has special purification rules and does not normally require a full ghusl for every prayer.",
+      "pashto": "نه؛ استحاضه ځانګړي د پاکوالي احکام لري او عموماً د هر لمانځه لپاره بشپړ غسل نه غواړي.",
+      "dari": "خیر؛ استحاضه احکام ویژهٔ طهارت دارد و معمولاً برای هر نماز غسل کامل لازم نیست."
+    }
+  ],
+  "glossary": [
+    {
+      "arabic": "الغسل",
+      "english": "Ghusl",
+      "pashto": "غسل",
+      "dari": "غسل",
+      "definition": "Ritual full-body washing for major ritual purification."
+    },
+    {
+      "arabic": "الجنابة",
+      "english": "Janabah",
+      "pashto": "جنابت",
+      "dari": "جنابت",
+      "definition": "A state of major ritual impurity caused principally by intercourse or qualifying semen emission."
+    },
+    {
+      "arabic": "المني",
+      "english": "Maniy",
+      "pashto": "مني",
+      "dari": "منی",
+      "definition": "Semen/ejaculatory fluid; its identifying signs and legal effect can require case-specific detail."
+    },
+    {
+      "arabic": "المذي",
+      "english": "Madhy",
+      "pashto": "مذي",
+      "dari": "مذی",
+      "definition": "Pre-ejaculatory fluid that generally requires washing and wudu, not ghusl."
+    },
+    {
+      "arabic": "الودي",
+      "english": "Wady",
+      "pashto": "ودي",
+      "dari": "ودی",
+      "definition": "A whitish/cloudy discharge sometimes associated with urination; it does not require ghusl."
+    },
+    {
+      "arabic": "الحيض",
+      "english": "Hayd",
+      "pashto": "حیض",
+      "dari": "حیض",
+      "definition": "Menstrual bleeding with its own worship rulings."
+    },
+    {
+      "arabic": "النفاس",
+      "english": "Nifas",
+      "pashto": "نفاس",
+      "dari": "نفاس",
+      "definition": "Post-partum bleeding and its related rulings."
+    },
+    {
+      "arabic": "الاستحاضة",
+      "english": "Istihadah",
+      "pashto": "استحاضه",
+      "dari": "استحاضه",
+      "definition": "Non-menstrual irregular or ongoing bleeding."
+    },
+    {
+      "arabic": "التيمم",
+      "english": "Tayammum",
+      "pashto": "تیمم",
+      "dari": "تیمم",
+      "definition": "Dry purification permitted under specified conditions when water cannot be used."
+    },
+    {
+      "arabic": "الطهارة",
+      "english": "Taharah",
+      "pashto": "طهارت",
+      "dari": "طهارت",
+      "definition": "Ritual purity and physical cleanliness; related but distinct concepts."
+    }
+  ],
   "key_hadith_references": [
-    "Qur'an 5:6 (wudu, janabah, and tayammum): https://quran.com/5/6",
-    "Qur'an 2:222 (menstruation): https://quran.com/2/222",
-    "Sahih Muslim 316a — 'A'ishah's description of ghusl from janabah: https://sunnah.com/muslim:316a",
+    "Qur'an 5:6 — wudu, janabah, and tayammum: https://quran.com/5/6",
+    "Qur'an 2:222 — menstruation: https://quran.com/2/222",
     "Sahih al-Bukhari 291 — intercourse makes ghusl obligatory: https://sunnah.com/bukhari:291",
-    "Sahih al-Bukhari 282 — ghusl after a wet dream when discharge is found: https://sunnah.com/bukhari:282",
-    "Sahih Muslim 343a — the early 'water is from water' ruling and its abrogation: https://sunnah.com/muslim:343a",
-    "Sahih al-Bukhari 1253 — washing the deceased: https://sunnah.com/bukhari:1253",
-    "Sahih al-Bukhari 321 — menstruation and making up fasts: https://sunnah.com/bukhari:321",
+    "Sahih Muslim 348a — ghusl after penetration, even without orgasm: https://sunnah.com/muslim:348a",
+    "Sahih al-Bukhari 282 — wet dream and discharge: https://sunnah.com/bukhari:282",
+    "Sahih Muslim 316a — A'ishah's description of ghusl from janabah: https://sunnah.com/muslim:316a",
+    "Sahih Muslim 330a — braids in ghusl from janabah: https://sunnah.com/muslim:330a",
+    "Sahih Muslim 331 — A'ishah and washing plaited hair: https://sunnah.com/muslim:331",
+    "Sahih Muslim 332c — ghusl after menstruation: https://sunnah.com/muslim:332c",
+    "Sahih al-Bukhari 321 — no making up prayers missed during menstruation: https://sunnah.com/bukhari:321",
     "Sahih al-Bukhari 228 — distinction between menstruation and istihadah: https://sunnah.com/bukhari:228",
-    "Hadith numbering varies among editions; consult the linked text and a qualified scholar for school-specific rulings."
+    "Sunan Abi Dawud 307 — yellow/brown discharge after purity: https://sunnah.com/abudawud:307",
+    "Muwatta Malik — report on the sign of menstrual purity: https://sunnah.com/malik/2",
+    "Sahih al-Bukhari 269 — madhy requires washing and wudu: https://sunnah.com/bukhari:269",
+    "Sahih al-Bukhari 288 — wudu before sleeping in janabah: https://sunnah.com/bukhari:288",
+    "Sahih al-Bukhari 1925 — fasting while in janabah at dawn: https://sunnah.com/bukhari:1925",
+    "Sahih al-Bukhari 879 — Friday ghusl: https://sunnah.com/bukhari:879",
+    "Sahih al-Bukhari 1253 — washing the deceased: https://sunnah.com/bukhari:1253",
+    "Sunan Abi Dawud 355 — ghusl when accepting Islam: https://sunnah.com/abudawud:355"
+  ],
+  "source_register": [
+    {
+      "title": "Qur'an 5:6 — wudu, janabah, and tayammum",
+      "type": "Qur'an",
+      "url": "https://quran.com/5/6",
+      "use": "Primary basis for purification from janabah and tayammum when water cannot be used."
+    },
+    {
+      "title": "Qur'an 2:222 — menstruation",
+      "type": "Qur'an",
+      "url": "https://quran.com/2/222",
+      "use": "Primary text on menstruation and resumption of marital relations after purification."
+    },
+    {
+      "title": "Sahih al-Bukhari 291 — intercourse makes ghusl obligatory",
+      "type": "Hadith",
+      "url": "https://sunnah.com/bukhari:291",
+      "use": "Ghusl is required after intercourse, even without ejaculation."
+    },
+    {
+      "title": "Sahih Muslim 348a — ghusl after penetration, even without orgasm",
+      "type": "Hadith",
+      "url": "https://sunnah.com/muslim:348a",
+      "use": "Explicit report clarifying the obligation after penetration."
+    },
+    {
+      "title": "Sahih al-Bukhari 282 — wet dream and discharge",
+      "type": "Hadith",
+      "url": "https://sunnah.com/bukhari:282",
+      "use": "A wet dream requires ghusl when discharge is found."
+    },
+    {
+      "title": "Sahih Muslim 316a — A'ishah's description of ghusl from janabah",
+      "type": "Hadith",
+      "url": "https://sunnah.com/muslim:316a",
+      "use": "Main source for the complete Prophetic method."
+    },
+    {
+      "title": "Sahih Muslim 330a — braids in ghusl from janabah",
+      "type": "Hadith",
+      "url": "https://sunnah.com/muslim:330a",
+      "use": "Umm Salamah's question about tightly plaited hair."
+    },
+    {
+      "title": "Sahih Muslim 331 — A'ishah and washing plaited hair",
+      "type": "Hadith",
+      "url": "https://sunnah.com/muslim:331",
+      "use": "Additional report on braids and ghusl."
+    },
+    {
+      "title": "Sahih Muslim 332c — ghusl after menstruation",
+      "type": "Hadith",
+      "url": "https://sunnah.com/muslim:332c",
+      "use": "Washing after menstruation, cleaning, and reaching hair roots."
+    },
+    {
+      "title": "Sahih al-Bukhari 321 — no making up prayers missed during menstruation",
+      "type": "Hadith",
+      "url": "https://sunnah.com/bukhari:321",
+      "use": "Prayer is not made up after menstruation; fasting has a different make-up rule."
+    },
+    {
+      "title": "Sahih al-Bukhari 228 — distinction between menstruation and istihadah",
+      "type": "Hadith",
+      "url": "https://sunnah.com/bukhari:228",
+      "use": "Persistent bleeding is distinguished from menstrual bleeding."
+    },
+    {
+      "title": "Sunan Abi Dawud 307 — yellow/brown discharge after purity",
+      "type": "Hadith",
+      "url": "https://sunnah.com/abudawud:307",
+      "use": "Umm 'Atiyyah's report about colored discharge after established purity."
+    },
+    {
+      "title": "Muwatta Malik — report on the sign of menstrual purity",
+      "type": "Hadith/Athar",
+      "url": "https://sunnah.com/malik/2",
+      "use": "Report that A'ishah advised women not to hurry before the characteristic white discharge."
+    },
+    {
+      "title": "Sahih al-Bukhari 269 — madhy requires washing and wudu",
+      "type": "Hadith",
+      "url": "https://sunnah.com/bukhari:269",
+      "use": "Evidence that madhy does not require ghusl."
+    },
+    {
+      "title": "Sahih al-Bukhari 288 — wudu before sleeping in janabah",
+      "type": "Hadith",
+      "url": "https://sunnah.com/bukhari:288",
+      "use": "Recommended preparation before sleeping while junub."
+    },
+    {
+      "title": "Sahih al-Bukhari 1925 — fasting while in janabah at dawn",
+      "type": "Hadith",
+      "url": "https://sunnah.com/bukhari:1925",
+      "use": "Fasting remains valid when janabah began before dawn; ghusl is still required for prayer."
+    },
+    {
+      "title": "Sahih al-Bukhari 879 — Friday ghusl",
+      "type": "Hadith",
+      "url": "https://sunnah.com/bukhari:879",
+      "use": "Text of hadith using the wording of obligation; juristic interpretation differs."
+    },
+    {
+      "title": "Sahih al-Bukhari 1253 — washing the deceased",
+      "type": "Hadith",
+      "url": "https://sunnah.com/bukhari:1253",
+      "use": "Washing three or five times or more with sidr and using camphor in the final wash."
+    },
+    {
+      "title": "Sunan Abi Dawud 355 — ghusl when accepting Islam",
+      "type": "Hadith",
+      "url": "https://sunnah.com/abudawud:355",
+      "use": "Report about Qays ibn 'Asim; its legal classification is discussed by jurists."
+    },
+    {
+      "title": "SeekersGuidance — Hanafi obligations and Sunnahs of ghusl",
+      "type": "Fiqh reference",
+      "url": "https://seekersguidance.org/answers/hanafi-fiqh/the-ritual-bath-ghusl-obligatory-recommended-and-disliked-acts/",
+      "use": "Hanafi minimum: mouth, nose, entire body; details of Sunnah method."
+    },
+    {
+      "title": "SeekersGuidance — Shafi'i minimum requirements for ghusl",
+      "type": "Fiqh reference",
+      "url": "https://seekersguidance.org/answers/shafii-fiqh/what-are-the-requirements-of-an-obligatory-purificatory-bath/",
+      "use": "Shafi'i intention and water reaching all hair and skin."
+    },
+    {
+      "title": "Al-Fiqh al-Islami wa Adillatuhu — comparative school details",
+      "type": "Comparative fiqh reference",
+      "url": "https://www.arabic-keyboard.info/books/ar/read-book/%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%20%D9%88%D8%A3%D8%AF%D9%84%D8%AA%D9%87%20%D9%84%D9%84%D8%B2%D8%AD%D9%8A%D9%84%D9%8A",
+      "use": "Comparative treatment of the four Sunni schools' ghusl requirements."
+    },
+    {
+      "title": "Islam Question & Answer — rubbing in ghusl and Maliki difference",
+      "type": "Fiqh reference",
+      "url": "https://islamqa.info/en/answers/93056",
+      "use": "Explains majority view on rubbing and the Maliki position."
+    },
+    {
+      "title": "SeekersGuidance — ghusl after miscarriage (Hanafi example)",
+      "type": "Fiqh reference",
+      "url": "https://seekersguidance.org/answers/hanafi-fiqh/when-can-i-start-praying-after-a-miscarriage/",
+      "use": "Illustrates why miscarriage-related bleeding needs case-specific school advice."
+    },
+    {
+      "title": "Maliki Madhhab — practical method of ghusl",
+      "type": "Fiqh reference",
+      "url": "https://premium.malikimadhab.org/learn-maliki-fiqh/how-to-perform-ghusl-maliki-fiqh/",
+      "use": "Supplemental practical explanation of Maliki ghusl method and sequence."
+    }
+  ],
+  "editorial_corrections": [
+    "Replaced the overly broad claim that every emission of semen requires ghusl with a distinction between ordinary ejaculation and atypical/medical discharge, which can have school-specific details.",
+    "Added a four-school minimum-validity comparison: Hanafi requires mouth and nose rinsing; Shafi'i requires intention and whole-body coverage; Maliki additionally requires rubbing and continuity; Hanbali details are separately identified.",
+    "Clarified that the wet-dream rule depends on finding discharge, and that penetration requires ghusl even without ejaculation.",
+    "Separated maniy, madhy, and wady and added the relevant Bukhari report for madhy.",
+    "Added the distinction between menstrual bleeding and istihadah, signs of purity, postpartum bleeding, and miscarriage-specific uncertainty.",
+    "Clarified that the janabah braid report does not automatically settle all hair rules for ghusl after menstruation or nifas.",
+    "Clarified fasting while in janabah at dawn and added the Sunnah of wudu before sleep while junub.",
+    "Qualified Friday ghusl, conversion ghusl, washing the deceased, and post-washer ghusl where juristic classification differs.",
+    "Removed any implication that soap, perfume, or a particular spoken formula is a validity condition."
   ],
   "notes": {
-    "english": "Educational overview, not a fatwa. It distinguishes clear Qur'anic and hadith evidence from details where the legal schools differ. Menstrual and post-partum bleeding can have medical implications; seek timely clinical care for concerning symptoms and qualified religious advice for worship questions.",
-    "pashto": "دا د زده کړې لارښود دی، فتوا نه ده. د قرآني او حدیثي دلیلونو ترڅنګ هغه فقهي جزئیات هم توپیر کوي چې د مذهبونو ترمنځ اختلاف لري. د روغتیا له پلوه اندېښمنوونکې وینې لپاره له روغتیاپال او د عبادت د پوښتنو لپاره له باوري عالم سره مشوره وکړئ.",
-    "dari": "این متن راهنمای آموزشی است، نه فتوا. در کنار دلایل قرآنی و حدیثی، جزئیات اختلافی میان مذاهب را مشخص می‌کند. برای خون‌ریزی نگران‌کننده با پزشک و برای پرسش‌های عبادی با عالم واجد صلاحیت مشورت کنید."
+    "arabic": "هذا مرجع تعليمي لا فتوى ولا يغني عن كتب المذهب المفصلة. تختلف المذاهب السنية الأربعة في بعض الشروط الدنيا والحالات الخاصة. اتبع مذهباً معتبراً بصورة منضبطة، واستفت عالماً مؤهلاً في الإسقاط والنزيف غير المنتظم والإفرازات غير المعتادة والجروح والأمراض المزمنة والحالات الفردية. واطلب الرعاية الطبية عند النزيف أو الأعراض المقلقة. قد تختلف أرقام الأحاديث وتقسيم الأبواب بين الطبعات؛ وقد أدرجت الروابط المباشرة للمراجعة.",
+    "english": "Educational reference, not a fatwa or a substitute for a full madhhab manual. The four Sunni schools differ on several minimum requirements and special cases. Follow one recognized school consistently and consult a qualified scholar for miscarriage, irregular bleeding, atypical discharge, injury, chronic illness, or other individual cases. Seek medical care for concerning bleeding or symptoms. Hadith numbering and chapter divisions can vary by edition; linked source texts are provided for checking.",
+    "pashto": "دا تعلیمي مرجع ده، فتوا یا د بشپړ فقهي کتاب بدیل نه دی. د څلورو سني مذهبونو ترمنځ د لږ تر لږه شرطونو او ځانګړو حالاتو په اړه اختلاف شته. یو معتبر مذهب په منظم ډول تعقیب کړئ او د سقط، غیرمنظمې وینې، غیرمعمولي مایع، ټپ، اوږدې ناروغۍ او ځانګړو حالاتو لپاره له باوري عالم سره مشوره وکړئ. د اندېښنې وړ وینې یا نښو لپاره طبي مرسته وغواړئ. د حدیث د شمېرو او بابونو وېش د نسخو ترمنځ توپیر لرلای شي؛ د کتنې لپاره مستقیمې سرچینې ورکړل شوې دي.",
+    "dari": "این مرجع آموزشی است، نه فتوا و نه جایگزین کتاب کامل یک مذهب. چهار مذهب اهل سنت دربارهٔ برخی حداقل‌ها و موارد خاص اختلاف دارند. یک مذهب معتبر را به‌صورت منسجم پیروی کنید و برای سقط، خون‌ریزی نامنظم، ترشح غیرمعمول، زخم، بیماری مزمن یا موارد فردی با عالم واجد صلاحیت مشورت نمایید. برای خون‌ریزی یا علائم نگران‌کننده مراقبت پزشکی بگیرید. شماره‌گذاری حدیث و تقسیم باب‌ها ممکن است در نسخه‌ها متفاوت باشد؛ متن مستقیم منابع برای بررسی ارائه شده است."
+  },
+  "metadata": {
+    "version": "2.0",
+    "language_codes": [
+      "ar",
+      "en",
+      "ps",
+      "fa-AF"
+    ],
+    "jurisprudence_scope": "Four Sunni schools: Hanafi, Maliki, Shafi'i, Hanbali",
+    "prepared_date": "2026-12-23",
+    "review_method": "Source-based review against Qur'anic verses, hadith texts, and accessible school-specific fiqh references."
   }
 }
