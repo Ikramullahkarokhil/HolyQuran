@@ -6,7 +6,20 @@ import ghazawat from "../assets/Info/kitab_al_ghazawat.json";
 export const INFO_BOOKS = [
   {
     id: "wudu",
+    route: "/Info/kitab-al-wudu",
     category: "study",
+    toolTitle: {
+      english: "Wudu",
+      pashto: "اودس",
+      dari: "وضو",
+      arabic: "الوضوء",
+    },
+    toolDescription: {
+      english: "Ablution guide",
+      pashto: "د اوداسه لارښود",
+      dari: "راهنمای وضو",
+      arabic: "دليل الوضوء",
+    },
     icon: "water-outline",
     accent: "#16856f",
     accentBackground: "rgba(22, 133, 111, 0.12)",
@@ -14,7 +27,20 @@ export const INFO_BOOKS = [
   },
   {
     id: "ghusl",
+    route: "/Info/kitab-al-ghusl",
     category: "study",
+    toolTitle: {
+      english: "Ghusl",
+      pashto: "غسل",
+      dari: "غسل",
+      arabic: "الغسل",
+    },
+    toolDescription: {
+      english: "Ritual bathing guide",
+      pashto: "د غسل لارښود",
+      dari: "راهنمای غسل",
+      arabic: "دليل الغسل",
+    },
     icon: "water-sync",
     accent: "#2878b8",
     accentBackground: "rgba(40, 120, 184, 0.12)",
@@ -22,7 +48,20 @@ export const INFO_BOOKS = [
   },
   {
     id: "salah",
+    route: "/Info/kitab-al-salah",
     category: "study",
+    toolTitle: {
+      english: "Salah",
+      pashto: "لمونځ",
+      dari: "نماز",
+      arabic: "الصلاة",
+    },
+    toolDescription: {
+      english: "Daily prayer guide",
+      pashto: "د لمانځه لارښود",
+      dari: "راهنمای نماز",
+      arabic: "دليل الصلاة",
+    },
     icon: "mosque",
     accent: "#a16b20",
     accentBackground: "rgba(161, 107, 32, 0.12)",
@@ -30,7 +69,20 @@ export const INFO_BOOKS = [
   },
   {
     id: "ghazawat",
+    route: "/Info/kitab-al-ghazawat",
     category: "study",
+    toolTitle: {
+      english: "Ghazawat",
+      pashto: "غزاوې",
+      dari: "غزوات",
+      arabic: "الغزوات",
+    },
+    toolDescription: {
+      english: "Prophetic campaign history",
+      pashto: "د نبوي غزاوو تاریخ",
+      dari: "تاریخ غزوات پیامبر",
+      arabic: "تاريخ الغزوات النبوية",
+    },
     icon: "book-open-page-variant",
     accent: "#7651a8",
     accentBackground: "rgba(118, 81, 168, 0.12)",
@@ -427,6 +479,16 @@ const SECTION_TITLES = {
     },
   },
   ghazawat: {
+    "Early Madinan sariyyas": {
+      english: "Early Madinan sariyyas",
+      pashto: "له هجرت وروسته سریې",
+      dari: "سریه‌های آغازین پس از هجرت",
+    },
+    "The final expedition ordered by the Prophet ﷺ": {
+      english: "The final expedition ordered by the Prophet ﷺ",
+      pashto: "د رسول الله ﷺ وروستی استول شوی لښکر",
+      dari: "آخرین لشکری که پیامبر ﷺ اعزام کرد",
+    },
     "الحملات المبكرة في المدينة بعد الهجرة": {
       english: "Early Madinan expeditions",
       pashto: "له هجرت وروسته د مدینې لومړنۍ لښکرکښۍ",
@@ -449,12 +511,19 @@ export const getLocalizedInfoSectionTitle = (
     return getLocalizedInfoText(sectionTitle, languageField);
   }
 
-  const arabicTitle = sectionTitle.match(/^[^(]+/)?.[0]?.trim();
-  const englishTitle = sectionTitle.match(/\(([^()]*)\)\s*$/)?.[1]?.trim();
+  const [arabicPart, englishPart] = sectionTitle.split(/\s\/\s/, 2);
+  const arabicTitle = (arabicPart || sectionTitle)
+    .match(/^[^(]+/)?.[0]
+    ?.trim();
+  const englishTitle =
+    englishPart
+      ?.match(/^([^()]+)/)?.[1]
+      ?.trim() || sectionTitle.match(/\(([^()]*)\)\s*$/)?.[1]?.trim();
   const titleKey = englishTitle || sectionTitle;
   const localizedTitle = SECTION_TITLES[bookId]?.[titleKey]?.[languageField];
 
   if (localizedTitle) return localizedTitle;
   if (languageField === "arabic") return arabicTitle || sectionTitle;
-  return englishTitle || sectionTitle;
+  if (languageField === "english") return englishTitle || sectionTitle;
+  return "";
 };

@@ -136,9 +136,14 @@ const buildLocalizedCards = (t, language) => {
 
   const infoCards = INFO_BOOKS.map((book) => {
     const languageField = getInfoLanguageField(language);
-    const title = getLocalizedInfoText(book.data.title, languageField);
-    const description = getLocalizedInfoText(
+    const originalTitle = getLocalizedInfoText(book.data.title, languageField);
+    const originalDescription = getLocalizedInfoText(
       book.data.description,
+      languageField,
+    );
+    const title = getLocalizedInfoText(book.toolTitle, languageField);
+    const description = getLocalizedInfoText(
+      book.toolDescription,
       languageField,
     );
     const categoryLabel = t(CATEGORY_LABEL_MAP[book.category]);
@@ -149,13 +154,16 @@ const buildLocalizedCards = (t, language) => {
       title,
       description,
       categoryLabel,
+      compactDescription: true,
       icon: book.icon,
       accent: book.accent,
       accentBackground: book.accentBackground,
-      href: { pathname: "/Info", params: { topic: book.id } },
+      href: { pathname: book.route },
       searchBlob: [
         title,
         description,
+        originalTitle,
+        originalDescription,
         ...Object.values(book.data.title),
         ...Object.values(book.data.description),
       ]
@@ -302,7 +310,7 @@ const ToolCard = memo(
                       writingDirection: writingDir,
                     },
                   ]}
-                  numberOfLines={2}
+                  numberOfLines={card.compactDescription ? 1 : 2}
                 >
                   {card.description}
                 </Text>

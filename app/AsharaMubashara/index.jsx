@@ -44,6 +44,11 @@ const UI_STRINGS = {
     About: "نبذة",
     Sources: "المصادر",
     "Main hadith reference": "الحديث المرجعي",
+    Introduction: "مقدمة",
+    Notes: "ملاحظات",
+    Glossary: "المصطلحات",
+    Reference: "المرجع",
+    Grading: "درجة الحديث",
   },
 };
 
@@ -224,9 +229,8 @@ const AsharaMubashara = () => {
               },
             ]}
           >
-            {pageText(
-              "Learn the stories of the ten companions promised Paradise.",
-            )}
+            {companionsData.introduction[contentLanguage] ||
+              companionsData.introduction.english}
           </Text>
           <View
             style={[
@@ -509,6 +513,18 @@ const AsharaMubashara = () => {
           </View>
           <Text
             style={[
+              styles.referenceCitation,
+              {
+                color: theme.colors.onSurface,
+                textAlign,
+                writingDirection,
+              },
+            ]}
+          >
+            {companionsData.main_hadith_reference.reference}
+          </Text>
+          <Text
+            style={[
               styles.referenceText,
               {
                 color: theme.colors.onSurfaceVariant,
@@ -520,7 +536,110 @@ const AsharaMubashara = () => {
             {companionsData.main_hadith_reference[contentLanguage] ||
               companionsData.main_hadith_reference.english}
           </Text>
+          <Text
+            style={[
+              styles.detailLabel,
+              styles.aboutLabel,
+              {
+                color: theme.colors.onSurfaceVariant,
+                textAlign,
+                writingDirection,
+              },
+            ]}
+          >
+            {pageText("Grading")}
+          </Text>
+          <Text
+            style={[
+              styles.referenceText,
+              {
+                color: theme.colors.onSurfaceVariant,
+                textAlign,
+                writingDirection,
+              },
+            ]}
+          >
+            {companionsData.main_hadith_reference.grading[contentLanguage] ||
+              companionsData.main_hadith_reference.grading.english}
+          </Text>
         </Animated.View>
+
+        <View
+          style={[
+            styles.referenceCard,
+            {
+              backgroundColor: theme.colors.surface,
+              borderColor: theme.colors.outlineVariant,
+              shadowOpacity: theme.dark ? 0.2 : 0.065,
+            },
+          ]}
+        >
+          <Text
+            style={[
+              styles.referenceLabel,
+              { color: theme.colors.onSurface, textAlign, writingDirection },
+            ]}
+          >
+            {pageText("Notes")}
+          </Text>
+          <Text
+            style={[
+              styles.referenceText,
+              {
+                color: theme.colors.onSurfaceVariant,
+                textAlign,
+                writingDirection,
+              },
+            ]}
+          >
+            {companionsData.notes[contentLanguage] ||
+              companionsData.notes.english}
+          </Text>
+        </View>
+
+        <View style={styles.glossary}>
+          <Text
+            style={[
+              styles.listTitle,
+              { color: theme.colors.onSurface, textAlign, writingDirection },
+            ]}
+          >
+            {pageText("Glossary")}
+          </Text>
+          {Object.entries(companionsData.glossary).map(([term, translations]) => (
+            <View
+              key={term}
+              style={[
+                styles.glossaryItem,
+                {
+                  backgroundColor: theme.colors.surface,
+                  borderColor: theme.colors.outlineVariant,
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.detailLabel,
+                  { color: accent, textAlign, writingDirection },
+                ]}
+              >
+                {term.replaceAll("_", " ")}
+              </Text>
+              <Text
+                style={[
+                  styles.detailText,
+                  {
+                    color: theme.colors.onSurfaceVariant,
+                    textAlign,
+                    writingDirection,
+                  },
+                ]}
+              >
+                {translations[contentLanguage] || translations.english}
+              </Text>
+            </View>
+          ))}
+        </View>
       </ScrollView>
       <FloatingLanguagePickerModal
         visible={pickerVisible}
@@ -734,5 +853,21 @@ const styles = StyleSheet.create({
   referenceText: {
     fontSize: 13,
     lineHeight: 20,
+  },
+  referenceCitation: {
+    fontSize: 14,
+    lineHeight: 22,
+    fontWeight: "700",
+    marginTop: 12,
+  },
+  glossary: {
+    gap: 12,
+    marginTop: 20,
+  },
+  glossaryItem: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 16,
+    padding: 16,
+    gap: 6,
   },
 });

@@ -622,6 +622,7 @@ export function useSurahAudioRegistry(
   const playerRef = useRef(null);
   const playerListenerRef = useRef(null);
   const lockScreenPlayerRef = useRef(null);
+  const lockScreenMetadataKeyRef = useRef(null);
   const lockScreenActivationSessionRef = useRef(null);
   const refreshLockScreenControlsRef = useRef(null);
   const statusIntervalRef = useRef(null);
@@ -756,6 +757,7 @@ export function useSurahAudioRegistry(
         playerRef.current = null;
       }
       lockScreenPlayerRef.current = null;
+      lockScreenMetadataKeyRef.current = null;
     };
   }, []);
 
@@ -826,6 +828,7 @@ export function useSurahAudioRegistry(
       playerRef.current = null;
     }
     lockScreenPlayerRef.current = null;
+    lockScreenMetadataKeyRef.current = null;
   }, []);
 
   const resetPlaybackState = useCallback(() => {
@@ -863,17 +866,21 @@ export function useSurahAudioRegistry(
         albumTitle: "Quran Audio",
         ...(artworkUrl ? { artworkUrl } : {}),
       };
+      const metadataKey = `${surahId}:${ayah}:${reciterId}`;
+      if (
+        lockScreenPlayerRef.current === player &&
+        lockScreenMetadataKeyRef.current === metadataKey
+      ) {
+        return;
+      }
 
       try {
-        if (lockScreenPlayerRef.current === player) {
-          player.updateLockScreenMetadata(metadata);
-        } else {
-          player.setActiveForLockScreen(true, metadata, {
-            showSeekBackward: false,
-            showSeekForward: false,
-          });
-          lockScreenPlayerRef.current = player;
-        }
+        player.setActiveForLockScreen(true, metadata, {
+          showSeekBackward: false,
+          showSeekForward: false,
+        });
+        lockScreenPlayerRef.current = player;
+        lockScreenMetadataKeyRef.current = metadataKey;
       } catch (error) {
         console.warn("Failed to activate Quran audio media controls:", error);
       }
@@ -1441,9 +1448,7 @@ export function useSurahAudioRegistry(
         setLastActiveAyah(targetAyah);
         setLastActiveSurahId(surahId);
 
-        refreshLockScreenControls();
         player.play();
-        refreshLockScreenControls();
 
         const knownDur = durationMap.get(targetAyah);
         if (knownDur > 0) {
