@@ -2,6 +2,7 @@ import wudu from "../assets/Info/kitab_al_wudu.json";
 import ghusl from "../assets/Info/kitab_al_ghusl.json";
 import salah from "../assets/Info/kitab_al_salah.json";
 import ghazawat from "../assets/Info/kitab_al_ghazawat.json";
+import seerat from "../assets/Info/seerat_un_nabi.json";
 
 export const INFO_BOOKS = [
   {
@@ -87,6 +88,27 @@ export const INFO_BOOKS = [
     accent: "#7651a8",
     accentBackground: "rgba(118, 81, 168, 0.12)",
     data: ghazawat,
+  },
+  {
+    id: "seerat",
+    route: "/Info/seerat-un-nabi",
+    category: "study",
+    toolTitle: {
+      english: "Seerat-un-Nabi",
+      pashto: "نبوي سیرت",
+      dari: "سیرهٔ نبوی",
+      arabic: "السيرة النبوية",
+    },
+    toolDescription: {
+      english: "A source-aware biography",
+      pashto: "د نبوي سیرت لارښود",
+      dari: "زندگی‌نامهٔ مستند پیامبر",
+      arabic: "سيرة موثقة للنبي ﷺ",
+    },
+    icon: "book-open-page-variant",
+    accent: "#8b5e3c",
+    accentBackground: "rgba(139, 94, 60, 0.12)",
+    data: seerat,
   },
 ];
 
