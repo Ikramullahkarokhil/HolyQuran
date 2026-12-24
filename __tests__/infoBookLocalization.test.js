@@ -4,11 +4,19 @@ const {
   getKitabLocalizedText,
   hasSelectedLanguageContent,
 } = require("../components/infoBookLocalization");
+const {
+  getTextAlignment,
+  getWritingDirection,
+} = require("../components/utils/rtlUtils");
 
 assert.equal(getInfoBookLanguageFromAppLanguage("pa"), "pashto");
 assert.equal(getInfoBookLanguageFromAppLanguage("da"), "dari");
 assert.equal(getInfoBookLanguageFromAppLanguage("ar"), "arabic");
 assert.equal(getInfoBookLanguageFromAppLanguage("en"), "english");
+assert.equal(getTextAlignment("pashto"), "right");
+assert.equal(getWritingDirection("pashto"), "rtl");
+assert.equal(getTextAlignment("english"), "left");
+assert.equal(getWritingDirection("english"), "ltr");
 
 const localizedPoint = {
   english: "English text",

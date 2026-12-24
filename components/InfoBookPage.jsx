@@ -129,7 +129,7 @@ const KITAB_LABELS = {
     dari: "روش شمارش",
     arabic: "منهجية العد",
   },
-  "qur'an reference index": {
+  "quran reference index": {
     pashto: "د قرآني سرچینو لړلیک",
     dari: "نمایهٔ ارجاعات قرآنی",
     arabic: "فهرس المراجع القرآنية",
@@ -149,6 +149,16 @@ const KITAB_LABELS = {
     dari: "راهنمای مطالعه",
     arabic: "دليل القراءة",
   },
+  "section index": {
+    pashto: "د برخو لړلیک",
+    dari: "فهرست بخش‌ها",
+    arabic: "فهرس الأقسام",
+  },
+  "madhhab difference guide": {
+    pashto: "د فقهي مذهبونو د اختلاف لارښود",
+    dari: "راهنمای اختلاف مذاهب فقهی",
+    arabic: "دليل اختلاف المذاهب",
+  },
   "catalogue scope": {
     pashto: "د نوملړ حدود",
     dari: "دامنهٔ فهرست",
@@ -156,6 +166,16 @@ const KITAB_LABELS = {
   },
   section: { pashto: "برخه", dari: "بخش", arabic: "القسم" },
   details: { pashto: "جزئیات", dari: "جزئیات", arabic: "تفاصيل" },
+  "more details": {
+    pashto: "نور جزئیات",
+    dari: "جزئیات بیشتر",
+    arabic: "مزيد من التفاصيل",
+  },
+  "less details": {
+    pashto: "لږ جزئیات",
+    dari: "جزئیات کمتر",
+    arabic: "تفاصيل أقل",
+  },
   "no details available": {
     pashto: "نور معلومات نشته",
     dari: "جزئیاتی موجود نیست",
@@ -227,21 +247,307 @@ const KITAB_LABELS = {
   before: { pashto: "مخکې", dari: "پیش از آن", arabic: "قبل" },
   steps: { pashto: "ګامونه", dari: "مراحل", arabic: "الخطوات" },
   "full arabic": { pashto: "بشپړ عربي متن", dari: "متن کامل عربی", arabic: "النص العربي الكامل" },
+  full: { pashto: "بشپړ", dari: "کامل", arabic: "كامل" },
   transliteration: { pashto: "لاتیني لیکدود", dari: "آوانویسی", arabic: "النقل الصوتي" },
+  "transliteration lines": {
+    pashto: "د لاتیني لیکدود کرښې",
+    dari: "سطرهای آوانویسی",
+    arabic: "أسطر النقل الصوتي",
+  },
   "school note": { pashto: "د مذهب یادونه", dari: "یادداشت مذهب", arabic: "تنبيه المذهب" },
+  meaning: { pashto: "مانا", dari: "معنا", arabic: "المعنى" },
   "meaning pashto": { pashto: "پښتو مانا", dari: "معنای پشتو", arabic: "المعنى بالبشتو" },
   "meaning dari": { pashto: "دري مانا", dari: "معنای دری", arabic: "المعنى بالدريّة" },
   "meaning english": { pashto: "انګلیسي مانا", dari: "معنای انگلیسی", arabic: "المعنى بالإنجليزية" },
+  "arabic text": {
+    pashto: "عربي متن",
+    dari: "متن عربی",
+    arabic: "النص العربي",
+  },
+  "after adhan dua": {
+    pashto: "له اذان وروسته دعا",
+    dari: "دعای پس از اذان",
+    arabic: "الدعاء بعد الأذان",
+  },
+  "complete fajr adhan arabic lines": {
+    pashto: "د فجر د اذان بشپړ عربي متن",
+    dari: "متن کامل عربی اذان صبح",
+    arabic: "النص العربي الكامل لأذان الفجر",
+  },
+  "complete fajr adhan note": {
+    pashto: "د فجر د اذان یادونه",
+    dari: "یادداشت اذان صبح",
+    arabic: "ملاحظة أذان الفجر",
+  },
+  "complete fajr adhan translation dari lines": {
+    pashto: "د فجر د اذان د دري ژباړې کرښې",
+    dari: "سطرهای ترجمهٔ دری اذان صبح",
+    arabic: "أسطر الترجمة الدرية لأذان الفجر",
+  },
+  "complete fajr adhan translation english lines": {
+    pashto: "د فجر د اذان د انګلیسي ژباړې کرښې",
+    dari: "سطرهای ترجمهٔ انگلیسی اذان صبح",
+    arabic: "أسطر الترجمة الإنجليزية لأذان الفجر",
+  },
+  "complete fajr adhan translation pashto lines": {
+    pashto: "د فجر د اذان د پښتو ژباړې کرښې",
+    dari: "سطرهای ترجمهٔ پشتوی اذان صبح",
+    arabic: "أسطر الترجمة البشتوية لأذان الفجر",
+  },
+  "complete fajr adhan transliteration lines": {
+    pashto: "د فجر د اذان د لاتیني لیکدود کرښې",
+    dari: "سطرهای آوانویسی اذان صبح",
+    arabic: "أسطر النقل الصوتي لأذان الفجر",
+  },
+  "fajr addition position": {
+    pashto: "د فجر د زیاتونې ځای",
+    dari: "جای عبارت افزوده در اذان صبح",
+    arabic: "موضع الزيادة في أذان الفجر",
+  },
+  "fajr addition translation": {
+    pashto: "د فجر د زیاتونې ژباړه",
+    dari: "ترجمهٔ عبارت افزوده در اذان صبح",
+    arabic: "ترجمة الزيادة في أذان الفجر",
+  },
+  "fajr addition transliteration": {
+    pashto: "د فجر د زیاتونې لاتیني لیکدود",
+    dari: "آوانویسی عبارت افزوده در اذان صبح",
+    arabic: "النقل الصوتي للزيادة في أذان الفجر",
+  },
+  "hadith reference": {
+    pashto: "حدیثي سرچینه",
+    dari: "ارجاع حدیث",
+    arabic: "مرجع الحديث",
+  },
+  "iqamah variants": {
+    pashto: "د اقامت بېلابېلې بڼې",
+    dari: "صورت‌های گوناگون اقامه",
+    arabic: "صيغ الإقامة المختلفة",
+  },
+  issues: { pashto: "مسائل", dari: "مسائل", arabic: "المسائل" },
+  "legacy section": {
+    pashto: "پخوانۍ برخه",
+    dari: "بخش پیشین",
+    arabic: "القسم السابق",
+  },
+  "onefold arabic lines": {
+    pashto: "د یوځلي اقامت عربي کرښې",
+    dari: "سطرهای عربی اقامهٔ یک‌باره",
+    arabic: "أسطر الإقامة المفردة بالعربية",
+  },
+  "onefold note": {
+    pashto: "د یوځلي اقامت یادونه",
+    dari: "یادداشت اقامهٔ یک‌باره",
+    arabic: "ملاحظة الإقامة المفردة",
+  },
+  "onefold translation dari lines": {
+    pashto: "د یوځلي اقامت د دري ژباړې کرښې",
+    dari: "سطرهای ترجمهٔ دری اقامهٔ یک‌باره",
+    arabic: "أسطر الترجمة الدرية للإقامة المفردة",
+  },
+  "onefold translation english lines": {
+    pashto: "د یوځلي اقامت د انګلیسي ژباړې کرښې",
+    dari: "سطرهای ترجمهٔ انگلیسی اقامهٔ یک‌باره",
+    arabic: "أسطر الترجمة الإنجليزية للإقامة المفردة",
+  },
+  "onefold translation pashto lines": {
+    pashto: "د یوځلي اقامت د پښتو ژباړې کرښې",
+    dari: "سطرهای ترجمهٔ پشتوی اقامهٔ یک‌باره",
+    arabic: "أسطر الترجمة البشتوية للإقامة المفردة",
+  },
+  "onefold transliteration lines": {
+    pashto: "د یوځلي اقامت د لاتیني لیکدود کرښې",
+    dari: "سطرهای آوانویسی اقامهٔ یک‌باره",
+    arabic: "أسطر النقل الصوتي للإقامة المفردة",
+  },
+  principle: {
+    pashto: "اصل",
+    dari: "اصل",
+    arabic: "المبدأ",
+  },
+  "response guidance": {
+    pashto: "د ځواب لارښود",
+    dari: "راهنمای پاسخ",
+    arabic: "إرشادات الإجابة",
+  },
+  "response to hayya": {
+    pashto: "د حيّ على په ځواب کې",
+    dari: "پاسخ به «حیّ علی»",
+    arabic: "الرد على «حي على»",
+  },
+  "source note": {
+    pashto: "د سرچینې یادونه",
+    dari: "یادداشت منبع",
+    arabic: "ملاحظة المصدر",
+  },
+  "source references": {
+    pashto: "د سرچینو حوالې",
+    dari: "ارجاعات منابع",
+    arabic: "إحالات المصادر",
+  },
+  "timing note": {
+    pashto: "د وخت یادونه",
+    dari: "یادداشت زمان",
+    arabic: "ملاحظة التوقيت",
+  },
+  "translation dari lines": {
+    pashto: "د دري ژباړې کرښې",
+    dari: "سطرهای ترجمهٔ دری",
+    arabic: "أسطر الترجمة الدرية",
+  },
+  "translation english lines": {
+    pashto: "د انګلیسي ژباړې کرښې",
+    dari: "سطرهای ترجمهٔ انگلیسی",
+    arabic: "أسطر الترجمة الإنجليزية",
+  },
+  "translation pashto lines": {
+    pashto: "د پښتو ژباړې کرښې",
+    dari: "سطرهای ترجمهٔ پشتو",
+    arabic: "أسطر الترجمة البشتوية",
+  },
+  "twofold variant note": {
+    pashto: "د دوه ځلي بڼې یادونه",
+    dari: "یادداشت صورت دوگانه",
+    arabic: "ملاحظة الصيغة المثناة",
+  },
+  variants: {
+    pashto: "بېلابېلې بڼې",
+    dari: "صورت‌های گوناگون",
+    arabic: "الصيغ المختلفة",
+  },
+  warning: {
+    pashto: "خبرداری",
+    dari: "هشدار",
+    arabic: "تحذير",
+  },
+  "battle vs campaign": {
+    pashto: "د غزا او پوځي لښکرکښۍ توپیر",
+    dari: "تفاوت غزوه و لشکرکشی",
+    arabic: "الفرق بين الغزوة والحملة",
+  },
+  "baʿth": { pashto: "بعثت", dari: "بعثت", arabic: "البعثة" },
+  changes: { pashto: "بدلونونه", dari: "تغییرات", arabic: "التغييرات" },
+  "chronology status": {
+    pashto: "د تاریخي ترتیب حالت",
+    dari: "وضعیت ترتیب زمانی",
+    arabic: "حالة التسلسل الزمني",
+  },
+  "classification guide": {
+    pashto: "د ډلبندۍ لارښود",
+    dari: "راهنمای دسته‌بندی",
+    arabic: "دليل التصنيف",
+  },
+  "combat classification": {
+    pashto: "د جګړې ډلبندي",
+    dari: "دسته‌بندی نبرد",
+    arabic: "تصنيف القتال",
+  },
+  "counting note": {
+    pashto: "د شمېرنې یادونه",
+    dari: "یادداشت شمارش",
+    arabic: "ملاحظة العد",
+  },
+  "counting variants": {
+    pashto: "د شمېرنې بېلابېلې طریقې",
+    dari: "روش‌های گوناگون شمارش",
+    arabic: "اختلاف طرق العد",
+  },
+  destination: { pashto: "موخه", dari: "مقصد", arabic: "الوجهة" },
+  "early madinah expeditions": {
+    pashto: "د مدینې لومړني پوځي سفرونه",
+    dari: "لشکرکشی‌های نخست مدینه",
+    arabic: "سرايا المدينة الأولى",
+  },
+  "enumeration basis": {
+    pashto: "د شمېرنې بنسټ",
+    dari: "مبنای شمارش",
+    arabic: "أساس العد",
+  },
+  "evidence basis": {
+    pashto: "د دلیل بنسټ",
+    dari: "مبنای شواهد",
+    arabic: "أساس الأدلة",
+  },
+  example: { pashto: "بېلګه", dari: "نمونه", arabic: "مثال" },
+  "final prophetic expedition": {
+    pashto: "د رسول الله ﷺ وروستی پوځي سفر",
+    dari: "آخرین لشکرکشی پیامبر ﷺ",
+    arabic: "آخر غزوة للنبي ﷺ",
+  },
+  ghazwah: { pashto: "غزوه", dari: "غزوه", arabic: "غزوة" },
+  language: { pashto: "ژبه", dari: "زبان", arabic: "اللغة" },
+  metadata: {
+    pashto: "د نسخې معلومات",
+    dari: "اطلاعات نسخه",
+    arabic: "بيانات النسخة",
+  },
+  "other major events scope": {
+    pashto: "د نورو مهمو پېښو حدود",
+    dari: "دامنه رویدادهای مهم دیگر",
+    arabic: "نطاق الأحداث المهمة الأخرى",
+  },
+  relevance: { pashto: "اړوندوالی", dari: "ارتباط", arabic: "الأهمية" },
+  "reported count": {
+    pashto: "روایت شوی شمېر",
+    dari: "شمار گزارش‌شده",
+    arabic: "العدد المنقول",
+  },
+  "revision date": {
+    pashto: "د بیاکتنې نېټه",
+    dari: "تاریخ بازبینی",
+    arabic: "تاريخ المراجعة",
+  },
+  "revision metadata": {
+    pashto: "د بیاکتنې معلومات",
+    dari: "اطلاعات بازبینی",
+    arabic: "بيانات المراجعة",
+  },
+  sariyyah: { pashto: "سریه", dari: "سریه", arabic: "سرية" },
+  "schema version": {
+    pashto: "د جوړښت نسخه",
+    dari: "نسخه ساختار",
+    arabic: "إصدار البنية",
+  },
+  "section titles": {
+    pashto: "د برخو سرلیکونه",
+    dari: "عنوان بخش‌ها",
+    arabic: "عناوين الأقسام",
+  },
+  "source links": {
+    pashto: "د سرچینو تړوني",
+    dari: "پیوندهای منابع",
+    arabic: "روابط المصادر",
+  },
+  "source urls": {
+    pashto: "د سرچینو وېب‌پتې",
+    dari: "نشانی‌های منابع",
+    arabic: "روابط المصادر",
+  },
+  "traditional sequence number": {
+    pashto: "د دودیز ترتیب شمېره",
+    dari: "شماره ترتیب سنتی",
+    arabic: "رقم الترتيب التقليدي",
+  },
+  "what is counted": {
+    pashto: "د شمېرنې معیار",
+    dari: "معیار شمارش",
+    arabic: "معيار العد",
+  },
 };
 
 const getKitabLabel = (label, languageField) => {
   if (languageField === "english") return label;
-  const key = label.toLocaleLowerCase().replaceAll("_", " ");
-  return (
-    KITAB_LABELS[key]?.[languageField] ||
-    KITAB_LABELS.details[languageField]
-  );
+  const key = label
+    .toLocaleLowerCase()
+    .replaceAll("_", " ")
+    .replace(/['’]/g, "");
+  return KITAB_LABELS[key]?.[languageField] || label;
 };
+
+const getLocalizedKitabLabel = (label, languageField) =>
+  label && typeof label === "object"
+    ? getKitabLocalizedText(label, languageField) || getKitabLabel("Section", languageField)
+    : getKitabLabel(label, languageField);
 
 export function InfoBookPage({ title, description, children }) {
   const theme = useTheme();
@@ -329,6 +635,7 @@ export function InfoBookPage({ title, description, children }) {
           styles.header,
           {
             paddingTop: insets.top + 6,
+            flexDirection: writingDir === "rtl" ? "row-reverse" : "row",
           },
         ]}
       >
@@ -345,7 +652,7 @@ export function InfoBookPage({ title, description, children }) {
           ]}
         >
           <MaterialCommunityIcons
-            name={interfaceWritingDir === "rtl" ? "arrow-right" : "arrow-left"}
+            name={writingDir === "rtl" ? "arrow-right" : "arrow-left"}
             size={20}
             color={theme.colors.onSurface}
           />
@@ -517,11 +824,15 @@ export function InfoBookSection({
   textAlign,
   writingDir,
 }) {
-  const title = section.section_titles
-    ? getKitabLocalizedText(section.section_titles, languageField)
-    : getLocalizedInfoSectionTitle(bookId, section.section, languageField);
+  const title =
+    getKitabLocalizedText(section.section_titles, languageField) ||
+    getKitabLocalizedText(section.title, languageField) ||
+    getLocalizedInfoSectionTitle(bookId, section.section, languageField);
   const sourceTitle =
-    section.section_titles?.english || section.section || "";
+    section.section_titles?.english ||
+    section.title?.english ||
+    section.section ||
+    "";
   const isStepSection =
     /step|how to perform|خطوة بخطوة|گام به گام|گام‌به‌گام/iu.test(
       sourceTitle,
@@ -531,11 +842,34 @@ export function InfoBookSection({
   );
 
   return (
-    <View style={styles.section}>
-      <View style={styles.sectionHeading}>
-        <Text style={[styles.sectionNumber, { color: theme.colors.primary }]}>
-          {String(index + 1).padStart(2, "0")}
-        </Text>
+    <View
+      style={[
+        styles.section,
+        {
+          backgroundColor: theme.colors.surface,
+          borderColor: theme.colors.outlineVariant,
+        },
+      ]}
+    >
+      <View
+        style={[
+          styles.sectionHeading,
+          {
+            borderBottomColor: theme.colors.outlineVariant,
+            flexDirection: writingDir === "rtl" ? "row-reverse" : "row",
+          },
+        ]}
+      >
+        <View
+          style={[
+            styles.sectionNumberBadge,
+            { backgroundColor: `${theme.colors.primary}18` },
+          ]}
+        >
+          <Text style={[styles.sectionNumber, { color: theme.colors.primary }]}>
+            {String(index + 1).padStart(2, "0")}
+          </Text>
+        </View>
         <Text
           style={[
             styles.sectionTitle,
@@ -550,7 +884,12 @@ export function InfoBookSection({
         </Text>
       </View>
       {getKitabLocalizedText(section.evidence, languageField) ? (
-        <View style={styles.evidenceRow}>
+        <View
+          style={[
+            styles.evidenceRow,
+            { flexDirection: writingDir === "rtl" ? "row-reverse" : "row" },
+          ]}
+        >
           <MaterialCommunityIcons
             name="format-quote-open"
             size={16}
@@ -561,8 +900,8 @@ export function InfoBookSection({
               styles.evidence,
               {
                 color: theme.colors.onSurfaceVariant,
-                textAlign: languageField === "arabic" ? "right" : "left",
-                writingDirection: languageField === "arabic" ? "rtl" : "ltr",
+                textAlign,
+                writingDirection: writingDir,
               },
             ]}
           >
@@ -581,7 +920,6 @@ export function InfoBookSection({
                 if (key.startsWith("meaning_")) {
                   return key === `meaning_${languageField}`;
                 }
-                if (key === "full_arabic") return languageField === "arabic";
                 return true;
               })
             : [];
@@ -596,6 +934,8 @@ export function InfoBookSection({
                     backgroundColor:
                       theme.colors.elevation?.level1 || theme.colors.surface,
                     borderColor: theme.colors.outlineVariant,
+                    flexDirection:
+                      writingDir === "rtl" ? "row-reverse" : "row",
                   }
                 : pointIndex > 0 && {
                     borderTopWidth: StyleSheet.hairlineWidth,
@@ -616,17 +956,8 @@ export function InfoBookSection({
               </View>
             ) : null}
             <View style={styles.pointContent}>
-              {arabicPoint && languageField === "arabic" ? (
-                <Text
-                  style={[
-                    styles.arabicPoint,
-                    { color: theme.colors.onSurface },
-                  ]}
-                >
-                  {isStepSection ? stripStepPrefix(arabicPoint) : arabicPoint}
-                </Text>
-              ) : null}
-              {translatedPoint && translatedPoint !== arabicPoint ? (
+              {translatedPoint &&
+              (translatedPoint !== arabicPoint || languageField === "arabic") ? (
                 <Text
                   style={[
                     styles.body,
@@ -661,8 +992,30 @@ export function InfoBookSection({
   );
 }
 
+function ArabicTextContent({ value, theme }) {
+  const lines = (Array.isArray(value) ? value : [value]).filter(
+    (line) => typeof line === "string" && line.trim(),
+  );
+  if (!lines.length) return null;
+
+  return (
+    <View style={styles.arabicTextLines}>
+      {lines.map((line, index) => (
+        <Text
+          key={`${index}-${line.slice(0, 24)}`}
+          style={[styles.arabicPoint, { color: theme.colors.onSurface }]}
+        >
+          {line}
+        </Text>
+      ))}
+    </View>
+  );
+}
+
 function stripStepPrefix(value) {
-  return value.replace(/^\s*[0-9٠-٩۰-۹]+\s*[-.)–]\s*/u, "");
+  return typeof value === "string"
+    ? value.replace(/^\s*[0-9٠-٩۰-۹]+\s*[-.)–]\s*/u, "")
+    : value;
 }
 
 export function InfoDataSection({
@@ -672,13 +1025,15 @@ export function InfoDataSection({
   theme,
   textAlign,
   writingDir,
+  selectedLanguageValue = false,
 }) {
   const [expanded, setExpanded] = useState(false);
   if (
     value === undefined ||
     value === null ||
     value === "" ||
-    !hasSelectedLanguageContent(value, languageField)
+    (!selectedLanguageValue &&
+      !hasSelectedLanguageContent(value, languageField))
   ) {
     return null;
   }
@@ -695,7 +1050,7 @@ export function InfoDataSection({
         },
       ]}
     >
-      {getKitabLabel(title, languageField)}
+      {getLocalizedKitabLabel(title, languageField)}
     </Text>
   );
 
@@ -703,21 +1058,24 @@ export function InfoDataSection({
     <View
       style={[
         styles.dataSection,
-        collapsible && [
-          styles.collapsibleSection,
-          { borderColor: theme.colors.outlineVariant },
-        ],
+        {
+          backgroundColor: theme.colors.surface,
+          borderColor: theme.colors.outlineVariant,
+        },
       ]}
     >
       {collapsible ? (
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ expanded }}
-          accessibilityLabel={`${getKitabLabel(title, languageField)} (${value.length})`}
+          accessibilityLabel={`${getLocalizedKitabLabel(title, languageField)} (${value.length})`}
           onPress={() => setExpanded((current) => !current)}
           style={({ pressed }) => [
             styles.collapsibleHeading,
-            { opacity: pressed ? 0.75 : 1 },
+            {
+              opacity: pressed ? 0.75 : 1,
+              flexDirection: writingDir === "rtl" ? "row-reverse" : "row",
+            },
           ]}
         >
           {heading}
@@ -740,6 +1098,7 @@ export function InfoDataSection({
           theme={theme}
           textAlign={textAlign}
           writingDir={writingDir}
+          selectedLanguageValue={selectedLanguageValue}
         />
       ) : null}
     </View>
@@ -753,13 +1112,31 @@ export function InfoBookField({
   theme,
   textAlign,
   writingDir,
+  selectedLanguageValue = false,
 }) {
+  const isArabicTextField =
+    label === "arabic_lines" ||
+    label === "arabic_text" ||
+    label === "full_arabic" ||
+    label.endsWith("_arabic_lines") ||
+    label.endsWith("_arabic_text");
+  const isTransliterationField = label.includes("transliteration");
+  if (isTransliterationField && languageField !== "english") return null;
   const explicitLanguage =
-    label.match(/_(english|pashto|dari|arabic)$/)?.[1] ||
-    (label === "arabic_lines" ? "arabic" : null);
-  if (explicitLanguage && explicitLanguage !== languageField) return null;
+    label.match(/_(english|pashto|dari|arabic)(?:_lines)?$/)?.[1] ||
+    (isArabicTextField ? "arabic" : null);
+  if (
+    explicitLanguage &&
+    explicitLanguage !== languageField &&
+    !(explicitLanguage === "arabic" && label === "full_arabic")
+  ) {
+    return null;
+  }
   if (
     !explicitLanguage &&
+    !isArabicTextField &&
+    !isTransliterationField &&
+    !selectedLanguageValue &&
     !hasSelectedLanguageContent(value, languageField)
   ) {
     return null;
@@ -767,24 +1144,38 @@ export function InfoBookField({
 
   return (
     <View style={styles.dataField}>
-      <Text style={[styles.fieldLabel, { color: theme.colors.primary }]}>
-        {getKitabLabel(
-          formatFieldLabel(
-            explicitLanguage
-              ? label.replace(/_(english|pashto|dari|arabic)$/, "")
-              : label,
-          ),
-          languageField,
-        )}
-      </Text>
-      {explicitLanguage && typeof value === "string" ? (
+      {label !== "arabic_text" ? (
+        <Text
+          style={[
+            styles.fieldLabel,
+            writingDir === "rtl" && styles.fieldLabelRtl,
+            {
+              color: theme.colors.primary,
+              textAlign,
+              writingDirection: writingDir,
+            },
+          ]}
+        >
+          {getKitabLabel(
+            formatFieldLabel(
+              explicitLanguage && !label.endsWith("_lines")
+                ? label.replace(/_(english|pashto|dari|arabic)$/, "")
+                : label,
+            ),
+            languageField,
+          )}
+        </Text>
+      ) : null}
+      {isArabicTextField ? (
+        <ArabicTextContent value={value} theme={theme} />
+      ) : explicitLanguage && typeof value === "string" ? (
         <Text
           style={[
             styles.body,
             {
               color: theme.colors.onSurfaceVariant,
-              textAlign: explicitLanguage === "arabic" ? "right" : textAlign,
-              writingDirection: explicitLanguage === "arabic" ? "rtl" : writingDir,
+              textAlign,
+              writingDirection: writingDir,
             },
           ]}
         >
@@ -798,6 +1189,9 @@ export function InfoBookField({
             theme={theme}
             textAlign={textAlign}
             writingDir={writingDir}
+            selectedLanguageValue={
+              selectedLanguageValue || Boolean(explicitLanguage) || isTransliterationField
+            }
           />
         ) : (
           <InfoStructuredData
@@ -806,6 +1200,9 @@ export function InfoBookField({
             theme={theme}
             textAlign={textAlign}
             writingDir={writingDir}
+            selectedLanguageValue={
+              selectedLanguageValue || Boolean(explicitLanguage) || isTransliterationField
+            }
           />
         )
       )}
@@ -819,6 +1216,7 @@ function InfoStepList({
   theme,
   textAlign,
   writingDir,
+  selectedLanguageValue = false,
 }) {
   if (!Array.isArray(value)) {
     return (
@@ -828,18 +1226,24 @@ function InfoStepList({
         theme={theme}
         textAlign={textAlign}
         writingDir={writingDir}
+        selectedLanguageValue={selectedLanguageValue}
       />
     );
   }
 
   const steps = value
-    .map((item, index) => ({
-      number:
-        item && typeof item === "object" && Number.isFinite(item.number)
-          ? item.number
-          : index + 1,
-      text: getKitabLocalizedText(item, languageField),
-    }))
+    .map((item, index) => {
+      const localizedText = selectedLanguageValue && typeof item === "string"
+        ? item
+        : getKitabLocalizedText(item, languageField);
+      return {
+        number:
+          item && typeof item === "object" && Number.isFinite(item.number)
+            ? item.number
+            : index + 1,
+        text: localizedText,
+      };
+    })
     .filter((step) => Boolean(step.text));
 
   return (
@@ -853,6 +1257,7 @@ function InfoStepList({
               backgroundColor:
                 theme.colors.elevation?.level1 || theme.colors.surface,
               borderColor: theme.colors.outlineVariant,
+              flexDirection: writingDir === "rtl" ? "row-reverse" : "row",
             },
           ]}
         >
@@ -901,7 +1306,16 @@ export function InfoStructuredData({
       no: { pashto: "نه", dari: "خیر", arabic: "لا" },
     };
     return (
-      <Text style={[styles.body, { color: theme.colors.onSurfaceVariant }]}>
+      <Text
+        style={[
+          styles.body,
+          {
+            color: theme.colors.onSurfaceVariant,
+            textAlign,
+            writingDirection: writingDir,
+          },
+        ]}
+      >
         {languageField === "english"
           ? value
             ? "Yes"
@@ -948,6 +1362,7 @@ export function InfoStructuredData({
           theme={theme}
           textAlign={textAlign}
           writingDir={writingDir}
+          selectedLanguageValue
         />
       );
     }
@@ -969,6 +1384,7 @@ export function InfoStructuredData({
           theme={theme}
           textAlign={textAlign}
           writingDir={writingDir}
+          selectedLanguageValue={selectedLanguageValue}
         />
       );
     }
@@ -1014,6 +1430,7 @@ export function InfoStructuredData({
     ([key]) => !LANGUAGE_KEYS.includes(key) && key !== "id",
   );
   if (hasLanguageFields && !hasOtherFields) {
+    if (!localizedValue) return null;
     return (
       <InfoStructuredData
         value={localizedValue}
@@ -1064,6 +1481,7 @@ export function InfoStructuredData({
             theme={theme}
             textAlign={textAlign}
             writingDir={writingDir}
+            selectedLanguageValue={selectedLanguageValue}
           />
         ))}
     </View>
@@ -1072,35 +1490,112 @@ export function InfoStructuredData({
 
 export function InfoReferenceSection(props) {
   const { title, value, languageField, theme, textAlign, writingDir } = props;
-  if (!value || languageField !== "english") return null;
-  const references = (item) => getLocalizedInfoReference(item, languageField);
+  const [expanded, setExpanded] = useState(false);
+  if (!value) return null;
+  const references = (Array.isArray(value) ? value : [value])
+    .map((item) => getLocalizedInfoReference(item, languageField))
+    .filter((item) => typeof item === "string" && item.trim());
+  if (!references.length) return null;
+  const collapsible = references.length >= 8;
 
   return (
-    <View style={styles.dataSection}>
-      <View style={styles.referenceHeading}>
-        <MaterialCommunityIcons
-          name="book-open-outline"
-          size={17}
-          color={theme.colors.primary}
-        />
-        <Text style={[styles.dataHeading, { color: theme.colors.primary }]}>
-          {title}
-        </Text>
-      </View>
-      <Text
-        style={[
-          styles.body,
-          {
-            color: theme.colors.onSurfaceVariant,
-            textAlign,
-            writingDirection: writingDir,
-          },
-        ]}
-      >
-        {Array.isArray(value)
-          ? value.map(references).join("\n")
-          : references(value)}
-      </Text>
+    <View
+      style={[
+        styles.dataSection,
+        {
+          backgroundColor: theme.colors.surface,
+          borderColor: theme.colors.outlineVariant,
+        },
+      ]}
+    >
+      {collapsible ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded }}
+          accessibilityLabel={`${getLocalizedKitabLabel(title, languageField)} (${references.length})`}
+          onPress={() => setExpanded((current) => !current)}
+          style={({ pressed }) => [
+            styles.referenceHeading,
+            {
+              opacity: pressed ? 0.75 : 1,
+              flexDirection: writingDir === "rtl" ? "row-reverse" : "row",
+            },
+          ]}
+        >
+          <MaterialCommunityIcons
+            name="book-open-outline"
+            size={17}
+            color={theme.colors.primary}
+          />
+          <Text
+            style={[
+              styles.dataHeading,
+              { color: theme.colors.primary, flex: 1, textAlign, writingDirection: writingDir },
+            ]}
+          >
+            {getLocalizedKitabLabel(title, languageField)}
+          </Text>
+          <Text style={[styles.itemCount, { color: theme.colors.primary }]}>
+            {references.length}
+          </Text>
+          <MaterialCommunityIcons
+            name={expanded ? "chevron-up" : "chevron-down"}
+            size={22}
+            color={theme.colors.onSurfaceVariant}
+          />
+        </Pressable>
+      ) : (
+        <View
+          style={[
+            styles.referenceHeading,
+            { flexDirection: writingDir === "rtl" ? "row-reverse" : "row" },
+          ]}
+        >
+          <MaterialCommunityIcons
+            name="book-open-outline"
+            size={17}
+            color={theme.colors.primary}
+          />
+          <Text
+            style={[
+              styles.dataHeading,
+              { color: theme.colors.primary, textAlign, writingDirection: writingDir },
+            ]}
+          >
+            {getLocalizedKitabLabel(title, languageField)}
+          </Text>
+        </View>
+      )}
+      {(!collapsible || expanded) ? (
+        <View style={styles.referenceList}>
+          {references.map((reference, index) => (
+            <View
+              key={`${index}-${reference.slice(0, 40)}`}
+              style={[
+                styles.referenceItem,
+                {
+                  backgroundColor:
+                    theme.colors.elevation?.level1 || theme.colors.surface,
+                  borderColor: theme.colors.outlineVariant,
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.body,
+                  {
+                    color: theme.colors.onSurfaceVariant,
+                    textAlign,
+                    writingDirection: writingDir,
+                  },
+                ]}
+              >
+                {reference}
+              </Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -1194,26 +1689,37 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   section: {
-    marginBottom: 32,
+    marginBottom: 16,
+    padding: 16,
     gap: 14,
+    borderRadius: 18,
+    borderWidth: StyleSheet.hairlineWidth,
   },
   sectionHeading: {
     flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 12,
+    alignItems: "center",
+    gap: 11,
+    paddingBottom: 13,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  sectionNumberBadge: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
   },
   sectionNumber: {
-    fontSize: 13,
-    fontWeight: "700",
-    letterSpacing: 0.5,
-    marginTop: 3,
-    minWidth: 28,
+    fontSize: 12,
+    fontWeight: "800",
+    letterSpacing: 0.4,
   },
   sectionTitle: {
     flex: 1,
-    fontSize: 18,
-    fontWeight: "700",
-    lineHeight: 26,
+    fontSize: 19,
+    fontWeight: "800",
+    lineHeight: 28,
   },
   evidenceRow: {
     flexDirection: "row",
@@ -1267,6 +1773,9 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     borderWidth: StyleSheet.hairlineWidth,
   },
+  arabicTextLines: {
+    gap: 6,
+  },
   arabicPoint: {
     fontSize: 17,
     lineHeight: 30,
@@ -1278,18 +1787,16 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   dataSection: {
-    marginBottom: 22,
-    gap: 10,
+    marginBottom: 16,
+    padding: 16,
+    gap: 12,
+    borderRadius: 18,
+    borderWidth: StyleSheet.hairlineWidth,
   },
   dataHeading: {
     fontSize: 18,
-    fontWeight: "700",
-    lineHeight: 26,
-  },
-  collapsibleSection: {
-    padding: 14,
-    borderRadius: 16,
-    borderWidth: StyleSheet.hairlineWidth,
+    fontWeight: "800",
+    lineHeight: 27,
   },
   collapsibleHeading: {
     minHeight: 34,
@@ -1328,10 +1835,22 @@ const styles = StyleSheet.create({
     letterSpacing: 0.35,
     textTransform: "uppercase",
   },
+  fieldLabelRtl: {
+    letterSpacing: 0,
+    textTransform: "none",
+  },
   referenceHeading: {
     flexDirection: "row",
     alignItems: "center",
     gap: 7,
+  },
+  referenceList: {
+    gap: 8,
+  },
+  referenceItem: {
+    padding: 12,
+    borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth,
   },
   modalDescription: {
     paddingTop: 12,

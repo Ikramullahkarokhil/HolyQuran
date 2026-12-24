@@ -97,9 +97,7 @@
         "prophet_personally_present": false,
         "details": "The Prophet ﷺ sent a small detachment under ʿAbdullah ibn Jahsh to observe Quraysh movements near Nakhla. A clash occurred in which a Quraysh man was killed and others were captured; the incident raised the question of fighting during a sacred month. Qur’an 2:217 addresses the controversy and places it in the wider context of persecution and expulsion.",
         "outcome": "An armed encounter took place; Qur’an 2:217 addresses the controversy and broader circumstances.",
-        "quran_references": [
-          "Qur’an 2:217"
-        ],
+        "quran_references": ["Qur’an 2:217"],
         "hadith_references": [],
         "classical_sources": [
           "Ibn Ishaq, as preserved by Ibn Hisham",
@@ -119,9 +117,9 @@
         "dari": "غزوهٔ ابواء (ودّان)"
       },
       "year": "Safar 2 AH (traditional date; month varies in some chronologies)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "no_battle_pact",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "No battle is reported; the traditional account records a pact with Banu Damrah.",
       "details": "The Prophet ﷺ led the first expedition in the traditional Ibn Ishaq/Ibn Hisham sequence toward al-Abwaʾ, also called Waddan. The expedition did not result in a battle. Reports describe a pact with Banu Damrah; the wording and historical details come from sira literature.",
       "outcome": "No battle; a non-aggression agreement is reported with Banu Damrah.",
       "quran_references": [],
@@ -132,13 +130,15 @@
       ],
       "source_caution": "The pact details are historical reports, not a Qur’anic narrative.",
       "location": "al-Abwaʾ / Waddan, on the route between Madinah and Makkah",
-      "key_figures": [
-        "Muhammad ﷺ",
-        "Banu Damrah representatives"
-      ],
-      "event_kind": "no_battle_pact_reported",
-      "combat_status": "No battle is reported.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "key_figures": ["Muhammad ﷺ", "Banu Damrah representatives"],
+      "event_kind": "no_battle_pact",
+      "combat_status": "No battle is reported; the traditional account records a pact with Banu Damrah.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 1,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "no_battle_pact",
+      "chronology_status": "traditional_date",
+      "evidence_basis": "Primarily early sīrah and maghāzī reports; the pact is not narrated as a Qur’anic event."
     },
     {
       "id": "gh-02",
@@ -149,9 +149,9 @@
         "dari": "غزوهٔ بواط"
       },
       "year": "Rabiʿ al-Awwal 2 AH (traditional date; details vary)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "no_battle_caravan_not_intercepted",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "No battle; the intended Quraysh caravan was not intercepted.",
       "details": "The Prophet ﷺ led a force toward Buwat in the direction of Radwa, seeking a Quraysh caravan. The caravan was not intercepted and no battle occurred. The campaign is included in Ibn Ishaq’s 27-outing enumeration.",
       "outcome": "The caravan was missed; no fighting is reported.",
       "quran_references": [],
@@ -162,13 +162,15 @@
       ],
       "source_caution": "Do not describe every ghazwah as a battle: this was an expedition without combat.",
       "location": "Buwat, in the direction of Mount Radwa, northwest of Madinah",
-      "key_figures": [
-        "Muhammad ﷺ",
-        "Quraysh caravan"
-      ],
+      "key_figures": ["Muhammad ﷺ", "Quraysh caravan"],
       "event_kind": "no_battle_caravan_not_intercepted",
-      "combat_status": "No battle; the caravan was not intercepted.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "combat_status": "No battle; the intended Quraysh caravan was not intercepted.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 2,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "no_battle_caravan_not_intercepted",
+      "chronology_status": "traditional_date",
+      "evidence_basis": "Primarily early sīrah chronology; no independent Qur’anic narrative."
     },
     {
       "id": "gh-03",
@@ -179,9 +181,9 @@
         "dari": "غزوهٔ عشیره"
       },
       "year": "Jumada al-Ula 2 AH (traditional sira date)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "no_battle_caravan_passed",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "No battle; the caravan had already passed, and agreements with local groups are reported.",
       "details": "The Prophet ﷺ led an expedition to al-Ushayrah in the Yanbuʿ region while pursuing a Quraysh caravan. The caravan had already passed. Sira accounts mention agreements or relations with Banu Mudlij and Banu Damrah; details and troop numbers vary.",
       "outcome": "No battle; agreements with local groups are reported.",
       "quran_references": [],
@@ -198,8 +200,13 @@
         "Banu Mudlij and Banu Damrah (in sira reports)"
       ],
       "event_kind": "no_battle_caravan_passed",
-      "combat_status": "No battle; the caravan had already passed.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "combat_status": "No battle; the caravan had already passed, and agreements with local groups are reported.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 3,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "no_battle_caravan_passed",
+      "chronology_status": "traditional_date",
+      "evidence_basis": "Primarily early sīrah reports; exact treaty wording varies."
     },
     {
       "id": "gh-04",
@@ -210,9 +217,9 @@
         "dari": "غزوهٔ بدر نخست (صفوان)"
       },
       "year": "Jumada al-Akhirah 2 AH (traditional chronology)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "pursuit_no_battle",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "A pursuit after a raid; no fighting is reported.",
       "details": "After a raid on livestock near Madinah attributed to Kurz ibn Jabir al-Fihri, the Prophet ﷺ pursued him toward the area of Safwan near Badr. Kurz escaped and no battle took place. This is distinct from the major Battle of Badr and from the later promised meeting at Badr.",
       "outcome": "The raiding party escaped; no battle occurred.",
       "quran_references": [],
@@ -223,13 +230,15 @@
       ],
       "source_caution": "Three different events are often called Badr: Safwan/First Badr, the great Battle of Badr, and Badr al-Mawʿid.",
       "location": "Safwan near Badr, southwest of Madinah",
-      "key_figures": [
-        "Muhammad ﷺ",
-        "Kurz ibn Jabir al-Fihri"
-      ],
+      "key_figures": ["Muhammad ﷺ", "Kurz ibn Jabir al-Fihri"],
       "event_kind": "pursuit_no_battle",
-      "combat_status": "A pursuit; no battle is reported.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "combat_status": "A pursuit after a raid; no fighting is reported.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 4,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "pursuit_no_battle",
+      "chronology_status": "traditional_date",
+      "evidence_basis": "Primarily early sīrah and maghāzī reports."
     },
     {
       "id": "gh-05",
@@ -240,26 +249,22 @@
         "dari": "غزوهٔ بزرگ بدر"
       },
       "year": "17 Ramadan 2 AH (traditional date; Gregorian conversion depends on calendar)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "major_battle",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
-      "details": "The Muslims met the Quraysh force near Badr after the caravan crisis. The Qur’an refers to divine support and calls the day al-Furqan (the Criterion). Sira accounts commonly estimate about 300 Muslims and about 1,000 Quraysh, but historical counts vary. The outcome was a Muslim victory and a major turning point in the conflict with Quraysh.",
+      "armed_encounter": "Yes; a major battle was fought at Badr.",
+      "details": "The Muslims met the Quraysh force near Badr after the caravan crisis. The Qur’an refers to divine support and calls the day al-Furqan (the Criterion). Early sīrah accounts commonly estimate about 300 Muslims and about 1,000 Quraysh; the report in Sahih Muslim 1763 gives 319 Muslims. These are transmitted historical figures, not modern audited counts. The outcome was a Muslim victory and a major turning point in the conflict with Quraysh.",
       "outcome": "Muslim victory; prisoners and losses are reported in Qur’an, hadith and sira, with numerical details varying.",
-      "quran_references": [
-        "Qur’an 3:123–127",
-        "Qur’an 8:5–19",
-        "Qur’an 8:41"
-      ],
+      "quran_references": ["Qur’an 3:123–127", "Qur’an 8:5–19", "Qur’an 8:41"],
       "hadith_references": [
-        "Sahih al-Bukhari, Kitab al-Maghazi",
-        "Sahih Muslim 1763"
+        "Sahih Muslim 1763 (the Prophet’s supplication at Badr; the report mentions 319 Muslims)",
+        "Sahih al-Bukhari, Kitab al-Maghazi (Badr reports)"
       ],
       "classical_sources": [
         "Ibn Ishaq, as preserved by Ibn Hisham",
         "Ibn Saʿd, al-Tabaqat al-Kubra",
         "al-Tabari, Tarikh"
       ],
-      "source_caution": "Use troop totals as historical estimates, not unquestionable figures.",
+      "source_caution": "The report in Sahih Muslim 1763 gives 319 Muslims; other sīrah presentations round the Muslim force to about 300. Quraysh totals are also transmitted estimates. Do not present all troop totals as certain.",
       "location": "Badr, southwest of Madinah",
       "key_figures": [
         "Muhammad ﷺ",
@@ -268,9 +273,14 @@
         "ʿAli ibn Abi Talib",
         "Abu Bakr"
       ],
-      "event_kind": "battle",
-      "combat_status": "Yes; major battle.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "event_kind": "major_battle",
+      "combat_status": "Yes; a major battle was fought at Badr.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 5,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "major_battle",
+      "chronology_status": "widely_reported_hijri_date",
+      "evidence_basis": "Qur’anic passages and sound hadith reports, supplemented by early sīrah chronology."
     },
     {
       "id": "gh-06",
@@ -281,9 +291,9 @@
         "dari": "غزوهٔ بنی‌سلیم (کُدر)"
       },
       "year": "Shawwal 2 AH (traditional date)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "no_battle_group_dispersed",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "No major battle is reported; the group dispersed before the Muslim force arrived.",
       "details": "The Prophet ﷺ marched toward al-Kudr after receiving reports that Banu Sulaym had gathered there. The group dispersed before his arrival. Later sira reports differ over the number of people and livestock involved.",
       "outcome": "The opposing group dispersed; no major battle is reported.",
       "quran_references": [],
@@ -295,13 +305,15 @@
       ],
       "source_caution": "The campaign should not be confused with later expeditions involving Banu Sulaym.",
       "location": "al-Kudr, in the territory associated with Banu Sulaym",
-      "key_figures": [
-        "Muhammad ﷺ",
-        "Banu Sulaym"
-      ],
+      "key_figures": ["Muhammad ﷺ", "Banu Sulaym"],
       "event_kind": "no_battle_group_dispersed",
-      "combat_status": "No major battle is reported.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "combat_status": "No major battle is reported; the group dispersed before the Muslim force arrived.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 6,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "no_battle_group_dispersed",
+      "chronology_status": "traditional_date",
+      "evidence_basis": "Primarily early sīrah and maghāzī reports."
     },
     {
       "id": "gh-07",
@@ -312,9 +324,9 @@
         "dari": "غزوهٔ سویق"
       },
       "year": "Dhu al-Hijjah 2 AH (traditional chronology)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "pursuit_after_raid_no_pitched_battle",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "Pursuit after the Quraysh raid; no pitched battle is reported.",
       "details": "The Prophet ﷺ led a pursuit after Abu Sufyan and a Quraysh raiding party carried out an attack near Madinah. The raiders withdrew, leaving provisions of sawiq (a roasted-grain food), which gave the expedition its name. No pitched battle is reported.",
       "outcome": "The Quraysh raiding party withdrew; no pitched battle occurred.",
       "quran_references": [],
@@ -327,13 +339,15 @@
       ],
       "source_caution": "Details of the raid and the food left behind are preserved chiefly in sira accounts.",
       "location": "Outskirts of Madinah and the route of the Quraysh raiding party",
-      "key_figures": [
-        "Muhammad ﷺ",
-        "Abu Sufyan ibn Harb"
-      ],
-      "event_kind": "pursuit_no_pitched_battle",
-      "combat_status": "Pursuit; no pitched battle is reported.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "key_figures": ["Muhammad ﷺ", "Abu Sufyan ibn Harb"],
+      "event_kind": "pursuit_after_raid_no_pitched_battle",
+      "combat_status": "Pursuit after the Quraysh raid; no pitched battle is reported.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 7,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "pursuit_after_raid_no_pitched_battle",
+      "chronology_status": "traditional_date",
+      "evidence_basis": "Early sīrah reports and hadith material; narrative details vary."
     },
     {
       "id": "gh-08",
@@ -344,9 +358,9 @@
         "dari": "غزوهٔ ذوامر (غطفان)"
       },
       "year": "Rabiʿ al-Awwal 3 AH (traditional chronology)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "no_battle_group_dispersed",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "No major battle is reported; the reported hostile gathering dispersed.",
       "details": "The Prophet ﷺ led an expedition toward Dhu Amarr after reports of a hostile gathering among groups associated with Ghatfan. The group dispersed and no major battle is reported. The event is also called the expedition of Ghatfan in Ibn Ishaq’s list.",
       "outcome": "The group dispersed; no major battle is reported.",
       "quran_references": [],
@@ -357,13 +371,15 @@
       ],
       "source_caution": "Keep this expedition separate from the al-Rajiʿ incident and from other later encounters with Ghatfan.",
       "location": "Dhu Amarr in the Najd region",
-      "key_figures": [
-        "Muhammad ﷺ",
-        "Groups associated with Ghatfan"
-      ],
+      "key_figures": ["Muhammad ﷺ", "Groups associated with Ghatfan"],
       "event_kind": "no_battle_group_dispersed",
-      "combat_status": "No major battle is reported.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "combat_status": "No major battle is reported; the reported hostile gathering dispersed.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 8,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "no_battle_group_dispersed",
+      "chronology_status": "traditional_date",
+      "evidence_basis": "Primarily early sīrah and maghāzī reports."
     },
     {
       "id": "gh-09",
@@ -374,9 +390,9 @@
         "dari": "غزوهٔ بحران"
       },
       "year": "Rabiʿ al-Akhir 3 AH (traditional chronology; date and identification vary)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "no_battle_returned",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "No battle is reported; the expedition returned to Madinah.",
       "details": "The Prophet ﷺ led an expedition to Bahran, described in early sira as a mining locality in the Hijaz. No battle is reported. The exact location, date and details are less firmly established than those of Badr or Uhud.",
       "outcome": "No battle is reported; the expedition returned to Madinah.",
       "quran_references": [],
@@ -387,12 +403,15 @@
       ],
       "source_caution": "Treat the place identification and precise chronology as uncertain.",
       "location": "Bahran, a mining locality said to be in the Hijaz (exact site uncertain)",
-      "key_figures": [
-        "Muhammad ﷺ"
-      ],
+      "key_figures": ["Muhammad ﷺ"],
       "event_kind": "no_battle_returned",
-      "combat_status": "No battle is reported.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "combat_status": "No battle is reported; the expedition returned to Madinah.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 9,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "no_battle_returned",
+      "chronology_status": "date_and_location_uncertain",
+      "evidence_basis": "Primarily early sīrah; site identification and chronology are uncertain."
     },
     {
       "id": "gh-10",
@@ -403,14 +422,12 @@
         "dari": "غزوهٔ اُحد"
       },
       "year": "Shawwal 3 AH (commonly dated 7 Shawwal; Gregorian conversion varies)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "major_battle",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "Yes; a major battle was fought at Uhud.",
       "details": "Quraysh returned to fight the Muslims near Mount Uhud. The Prophet ﷺ placed archers under ʿAbdullah ibn Jubayr at a strategic position and instructed them not to leave it. When some archers left their position, the Muslim formation was attacked from the rear. The Prophet ﷺ was wounded and Hamzah ibn ʿAbd al-Muttalib was killed. The Qur’an reflects extensively on the battle, its hardship and its lessons.",
       "outcome": "A severe setback for the Muslims, followed by their regrouping; Qur’anic reflection emphasizes obedience, steadfastness and reliance on Allah.",
-      "quran_references": [
-        "Qur’an 3:121–180"
-      ],
+      "quran_references": ["Qur’an 3:121–180"],
       "hadith_references": [
         "Sahih al-Bukhari 4043–4051",
         "Sahih al-Bukhari, Kitab al-Maghazi"
@@ -427,9 +444,14 @@
         "ʿAbdullah ibn Jubayr",
         "Musʿab ibn ʿUmayr"
       ],
-      "event_kind": "battle",
-      "combat_status": "Yes; major battle.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "event_kind": "major_battle",
+      "combat_status": "Yes; a major battle was fought at Uhud.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 10,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "major_battle",
+      "chronology_status": "widely_reported_hijri_date",
+      "evidence_basis": "Qur’an 3:121–180 and sound hadith reports, with sīrah for chronology and narrative context."
     },
     {
       "id": "gh-11",
@@ -440,14 +462,12 @@
         "dari": "غزوهٔ حمراءالاسد"
       },
       "year": "The day after Uhud, Shawwal 3 AH",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "pursuit_no_new_major_battle",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "Pursuit after Uhud; no new major battle is reported.",
       "details": "The day after Uhud, the Prophet ﷺ went out with companions who had taken part at Uhud to pursue the Quraysh army as far as Hamraʾ al-Asad. The expedition demonstrated that the Muslims remained organized after the battle. Qur’an 3:172–175 is commonly connected with those who responded after suffering wounds, though the passage should be read in its full context.",
       "outcome": "The pursuit did not develop into another major battle; the Quraysh army continued away from Madinah.",
-      "quran_references": [
-        "Qur’an 3:172–175"
-      ],
+      "quran_references": ["Qur’an 3:172–175"],
       "hadith_references": [],
       "classical_sources": [
         "Ibn Ishaq, as preserved by Ibn Hisham",
@@ -461,8 +481,13 @@
         "Abu Sufyan ibn Harb (opposing commander)"
       ],
       "event_kind": "pursuit_no_new_major_battle",
-      "combat_status": "Pursuit; no new major battle is reported.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "combat_status": "Pursuit after Uhud; no new major battle is reported.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 11,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "pursuit_no_new_major_battle",
+      "chronology_status": "closely_linked_to_uhud",
+      "evidence_basis": "Qur’an 3:172–175 is commonly connected through tafsīr; it is not a full campaign narrative."
     },
     {
       "id": "gh-12",
@@ -473,18 +498,13 @@
         "dari": "غزوهٔ بنی‌نضیر"
       },
       "year": "4 AH (often placed in Rabiʿ al-Awwal; reports vary)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "siege_and_expulsion",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "Siege/pressure followed by expulsion; details beyond the Qur’anic account rely on sīrah reports.",
       "details": "The campaign ended with the departure of Banu al-Nadir from the area of Madinah. The Qur’an describes their expulsion and the legal category of fayʾ in Surah al-Hashr. The immediate circumstances, siege details and individual negotiations are narrated more fully in sira and tafsir works; distinguish those reports from what the Qur’an explicitly states.",
       "outcome": "Banu al-Nadir left Madinah; the property is discussed in the Qur’anic passage on fayʾ.",
-      "quran_references": [
-        "Qur’an 59:2–10"
-      ],
-      "hadith_references": [
-        "Sahih Muslim 1766",
-        "Sunan Abi Dawud 3004"
-      ],
+      "quran_references": ["Qur’an 59:2–10"],
+      "hadith_references": ["Sahih Muslim 1766", "Sunan Abi Dawud 3004"],
       "classical_sources": [
         "Ibn Ishaq, as preserved by Ibn Hisham",
         "Ibn Saʿd, al-Tabaqat al-Kubra",
@@ -492,13 +512,15 @@
       ],
       "source_caution": "The Qur’an names the expulsion but does not narrate every episode found in later histories.",
       "location": "Madinah, in the quarter/fortified area of Banu al-Nadir",
-      "key_figures": [
-        "Muhammad ﷺ",
-        "Banu al-Nadir"
-      ],
+      "key_figures": ["Muhammad ﷺ", "Banu al-Nadir"],
       "event_kind": "siege_and_expulsion",
-      "combat_status": "Siege and expulsion; detailed chronology comes mainly from sira.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "combat_status": "Siege/pressure followed by expulsion; details beyond the Qur’anic account rely on sīrah reports.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 12,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "siege_and_expulsion",
+      "chronology_status": "year_reported_month_varies",
+      "evidence_basis": "Qur’an 59:2–10 and hadith; sīrah supplies much of the siege chronology."
     },
     {
       "id": "gh-13",
@@ -509,14 +531,12 @@
         "dari": "غزوهٔ ذات‌الرقاع"
       },
       "year": "Reported as 4 or 7 AH; dating and identification are disputed",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "expedition_fear_prayer_association_disputed",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "An expedition is reported; no major pitched battle is clearly established. Its link to the fear-prayer reports and Qur’an 4:102 is disputed.",
       "details": "The Prophet ﷺ led an expedition toward groups in the Najd region, commonly associated with Ghatfan. Reports differ about its date, the origin of its name and whether it is the same expedition associated with certain narrations about the prayer of fear. Qur’an 4:102 describes prayer under danger, but the campaign to which its occasion is attached is not agreed upon in all reports.",
       "outcome": "No major pitched battle is clearly established in the principal accounts; the expedition ended with the groups separating.",
-      "quran_references": [
-        "Qur’an 4:102"
-      ],
+      "quran_references": ["Qur’an 4:102"],
       "hadith_references": [
         "Sahih al-Bukhari, chapters on Salat al-Khawf",
         "Sahih Muslim, Kitab Salat al-Musafirin"
@@ -527,13 +547,15 @@
       ],
       "source_caution": "Do not state one date or a single occasion-of-revelation identification as certain.",
       "location": "Najd region; exact location debated",
-      "key_figures": [
-        "Muhammad ﷺ",
-        "Groups associated with Ghatfan"
-      ],
-      "event_kind": "expedition_no_major_battle_reported",
-      "combat_status": "No major battle is clearly established.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "key_figures": ["Muhammad ﷺ", "Groups associated with Ghatfan"],
+      "event_kind": "expedition_fear_prayer_association_disputed",
+      "combat_status": "An expedition is reported; no major pitched battle is clearly established. Its link to the fear-prayer reports and Qur’an 4:102 is disputed.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 13,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "expedition_fear_prayer_association_disputed",
+      "chronology_status": "disputed_4_or_7_ah_and_identification",
+      "evidence_basis": "Fear-prayer hadith and sīrah reports; campaign identification and date are disputed."
     },
     {
       "id": "gh-14",
@@ -544,9 +566,9 @@
         "dari": "غزوهٔ بدرالموعد"
       },
       "year": "Shaʿban 4 AH (traditional date; details vary)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "promised_meeting_no_battle",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "The Muslims attended the promised meeting at Badr; the Quraysh force did not engage.",
       "details": "After Uhud, Abu Sufyan is reported to have proposed a meeting at Badr the following year. The Prophet ﷺ went with his companions to keep the appointment, but the Quraysh force did not engage. This event is distinct from the First Badr/Safwan pursuit and the great Battle of Badr in 2 AH.",
       "outcome": "The Muslims reached the agreed place; the opposing army did not engage and no battle occurred.",
       "quran_references": [
@@ -563,9 +585,14 @@
         "Muhammad ﷺ",
         "Abu Sufyan ibn Harb (the promised opposing leader)"
       ],
-      "event_kind": "meeting_no_battle",
-      "combat_status": "No battle; the Quraysh force did not engage.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "event_kind": "promised_meeting_no_battle",
+      "combat_status": "The Muslims attended the promised meeting at Badr; the Quraysh force did not engage.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 14,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "promised_meeting_no_battle",
+      "chronology_status": "traditional_date",
+      "evidence_basis": "Early sīrah and maghāzī reports; Qur’an 3:172–175 is aftermath context, not a full account of the meeting."
     },
     {
       "id": "gh-15",
@@ -576,9 +603,9 @@
         "dari": "غزوهٔ دومةالجندل"
       },
       "year": "Rabiʿ al-Awwal 5 AH (traditional chronology; dates vary)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "expedition_group_dispersed",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "No major battle is reported; the local group is said to have dispersed.",
       "details": "The Prophet ﷺ led an expedition toward Dumat al-Jandal in the north after reports of hostile activity and threats to trade routes. The people dispersed before the Muslim force arrived; no major battle is reported. Later historical accounts differ on the journey’s details and exact timing.",
       "outcome": "The group dispersed; no major battle is reported.",
       "quran_references": [],
@@ -590,13 +617,15 @@
       ],
       "source_caution": "The destination and expedition are part of sira history; detailed claims should be attributed to those sources.",
       "location": "Dumat al-Jandal, north of the Hijaz",
-      "key_figures": [
-        "Muhammad ﷺ",
-        "Local groups reported in sira sources"
-      ],
+      "key_figures": ["Muhammad ﷺ", "Local groups reported in sira sources"],
       "event_kind": "expedition_group_dispersed",
-      "combat_status": "No major battle is reported.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "combat_status": "No major battle is reported; the local group is said to have dispersed.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 15,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "expedition_group_dispersed",
+      "chronology_status": "traditional_date_location_and_date_vary",
+      "evidence_basis": "Primarily early sīrah and maghāzī reports."
     },
     {
       "id": "gh-16",
@@ -607,34 +636,36 @@
         "dari": "غزوهٔ خندق (احزاب)"
       },
       "year": "Shawwal 5 AH (traditional date; Gregorian conversion approximate)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "defensive_siege_and_skirmishes",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "A defensive siege with limited encounters and attempted crossings; no decisive pitched field battle took place.",
       "details": "A confederation of Quraysh and allied groups besieged Madinah. Following consultation, the Muslims dug a defensive trench in the exposed approach to the city; Salman al-Farisi is associated with suggesting this measure in sira reports. The Qur’an describes fear, hardship and the withdrawal of the confederate forces. The siege ended without the coalition taking Madinah.",
       "outcome": "The confederate force withdrew; the Qur’an presents the event as a test followed by divine help.",
-      "quran_references": [
-        "Qur’an 33:9–27",
-        "Qur’an 3:173 (related encouragement after Uhud and in the wider context)"
-      ],
+      "quran_references": ["Qur’an 33:9–27"],
       "hadith_references": [
-        "Sahih al-Bukhari 2813 (transition from Khandaq to Banu Qurayzah)",
-        "Sahih al-Bukhari 4101",
-        "Sahih Muslim 1769"
+        "Sahih al-Bukhari 4101 (Khandaq report)",
+        "Sahih al-Bukhari 2813 (transition from Khandaq to the dispatch against Banu Qurayzah)",
+        "Sahih Muslim 1769a (reports concerning the Trench)"
       ],
       "classical_sources": [
         "Ibn Ishaq, as preserved by Ibn Hisham",
         "Ibn Saʿd, al-Tabaqat al-Kubra"
       ],
-      "source_caution": "Troop totals, duration and some dramatic details vary in the historical reports.",
+      "source_caution": "Qur’an 33:9–27 is the principal Qur’anic passage on the Confederates. Qur’an 3:173 belongs to the post-Uhud context and should not be cited as a Khandaq passage. Troop totals, duration and some details in later narratives vary.",
       "location": "Northern approaches to Madinah",
       "key_figures": [
         "Muhammad ﷺ",
         "Salman al-Farisi (trench advice in sira)",
         "Confederate leaders including Abu Sufyan"
       ],
-      "event_kind": "siege_and_skirmishes",
-      "combat_status": "Siege with limited encounters; no decisive pitched battle.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "event_kind": "defensive_siege_and_skirmishes",
+      "combat_status": "A defensive siege with limited encounters and attempted crossings; no decisive pitched field battle took place.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 16,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "defensive_siege_and_skirmishes",
+      "chronology_status": "traditional_date_some_chronological_variation",
+      "evidence_basis": "Qur’an 33:9–27 and sound hadith reports, with early sīrah for some details."
     },
     {
       "id": "gh-17",
@@ -645,14 +676,12 @@
         "dari": "غزوهٔ بنی‌قریظه"
       },
       "year": "5 AH, after the Confederates withdrew",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "siege_surrender_and_arbitration",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "A siege ended in surrender and arbitration; the details must be read in their specific historical setting.",
       "details": "After the siege of Madinah, the Prophet ﷺ led the campaign against Banu Qurayzah. The Qur’an refers to the group in the aftermath of the Confederates’ campaign. Hadith and sira sources describe a siege, surrender and arbitration by Saʿd ibn Muʿadh. Accounts of the agreement, judgment and numbers require careful source attribution and historical context.",
       "outcome": "The group surrendered after a siege; the sources describe arbitration and its consequences.",
-      "quran_references": [
-        "Qur’an 33:26–27"
-      ],
+      "quran_references": ["Qur’an 33:26–27"],
       "hadith_references": [
         "Sahih al-Bukhari 2813 (the transition from the Trench to Banu Qurayzah)",
         "Sahih Muslim 1768a (the surrender and arbitration report)"
@@ -664,14 +693,15 @@
       ],
       "source_caution": "Do not detach the event from its specific historical setting or present it as a general instruction for present-day conduct.",
       "location": "Madinah, settlements of Banu Qurayzah",
-      "key_figures": [
-        "Muhammad ﷺ",
-        "Saʿd ibn Muʿadh",
-        "Banu Qurayzah"
-      ],
-      "event_kind": "siege_and_arbitration",
-      "combat_status": "Siege and surrender followed by arbitration; report details require context.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "key_figures": ["Muhammad ﷺ", "Saʿd ibn Muʿadh", "Banu Qurayzah"],
+      "event_kind": "siege_surrender_and_arbitration",
+      "combat_status": "A siege ended in surrender and arbitration; the details must be read in their specific historical setting.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 17,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "siege_surrender_and_arbitration",
+      "chronology_status": "after_khandaq_in_5_ah",
+      "evidence_basis": "Qur’an 33:26–27, hadith and early sīrah; numerical and legal details require contextual reading."
     },
     {
       "id": "gh-18",
@@ -682,9 +712,9 @@
         "dari": "غزوهٔ بنی‌لحیان"
       },
       "year": "6 AH (traditional chronology; month varies)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "expedition_no_major_battle",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "No major battle is clearly reported in the principal accounts.",
       "details": "The Prophet ﷺ led an expedition toward Banu Lihyan, traditionally linked to the earlier killing of members of a Muslim delegation at al-Rajiʿ. The campaign itself is distinct from the al-Rajiʿ incident: the latter was an earlier betrayal of a delegation, while this was a later expedition. No major battle is clearly reported.",
       "outcome": "The expedition reached the area; no major battle is reported.",
       "quran_references": [],
@@ -695,13 +725,15 @@
       ],
       "source_caution": "The campaign is a later expedition distinct from the earlier al-Rajiʿ delegation; do not cite Bukhari 4086 as a report about the Banu Lihyan campaign itself.",
       "location": "Territory of Banu Lihyan/Hudhayl near the al-Rajiʿ region (exact route varies)",
-      "key_figures": [
-        "Muhammad ﷺ",
-        "Banu Lihyan"
-      ],
-      "event_kind": "expedition_no_major_battle_reported",
-      "combat_status": "No major battle is clearly reported.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "key_figures": ["Muhammad ﷺ", "Banu Lihyan"],
+      "event_kind": "expedition_no_major_battle",
+      "combat_status": "No major battle is clearly reported in the principal accounts.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 18,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "expedition_no_major_battle",
+      "chronology_status": "traditional_date_month_varies",
+      "evidence_basis": "Primarily early sīrah and maghāzī reports; distinguish it from the earlier al-Rajiʿ incident."
     },
     {
       "id": "gh-19",
@@ -712,15 +744,15 @@
         "dari": "غزوهٔ ذوقَرَد (غابه)"
       },
       "year": "6 AH (traditional date; chronology varies)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "raid_and_pursuit",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "A raid on the grazing area was followed by pursuit and reported skirmishing; it was not a conventional set-piece battle.",
       "details": "A raiding party attacked a grazing area near Madinah and took camels. The Prophet ﷺ sent a pursuit; Salamah ibn al-Akwaʿ is prominent in the hadith accounts. The event is also called the raid of al-Ghabah. It is not the same as the separate incident involving the people of ʿUraynah who killed a shepherd.",
       "outcome": "The raiders were pursued and some property was recovered; details vary among reports.",
       "quran_references": [],
       "hadith_references": [
-        "Sahih al-Bukhari, Kitab al-Maghazi (Dhu Qarad / al-Ghabah)",
-        "Sahih Muslim, reports of Salamah ibn al-Akwaʿ"
+        "Sahih al-Bukhari 4194 (Dhu Qarad / al-Ghabah and Salamah ibn al-Akwaʿ)",
+        "Sahih Muslim, reports of Salamah ibn al-Akwaʿ on the pursuit"
       ],
       "classical_sources": [
         "Ibn Ishaq, as preserved by Ibn Hisham",
@@ -728,14 +760,15 @@
       ],
       "source_caution": "Do not confuse Dhu Qarad with the separate ʿUraynah incident (Bukhari 233; Muslim 1671).",
       "location": "al-Ghabah, a grazing area near Madinah",
-      "key_figures": [
-        "Muhammad ﷺ",
-        "Salamah ibn al-Akwaʿ",
-        "Raiding party"
-      ],
+      "key_figures": ["Muhammad ﷺ", "Salamah ibn al-Akwaʿ", "Raiding party"],
       "event_kind": "raid_and_pursuit",
-      "combat_status": "Raid and pursuit; details vary.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "combat_status": "A raid on the grazing area was followed by pursuit and reported skirmishing; it was not a conventional set-piece battle.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 19,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "raid_and_pursuit",
+      "chronology_status": "traditional_date_chronology_varies",
+      "evidence_basis": "Sound hadith reports, especially the account of Salamah ibn al-Akwaʿ, supplemented by sīrah."
     },
     {
       "id": "gh-20",
@@ -746,23 +779,23 @@
         "dari": "غزوهٔ بنی‌مصطلق (مریسیع)"
       },
       "year": "5 or 6 AH (disputed; month also varies)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "armed_encounter",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "An armed encounter is reported; the exact date and some associated episodes remain disputed.",
       "details": "The campaign against Banu al-Mustaliq is also known as al-Muraysiʿ. Juwayriyah bint al-Harith later married the Prophet ﷺ, and reports describe the freeing of many captives by the companions after that marriage. Several reports connect the incident of al-ifk with this expedition, but the campaign’s date is disputed and should not be fixed without qualification.",
       "outcome": "The group was defeated; the aftermath includes the marriage to Juwayriyah and the release of captives in hadith reports.",
       "quran_references": [
         "Qur’an 24:11–20 (the slander incident; its exact campaign chronology is discussed in tafsir and hadith)"
       ],
       "hadith_references": [
-        "Sahih Muslim 1730a",
-        "Sahih al-Bukhari, Kitab al-Maghazi and Kitab al-Tafsir"
+        "Sahih Muslim 1730a (direct report about the raid on Banu al-Mustaliq and Juwayriyah)",
+        "Sahih al-Bukhari, Kitab al-Maghazi and Kitab al-Tafsir (related reports; verify the individual matn before citing as direct evidence)"
       ],
       "classical_sources": [
         "Ibn Ishaq, as preserved by Ibn Hisham",
         "Ibn Saʿd, al-Tabaqat al-Kubra"
       ],
-      "source_caution": "The 5 AH / 6 AH dating and the exact linkage of the ifk episode to this campaign differ across reports.",
+      "source_caution": "The 5 AH / 6 AH dating and the exact linkage of the ifk episode to this campaign differ across reports. Sahih Muslim 1730a is a direct report about the raid; Qur’an 24:11–20 does not name the campaign, and its chronological linkage is debated.",
       "location": "al-Muraysiʿ water, in the territory of Banu al-Mustaliq",
       "key_figures": [
         "Muhammad ﷺ",
@@ -770,8 +803,13 @@
         "Banu al-Mustaliq"
       ],
       "event_kind": "armed_encounter",
-      "combat_status": "An armed encounter is reported.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "combat_status": "An armed encounter is reported; the exact date and some associated episodes remain disputed.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 20,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "armed_encounter",
+      "chronology_status": "disputed_5_or_6_ah",
+      "evidence_basis": "Hadith reports including Sahih Muslim 1730a, Qur’an 24:11–20 for the ifk passage with disputed campaign linkage, and sīrah chronology."
     },
     {
       "id": "gh-21",
@@ -782,18 +820,13 @@
         "dari": "صلح حدیبیه"
       },
       "year": "Dhu al-Qaʿdah 6 AH",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "treaty_and_pilgrimage_no_battle",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "Treaty negotiations and an intended ʿumrah; no battle took place.",
       "details": "The Prophet ﷺ and his companions set out in ihram intending to perform ʿumrah, but Quraysh prevented them from entering Makkah. Negotiations produced a truce and terms concerning the return for ʿumrah the following year, tribal alliances and people moving between the parties. The Qur’an calls the outcome a clear victory. The pledge beneath the tree (Bayʿat al-Ridwan) belongs to this episode.",
       "outcome": "A truce was concluded; the Muslims returned to Madinah and later performed the make-up ʿumrah.",
-      "quran_references": [
-        "Qur’an 48:1–27"
-      ],
-      "hadith_references": [
-        "Sahih al-Bukhari 2731–2732",
-        "Sahih Muslim 1783a"
-      ],
+      "quran_references": ["Qur’an 48:1–27"],
+      "hadith_references": ["Sahih al-Bukhari 2731–2732", "Sahih Muslim 1783a"],
       "classical_sources": [
         "Ibn Ishaq, as preserved by Ibn Hisham",
         "Ibn Saʿd, al-Tabaqat al-Kubra"
@@ -806,9 +839,14 @@
         "Suhayl ibn ʿAmr (Quraysh negotiator)",
         "Companions of Bayʿat al-Ridwan"
       ],
-      "event_kind": "treaty_no_battle",
-      "combat_status": "Treaty and pledge; no battle.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "event_kind": "treaty_and_pilgrimage_no_battle",
+      "combat_status": "Treaty negotiations and an intended ʿumrah; no battle took place.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 21,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "treaty_and_pilgrimage_no_battle",
+      "chronology_status": "widely_reported_dhu_al_qadah_6_ah",
+      "evidence_basis": "Qur’an 48:1–27 and sound hadith reports on the treaty and pledge."
     },
     {
       "id": "gh-22",
@@ -819,14 +857,13 @@
         "dari": "غزوهٔ خیبر"
       },
       "year": "7 AH (commonly placed in Muharram/Safar; chronology varies)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "fortified_campaign",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "A campaign involving fortified settlements and armed encounters; it was not a single-field-battle event.",
       "details": "The campaign at Khaybar followed Hudaybiyyah and involved a group of fortified settlements. Hadith reports include the Prophet ﷺ giving the banner to ʿAli and the later agricultural arrangement in which inhabitants cultivated land for a share of its produce. Exact troop totals, the order and names of forts, and some details vary between historical accounts.",
       "outcome": "The fortified settlements came under Muslim authority; an agricultural share arrangement is reported for the inhabitants.",
       "quran_references": [
-        "Qur’an 48:15 (context of those who stayed behind at Hudaybiyyah; not a detailed Khaybar narrative)",
-        "Qur’an 59:6–7 (general discussion of fayʾ; do not assume it describes every Khaybar asset)"
+        "Qur’an 48:15 (related context concerning those who stayed behind at Hudaybiyyah and the later expedition; not a detailed Khaybar narrative)"
       ],
       "hadith_references": [
         "Sahih al-Bukhari 3009",
@@ -838,16 +875,21 @@
         "Ibn Saʿd, al-Tabaqat al-Kubra",
         "al-Tabari, Tarikh"
       ],
-      "source_caution": "Do not conflate Khaybar, Wadi al-Qura and Fadak, which are related but distinct episodes.",
+      "source_caution": "Do not conflate Khaybar, Wadi al-Qura and Fadak. Qur’an 59:6–7 gives the general legal context of fayʾ but does not name Khaybar or establish that every Khaybar asset falls under the same category. Qur’an 48:15 relates to the later expedition promised after Hudaybiyyah, not a detailed account of the forts.",
       "location": "Khaybar, north of Madinah",
       "key_figures": [
         "Muhammad ﷺ",
         "ʿAli ibn Abi Talib",
         "Inhabitants of Khaybar"
       ],
-      "event_kind": "fort_campaign",
-      "combat_status": "Campaign involving fortified settlements.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "event_kind": "fortified_campaign",
+      "combat_status": "A campaign involving fortified settlements and armed encounters; it was not a single-field-battle event.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 22,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "fortified_campaign",
+      "chronology_status": "7_ah_month_and_sequence_vary",
+      "evidence_basis": "Sound hadith on the banner and agricultural arrangement, supplemented by sīrah for the sequence of forts."
     },
     {
       "id": "gh-23",
@@ -858,9 +900,9 @@
         "dari": "عمرهٔ قضا"
       },
       "year": "Dhu al-Qaʿdah 7 AH",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "pilgrimage_no_battle",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "Pilgrimage under the Hudaybiyyah agreement; no battle.",
       "details": "In accordance with the Hudaybiyyah agreement, the Prophet ﷺ and his companions entered Makkah to perform the ʿumrah they had postponed the previous year. They remained for the agreed period and then departed. This was a pilgrimage, not a battle, but Ibn Ishaq includes it in his 27-outing sequence.",
       "outcome": "The Muslims completed the agreed ʿumrah and left Makkah under the treaty terms.",
       "quran_references": [],
@@ -878,8 +920,13 @@
         "Companions who returned under the Hudaybiyyah agreement"
       ],
       "event_kind": "pilgrimage_no_battle",
-      "combat_status": "Pilgrimage; no battle.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "combat_status": "Pilgrimage under the Hudaybiyyah agreement; no battle.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 23,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "pilgrimage_no_battle",
+      "chronology_status": "widely_reported_dhu_al_qadah_7_ah",
+      "evidence_basis": "Sound hadith reports on ʿUmrat al-Qadaʾ and the Hudaybiyyah agreement."
     },
     {
       "id": "gh-24",
@@ -890,15 +937,14 @@
         "dari": "فتح مکه"
       },
       "year": "Ramadan 8 AH (often dated 20 Ramadan; Gregorian conversion approximate)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "conquest_limited_clashes",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "Conquest with limited armed clashes in some approaches/parts of the city; not a large pitched battle.",
       "details": "After the reported breach of the Hudaybiyyah truce involving Banu Bakr and Banu Khuzaʿah, the Prophet ﷺ marched to Makkah with a large force. The city came under Muslim control with limited fighting. Hadith reports describe the Prophet ﷺ removing idols around the Kaʿbah while reciting Qur’an 17:81. Sira accounts describe his conduct toward former opponents; popular speeches and exact amnesty wording should be attributed carefully.",
       "outcome": "Makkah came under Muslim authority; the Kaʿbah was cleared of idols.",
       "quran_references": [
-        "Qur’an 17:81",
-        "Qur’an 48:1–3",
-        "Qur’an 110:1–3"
+        "Qur’an 17:81 (recited in reports concerning the removal of idols around the Kaʿbah)",
+        "Qur’an 110:1–3 (commonly associated with the late period and completion of the mission; not a detailed narrative of the conquest)"
       ],
       "hadith_references": [
         "Sahih al-Bukhari 4287",
@@ -908,16 +954,21 @@
         "Ibn Ishaq, as preserved by Ibn Hisham",
         "Ibn Saʿd, al-Tabaqat al-Kubra"
       ],
-      "source_caution": "The familiar blanket-amnesty quotation is a sira report; do not label it a sahih hadith without a specific grading.",
+      "source_caution": "Qur’an 48:1–27 is principally connected with Hudaybiyyah, not a detailed account of the Conquest of Makkah. The familiar blanket-amnesty quotation is preserved in sīrah reports; do not label it a sahih hadith without a specific chain and grading.",
       "location": "Makkah and its approaches",
       "key_figures": [
         "Muhammad ﷺ",
         "Abu Sufyan ibn Harb",
         "Banu Khuzaʿah and Banu Bakr (context of treaty breach)"
       ],
-      "event_kind": "conquest_limited_fighting",
-      "combat_status": "Conquest with limited fighting in some parts.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "event_kind": "conquest_limited_clashes",
+      "combat_status": "Conquest with limited armed clashes in some approaches/parts of the city; not a large pitched battle.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 24,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "conquest_limited_clashes",
+      "chronology_status": "ramadan_8_ah_day_varies_by_report",
+      "evidence_basis": "Sound hadith and sīrah reports; Qur’an 17:81 and 110:1–3 are related texts, not a full campaign narrative."
     },
     {
       "id": "gh-25",
@@ -928,14 +979,12 @@
         "dari": "غزوهٔ حنین"
       },
       "year": "Shawwal 8 AH",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "major_battle",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "Yes; a major battle was fought at Hunayn.",
       "details": "After the conquest of Makkah, the Muslims fought Hawazin and Thaqif at Hunayn. The Qur’an notes that numerical strength initially impressed the Muslims but did not secure victory; the Muslims regrouped and prevailed. Hadith reports describe the distribution of spoils and the Prophet’s address to the Ansar. The subsequent siege of Taʾif is a separate stage.",
       "outcome": "Muslim victory; the Qur’an highlights the initial reversal and subsequent divine support.",
-      "quran_references": [
-        "Qur’an 9:25–27"
-      ],
+      "quran_references": ["Qur’an 9:25–27"],
       "hadith_references": [
         "Sahih al-Bukhari, Kitab al-Maghazi (Hunayn)",
         "Sahih Muslim 1059"
@@ -952,9 +1001,14 @@
         "Thaqif",
         "Companions and Ansar"
       ],
-      "event_kind": "battle",
-      "combat_status": "Yes; battle.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "event_kind": "major_battle",
+      "combat_status": "Yes; a major battle was fought at Hunayn.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 25,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "major_battle",
+      "chronology_status": "shawwal_8_ah",
+      "evidence_basis": "Qur’an 9:25–27 and sound hadith reports, supplemented by sīrah."
     },
     {
       "id": "gh-26",
@@ -965,30 +1019,30 @@
         "dari": "محاصرهٔ طائف"
       },
       "year": "Shawwal 8 AH, following Hunayn",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "siege_not_captured",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "A siege with armed encounters; Taʾif was not captured during this expedition.",
       "details": "After Hunayn, the Prophet ﷺ led the Muslims to Taʾif, where Thaqif had withdrawn behind its defenses. The city was besieged but was not captured during this expedition; the Muslims later withdrew. Thaqif subsequently sent a delegation to Madinah and entered Islam. Sahih al-Bukhari has a chapter on the Taʾif campaign and reports the Prophet’s presence during the siege.",
       "outcome": "The siege ended without the city being captured; Thaqif later negotiated and accepted Islam.",
       "quran_references": [],
       "hadith_references": [
-        "Sahih al-Bukhari 4324",
-        "Sahih al-Bukhari 4325 (Taʾif campaign reports)"
+        "Sahih al-Bukhari 4325 (Taʾif campaign / siege report)"
       ],
       "classical_sources": [
         "Ibn Ishaq, as preserved by Ibn Hisham",
         "Ibn Saʿd, al-Tabaqat al-Kubra"
       ],
-      "source_caution": "Do not say Taʾif was conquered during this siege.",
+      "source_caution": "Sahih al-Bukhari 4324 is not itself a direct account of the siege; use 4325 for the Taʾif campaign report. Do not say Taʾif was conquered during this siege.",
       "location": "Taʾif, southeast of Makkah",
-      "key_figures": [
-        "Muhammad ﷺ",
-        "Thaqif",
-        "Companions"
-      ],
+      "key_figures": ["Muhammad ﷺ", "Thaqif", "Companions"],
       "event_kind": "siege_not_captured",
-      "combat_status": "Siege; the city was not captured during this expedition.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "combat_status": "A siege with armed encounters; Taʾif was not captured during this expedition.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 26,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "siege_not_captured",
+      "chronology_status": "after_hunayn_in_8_ah",
+      "evidence_basis": "Sound hadith report(s) on the siege and early sīrah; the city was not captured in this campaign."
     },
     {
       "id": "gh-27",
@@ -999,16 +1053,12 @@
         "dari": "غزوهٔ تبوک"
       },
       "year": "9 AH (often placed in Rajab; date conversion varies)",
-      "event_type": "ghazwah_or_prophetic_outing",
+      "event_type": "long_distance_expedition_no_major_battle",
       "prophet_personally_present": true,
-      "armed_encounter": "See details; several of these outings involved no battle.",
+      "armed_encounter": "The army reached the Tabuk region; no battle with the Byzantine army is reported.",
       "details": "The Prophet ﷺ led the expedition to Tabuk during a period of severe heat and hardship. The Qur’an discusses the call to set out, those who stayed behind, and the repentance accepted for three sincere believers. The army reached Tabuk; no major battle occurred. Accounts of Byzantine preparations, exact army size and individual agreements must be distinguished from the Qur’anic text.",
       "outcome": "The army returned without a major battle; the expedition exposed sincerity, sacrifice and accountability.",
-      "quran_references": [
-        "Qur’an 9:38–52",
-        "Qur’an 9:81–118",
-        "Qur’an 9:118"
-      ],
+      "quran_references": ["Qur’an 9:38–52", "Qur’an 9:81–118", "Qur’an 9:118"],
       "hadith_references": [
         "Sahih al-Bukhari 4418 (Kaʿb ibn Malik and the three who stayed behind)",
         "Sahih al-Bukhari, Kitab al-Maghazi"
@@ -1026,9 +1076,14 @@
         "Hilal ibn Umayyah",
         "Murarah ibn al-Rabiʿ"
       ],
-      "event_kind": "expedition_no_major_battle",
-      "combat_status": "No major battle is reported.",
-      "date_precision": "Traditional Hijri chronology; see year field for disputes."
+      "event_kind": "long_distance_expedition_no_major_battle",
+      "combat_status": "The army reached the Tabuk region; no battle with the Byzantine army is reported.",
+      "date_precision": "Traditional Hijri chronology; see year field for disputes.",
+      "traditional_sequence_number": 27,
+      "enumeration_basis": "Ibn Ishaq as preserved by Ibn Hisham: the 27 outings personally attended by the Prophet ﷺ.",
+      "combat_classification": "long_distance_expedition_no_major_battle",
+      "chronology_status": "rajab_9_ah_traditional_chronology",
+      "evidence_basis": "Qur’an 9:38–52 and 9:81–118, sound hadith especially the post-expedition story of Kaʿb ibn Malik, and sīrah chronology."
     }
   ],
   "final_prophetic_expedition": {
@@ -1038,7 +1093,7 @@
         "id": "sr-final-usamah",
         "name": {
           "arabic": "بعث أسامة بن زيد إلى الشام",
-          "english": "Usamah ibn Zayd’s expedition toward the Syrian frontier",
+          "english": "Usamah ibn Zayd’s expedition toward Syria",
           "pashto": "د اسامه بن زید سریه د شام پر لور",
           "dari": "مأموریت اسامه بن زید به سوی مرز شام"
         },
@@ -1046,17 +1101,18 @@
         "commander": "Usamah ibn Zayd",
         "event_type": "sariyyah_ordered_by_prophet_dispatched_after_his_death",
         "prophet_personally_present": false,
-        "details": "The Prophet ﷺ appointed Usamah ibn Zayd to lead an expedition toward the region of Muʾtah and instructed that it be sent. The army had not departed before the Prophet’s death. Abu Bakr later dispatched it during his caliphate. The order and its later implementation must be kept chronologically distinct.",
-        "outcome": "The expedition was dispatched under Abu Bakr; do not say it fought or reached its destination before the Prophet ﷺ died.",
+        "details": "During his final illness, the Prophet ﷺ appointed Usamah ibn Zayd to command an expedition sent toward Syria. The force was being prepared near Madinah, but had not set out before the Prophet’s death. Abu Bakr later dispatched the army during his caliphate. The Prophet’s appointment and insistence on Usamah’s command are preserved in hadith; the details of the army’s departure after the Prophet’s death are given in early sīrah and historical accounts. This is distinct from the earlier 8 AH expedition to Muʾtah.",
+        "outcome": "Abu Bakr dispatched the force after the Prophet’s death. Do not say the Prophet ﷺ personally accompanied it, that it was sent to Muʾtah, or that it fought before his death.",
         "hadith_references": [
-          "Sahih al-Bukhari, Kitab al-Maghazi and reports on Usamah’s army (check edition numbering)"
+          "Sahih al-Bukhari 4468–4469 (appointment and command of Usamah’s army; the expedition is directed toward Syria)"
         ],
         "classical_sources": [
           "Ibn Saʿd, al-Tabaqat al-Kubra",
           "al-Tabari, Tarikh",
           "Ibn Kathir, al-Bidayah wa al-Nihayah"
         ],
-        "source_caution": "The Prophet ﷺ ordered the expedition; Abu Bakr, not the Prophet, dispatched it after the Prophet’s death."
+        "source_caution": "The Prophet ﷺ ordered the expedition toward Syria; Abu Bakr dispatched it after the Prophet’s death. Do not confuse this with the separate Muʾtah expedition in 8 AH, which had Zayd ibn Harithah, Jaʿfar ibn Abi Talib and ʿAbdullah ibn Rawahah as appointed commanders.",
+        "destination": "Syria (al-Sham); do not identify the target as Muʾtah."
       }
     ]
   },
@@ -1109,13 +1165,20 @@
     "al-Waqidi, Kitab al-Maghazi (important for comparing maghazi narratives; use scholarly caution in hadith grading).",
     "Sahih al-Bukhari 4037: https://sunnah.com/bukhari:4037 (mission against Kaʿb ibn al-Ashraf).",
     "Sahih al-Bukhari 4349: https://sunnah.com/bukhari:4349 (Khalid and the later dispatch of ʿAli to Yemen).",
-    "Sahih al-Bukhari 4355–4357: https://sunnah.com/bukhari:4355 (Jarir’s mission to Dhu al-Khalasa)."
+    "Sahih al-Bukhari 4355–4357: https://sunnah.com/bukhari:4355 (Jarir’s mission to Dhu al-Khalasa).",
+    "Sahih al-Bukhari 3949 (nineteen ghazawat; al-Ushayrah identified as the first): https://sunnah.com/bukhari:3949",
+    "Sahih Muslim 1814a (nineteen campaigns; fighting in eight): https://sunnah.com/muslim:1814a",
+    "Sahih Muslim 1815a (Salamah ibn al-Akwaʿ’s own participation counts; not a global total): https://sunnah.com/muslim:1815a",
+    "Sahih Muslim 1763 (Badr report mentioning 319 Muslims): https://sunnah.com/muslim:1763",
+    "Sahih al-Bukhari 4360 and Sahih Muslim 1935a (Abu ʿUbaydah’s seacoast expedition): https://sunnah.com/bukhari:4360 ; https://sunnah.com/muslim:1935a",
+    "Sahih al-Bukhari 4468–4469 (Usamah’s expedition toward Syria): https://sunnah.com/bukhari:4468",
+    "Peer-reviewed discussion of ghazwah/sariyyah terminology and differing classical counts (including Ibn Hisham and al-Waqidi): https://doi.org/10.1017/S1356186320000589"
   ],
   "notes": {
-    "english": "This file is a broad, source-aware study guide, not a claim to list every small sariyyah, patrol, reconnaissance party or regional mission ever recorded. The 27 entries under main_ghazawat reproduce the famous Ibn Ishaq enumeration preserved by Ibn Hisham of outings personally attended by the Prophet ﷺ. The number nineteen in Sahih al-Bukhari 4471 is a different hadith-based count. The additional sariyyas and related events are selected for historical and educational importance; classical catalogues differ in what they include and how they group events. Dates, place identifications, troop totals and some narratives vary. Gregorian equivalents are omitted where conversion would create false precision. Qur’anic references are not presented as if every verse gives a full campaign narrative. Sound hadith, Qur’an and later historical reports are distinguished. These accounts concern specific historical events and are not instructions for present-day violence. The detailed event narratives in the current data fields are written in English; names and the main interface labels are supplied in Arabic, English, Pashto and Dari. For a fully multilingual app, the narrative fields still need professional Pashto and Dari translations rather than machine-literal copies.",
-    "arabic": "هذا الملف دليل دراسي واسع قائم على تمييز المصادر، وليس ادعاءً بإحصاء كل سرية صغيرة أو دورية أو مهمة استطلاع أو بعثة وردت في الكتب. قائمة السبع والعشرين في قسم الغزوات تنقل تعداد ابن إسحاق الذي حفظه ابن هشام للخرجات التي حضرها النبي ﷺ بنفسه. أما العدد تسعة عشر في صحيح البخاري 4471 فهو إحصاء حديثي مختلف. السرايا والوقائع الإضافية مختارة لأهميتها التاريخية والتعليمية، وتختلف المصنفات في إدراجها وضمّ بعضها إلى بعض. تختلف التواريخ وتحديد المواقع والأعداد وبعض الروايات. فُصل القرآن والحديث الصحيح عن الأخبار التاريخية، ولا تُعرض كل آية كأنها سرد كامل للحملة. وهذه أحداث تاريخية محددة وليست تعليمات للعنف المعاصر.",
-    "pashto": "دا فایل د سرچینو په پام کې نیولو سره یو پراخ درسي لارښود دی، خو ادعا نه کوي چې هره کوچنۍ سریه، ګزمه، څارنیز پلاوی او سیمه‌ییز ماموریت یې رانغاړلی دی. د «اصلي غزاوو» ۲۷ پېښې د ابن اسحاق هغه مشهور فهرست دی چې ابن هشام ساتلی او هغه سفرونه پکې دي چې رسول الله ﷺ پخپله ګډون کړی و. په صحیح بخاري ۴۴۷۱ کې ۱۹ شمېر یو بل حدیثي حساب دی. نورې سریې او اړوندې پېښې د تاریخي او ښوونیز اهمیت له مخې ټاکل شوې دي؛ په پخوانیو کتابونو کې د شمېر او یوځای کولو طریقې توپیر لري. نېټې، ځایونه، شمېرې او ځینې روایتونه اختلاف لري. قرآن او صحیح حدیثونه له تاریخي روایتونو جلا ښودل شوي دي. دا د ځانګړو تاریخي پېښو بیان دی، د نن ورځې د شخصي تاوتریخوالي لارښوونې نه دي. د پېښو تفصیلي متنونه په اوسني فایل کې په انګلیسي دي؛ نومونه او د سرلیکونو اصلي بڼې په عربي، انګلیسي، پښتو او دري برابرې شوې دي. که په اپلېکېشن کې بشپړ څوژبنی متن غواړئ، د تفصیلي متنونو مسلکي پښتو او دري ژباړې لا جلا کار ته اړتیا لري.",
-    "dari": "این فایل یک راهنمای آموزشی گسترده و منبع‌محور است، نه ادعای فهرست‌کردن تمام سریه‌های کوچک، گشت‌ها، گروه‌های شناسایی و مأموریت‌های منطقه‌ای ثبت‌شده در منابع. ۲۷ مورد بخش غزوات، فهرست مشهور ابن اسحاق است که ابن هشام حفظ کرده و سفرهایی را دربر می‌گیرد که پیامبر ﷺ شخصاً در آن حضور داشته است. عدد ۱۹ در صحیح بخاری ۴۴۷۱ شمارش حدیثی متفاوتی است. سریه‌ها و رویدادهای افزوده بر اساس اهمیت تاریخی و آموزشی انتخاب شده‌اند؛ منابع کلاسیک در شمارش و دسته‌بندی آن‌ها اختلاف دارند. تاریخ‌ها، مکان‌ها، ارقام و برخی گزارش‌ها متفاوت‌اند. قرآن و حدیث صحیح از گزارش‌های تاریخی جدا شده‌اند. این‌ها گزارش رویدادهای مشخص تاریخی‌اند، نه دستور خشونت شخصی در زمان حاضر. متن تفصیلی رویدادها در نسخهٔ فعلی به انگلیسی است؛ نام‌ها و عنوان‌های اصلی به عربی، انگلیسی، پشتو و دری آمده‌اند. برای نسخهٔ کاملاً چندزبانه، متن‌های تفصیلی هنوز به ترجمهٔ حرفه‌ای پشتو و دری نیاز دارند."
+    "english": "This file is a broad, source-aware study guide, not a claim to list every small sariyyah, patrol, reconnaissance party or regional mission ever recorded. The 27 entries under main_ghazawat reproduce the famous Ibn Ishaq enumeration preserved by Ibn Hisham of outings personally attended by the Prophet ﷺ. The number nineteen in Sahih al-Bukhari 4471 is a different hadith-based count. The additional sariyyas and related events are selected for historical and educational importance; classical catalogues differ in what they include and how they group events. Dates, place identifications, troop totals and some narratives vary. Gregorian equivalents are omitted where conversion would create false precision. Qur’anic references are not presented as if every verse gives a full campaign narrative. Sound hadith, Qur’an and later historical reports are distinguished. These accounts concern specific historical events and are not instructions for present-day violence. The detailed event narratives in the current data fields are written in English; names and the main interface labels are supplied in Arabic, English, Pashto and Dari. For a fully multilingual app, the narrative fields still need professional Pashto and Dari translations rather than machine-literal copies. Editorial additions in this revision: individual campaign classifications; corrected final Usamah destination (Syria, not Muʾtah); removal of Qur’an 3:173 from the Khandaq passage, Qur’an 48:1–3 from the Conquest passage, and Qur’an 59:6–7 from the direct Khaybar references; removal of Bukhari 4324 as a direct Taʾif siege reference; and addition of the Abu ʿUbaydah coastal expedition with Bukhari 4360 and Muslim 1935a–f. The new source index distinguishes direct evidence from contextual references.",
+    "arabic": "هذا الملف دليل دراسي واسع قائم على تمييز المصادر، وليس ادعاءً بإحصاء كل سرية صغيرة أو دورية أو مهمة استطلاع أو بعثة وردت في الكتب. قائمة السبع والعشرين في قسم الغزوات تنقل تعداد ابن إسحاق الذي حفظه ابن هشام للخرجات التي حضرها النبي ﷺ بنفسه. أما العدد تسعة عشر في صحيح البخاري 4471 فهو إحصاء حديثي مختلف. السرايا والوقائع الإضافية مختارة لأهميتها التاريخية والتعليمية، وتختلف المصنفات في إدراجها وضمّ بعضها إلى بعض. تختلف التواريخ وتحديد المواقع والأعداد وبعض الروايات. فُصل القرآن والحديث الصحيح عن الأخبار التاريخية، ولا تُعرض كل آية كأنها سرد كامل للحملة. وهذه أحداث تاريخية محددة وليست تعليمات للعنف المعاصر. ومن إضافات هذه المراجعة: تصنيف كل حملة بحسب طبيعتها، وتصحيح وجهة بعث أسامة إلى الشام لا مؤتة، وحذف الإحالات القرآنية غير المباشرة أو غير المتعلقة مباشرة بموضعها، وتصحيح إحالة الطائف إلى حديث البخاري ٤٣٢٥، وإضافة بعث أبي عبيدة إلى ساحل البحر مع أحاديث البخاري ٤٣٦٠ ومسلم ١٩٣٥أ–ف.",
+    "pashto": "دا فایل د سرچینو په پام کې نیولو سره یو پراخ درسي لارښود دی، خو ادعا نه کوي چې هره کوچنۍ سریه، ګزمه، څارنیز پلاوی او سیمه‌ییز ماموریت یې رانغاړلی دی. د «اصلي غزاوو» ۲۷ پېښې د ابن اسحاق هغه مشهور فهرست دی چې ابن هشام ساتلی او هغه سفرونه پکې دي چې رسول الله ﷺ پخپله ګډون کړی و. په صحیح بخاري ۴۴۷۱ کې ۱۹ شمېر یو بل حدیثي حساب دی. نورې سریې او اړوندې پېښې د تاریخي او ښوونیز اهمیت له مخې ټاکل شوې دي؛ په پخوانیو کتابونو کې د شمېر او یوځای کولو طریقې توپیر لري. نېټې، ځایونه، شمېرې او ځینې روایتونه اختلاف لري. قرآن او صحیح حدیثونه له تاریخي روایتونو جلا ښودل شوي دي. دا د ځانګړو تاریخي پېښو بیان دی، د نن ورځې د شخصي تاوتریخوالي لارښوونې نه دي. د پېښو تفصیلي متنونه په اوسني فایل کې په انګلیسي دي؛ نومونه او د سرلیکونو اصلي بڼې په عربي، انګلیسي، پښتو او دري برابرې شوې دي. که په اپلېکېشن کې بشپړ څوژبنی متن غواړئ، د تفصیلي متنونو مسلکي پښتو او دري ژباړې لا جلا کار ته اړتیا لري. په دې بیاکتنه کې د هرې پېښې د جګړې/سفر ډول روښانه شوی، د اسامه د لښکر منزل شام ټاکل شوی نه مؤته، ځینې ناسمې یا غیرمستقیمې قرآني او حدیثي حوالې اصلاح شوې، د طایف لپاره بخاري ۴۳۲۵ جلا شوی، او د ابو عبیده د سمندر ساحل ماموریت د بخاري ۴۳۶۰ او مسلم ۱۹۳۵أ–ف له حوالو سره ورزیات شوی دی.",
+    "dari": "این فایل یک راهنمای آموزشی گسترده و منبع‌محور است، نه ادعای فهرست‌کردن تمام سریه‌های کوچک، گشت‌ها، گروه‌های شناسایی و مأموریت‌های منطقه‌ای ثبت‌شده در منابع. ۲۷ مورد بخش غزوات، فهرست مشهور ابن اسحاق است که ابن هشام حفظ کرده و سفرهایی را دربر می‌گیرد که پیامبر ﷺ شخصاً در آن حضور داشته است. عدد ۱۹ در صحیح بخاری ۴۴۷۱ شمارش حدیثی متفاوتی است. سریه‌ها و رویدادهای افزوده بر اساس اهمیت تاریخی و آموزشی انتخاب شده‌اند؛ منابع کلاسیک در شمارش و دسته‌بندی آن‌ها اختلاف دارند. تاریخ‌ها، مکان‌ها، ارقام و برخی گزارش‌ها متفاوت‌اند. قرآن و حدیث صحیح از گزارش‌های تاریخی جدا شده‌اند. این‌ها گزارش رویدادهای مشخص تاریخی‌اند، نه دستور خشونت شخصی در زمان حاضر. متن تفصیلی رویدادها در نسخهٔ فعلی به انگلیسی است؛ نام‌ها و عنوان‌های اصلی به عربی، انگلیسی، پشتو و دری آمده‌اند. برای نسخهٔ کاملاً چندزبانه، متن‌های تفصیلی هنوز به ترجمهٔ حرفه‌ای پشتو و دری نیاز دارند. افزوده‌های این بازنگری شامل دسته‌بندی نوع هر رویداد، اصلاح مقصد سپاه اسامه به شام نه مؤته، اصلاح ارجاعات قرآنی و حدیثی نامرتبط یا غیرمستقیم، تعیین بخاری ۴۳۲۵ برای گزارش محاصرهٔ طائف، و افزودن مأموریت ابوعبیده به ساحل دریا با ارجاع به بخاری ۴۳۶۰ و مسلم ۱۹۳۵أ–ف است."
   },
   "major_sariyyas": [
     {
@@ -1199,10 +1262,7 @@
       "prophet_personally_present": false,
       "details": "A delegation of Muslim reciters and teachers was sent after a request for instruction and was treacherously attacked at Biʾr Maʿunah. Sahih al-Bukhari reports that many of the reciters were killed. The event deeply affected the Prophet ﷺ and is narrated in hadith and sira sources.",
       "outcome": "The delegation was attacked and most of its members were killed.",
-      "hadith_references": [
-        "Sahih al-Bukhari 4090",
-        "Sahih al-Bukhari 4095"
-      ],
+      "hadith_references": ["Sahih al-Bukhari 4090", "Sahih al-Bukhari 4095"],
       "classical_sources": [
         "Ibn Ishaq, as preserved by Ibn Hisham",
         "Ibn Saʿd, al-Tabaqat al-Kubra"
@@ -1246,9 +1306,7 @@
       "prophet_personally_present": false,
       "details": "The Prophet ﷺ dispatched an army toward Muʾtah. The three appointed commanders—Zayd ibn Harithah, Jaʿfar ibn Abi Talib and ʿAbdullah ibn Rawahah—were killed in sequence; Khalid ibn al-Walid then took command and brought the force back. Later accounts sometimes give very large enemy numbers, which should be treated cautiously.",
       "outcome": "The appointed commanders were killed; Khalid assumed command and the army returned.",
-      "hadith_references": [
-        "Sahih al-Bukhari 4261"
-      ],
+      "hadith_references": ["Sahih al-Bukhari 4261"],
       "classical_sources": [
         "Ibn Ishaq, as preserved by Ibn Hisham",
         "Ibn Saʿd, al-Tabaqat al-Kubra",
@@ -1293,9 +1351,7 @@
       "prophet_personally_present": false,
       "details": "The Prophet ﷺ sent Khalid ibn al-Walid to Banu Jadhimah. The tribe used wording that Khalid misunderstood; he ordered killings and captivity. When informed, the Prophet ﷺ raised his hands and declared himself free of Khalid’s action, repeating this twice. The report is a major lesson in the prohibition of unjustly harming people and the duty to correct a commander’s wrongdoing.",
       "outcome": "The Prophet ﷺ disavowed Khalid’s action; the report records his clear rejection of what occurred.",
-      "hadith_references": [
-        "Sahih al-Bukhari 4339"
-      ],
+      "hadith_references": ["Sahih al-Bukhari 4339"],
       "classical_sources": [
         "Sahih al-Bukhari, Kitab al-Maghazi",
         "Ibn Hisham, al-Sirah"
@@ -1455,6 +1511,30 @@
       "source_caution": "The detailed report is a sira/biographical account and has no hadith grade recorded in the source used here."
     },
     {
+      "id": "sr-21",
+      "name": {
+        "arabic": "سرية أبي عبيدة بن الجراح إلى ساحل البحر",
+        "english": "Abu ʿUbaydah ibn al-Jarrah’s expedition to the seacoast (the expedition of the sea-fish)",
+        "pashto": "د ابو عبیده بن الجراح سریه د سمندر ساحل ته",
+        "dari": "سریهٔ ابوعبیده بن جراح به ساحل دریا"
+      },
+      "year": "Late Madinan period; some chronologies place it around 8 AH, but the hadith report itself does not give a precise year",
+      "commander": "Abu ʿUbaydah ibn al-Jarrah",
+      "event_type": "sariyyah_coastal_expedition",
+      "prophet_personally_present": false,
+      "details": "The Prophet ﷺ sent a detachment toward the seacoast under Abu ʿUbaydah ibn al-Jarrah. The force faced severe food shortage and survived on the provisions available; the hadith narrates that they found and ate a large sea creature (often identified as a whale/sea-fish), which sustained them on the return. The report is a well-known hadith account of the expedition and the permissibility of eating the sea creature. The report does not establish a pitched battle or an exact Hijri date.",
+      "outcome": "The detachment returned after the food crisis and the discovery of the sea creature; no battle is reported in the principal hadith account.",
+      "hadith_references": [
+        "Sahih al-Bukhari 4360 (the expedition to the seacoast and the sea creature)",
+        "Sahih Muslim 1935a–f (the expedition and the sea creature; numbering varies by edition)"
+      ],
+      "classical_sources": [
+        "Sahih al-Bukhari, Kitab al-Maghazi / reports on the seacoast expedition",
+        "Sahih Muslim, Kitab al-Sayd wa al-Dhabaʾih"
+      ],
+      "source_caution": "The hadith establishes the dispatch, commander and food episode, but does not itself specify a precise Hijri year or report a pitched battle. Do not overstate the campaign’s date or invent a combat encounter."
+    },
+    {
       "id": "sr-20",
       "name": {
         "arabic": "سرية علي بن أبي طالب إلى الفُلْس",
@@ -1488,9 +1568,7 @@
       "prophet_personally_present": false,
       "details": "After Khalid’s appointment, the Prophet ﷺ sent ʿAli ibn Abi Talib to Yemen in his place. Sahih al-Bukhari says that the companions accompanying Khalid were given the choice to remain with ʿAli or return to Madinah. Ibn Hisham also preserves a report that ʿAli was placed in overall command if his force met Khalid’s separate force.",
       "outcome": "ʿAli assumed command in Yemen; the mission is reported in hadith and sira sources.",
-      "hadith_references": [
-        "Sahih al-Bukhari 4349"
-      ],
+      "hadith_references": ["Sahih al-Bukhari 4349"],
       "classical_sources": [
         "Sahih al-Bukhari, Kitab al-Maghazi",
         "Ibn Hisham, al-Sirah, expedition of ʿAli to Yemen"
@@ -1565,7 +1643,8 @@
         "Ibn Ishaq, as preserved by Ibn Hisham",
         "Ibn Saʿd, al-Tabaqat al-Kubra"
       ],
-      "source_caution": "Counted separately in some lists and grouped with Khaybar in others."
+      "source_caution": "Counted separately in some lists and grouped with Khaybar in others.",
+      "counting_note": "Wadi al-Qura followed Khaybar. Some historical enumerations count it separately; others group it with the Khaybar operations. This guide gives it a separate entry for clarity, but it is not one of the 27 main entries in the adopted Ibn Ishaq/Ibn Hisham sequence."
     },
     {
       "id": "rel-03",
@@ -1596,16 +1675,60 @@
     }
   ],
   "counting_methodology": {
-    "english": "There is no single universally accepted total because historians count and group events differently. Sahih al-Bukhari 4471 reports Zayd ibn al-Arqam saying that the Prophet ﷺ went on nineteen ghazawat, while Ibn Ishaq’s summary preserved by Ibn Hisham lists twenty-seven outings in which the Prophet ﷺ personally took part. Ibn Ishaq’s sequence includes non-battle journeys such as Hudaybiyyah and ʿUmrat al-Qadaʾ. He also says fighting occurred in nine of the listed campaigns. Other compilers use other totals for ghazawat and sariyyas. Therefore, the 27 entries in main_ghazawat reproduce one named classical enumeration; they are not a claim that every scholar agrees on 27 or that all 27 were battles.",
-    "arabic": "لا يوجد عدد واحد متفق عليه؛ لاختلاف المؤرخين في عدّ الوقائع وضمّ بعضها إلى بعض. في صحيح البخاري 4471 أن زيد بن أرقم ذكر أن النبي ﷺ غزا تسع عشرة غزوة، بينما أورد ابن إسحاق كما حفظه ابن هشام سبعاً وعشرين خرجة شارك فيها النبي ﷺ بنفسه. وتشمل قائمة ابن إسحاق أحداثاً لم يقع فيها قتال، مثل الحديبية وعمرة القضاء، وذكر أن القتال وقع في تسع منها. لذلك فإن قائمة السبع والعشرين هنا تمثل ترتيباً تاريخياً معيناً، لا إجماعاً على العدد ولا أن جميعها معارك.",
-    "pashto": "د غزاوو یو واحد او د ټولو منل شوی شمېر نشته، ځکه تاریخ‌لیکونکي پېښې په بېلابېلو طریقو شمېري او ځینې سره یوځای کوي. په صحیح بخاري ۴۴۷۱ کې د زید بن ارقم له قوله د رسول الله ﷺ د ۱۹ غزاوو یادونه شوې؛ خو ابن اسحاق، چې روایت یې ابن هشام ساتلی، ۲۷ داسې سفرونه یادوي چې رسول الله ﷺ پخپله پکې ګډون کړی و. په دې ۲۷ کې حدیبیه او د قضا عمره هم شاملې دي چې جګړه پکې نه ده شوې. ابن اسحاق وايي چې په نهو کې جګړه وشوه. نو دلته ۲۷ پېښې د یوې کلاسیکې تاریخي شمېرنې له مخې دي، نه د ټولو علماوو اجماع او نه دا چې ټولې جګړې وې.",
-    "dari": "عدد واحد و مورد اتفاقی برای غزوات وجود ندارد؛ زیرا تاریخ‌نگاران رویدادها را به شیوه‌های مختلف می‌شمارند و برخی را با هم ادغام می‌کنند. در صحیح بخاری ۴۴۷۱ از زید بن ارقم نقل شده که پیامبر ﷺ نوزده غزوه داشت؛ اما ابن اسحاق، در نقلی که ابن هشام حفظ کرده، بیست‌وهفت سفر را ذکر می‌کند که پیامبر ﷺ شخصاً در آن حضور داشت. این فهرست شامل رویدادهای بدون جنگ مانند حدیبیه و عمرهٔ قضا نیز هست. ابن اسحاق می‌گوید در نه مورد جنگ رخ داد. بنابراین فهرست ۲۷گانه در این فایل یک شمارش تاریخی مشخص است، نه اجماع همهٔ عالمان و نه به این معنا که همهٔ آن‌ها نبرد بودند.",
+    "english": "There is no single universally accepted total because hadith transmitters and sīrah compilers count different things: personally attended outings, occasions involving actual fighting, dispatched detachments, and related operations may be grouped differently. Sahih al-Bukhari 4471 reports Zayd ibn al-Arqam saying that the Prophet ﷺ went on nineteen ghazawat; Sahih al-Bukhari 3949 also gives nineteen and names al-Ushayrah as the first. Sahih Muslim 1814a likewise reports nineteen and says fighting occurred in eight. By contrast, Ibn Ishaq’s sequence preserved by Ibn Hisham lists twenty-seven outings personally attended by the Prophet ﷺ; the classical list and its summaries identify nine in which fighting occurred. The 27-item main_ghazawat section follows that named sīrah sequence; it includes non-battle journeys such as Hudaybiyyah and ʿUmrat al-Qadaʾ. Other compilers preserve different tallies: Ibn Hisham’s summary gives thirty-eight dispatched missions/raids and notes a separate Yemen force that can affect the count, while al-Waqidi reports forty-seven sariyyas. Some later scholarly estimates are higher, including a figure close to seventy under broad definitions. These are different counting systems, not a single universally agreed total. The list of sariyyas in this file is a selected list, not an exhaustive catalogue.",
+    "arabic": "لا يوجد عدد واحد متفق عليه؛ لأن رواة الحديث ومصنفي السيرة لا يحصون الشيء نفسه دائماً: فمنهم من يعدّ الخرجات التي حضرها النبي ﷺ، ومنهم من يميز الوقائع التي وقع فيها قتال، ومنهم من يحصي البعوث والسرايا والعمليات المرتبطة بها، كما تختلف طريقة جمع الأحداث أو فصلها. في صحيح البخاري ٤٤٧١ عن زيد بن أرقم أن النبي ﷺ غزا تسع عشرة غزوة، وفي صحيح البخاري ٣٩٤٩ العدد نفسه مع ذكر العشيرة أولاً. ويروي صحيح مسلم ١٨١٤أ تسع عشرة غزوة ويذكر وقوع القتال في ثمانٍ منها. أما ابن إسحاق كما حفظه ابن هشام فيسرد سبعاً وعشرين خرجة حضرها النبي ﷺ بنفسه، ويذكر وقوع القتال في تسع منها. وتتبع قائمة main_ghazawat ذات البنود السبعة والعشرين هذا الترتيب السيري المحدد، وتشمل رحلات لم يقع فيها قتال مثل الحديبية وعمرة القضاء. وتنقل المصنفات الأخرى أعداداً مختلفة؛ فيذكر ملخص ابن هشام ثمانية وثلاثين بعثاً وسرية، مع التنبيه إلى بعث مستقل إلى اليمن قد يؤثر في طريقة العد، بينما يذكر الواقدي سبعاً وأربعين سرية. وترد في بعض التقديرات المتأخرة أعداد أعلى تقارب السبعين عند استعمال تعريف واسع للبعوث. هذه مناهج مختلفة في العد وليست أرقاماً متفقاً عليها. وقائمة السرايا هنا مختارة وليست فهرساً استقصائياً كاملاً.",
+    "pashto": "د غزاوو او سریو یو واحد او د ټولو منل شوی شمېر نشته؛ ځکه د حدیثو راویان او د سیرت لیکوالان تل یو ډول پېښې نه شمېري: ځینې هغه سفرونه شمېري چې رسول الله ﷺ پخپله پکې حاضر و، ځینې یوازې د جګړې پېښې جلا کوي، او ځینې استول شوي لښکرونه او اړوند ماموریتونه هم ورزیاتوي. په صحیح بخاري ۴۴۷۱ کې د زید بن ارقم له قوله ۱۹ غزاوې راغلي؛ صحیح بخاري ۳۹۴۹ هم ۱۹ ښيي او العشیره لومړۍ یادوي. صحیح مسلم ۱۸۱۴أ هم ۱۹ غزاوې او په اتو کې د جګړې یادونه کوي. خو ابن اسحاق، چې روایت یې ابن هشام ساتلی، ۲۷ سفرونه شمېري چې رسول الله ﷺ پخپله پکې ګډون کړی و او په نهو کې د جګړې یادونه کوي. د main_ghazawat ۲۷ پېښې د همدې مشخص تاریخي لړۍ له مخې دي؛ حدیبیه او د قضا عمره هم پکې شاملې دي، سره له دې چې جګړه پکې نه ده شوې. نور مؤرخان د لېږل شویو ماموریتونو بېلابېل شمېرونه راوړي: د ابن هشام لنډیز ۳۸ بعثونه او سریې یادوي او د یمن د یوه جلا لښکر یادونه هم کوي چې د شمېر طریقه بدلولای شي؛ واقدي د سریو شمېر ۴۷ ښيي. په ځینو وروسته اټکلونو کې، د پراخ تعریف له مخې، نږدې ۷۰ ماموریتونه هم یاد شوي دي. دا د شمېر بېلابېلې طریقې دي، نه یو قطعي او د ټولو منل شوی عدد. په دې فایل کې د سریو لست غوره شوې پېښې دي، بشپړ استقصایي فهرست نه دی.",
+    "dari": "عدد واحد و مورد اتفاقی وجود ندارد؛ زیرا راویان حدیث و نویسندگان سیره همیشه یک نوع رویداد را نمی‌شمارند: برخی سفرهایی را می‌شمارند که پیامبر ﷺ شخصاً در آن حضور داشت، برخی رویدادهای دارای جنگ را جدا می‌کنند و برخی مأموریت‌ها و دسته‌های اعزامی را نیز می‌افزایند. در صحیح بخاری ۴۴۷۱ از زید بن ارقم نوزده غزوه نقل شده است؛ صحیح بخاری ۳۹۴۹ نیز عدد نوزده را آورده و عُشیره را نخستین مورد می‌داند. صحیح مسلم ۱۸۱۴أ نیز نوزده غزوه را ذکر می‌کند و می‌گوید در هشت مورد جنگ رخ داد. در مقابل، ابن اسحاق در نقلی که ابن هشام حفظ کرده، بیست‌وهفت سفر را می‌شمارد که پیامبر ﷺ شخصاً در آن حضور داشت و در نه مورد جنگ رخ داد. بخش main_ghazawat از همین ترتیب مشخص سیره پیروی می‌کند و سفرهای بدون جنگ مانند حدیبیه و عمرهٔ قضا را نیز شامل می‌شود. نویسندگان دیگر برای مأموریت‌های اعزامی شمارهای متفاوتی نقل کرده‌اند: خلاصهٔ ابن هشام از سی‌وهشت مأموریت و سریه یاد می‌کند و به نیروی جداگانه‌ای به یمن نیز اشاره دارد که بر روش شمارش اثر می‌گذارد؛ واقدی شمار سریه‌ها را چهل‌وهفت می‌داند. برخی برآوردهای متأخر با تعریف گسترده‌تر به نزدیک هفتاد مأموریت می‌رسند. این‌ها روش‌های گوناگون شمارش‌اند، نه اعداد مورد اتفاق. فهرست سریه‌های این فایل گزیده است و ثبت استقصایی کامل نیست.",
     "sariyya_count_note": {
       "english": "Ibn Hisham says the Prophet’s dispatched missions and detachments numbered thirty-eight in his summary, while his later discussion points out that Khalid ibn al-Walid’s separate Yemen force is mentioned in the narrative but not in Ibn Ishaq’s count, which could make the tally thirty-nine. This is one reason not to treat a saraya total as universally fixed. The detailed sariyyas in this guide are a curated selection, not all thirty-eight or thirty-nine entries.",
       "arabic": "يذكر ابن هشام أن بعوث النبي ﷺ وسراياه بلغت ثمانياً وثلاثين في ملخصه، ثم ينبه في موضع لاحق إلى أن بعث خالد بن الوليد المستقل إلى اليمن ورد في السرد ولم يُدرج في عدد ابن إسحاق، مما قد يجعل العدد تسعة وثلاثين. لذلك لا ينبغي اعتبار عدد السرايا رقماً متفقاً عليه. والسرايا المفصلة في هذا الدليل مختارة، وليست جميع الثماني والثلاثين أو التسع والثلاثين.",
       "pashto": "ابن هشام په خپل لنډیز کې د رسول الله ﷺ د لېږل شویو بعثونو او سریو شمېر ۳۸ ښيي؛ خو په بل ځای کې یادونه کوي چې د خالد بن ولید جلا لښکر چې یمن ته استول شوی و، په روایت کې راغلی خو د ابن اسحاق په شمېر کې نه دی شامل، نو شمېر ۳۹ ته رسېدای شي. له همدې امله د سریو شمېر باید یو قطعي او د ټولو منل شوی عدد ونه ګڼل شي. په دې لارښود کې تفصیل شوې سریې غوره شوې پېښې دي، نه د ټولو ۳۸ یا ۳۹ پېښو بشپړ فهرست.",
       "dari": "ابن هشام در خلاصهٔ خود شمار مأموریت‌ها و سریه‌های پیامبر ﷺ را سی‌وهشت می‌داند؛ اما در بخش دیگری یادآور می‌شود که لشکر جداگانهٔ خالد بن ولید به یمن در روایت آمده ولی در شمار ابن اسحاق وارد نشده است و بر این اساس شمار می‌تواند به سی‌ونه برسد. بنابراین تعداد سریه‌ها عدد قطعی و مورد اتفاق نیست. سریه‌های تفصیلی این راهنما گزیده‌ای از رویدادهای مهم‌اند، نه فهرست همهٔ سی‌وهشت یا سی‌ونه مورد."
-    }
+    },
+    "counting_variants": [
+      {
+        "source": "Sahih al-Bukhari 4471",
+        "what_is_counted": "Ghazawat of the Prophet ﷺ, as reported by Zayd ibn al-Arqam",
+        "reported_count": 19,
+        "note": "Zayd’s report also says he accompanied the Prophet ﷺ on seventeen of them."
+      },
+      {
+        "source": "Sahih al-Bukhari 3949",
+        "what_is_counted": "Ghazawat of the Prophet ﷺ",
+        "reported_count": 19,
+        "note": "The report identifies al-Ushayrah as the first."
+      },
+      {
+        "source": "Sahih Muslim 1814a",
+        "what_is_counted": "Ghazawat of the Prophet ﷺ and those involving fighting",
+        "reported_count": 19,
+        "note": "The report says fighting occurred in eight."
+      },
+      {
+        "source": "Ibn Ishaq, preserved by Ibn Hisham",
+        "what_is_counted": "Outings personally attended by the Prophet ﷺ in the sequence reproduced in main_ghazawat",
+        "reported_count": 27,
+        "note": "Ibn Ishaq’s list includes journeys without fighting and states that fighting occurred in nine."
+      },
+      {
+        "source": "Ibn Hisham’s summary of dispatched missions",
+        "what_is_counted": "Sariyyas / dispatched missions and raids",
+        "reported_count": 38,
+        "note": "Ibn Hisham notes a separate Yemen dispatch not included in the count in the same way, which is one reason some tallies reach 39."
+      },
+      {
+        "source": "Al-Waqidi, Kitab al-Maghazi",
+        "what_is_counted": "Dispatched missions / sariyyas in al-Waqidi’s tally",
+        "reported_count": 47,
+        "note": "A compiler-specific tally. A modern academic discussion cites al-Waqidi for 47; this is not directly comparable to counts of personally attended ghazawat."
+      },
+      {
+        "source": "Later scholarly estimates, including summaries citing Ibn Hajar",
+        "what_is_counted": "Broadly defined dispatched detachments and missions",
+        "reported_count": "nearly 70",
+        "note": "A later estimate dependent on how small detachments and missions are classified; do not treat it as a fixed primary-source total."
+      }
+    ]
   },
   "glossary": [
     {
@@ -1749,8 +1872,8 @@
       "topic": "Removal of idols around the Kaʿbah at the Conquest of Makkah."
     },
     {
-      "reference": "Sahih al-Bukhari 4324–4325",
-      "topic": "Taʾif siege/campaign."
+      "reference": "Sahih al-Bukhari 4325",
+      "topic": "Taʾif siege/campaign report; Bukhari 4324 is not itself the direct siege narrative."
     },
     {
       "reference": "Sahih al-Bukhari 4339",
@@ -1775,13 +1898,49 @@
     {
       "reference": "Sahih Muslim 1768a",
       "topic": "Banu Qurayzah: the surrender and arbitration report; not a report about Uhud."
+    },
+    {
+      "reference": "Sahih al-Bukhari 3949",
+      "topic": "A report giving nineteen ghazawat and identifying al-Ushayrah as the first."
+    },
+    {
+      "reference": "Sahih Muslim 1814a",
+      "topic": "A report giving nineteen ghazawat and stating that fighting occurred in eight."
+    },
+    {
+      "reference": "Sahih Muslim 1815a",
+      "topic": "Salamah ibn al-Akwaʿ’s personal participation count: seven campaigns he joined with the Prophet ﷺ and nine dispatched missions; this is not a global total."
+    },
+    {
+      "reference": "Sahih Muslim 1763",
+      "topic": "Badr supplication report; the wording mentions 319 Muslims."
+    },
+    {
+      "reference": "Sahih al-Bukhari 4101; 2813; Sahih Muslim 1769a",
+      "topic": "Khandaq/Trench reports and the transition to the Banu Qurayzah campaign; check each hadith text for its precise subject."
+    },
+    {
+      "reference": "Sahih Muslim 1730a",
+      "topic": "Direct report about the raid on Banu al-Mustaliq and Juwayriyah."
+    },
+    {
+      "reference": "Sahih al-Bukhari 4194",
+      "topic": "Dhu Qarad / al-Ghabah and Salamah ibn al-Akwaʿ."
+    },
+    {
+      "reference": "Sahih al-Bukhari 4360; Sahih Muslim 1935a–f",
+      "topic": "Abu ʿUbaydah’s expedition to the seacoast and the sea creature that sustained the detachment; the reports do not give a precise Hijri date."
+    },
+    {
+      "reference": "Sahih al-Bukhari 4468–4469",
+      "topic": "The Prophet’s appointment and command of Usamah ibn Zayd’s army toward Syria during the final illness; later dispatch by Abu Bakr is described in historical sources."
     }
   ],
   "source_methodology": {
-    "english": "Use the Qur’an as the primary source for the passages it actually discusses. Use sound hadith for reports with established hadith references, checking the full text and wording. Early sira and maghazi works—especially Ibn Ishaq as preserved by Ibn Hisham, Ibn Saʿd and al-Tabari—are important for chronology and narrative detail, but a historical report is not automatically an authentic hadith. al-Waqidi is useful for comparing early campaign narratives but is treated cautiously for hadith authentication. Where dates, counts or identifications differ, this file marks the disagreement instead of choosing a false precision.",
-    "arabic": "يُقدَّم القرآن الكريم في المواضع التي تناولها فعلاً. وتُستخدم الأحاديث الصحيحة مع مراجعة النص الكامل واللفظ. أما كتب السيرة والمغازي المبكرة، مثل رواية ابن إسحاق التي حفظها ابن هشام، وطبقات ابن سعد وتاريخ الطبري، فهي مهمة للتسلسل والتفاصيل، لكن الخبر التاريخي ليس حديثاً صحيحاً تلقائياً. ويُستفاد من الواقدي للمقارنة مع الاحتياط في الحكم الحديثي. وعند اختلاف التواريخ والأعداد والتعيينات يُذكر الخلاف بدلاً من الجزم غير المبرر.",
-    "pashto": "قرآن کریم د هغو پېښو لپاره لومړنۍ سرچینه ده چې پخپله یې یادونه کړې. صحیح حدیثونه باید د بشپړ متن او دقیقو الفاظو له کتلو سره وکارول شي. د ابن اسحاق سیرت چې ابن هشام ساتلی، د ابن سعد طبقات او د طبري تاریخ د مهال‌وېش او تاریخي جزئیاتو لپاره مهم دي؛ خو هر تاریخي روایت په خپله صحیح حدیث نه دی. د واقدي کتاب د پرتله کولو لپاره ګټور دی، خو د حدیث د صحت په اړه باید احتیاط وشي. د نېټو، شمېرونو او پېژندنو اختلافونه څرګند شوي دي.",
-    "dari": "قرآن کریم منبع اصلی برای رویدادهایی است که خود آن‌ها را بیان کرده است. احادیث صحیح باید با بررسی متن کامل و الفاظ دقیق استفاده شوند. آثار سیره و مغازی نخستین، از جمله روایت ابن اسحاق که ابن هشام حفظ کرده، طبقات ابن سعد و تاریخ طبری، برای ترتیب زمانی و جزئیات تاریخی مهم‌اند؛ اما هر گزارش تاریخی خودبه‌خود حدیث صحیح نیست. از واقدی می‌توان برای مقایسه استفاده کرد، ولی در ارزیابی حدیثی باید احتیاط نمود. اختلاف تاریخ‌ها، ارقام و شناسایی رویدادها در این فایل آشکارا ذکر شده است."
+    "english": "Use the Qur’an as the primary source for the passages it actually discusses. Use sound hadith for reports with established hadith references, checking the full text and wording. Early sira and maghazi works—especially Ibn Ishaq as preserved by Ibn Hisham, Ibn Saʿd and al-Tabari—are important for chronology and narrative detail, but a historical report is not automatically an authentic hadith. al-Waqidi is useful for comparing early campaign narratives but is treated cautiously for hadith authentication. Where dates, counts or identifications differ, this file marks the disagreement instead of choosing a false precision. Reference numbers can differ between editions and digital databases; where a number is given, check the full hadith text rather than relying on a chapter title alone. Qur’anic passages are linked only where they directly discuss an event or where their contextual/tafsir relationship is explicitly labelled. A hadith that mentions an event in passing does not necessarily supply its full historical chronology.",
+    "arabic": "يُقدَّم القرآن الكريم في المواضع التي تناولها فعلاً. وتُستخدم الأحاديث الصحيحة مع مراجعة النص الكامل واللفظ. أما كتب السيرة والمغازي المبكرة، مثل رواية ابن إسحاق التي حفظها ابن هشام، وطبقات ابن سعد وتاريخ الطبري، فهي مهمة للتسلسل والتفاصيل، لكن الخبر التاريخي ليس حديثاً صحيحاً تلقائياً. ويُستفاد من الواقدي للمقارنة مع الاحتياط في الحكم الحديثي. وعند اختلاف التواريخ والأعداد والتعيينات يُذكر الخلاف بدلاً من الجزم غير المبرر. وقد تختلف أرقام الأحاديث باختلاف الطبعات وقواعد البيانات؛ لذا ينبغي مراجعة متن الحديث كاملاً وعدم الاكتفاء بعنوان الباب. ولا تُربط الآيات بواقعة إلا إذا تناولتها مباشرة أو وُضّح أن الصلة سياقية أو تفسيرية. وذكر الحديث لواقعة عرضاً لا يعني أنه يقدم تسلسلها التاريخي كاملاً.",
+    "pashto": "قرآن کریم د هغو پېښو لپاره لومړنۍ سرچینه ده چې پخپله یې یادونه کړې. صحیح حدیثونه باید د بشپړ متن او دقیقو الفاظو له کتلو سره وکارول شي. د ابن اسحاق سیرت چې ابن هشام ساتلی، د ابن سعد طبقات او د طبري تاریخ د مهال‌وېش او تاریخي جزئیاتو لپاره مهم دي؛ خو هر تاریخي روایت په خپله صحیح حدیث نه دی. د واقدي کتاب د پرتله کولو لپاره ګټور دی، خو د حدیث د صحت په اړه باید احتیاط وشي. د نېټو، شمېرونو او پېژندنو اختلافونه څرګند شوي دي. د حدیثونو شمېرې د چاپونو او ډیجیټلي سرچینو له مخې توپیر کولای شي؛ نو بشپړ متن باید وکتل شي، یوازې د باب پر سرلیک تکیه ونه شي. قرآني آیتونه یوازې هلته د پېښې له معلوماتو سره تړل شوي چې مستقیمه اړیکه ولري، یا یې اړیکه په څرګنده توګه تفسیري/سیاقي بلل شوې وي.",
+    "dari": "قرآن کریم منبع اصلی برای رویدادهایی است که خود آن‌ها را بیان کرده است. احادیث صحیح باید با بررسی متن کامل و الفاظ دقیق استفاده شوند. آثار سیره و مغازی نخستین، از جمله روایت ابن اسحاق که ابن هشام حفظ کرده، طبقات ابن سعد و تاریخ طبری، برای ترتیب زمانی و جزئیات تاریخی مهم‌اند؛ اما هر گزارش تاریخی خودبه‌خود حدیث صحیح نیست. از واقدی می‌توان برای مقایسه استفاده کرد، ولی در ارزیابی حدیثی باید احتیاط نمود. اختلاف تاریخ‌ها، ارقام و شناسایی رویدادها در این فایل آشکارا ذکر شده است. شماره‌گذاری احادیث ممکن است میان چاپ‌ها و پایگاه‌های دیجیتال تفاوت داشته باشد؛ بنابراین متن کامل حدیث را بررسی کنید و تنها به عنوان باب تکیه نکنید. آیات قرآن فقط هنگامی به یک رویداد پیوند داده شده‌اند که مستقیماً آن را بیان کنند یا رابطهٔ تفسیری/زمینه‌ای آن به‌صراحت مشخص شده باشد."
   },
   "contextual_milestones": [
     {
@@ -1866,15 +2025,251 @@
     }
   ],
   "reading_guide": {
-    "english": "Read main_ghazawat as the 27-outing Ibn Ishaq/Ibn Hisham sequence of events personally attended by the Prophet ﷺ. Read early_madinah_expeditions and major_sariyyas for selected dispatched missions. Read other_major_events for closely related campaigns and settlements that some catalogues count separately or group with another event. Read contextual_milestones for treaties, pledges, delegations and the Farewell Pilgrimage. Use the Quran and hadith indexes to distinguish direct scripture/hadith evidence from historical reconstruction.",
-    "arabic": "اقرأ قسم main_ghazawat بوصفه تسلسل ابن إسحاق وابن هشام للخرجات السبع والعشرين التي حضرها النبي ﷺ بنفسه. واقرأ قسمي early_madinah_expeditions وmajor_sariyyas للسرايا والبعوث المختارة التي أرسلها. ويضم other_major_events وقائع وحملات مرتبطة قد تفصلها بعض المصادر أو تدمجها مع غيرها. أما contextual_milestones فيضم البيعات والصلح والوفود وحجة الوداع. استخدم فهارس القرآن والحديث للتمييز بين النص المباشر وإعادة البناء التاريخي.",
-    "pashto": "د main_ghazawat برخه د ابن اسحاق او ابن هشام د هغو ۲۷ سفرونو لړۍ ده چې رسول الله ﷺ پخپله پکې ګډون کړی و. د early_madinah_expeditions او major_sariyyas برخې د هغو غوره شویو سریو او ماموریتونو لپاره ولولئ چې رسول الله ﷺ نورو ته سپارلي وو. other_major_events اړوندې پېښې او تړونونه رانغاړي چې ځینې سرچینې یې جلا او ځینې یې له نورو پېښو سره یوځای شمېري. contextual_milestones د بیعتونو، تړونونو، پلاوو او حجة الوداع په اړه دی. د قرآن او حدیث فهرستونه د مستقیمو نصوصو او تاریخي روایتونو ترمنځ د توپیر لپاره وکاروئ.",
-    "dari": "بخش main_ghazawat را به‌عنوان ترتیب ۲۷ سفر در روایت ابن اسحاق و ابن هشام بخوانید که پیامبر ﷺ شخصاً در آن حضور داشت. بخش‌های early_madinah_expeditions و major_sariyyas مأموریت‌های منتخب فرستاده‌شده به فرمان پیامبر را پوشش می‌دهند. other_major_events رویدادهای مرتبطی را دربر می‌گیرد که برخی منابع آن‌ها را جداگانه می‌شمارند و برخی با رویدادهای دیگر ادغام می‌کنند. contextual_milestones دربارهٔ بیعت‌ها، پیمان‌ها، هیئت‌ها و حجّةالوداع است. از فهرست‌های قرآن و حدیث برای تمایز میان نص مستقیم و بازسازی تاریخی استفاده کنید."
+    "english": "Read main_ghazawat as the 27-outing Ibn Ishaq/Ibn Hisham sequence of events personally attended by the Prophet ﷺ. Read early_madinah_expeditions and major_sariyyas for selected dispatched missions. Read other_major_events for closely related campaigns and settlements that some catalogues count separately or group with another event. Read contextual_milestones for treaties, pledges, delegations and the Farewell Pilgrimage. Use the Quran and hadith indexes to distinguish direct scripture/hadith evidence from historical reconstruction. The 27 main entries are the complete sequence adopted from Ibn Ishaq/Ibn Hisham for this edition, not a universal scholarly total. The separate other_major_events section contains campaigns or settlements counted separately by some compilers. Do not merge these extra items into the 27 without stating the counting system. The major_sariyyas section is a curated selection; consult the counting_methodology and source links before describing it as exhaustive.",
+    "arabic": "اقرأ قسم main_ghazawat بوصفه تسلسل ابن إسحاق وابن هشام للخرجات السبع والعشرين التي حضرها النبي ﷺ بنفسه. واقرأ قسمي early_madinah_expeditions وmajor_sariyyas للسرايا والبعوث المختارة التي أرسلها. ويضم other_major_events وقائع وحملات مرتبطة قد تفصلها بعض المصادر أو تدمجها مع غيرها. أما contextual_milestones فيضم البيعات والصلح والوفود وحجة الوداع. استخدم فهارس القرآن والحديث للتمييز بين النص المباشر وإعادة البناء التاريخي. والبنود السبعة والعشرون هي التسلسل الكامل الذي اعتمدته هذه النسخة عن ابن إسحاق وابن هشام، وليست عدداً متفقاً عليه بين جميع العلماء. ويضم قسم other_major_events وقائع تفصلها بعض المصنفات في العد. أما major_sariyyas فهو اختيار لبعوث مهمة وليس فهرساً شاملاً.",
+    "pashto": "د main_ghazawat برخه د ابن اسحاق او ابن هشام د هغو ۲۷ سفرونو لړۍ ده چې رسول الله ﷺ پخپله پکې ګډون کړی و. د early_madinah_expeditions او major_sariyyas برخې د هغو غوره شویو سریو او ماموریتونو لپاره ولولئ چې رسول الله ﷺ نورو ته سپارلي وو. other_major_events اړوندې پېښې او تړونونه رانغاړي چې ځینې سرچینې یې جلا او ځینې یې له نورو پېښو سره یوځای شمېري. contextual_milestones د بیعتونو، تړونونو، پلاوو او حجة الوداع په اړه دی. د قرآن او حدیث فهرستونه د مستقیمو نصوصو او تاریخي روایتونو ترمنځ د توپیر لپاره وکاروئ. د اصلي ۲۷ پېښو لړۍ په دې نسخه کې د ابن اسحاق او ابن هشام له فهرست څخه بشپړه اخیستل شوې، خو د ټولو علماوو ګډ او قطعي شمېر نه دی. په other_major_events کې هغه پېښې دي چې ځینې مؤرخان یې جلا شمېري. major_sariyyas د مهمو سریو غوره شوی لست دی، بشپړ فهرست نه دی.",
+    "dari": "بخش main_ghazawat را به‌عنوان ترتیب ۲۷ سفر در روایت ابن اسحاق و ابن هشام بخوانید که پیامبر ﷺ شخصاً در آن حضور داشت. بخش‌های early_madinah_expeditions و major_sariyyas مأموریت‌های منتخب فرستاده‌شده به فرمان پیامبر را پوشش می‌دهند. other_major_events رویدادهای مرتبطی را دربر می‌گیرد که برخی منابع آن‌ها را جداگانه می‌شمارند و برخی با رویدادهای دیگر ادغام می‌کنند. contextual_milestones دربارهٔ بیعت‌ها، پیمان‌ها، هیئت‌ها و حجّةالوداع است. از فهرست‌های قرآن و حدیث برای تمایز میان نص مستقیم و بازسازی تاریخی استفاده کنید. بیست‌وهفت مورد اصلی، ترتیب کاملی است که این نسخه از فهرست ابن اسحاق و ابن هشام برگزیده است، نه عدد مورد اتفاق همهٔ عالمان. بخش other_major_events رویدادهایی را دارد که برخی نویسندگان جداگانه می‌شمارند. بخش major_sariyyas گزیده‌ای از سریه‌های مهم است، نه فهرست استقصایی."
   },
   "catalogue_scope": {
     "english": "This edition is a broad study guide, not an exhaustive register of every patrol, reconnaissance party, envoy, tax collector, governor, military detachment or regional operation mentioned in all early sources. Its 27 main entries follow the Ibn Ishaq/Ibn Hisham list of the Prophet’s personally attended outings; the additional sariyyas cover selected significant missions, including several named in Ibn Hisham’s own summary. Ibn Hisham gives a count of 38 dispatched missions/raids, and his note on Khalid’s separate Yemen force shows why totals can vary. A truly exhaustive catalogue would need a separate source-by-source appendix that preserves each compiler’s own list and classification.",
     "arabic": "هذه النسخة دليل دراسي واسع، وليست سجلاً شاملاً لكل دورية أو استطلاع أو رسول أو عامل زكاة أو والٍ أو بعثة عسكرية أو مهمة إقليمية وردت في جميع المصادر المبكرة. تتبع البنود السبعة والعشرون في قسم الغزوات قائمة ابن إسحاق وابن هشام للخرجات التي حضرها النبي ﷺ بنفسه، أما السرايا الإضافية فهي بعوث مختارة مهمة، ومنها عدة بعوث سمّاها ابن هشام في ملخصه. ويذكر ابن هشام أن البعوث والسرايا بلغت ٣٨، كما أن ملاحظته عن جيش خالد المستقل إلى اليمن تبيّن سبب اختلاف الأعداد. أما الفهرس الاستقصائي التام فيحتاج إلى ملحق مستقل يقارن قوائم كل مصنف وتصنيفاته.",
     "pashto": "دا نسخه یو پراخ درسي لارښود دی، خو د ټولو ګزمو، څارنیزو ډلو، استازو، زکات راټولوونکو، والیانو، لښکرو او سیمه‌ییزو ماموریتونو بشپړ ثبت نه دی چې په ټولو لومړنیو سرچینو کې راغلي دي. په اصلي برخه کې ۲۷ غزاوې د ابن اسحاق او ابن هشام د هغو سفرونو له فهرست سره سم دي چې رسول الله ﷺ پخپله پکې ګډون کړی و. نورې سریې د مهمو ماموریتونو غوره شوې بېلګې دي، چې د ابن هشام په لنډیز کې یاد شوي څو ماموریتونه هم پکې شامل دي. ابن هشام د بعثونو او سریو شمېر ۳۸ ښيي، خو د خالد جلا یمني لښکر په اړه یې یادونه د شمېر اختلاف څرګندوي. د بشپړ تفصیلي فهرست لپاره باید د هر تاریخ‌لیکونکي جلا لست او طبقه‌بندي په یوه ځانګړي ضمیمه کې پرتله شي.",
     "dari": "این نسخه یک راهنمای آموزشی گسترده است، نه ثبت کامل همهٔ گشت‌ها، گروه‌های شناسایی، فرستادگان، مأموران زکات، والیان، دسته‌های نظامی و مأموریت‌های منطقه‌ای که در همهٔ منابع نخستین آمده‌اند. ۲۷ مورد بخش اصلی مطابق فهرست ابن اسحاق و ابن هشام از سفرهایی است که پیامبر ﷺ شخصاً در آن حضور داشت. سریه‌های افزوده گزیده‌ای از مأموریت‌های مهم‌اند و چند مورد نام‌برده در خلاصهٔ ابن هشام را نیز شامل می‌شوند. ابن هشام شمار مأموریت‌ها و سریه‌ها را ۳۸ می‌داند و توضیح او دربارهٔ نیروی جداگانهٔ خالد به یمن نشان می‌دهد چرا تعدادها اختلاف دارند. فهرست استقصایی کامل به پیوستی جداگانه نیاز دارد که فهرست و طبقه‌بندی هر تاریخ‌نگار را جداگانه مقایسه کند."
+  },
+  "revision_metadata": {
+    "version": "2.0",
+    "language": "en with Arabic, Pashto and Dari headings and names",
+    "revision_date": "2026-12-24",
+    "status": "Source-aware educational reference; not a claim of exhaustive agreement across all historical catalogues",
+    "changes": [
+      "Retained the 27 personally attended outings in the Ibn Ishaq/Ibn Hisham sequence and made the counting basis explicit.",
+      "Separated ghazawat personally attended by the Prophet ﷺ from sariyyas and missions dispatched under another commander.",
+      "Added a hadith-attested expedition under Abu ʿUbaydah to the seacoast.",
+      "Corrected the destination of the final Usamah expedition to Syria and distinguished it from the earlier Muʾtah expedition.",
+      "Corrected Qur’an and hadith references that were too broad, unrelated, or likely to mislead when attached to a single event.",
+      "Added event-by-event combat classifications and chronology caveats.",
+      "Expanded the reference index and added direct source links for principal Qur’an, hadith and sīrah references."
+    ],
+    "important_limit": "The 27-entry main list is complete as a presentation of the named Ibn Ishaq/Ibn Hisham sequence used here. It is not a universal total. The sariyyas remain a selected list; early sources preserve differing lists and counts."
+  },
+  "classification_guide": {
+    "english": {
+      "ghazwah": "A campaign or outing in which the Prophet Muhammad ﷺ personally accompanied the force. In classical sīrah usage, a ghazwah may have ended without combat.",
+      "sariyyah": "A force or mission sent by the Prophet ﷺ under another commander while he did not accompany it. Some famous dispatched expeditions are popularly called ghazawāt, but this guide labels them as dispatched missions for clarity.",
+      "baʿth": "A broader dispatch or mission; depending on context it may be military, diplomatic, educational, administrative or an envoy mission.",
+      "battle_vs_campaign": "A campaign name does not prove that a pitched battle occurred. Each event is classified by the kind of encounter actually reported and by the strength of the evidence."
+    },
+    "arabic": {
+      "ghazwah": "الغزوة: خروج أو حملة شارك فيها النبي ﷺ بنفسه، ولا يلزم من اسمها وقوع قتال.",
+      "sariyyah": "السرية: بعث أرسله النبي ﷺ بقيادة غيره ولم يرافقه بنفسه. وقد تُسمّى بعض البعوث المشهورة غزوات على سبيل التوسع، لكن هذا الدليل يميزها للتوضيح.",
+      "baʿth": "البعث: إرسال أو مهمة، وقد تكون عسكرية أو دبلوماسية أو تعليمية أو إدارية بحسب السياق.",
+      "battle_vs_campaign": "اسم الحملة لا يثبت وقوع معركة فاصلة؛ لذلك صُنّفت الوقائع بحسب نوع المواجهة التي تذكرها المصادر وبحسب قوة الدليل."
+    },
+    "pashto": {
+      "ghazwah": "غزوه: هغه سفر یا لښکرکښي چې رسول الله ﷺ پخپله پکې ګډون کړی وي؛ د غزوې نوم دا نه ثابتوي چې جګړه شوې ده.",
+      "sariyyah": "سریه: هغه پوځي ډله یا ماموریت چې رسول الله ﷺ د بل قوماندان تر مشرۍ لاندې استولی وي او پخپله ورسره نه وي تللی.",
+      "baʿth": "بعث: استول شوی ماموریت؛ د متن له مخې پوځي، ډیپلوماتیک، ښوونیز یا اداري کېدای شي.",
+      "battle_vs_campaign": "د یوې لښکرکښۍ نوم په خپله د لویې جګړې معنا نه لري؛ هره پېښه د سرچینو د بیان او د ثبوت د کچې له مخې طبقه‌بندي شوې ده."
+    },
+    "dari": {
+      "ghazwah": "غزوه: سفر یا لشکرکشی‌ای که پیامبر ﷺ شخصاً در آن حضور داشته است؛ نام غزوه الزاماً به معنای وقوع جنگ نیست.",
+      "sariyyah": "سریه: نیروی یا مأموریتی که پیامبر ﷺ به فرماندهی شخص دیگری فرستاده و خود همراه آن نرفته است.",
+      "baʿth": "بعث: اعزام یا مأموریت؛ بسته به زمینه می‌تواند نظامی، دیپلماتیک، آموزشی یا اداری باشد.",
+      "battle_vs_campaign": "نام یک لشکرکشی وقوع نبرد بزرگ را ثابت نمی‌کند؛ هر رویداد بر پایهٔ گزارش منابع و میزان استواری شواهد دسته‌بندی شده است."
+    }
+  },
+  "source_links": [
+    {
+      "title": "Qur’an 2:217",
+      "type": "primary_text",
+      "url": "https://quran.com/2/217",
+      "relevance": "Nakhla incident context; read the complete verse."
+    },
+    {
+      "title": "Qur’an 3:121–180",
+      "type": "primary_text",
+      "url": "https://quran.com/3/121-180",
+      "relevance": "Uhud and its aftermath."
+    },
+    {
+      "title": "Qur’an 8",
+      "type": "primary_text",
+      "url": "https://quran.com/8",
+      "relevance": "Badr, al-Anfal and related rulings/context."
+    },
+    {
+      "title": "Qur’an 9:25–27",
+      "type": "primary_text",
+      "url": "https://quran.com/9/25-27",
+      "relevance": "Hunayn."
+    },
+    {
+      "title": "Qur’an 9:38–52 and 9:81–118",
+      "type": "primary_text",
+      "url": "https://quran.com/9",
+      "relevance": "Tabuk context and the reactions surrounding it."
+    },
+    {
+      "title": "Qur’an 24:11–20",
+      "type": "primary_text",
+      "url": "https://quran.com/24/11-20",
+      "relevance": "The ifk passage; its association with a specific expedition is disputed."
+    },
+    {
+      "title": "Qur’an 33:9–27",
+      "type": "primary_text",
+      "url": "https://quran.com/33/9-27",
+      "relevance": "The Confederates/Trench and Banu Qurayzah aftermath."
+    },
+    {
+      "title": "Qur’an 48:1–27",
+      "type": "primary_text",
+      "url": "https://quran.com/48",
+      "relevance": "Hudaybiyyah and Bayʿat al-Ridwan."
+    },
+    {
+      "title": "Qur’an 59:2–10",
+      "type": "primary_text",
+      "url": "https://quran.com/59/2-10",
+      "relevance": "Banu al-Nadir and the general legal discussion of fayʾ."
+    },
+    {
+      "title": "Sahih al-Bukhari, Kitab al-Maghazi",
+      "type": "primary_hadith_collection",
+      "url": "https://sunnah.com/bukhari/64",
+      "relevance": "Campaign reports and expedition chronology."
+    },
+    {
+      "title": "Sahih al-Muslim, Kitab al-Jihad wa al-Siyar",
+      "type": "primary_hadith_collection",
+      "url": "https://sunnah.com/muslim/32",
+      "relevance": "Campaign and military-history reports."
+    },
+    {
+      "title": "Sahih al-Bukhari 4471",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/bukhari:4471",
+      "relevance": "Nineteen-ghazawat count reported by Zayd ibn al-Arqam."
+    },
+    {
+      "title": "Sahih al-Bukhari 3949",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/bukhari:3949",
+      "relevance": "Nineteen-ghazawat report; al-Ushayrah identified as the first."
+    },
+    {
+      "title": "Sahih Muslim 1814a",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/muslim:1814a",
+      "relevance": "Nineteen campaigns; fighting reported in eight."
+    },
+    {
+      "title": "Sahih Muslim 1815a",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/muslim:1815a",
+      "relevance": "Salamah ibn al-Akwaʿ’s personal participation counts, not the global total."
+    },
+    {
+      "title": "Sahih Muslim 1763",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/muslim:1763",
+      "relevance": "Badr report mentioning 319 Muslims."
+    },
+    {
+      "title": "Sahih Muslim 1730a",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/muslim:1730a",
+      "relevance": "Direct account of the raid on Banu al-Mustaliq and Juwayriyah."
+    },
+    {
+      "title": "Sahih al-Bukhari 2813",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/bukhari:2813",
+      "relevance": "Transition from Khandaq to the Banu Qurayzah campaign."
+    },
+    {
+      "title": "Sahih Muslim 1768a",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/muslim:1768a",
+      "relevance": "Banu Qurayzah surrender/arbitration report."
+    },
+    {
+      "title": "Sahih al-Bukhari 4194",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/bukhari:4194",
+      "relevance": "Dhu Qarad / al-Ghabah."
+    },
+    {
+      "title": "Sahih al-Bukhari 4252",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/bukhari:4252",
+      "relevance": "ʿUmrat al-Qadaʾ."
+    },
+    {
+      "title": "Sahih al-Bukhari 4325",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/bukhari:4325",
+      "relevance": "Taʾif siege/campaign report."
+    },
+    {
+      "title": "Sahih al-Bukhari 4349",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/bukhari:4349",
+      "relevance": "Khalid’s dispatch to Yemen and the later separate appointment of ʿAli."
+    },
+    {
+      "title": "Sahih al-Bukhari 4355–4357",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/bukhari:4355",
+      "relevance": "Jarir’s mission to Dhu al-Khalasa."
+    },
+    {
+      "title": "Sahih al-Bukhari 4358",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/bukhari:4358",
+      "relevance": "Appointment of ʿAmr ibn al-ʿAs to Dhat al-Salasil."
+    },
+    {
+      "title": "Sahih al-Bukhari 4360",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/bukhari:4360",
+      "relevance": "Abu ʿUbaydah’s seacoast expedition and the sea creature."
+    },
+    {
+      "title": "Sahih Muslim 1935a",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/muslim:1935a",
+      "relevance": "The seacoast expedition and the sea creature."
+    },
+    {
+      "title": "Sahih al-Bukhari 4468–4469",
+      "type": "primary_hadith",
+      "url": "https://sunnah.com/bukhari:4468",
+      "relevance": "Usamah’s appointment and expedition toward Syria during the Prophet’s final illness."
+    },
+    {
+      "title": "Ibn Ishaq / Ibn Hisham, section on the 27 outings",
+      "type": "classical_sirah",
+      "url": "https://hadithunlocked.com/ibnhisham/92/1",
+      "relevance": "The classical 27-outing sequence used for main_ghazawat; verify against a scholarly edition where available."
+    },
+    {
+      "title": "Historical discussion of ghazwah and sariyyah counts",
+      "type": "secondary_reference",
+      "url": "https://islamqa.info/en/answers/305386",
+      "relevance": "A secondary synthesis comparing different reported totals; not a substitute for the primary sources."
+    },
+    {
+      "title": "Academic discussion of ghazwah and sariyyah terminology and reported counts",
+      "type": "peer_reviewed_secondary_reference",
+      "url": "https://doi.org/10.1017/S1356186320000589",
+      "relevance": "Discusses Ibn Hisham’s 27 personally attended campaigns and 38 dispatched missions, and al-Waqidi’s distinct count of 47 sariyyas; also cautions that historical tallies are not always internally consistent."
+    }
+  ],
+  "other_major_events_scope": {
+    "english": "These are related campaigns or settlements that are important in sīrah history but are not separate entries in the chosen 27-outing Ibn Ishaq/Ibn Hisham sequence. Some catalogues count one or more separately; others group them with a neighbouring campaign. The label here is descriptive, not a claim that every historian classifies them identically.",
+    "arabic": "هذه حملات أو تسويات مرتبطة مهمة في تاريخ السيرة، لكنها ليست بنوداً مستقلة في تسلسل الخرجات السبع والعشرين المعتمد عن ابن إسحاق وابن هشام. تفصل بعض المصنفات بعضها في العد، بينما تضمها مصنفات أخرى إلى حملة قريبة. والتسمية هنا وصفية وليست دعوى اتفاق جميع المؤرخين على تصنيف واحد.",
+    "pashto": "دا اړوندې لښکرکښۍ او جوړجاړي د سیرت له پلوه مهم دي، خو د ابن اسحاق او ابن هشام په غوره شوې ۲۷ کسیزه لړۍ کې جلا شمېرل شوي نه دي. ځینې تاریخ‌لیکونکي یې جلا شمېري او ځینې یې له نږدې پېښې سره یوځای کوي.",
+    "dari": "این لشکرکشی‌ها و توافق‌های مرتبط در تاریخ سیره مهم‌اند، اما در ترتیب بیست‌وهفت‌گانهٔ برگزیده از ابن اسحاق و ابن هشام مدخل مستقل ندارند. برخی نویسندگان آن‌ها را جداگانه می‌شمارند و برخی با رویدادهای نزدیک ادغام می‌کنند."
   }
 }

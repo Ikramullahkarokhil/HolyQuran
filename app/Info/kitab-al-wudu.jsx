@@ -13,14 +13,6 @@ export default function KitabAlWuduPage() {
       {({ theme, languageField, textAlign, writingDir }) => (
         <>
           <InfoDataSection
-            title="Edition"
-            value={wudu.edition}
-            languageField={languageField}
-            theme={theme}
-            textAlign={textAlign}
-            writingDir={writingDir}
-          />
-          <InfoDataSection
             title="Quick Reference"
             value={wudu.quick_reference}
             languageField={languageField}
@@ -77,6 +69,14 @@ export default function KitabAlWuduPage() {
           <InfoDataSection
             title="Notes"
             value={wudu.notes}
+            languageField={languageField}
+            theme={theme}
+            textAlign={textAlign}
+            writingDir={writingDir}
+          />
+          <InfoDataSection
+            title="Edition"
+            value={wudu.edition}
             languageField={languageField}
             theme={theme}
             textAlign={textAlign}

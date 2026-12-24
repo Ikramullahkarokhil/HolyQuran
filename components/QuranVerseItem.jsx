@@ -855,47 +855,53 @@ export function useSurahAudioRegistry(
     if (!player || ayah == null) return false;
 
     const surahName = getSurahByIndex(surahId)?.name || `Surah ${surahId}`;
-    const activateControls = (artworkUrl) => {
-      if (playerRef.current !== player || playingAyahRef.current !== ayah) {
-        return;
-      }
-
-      const metadata = {
-        title: `${surahName} - Ayah ${ayah}`,
-        artist: getReciterById(reciterId)?.name || "Quran Audio",
-        albumTitle: "Quran Audio",
-        ...(artworkUrl ? { artworkUrl } : {}),
-      };
-      const metadataKey = `${surahId}:${ayah}:${reciterId}`;
-      if (
-        lockScreenPlayerRef.current === player &&
-        lockScreenMetadataKeyRef.current === metadataKey
-      ) {
-        return;
-      }
-
-      try {
-        player.setActiveForLockScreen(true, metadata, {
-          showSeekBackward: false,
-          showSeekForward: false,
-        });
-        lockScreenPlayerRef.current = player;
-        lockScreenMetadataKeyRef.current = metadataKey;
-      } catch (error) {
-        console.warn("Failed to activate Quran audio media controls:", error);
-      }
+    const metadata = {
+      title: `${surahName} - Ayah ${ayah}`,
+      artist: getReciterById(reciterId)?.name || "Quran Audio",
+      albumTitle: "Quran Audio",
     };
+    const metadataKey = `${surahId}:${ayah}:${reciterId}`;
+    if (
+      lockScreenPlayerRef.current === player &&
+      lockScreenMetadataKeyRef.current === metadataKey
+    ) {
+      return true;
+    }
+
+    try {
+      player.setActiveForLockScreen(true, metadata, {
+        showSeekBackward: false,
+        showSeekForward: false,
+      });
+      lockScreenPlayerRef.current = player;
+      lockScreenMetadataKeyRef.current = metadataKey;
+    } catch (error) {
+      console.warn("Failed to activate Quran audio media controls:", error);
+      return false;
+    }
 
     getLockScreenArtworkUri()
-      .then(activateControls)
+      .then((artworkUrl) => {
+        if (
+          playerRef.current !== player ||
+          playingAyahRef.current !== ayah ||
+          lockScreenPlayerRef.current !== player ||
+          lockScreenMetadataKeyRef.current !== metadataKey
+        ) {
+          return;
+        }
+        try {
+          player.updateLockScreenMetadata({ ...metadata, artworkUrl });
+        } catch (error) {
+          console.warn("Failed to update Quran audio notification artwork:", error);
+        }
+      })
       .catch((error) => {
         console.warn(
           "Failed to load Quran player notification artwork:",
           error,
         );
-        activateControls(null);
       });
-
     return true;
   }, [reciterId, surahId]);
 
@@ -1448,6 +1454,9 @@ export function useSurahAudioRegistry(
         setLastActiveAyah(targetAyah);
         setLastActiveSurahId(surahId);
 
+        if (refreshLockScreenControls()) {
+          lockScreenActivationSessionRef.current = activeSession;
+        }
         player.play();
 
         const knownDur = durationMap.get(targetAyah);
@@ -1542,6 +1551,7 @@ export function useSurahAudioRegistry(
       durationMap,
       sizeMap,
       prefetchNext,
+      refreshLockScreenControls,
     ],
   );
 

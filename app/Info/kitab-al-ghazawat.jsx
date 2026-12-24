@@ -1,13 +1,23 @@
 import React from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import ghazawat from "../../assets/Info/kitab_al_ghazawat.json";
 import {
   InfoBookPage,
   InfoDataSection,
-  InfoReferenceSection,
   InfoStructuredData,
+  getKitabLabel,
 } from "../../components/InfoBookPage";
-import { getKitabLocalizedText } from "../../components/infoBookLocalization";
+import {
+  getKitabLocalizedText,
+  hasSelectedLanguageContent,
+} from "../../components/infoBookLocalization";
 import { getLocalizedInfoSectionTitle } from "../../components/infoBooks";
 
 const PLACE_IMAGES = {
@@ -20,14 +30,33 @@ const EXTRA_GHAZAWAT_FIELDS = [
   ["major_sariyyas", "Major Sariyyas"],
   ["other_major_events", "Other Major Events"],
   ["counting_methodology", "Counting Methodology"],
+  ["classification_guide", "Classification Guide"],
   ["glossary", "Glossary"],
   ["quran_reference_index", "Qur'an Reference Index"],
   ["key_hadith_reference_index", "Key Hadith Reference Index"],
   ["source_methodology", "Source Methodology"],
+  ["source_links", "Source Links"],
   ["contextual_milestones", "Contextual Milestones"],
   ["reading_guide", "Reading Guide"],
   ["catalogue_scope", "Catalogue Scope"],
+  ["other_major_events_scope", "Other Major Events Scope"],
+  ["revision_metadata", "Revision Metadata"],
 ];
+const PRIMARY_EVENT_FIELDS = new Set([
+  "commander",
+  "location",
+  "destination",
+  "prophet_personally_present",
+  "armed_encounter",
+]);
+const HIDDEN_EVENT_FIELDS = new Set([
+  "id",
+  "name",
+  "year",
+  "details",
+  "outcome",
+  "traditional_sequence_number",
+]);
 const MAJOR_GHAZAWAT_TITLES = {
   english: "Major Ghazawat",
   pashto: "لویې غزاوې",
@@ -42,13 +71,23 @@ const CampaignCard = React.memo(function CampaignCard({
   textAlign,
   writingDir,
 }) {
-  const title = getKitabLocalizedText(event.name, languageField);
-  const localizedYear = getKitabLocalizedText(event.year, languageField);
-  const localizedDetails = getKitabLocalizedText(event.details, languageField);
-  const extraFields = Object.fromEntries(
+  const [detailsExpanded, setDetailsExpanded] = React.useState(false);
+  const localizedTitle = getDisplayText(event.name, languageField);
+  const localizedYear = getDisplayText(event.year, languageField);
+  const localizedDetails = getDisplayText(event.details, languageField);
+  const localizedOutcome = getDisplayText(event.outcome, languageField);
+  const primaryFields = Object.fromEntries(
+    Object.entries(event).filter(([key]) => PRIMARY_EVENT_FIELDS.has(key)),
+  );
+  const additionalFields = Object.fromEntries(
     Object.entries(event).filter(
-      ([key]) => !["id", "name", "year", "details"].includes(key),
+      ([key]) =>
+        !HIDDEN_EVENT_FIELDS.has(key) && !PRIMARY_EVENT_FIELDS.has(key),
     ),
+  );
+  const hasAdditionalFields = hasSelectedLanguageContent(
+    additionalFields,
+    languageField,
   );
 
   return (
@@ -64,7 +103,7 @@ const CampaignCard = React.memo(function CampaignCard({
       {PLACE_IMAGES[event.id] ? (
         <Image
           source={PLACE_IMAGES[event.id]}
-          accessibilityLabel={title}
+          accessibilityLabel={localizedTitle.text}
           resizeMode="cover"
           style={styles.campaignImage}
         />
@@ -79,14 +118,25 @@ const CampaignCard = React.memo(function CampaignCard({
           },
         ]}
       >
-        {title}
+        {localizedTitle.text}
       </Text>
-      {localizedYear ? (
-        <Text style={[styles.campaignYear, { color: theme.colors.primary }]}>
-          {localizedYear}
+      {localizedYear.text ? (
+        <Text
+          style={[
+            styles.campaignYear,
+            {
+              color: theme.colors.primary,
+              backgroundColor: `${theme.colors.primary}18`,
+              alignSelf: writingDir === "rtl" ? "flex-end" : "flex-start",
+              textAlign,
+              writingDirection: writingDir,
+            },
+          ]}
+        >
+          {localizedYear.text}
         </Text>
       ) : null}
-      {localizedDetails ? (
+      {localizedDetails.text ? (
         <Text
           style={[
             styles.campaignDetails,
@@ -97,19 +147,126 @@ const CampaignCard = React.memo(function CampaignCard({
             },
           ]}
         >
-          {localizedDetails}
+          {localizedDetails.text}
         </Text>
       ) : null}
-      <InfoStructuredData
-        value={extraFields}
-        languageField={languageField}
-        theme={theme}
-        textAlign={textAlign}
-        writingDir={writingDir}
-      />
+      {localizedOutcome.text ? (
+        <View
+          style={[
+            styles.campaignOutcome,
+            {
+              backgroundColor:
+                theme.colors.elevation?.level1 || theme.colors.surface,
+              borderColor: theme.colors.outlineVariant,
+            },
+          ]}
+        >
+          <Text
+            style={[
+              styles.outcomeLabel,
+              writingDir === "rtl" && styles.outcomeLabelRtl,
+              {
+                color: theme.colors.primary,
+                textAlign,
+                writingDirection: writingDir,
+              },
+            ]}
+          >
+            {getKitabLabel("Outcome", languageField)}
+          </Text>
+          <Text
+            style={[
+              styles.campaignDetails,
+              {
+                color: theme.colors.onSurfaceVariant,
+                textAlign,
+                writingDirection: writingDir,
+              },
+            ]}
+          >
+            {localizedOutcome.text}
+          </Text>
+        </View>
+      ) : null}
+      {Object.keys(primaryFields).length > 0 ? (
+        <View
+          style={[
+            styles.campaignFacts,
+            { borderTopColor: theme.colors.outlineVariant },
+          ]}
+        >
+          <InfoStructuredData
+            value={primaryFields}
+            languageField={languageField}
+            theme={theme}
+            textAlign={textAlign}
+            writingDir={writingDir}
+          />
+        </View>
+      ) : null}
+      {hasAdditionalFields ? (
+        <View
+          style={[
+            styles.additionalInfo,
+            { borderTopColor: theme.colors.outlineVariant },
+          ]}
+        >
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ expanded: detailsExpanded }}
+            accessibilityLabel={getKitabLabel(
+              detailsExpanded ? "Less Details" : "More Details",
+              languageField,
+            )}
+            onPress={() => setDetailsExpanded((expanded) => !expanded)}
+            style={({ pressed }) => [
+              styles.additionalInfoButton,
+              {
+                opacity: pressed ? 0.7 : 1,
+                flexDirection:
+                  writingDir === "rtl" ? "row-reverse" : "row",
+              },
+            ]}
+          >
+            <Text
+              style={[
+                styles.additionalInfoLabel,
+                {
+                  color: theme.colors.primary,
+                  textAlign,
+                  writingDirection: writingDir,
+                },
+              ]}
+            >
+              {getKitabLabel(
+                detailsExpanded ? "Less Details" : "More Details",
+                languageField,
+              )}
+            </Text>
+            <MaterialCommunityIcons
+              name={detailsExpanded ? "chevron-up" : "chevron-down"}
+              size={22}
+              color={theme.colors.primary}
+            />
+          </Pressable>
+          {detailsExpanded ? (
+            <InfoStructuredData
+              value={additionalFields}
+              languageField={languageField}
+              theme={theme}
+              textAlign={textAlign}
+              writingDir={writingDir}
+            />
+          ) : null}
+        </View>
+      ) : null}
     </View>
   );
 });
+
+function getDisplayText(value, languageField) {
+  return { text: getKitabLocalizedText(value, languageField) };
+}
 
 export default function KitabAlGhazawatPage() {
   return (
@@ -137,6 +294,7 @@ export default function KitabAlGhazawatPage() {
                     styles.groupTitle,
                     {
                       color: theme.colors.onSurface,
+                      borderBottomColor: theme.colors.outlineVariant,
                       textAlign,
                       writingDirection: writingDir,
                     },
@@ -166,6 +324,7 @@ export default function KitabAlGhazawatPage() {
               styles.groupTitle,
               {
                 color: theme.colors.onSurface,
+                borderBottomColor: theme.colors.outlineVariant,
                 textAlign,
                 writingDirection: writingDir,
               },
@@ -192,7 +351,7 @@ export default function KitabAlGhazawatPage() {
             textAlign={textAlign}
             writingDir={writingDir}
           />
-          <InfoReferenceSection
+          <InfoDataSection
             title="Key References"
             value={ghazawat.key_references}
             languageField={languageField}
@@ -213,11 +372,16 @@ export default function KitabAlGhazawatPage() {
             <InfoDataSection
               key={field}
               title={label}
-              value={ghazawat[field]}
+              value={
+                field === "classification_guide"
+                  ? ghazawat.classification_guide?.[languageField]
+                  : ghazawat[field]
+              }
               languageField={languageField}
               theme={theme}
               textAlign={textAlign}
               writingDir={writingDir}
+              selectedLanguageValue={field === "classification_guide"}
             />
           ))}
         </>
@@ -228,18 +392,20 @@ export default function KitabAlGhazawatPage() {
 
 const styles = StyleSheet.create({
   groupTitle: {
-    fontSize: 20,
-    fontWeight: "700",
-    lineHeight: 28,
-    marginTop: 10,
+    fontSize: 21,
+    fontWeight: "800",
+    lineHeight: 30,
+    marginTop: 12,
     marginBottom: 14,
+    paddingBottom: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
   },
   campaign: {
     padding: 16,
-    marginBottom: 12,
+    marginBottom: 14,
     borderRadius: 18,
     borderWidth: StyleSheet.hairlineWidth,
-    gap: 9,
+    gap: 12,
   },
   campaignImage: {
     width: "100%",
@@ -248,16 +414,56 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   campaignTitle: {
-    fontSize: 17,
-    fontWeight: "700",
-    lineHeight: 25,
+    fontSize: 18,
+    fontWeight: "800",
+    lineHeight: 27,
   },
   campaignYear: {
+    overflow: "hidden",
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 10,
     fontSize: 12,
-    fontWeight: "700",
+    fontWeight: "800",
   },
   campaignDetails: {
     fontSize: 14,
-    lineHeight: 23,
+    lineHeight: 24,
+  },
+  campaignOutcome: {
+    padding: 13,
+    borderRadius: 14,
+    borderWidth: StyleSheet.hairlineWidth,
+    gap: 5,
+  },
+  outcomeLabel: {
+    fontSize: 11,
+    fontWeight: "800",
+    letterSpacing: 0.4,
+    textTransform: "uppercase",
+  },
+  outcomeLabelRtl: {
+    letterSpacing: 0,
+    textTransform: "none",
+  },
+  campaignFacts: {
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  additionalInfo: {
+    paddingTop: 4,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  additionalInfoButton: {
+    minHeight: 40,
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  additionalInfoLabel: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: "700",
+    lineHeight: 22,
   },
 });
