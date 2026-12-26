@@ -1609,7 +1609,10 @@ const Search = () => {
             onChangeText={setQuery}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
-            placeholder={t("Search Quran & Hadith") || "Search Quran & Hadith"}
+            placeholder={
+              t("Describe what you're looking for...") ||
+              "Describe what you're looking for..."
+            }
             placeholderTextColor={colors.secondary}
             style={[
               styles.searchInput,

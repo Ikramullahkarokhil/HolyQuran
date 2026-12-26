@@ -35,7 +35,7 @@ export const MAX_RESULTS = 60;
 
 const EMBED_OPTIONS = { normalize: true, outputSize: 256 };
 const EMBED_DIM = 256;
-const EMBEDDING_MAX_QUERY_LENGTH = 220;
+const EMBEDDING_MAX_QUERY_LENGTH = 800;
 const EMBEDDING_MAX_DOC_LENGTH = 640;
 const SEMANTIC_MIN_SCORE = 0.12;
 const SEARCH_HNSW_EF = 128;
