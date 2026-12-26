@@ -28,6 +28,14 @@ const getKitabLocalizedText = (value, languageField) => {
     : "";
 };
 
+const getKitabLocalizedField = (record, field, languageField) => {
+  const translations = record?.[`${field}_translations`];
+  if (translations && typeof translations === "object") {
+    return getKitabLocalizedText(translations, languageField);
+  }
+  return getKitabLocalizedText(record?.[field], languageField);
+};
+
 const hasLocalizedValue = (value) => {
   if (typeof value === "string") return Boolean(value);
   if (typeof value === "number" || typeof value === "boolean") return true;
@@ -75,6 +83,7 @@ module.exports = {
   INFO_BOOK_LANGUAGES,
   LANGUAGE_KEYS,
   getInfoBookLanguageFromAppLanguage,
+  getKitabLocalizedField,
   getKitabLocalizedText,
   hasSelectedLanguageContent,
 };

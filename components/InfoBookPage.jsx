@@ -76,6 +76,11 @@ const KITAB_LABELS = {
     dari: "فهرست عملی",
     arabic: "قائمة عملية",
   },
+  "common mistakes": {
+    pashto: "عامې تېروتنې",
+    dari: "اشتباهات رایج",
+    arabic: "الأخطاء الشائعة",
+  },
   sources: { pashto: "سرچینې", dari: "منابع", arabic: "المصادر" },
   "adhan text": {
     pashto: "د اذان متن",
@@ -501,6 +506,11 @@ const KITAB_LABELS = {
     pashto: "د بیاکتنې معلومات",
     dari: "اطلاعات بازبینی",
     arabic: "بيانات المراجعة",
+  },
+  "multilingual translation policy": {
+    pashto: "د څوژبنۍ ژباړې تګلاره",
+    dari: "سیاست ترجمهٔ چندزبانه",
+    arabic: "سياسة الترجمة متعددة اللغات",
   },
   sariyyah: { pashto: "سریه", dari: "سریه", arabic: "سرية" },
   "schema version": {

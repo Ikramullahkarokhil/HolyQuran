@@ -2,6 +2,7 @@ import wudu from "../assets/Info/kitab_al_wudu.json";
 import ghusl from "../assets/Info/kitab_al_ghusl.json";
 import salah from "../assets/Info/kitab_al_salah.json";
 import ghazawat from "../assets/Info/kitab_al_ghazawat.json";
+import ramadan from "../assets/Info/kitab_al_ramadan.json";
 import seerat from "../assets/Info/seerat_un_nabi.json";
 
 export const INFO_BOOKS = [
@@ -88,6 +89,27 @@ export const INFO_BOOKS = [
     accent: "#7651a8",
     accentBackground: "rgba(118, 81, 168, 0.12)",
     data: ghazawat,
+  },
+  {
+    id: "ramadan",
+    route: "/Info/kitab-al-ramadan",
+    category: "study",
+    toolTitle: {
+      english: "Ramadan",
+      pashto: "رمضان",
+      dari: "رمضان",
+      arabic: "رمضان",
+    },
+    toolDescription: {
+      english: "Ramadan worship and guidance",
+      pashto: "د رمضان عبادت او لارښوونې",
+      dari: "عبادت و راهنمایی رمضان",
+      arabic: "عبادات رمضان وإرشاداته",
+    },
+    icon: "moon-waning-crescent",
+    accent: "#14785f",
+    accentBackground: "rgba(20, 120, 95, 0.12)",
+    data: ramadan,
   },
   {
     id: "seerat",

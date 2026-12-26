@@ -1,0 +1,1145 @@
+{
+  "schema_version": "1.1.0",
+  "id": "kitab_al_ramadan",
+  "title": {
+    "arabic": "كتاب رمضان",
+    "english": "Kitab al-Ramadan",
+    "pashto": "د رمضان کتاب",
+    "dari": "کتاب رمضان"
+  },
+  "subtitle": {
+    "arabic": "مرجع شامل لأحكام رمضان وعباداته وآدابه",
+    "english": "A comprehensive reference to Ramadan rulings, worship and manners",
+    "pashto": "د رمضان د احکامو، عبادتونو او آدابو جامع مرجع",
+    "dari": "مرجع جامع احکام، عبادات و آداب رمضان"
+  },
+  "description": {
+    "arabic": "مرجع تعليمي يجمع أحكام الصيام والعبادات والأعذار والقضاء والفدية والكفارة وزكاة الفطر والعيد، مع بيان مواضع الخلاف والمصادر.",
+    "english": "An educational reference covering fasting, worship, valid excuses, make-up fasts, fidya, kaffara, Zakat al-Fitr and Eid, identifying disagreements and sources.",
+    "pashto": "تعلیمي مرجع چې د روژې احکام، عبادتونه، عذرونه، قضا، فدیه، کفاره، زکات الفطر او اختر رانغاړي او اختلافونه او سرچینې روښانوي.",
+    "dari": "مرجع آموزشی درباره احکام روزه، عبادات، عذرها، قضا، فدیه، کفاره، زکات فطر و عید، همراه با بیان اختلاف‌ها و منابع."
+  },
+  "languages": [
+    "arabic",
+    "english",
+    "pashto",
+    "dari"
+  ],
+  "text_directions": {
+    "arabic": "rtl",
+    "english": "ltr",
+    "pashto": "rtl",
+    "dari": "rtl"
+  },
+  "scope_and_method": {
+    "arabic": "يعرض هذا الملف أحكاماً عامة مشهورة في الفقه السني، ولا يدّعي حصر جميع الأقوال أو أن يكون بديلاً عن المفتي. عند الخلاف المعتبر يُذكر ذلك، ويرجع في المسائل الخاصة إلى جهة علمية موثوقة.",
+    "english": "This file presents widely recognized general Sunni rulings. It does not catalogue every scholarly view or replace a qualified mufti. Recognized differences are noted; consult a trusted authority for personal cases.",
+    "pashto": "دا فایل د سني فقهې مشهور عمومي احکام وړاندې کوي، د ټولو اقوالو یا د مفتي د بدیل ادعا نه کوي. معتبر اختلافونه یادوي؛ د شخصي مسایلو لپاره باوري مرجع ته ورشئ.",
+    "dari": "این فایل احکام عمومی شناخته‌شده فقه اهل سنت را ارائه می‌کند و جایگزین مفتی نیست. اختلاف‌های معتبر ذکر شده‌اند؛ برای موارد شخصی به مرجع معتبر مراجعه کنید."
+  },
+  "chapters": [
+    {
+      "id": "foundations",
+      "title": {
+        "arabic": "فضائل رمضان ومكانته",
+        "english": "Virtues and purpose of Ramadan",
+        "pashto": "د رمضان فضیلت او موخه",
+        "dari": "فضیلت و هدف رمضان"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "شهر القرآن والتقوى",
+            "english": "Month of the Qur’an and taqwa",
+            "pashto": "د قرآن او تقوا میاشت",
+            "dari": "ماه قرآن و تقوا"
+          },
+          "details": {
+            "arabic": "رمضان شهر عبادة ورحمة وتوبة، وفيه أُنزل القرآن وفُرض الصيام. قال تعالى: ﴿شهر رمضان الذي أنزل فيه القرآن هدى للناس﴾ (البقرة 2:185).",
+            "english": "Ramadan is a month of worship, mercy and repentance. The Qur’an was revealed in it and fasting was prescribed (Qur’an 2:185).",
+            "pashto": "رمضان د عبادت، رحمت او توبې میاشت ده؛ قرآن پکې نازل شوی او روژه پکې فرض شوې ده (البقره ۲:۱۸۵).",
+            "dari": "رمضان ماه عبادت، رحمت و توبه است؛ قرآن در آن نازل شد و روزه آن فرض گردید (بقره ۲:۱۸۵)."
+          }
+        },
+        {
+          "title": {
+            "arabic": "غاية الصيام",
+            "english": "Purpose of fasting",
+            "pashto": "د روژې موخه",
+            "dari": "هدف روزه"
+          },
+          "details": {
+            "arabic": "قال تعالى: ﴿لَعَلَّكُمْ تَتَّقُونَ﴾ (البقرة 2:183). المقصود الأعظم تقوى الله وحسن الخلق وتزكية النفس، لا مجرد الجوع والعطش.",
+            "english": "The central purpose is taqwa, good character and inner discipline, not hunger and thirst alone (Qur’an 2:183).",
+            "pashto": "اصلي موخه تقوا، ښه اخلاق او د نفس تزکیه ده، نه یوازې لوږه او تنده (البقره ۲:۱۸۳).",
+            "dari": "هدف اصلی تقوا، اخلاق نیک و تزکیه نفس است، نه صرفاً گرسنگی و تشنگی (بقره ۲:۱۸۳)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "moon",
+      "title": {
+        "arabic": "ثبوت دخول الشهر وخروجه",
+        "english": "Establishing the beginning and end of the month",
+        "pashto": "د میاشتې د پیل او پای ثبوت",
+        "dari": "ثبوت آغاز و پایان ماه"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "رؤية الهلال وإكمال العدة",
+            "english": "Moon sighting and completing thirty days",
+            "pashto": "د هلال لیدل او د دېرشو ورځو پوره کول",
+            "dari": "رؤیت هلال و تکمیل سی روز"
+          },
+          "details": {
+            "arabic": "يثبت رمضان برؤية الهلال وفق الجهة الشرعية المعتمدة أو بإكمال شعبان ثلاثين يوماً. ويثبت شوال برؤية هلاله أو بإكمال رمضان ثلاثين. الشهر القمري 29 أو 30 يوماً. قال ﷺ: «صوموا لرؤيته وأفطروا لرؤيته» (البخاري 1909؛ مسلم 1081).",
+            "english": "Ramadan begins with a valid crescent sighting or after Sha‘ban reaches thirty days. Shawwal begins by sighting its crescent or completing thirty days of Ramadan. A lunar month has 29 or 30 days (Bukhari 1909; Muslim 1081).",
+            "pashto": "رمضان د معتبر هلال په لیدلو یا د شعبان د دېرشو ورځو په پوره کېدو پیلېږي. شوال هم د هلال په لیدلو یا د رمضان د دېرشو ورځو په پوره کېدو پیلېږي. قمري میاشت ۲۹ یا ۳۰ ورځې وي (بخاري ۱۹۰۹؛ مسلم ۱۰۸۱).",
+            "dari": "رمضان با رؤیت معتبر هلال یا تکمیل سی روز شعبان آغاز می‌شود. شوال با رؤیت هلال یا تکمیل سی روز رمضان آغاز می‌گردد. ماه قمری ۲۹ یا ۳۰ روز است (بخاری ۱۹۰۹؛ مسلم ۱۰۸۱)."
+          }
+        },
+        {
+          "title": {
+            "arabic": "اختلاف المطالع والحساب",
+            "english": "Local sighting and calculation",
+            "pashto": "د افقونو او محاسبې اختلاف",
+            "dari": "اختلاف افق و محاسبه"
+          },
+          "details": {
+            "arabic": "اختلف الفقهاء في اعتبار اختلاف المطالع والاستعانة بالحساب الفلكي. اتبع إعلان جهة موثوقة في مجتمعك، وتجنب النزاع والتبديع في المسألة.",
+            "english": "Jurists differ on different horizons and astronomical calculations. Follow a trusted local authority and avoid conflict or accusations over this issue.",
+            "pashto": "د بېلابېلو افقونو او فلکي محاسبې په اړه فقهي اختلاف شته. د خپلې ټولنې باوري مرجع تعقیب کړئ او شخړه یا تکفیر/تبدیع مه کوئ.",
+            "dari": "درباره اختلاف افق‌ها و محاسبات نجومی اختلاف فقهی وجود دارد. مرجع معتبر محل خود را پیروی کنید و از نزاع و طعن بپرهیزید."
+          }
+        }
+      ]
+    },
+    {
+      "id": "obligation",
+      "title": {
+        "arabic": "وجوب الصيام وشروطه",
+        "english": "Obligation and conditions",
+        "pashto": "د روژې فرضیت او شرطونه",
+        "dari": "وجوب و شرایط روزه"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "من يجب عليه الصوم",
+            "english": "Who must fast",
+            "pashto": "پر چا روژه فرض ده",
+            "dari": "بر چه کسی روزه واجب است"
+          },
+          "details": {
+            "arabic": "الأصل أن صيام رمضان فرض على المسلم البالغ العاقل القادر المقيم، مع مراعاة الأعذار الشرعية. الطفل قبل البلوغ غير مكلف، ويُعوّد برفق إذا أطاق بلا ضرر.",
+            "english": "Ramadan fasting is generally obligatory for an adult, sane, able Muslim who is resident, subject to valid concessions. A child before puberty is not obligated; gentle training is appropriate only if safe.",
+            "pashto": "د رمضان روژه پر بالغ، عاقل، توانمند او مقیم مسلمان فرض ده، د شرعي عذرونو په رعایت. نابالغ ماشوم مکلف نه دی؛ که زیان نه وي، په نرمۍ ورته عادت ورکول کېدای شي.",
+            "dari": "روزه رمضان بر مسلمان بالغ، عاقل، توانا و مقیم واجب است، با رعایت عذرهای شرعی. کودک پیش از بلوغ مکلف نیست؛ اگر زیان نداشته باشد، می‌توان او را به‌آرامی عادت داد."
+          }
+        },
+        {
+          "title": {
+            "arabic": "النية",
+            "english": "Intention",
+            "pashto": "نیت",
+            "dari": "نیت"
+          },
+          "details": {
+            "arabic": "النية محلها القلب ولا يشترط التلفظ بها. اختلف الفقهاء في توقيتها وهل تكفي نية واحدة للشهر أو تلزم لكل يوم؛ والأحوط تجديدها كل ليلة قبل الفجر وفق المذهب المتبع.",
+            "english": "Intention is in the heart; verbal wording is not required. Jurists differ on timing and whether one intention covers the month or each day requires one. A cautious practice is renewing it nightly before dawn, following one’s school.",
+            "pashto": "نیت د زړه عمل دی او په ژبه ویل یې شرط نه دي. د وخت او د یوې نیت د ټولې میاشتې یا د هرې ورځې د جلا نیت په اړه اختلاف شته. احتیاطي لاره هره شپه تر سهار مخکې د مذهب له مخې نیت تازه کول دي.",
+            "dari": "نیت عمل قلب است و گفتن آن شرط نیست. درباره زمان نیت و کافی‌بودن یک نیت برای ماه یا ضرورت نیت روزانه اختلاف است. راه احتیاط تجدید نیت هر شب پیش از فجر مطابق مذهب است."
+          }
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "title": {
+        "arabic": "وقت الصيام والسحور والإفطار",
+        "english": "Fasting times, suhoor and iftar",
+        "pashto": "د روژې وخت، پېشلمی او افطار",
+        "dari": "وقت روزه، سحری و افطار"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "بداية الصوم ونهايته",
+            "english": "Start and end of the fast",
+            "pashto": "د روژې پیل او پای",
+            "dari": "آغاز و پایان روزه"
+          },
+          "details": {
+            "arabic": "يبدأ الصوم بطلوع الفجر الصادق وينتهي بغروب الشمس. قال تعالى: ﴿وكلوا واشربوا حتى يتبين لكم الخيط الأبيض من الخيط الأسود من الفجر ثم أتموا الصيام إلى الليل﴾ (البقرة 2:187). استخدم توقيتاً موثوقاً لموقعك.",
+            "english": "Fasting begins at true dawn and ends at sunset (Qur’an 2:187). Use a reliable timetable for your location; dawn calculation methods may differ.",
+            "pashto": "روژه د رښتیني سهار په راختلو پیلېږي او د لمر په لوېدو ختمېږي (البقره ۲:۱۸۷). د خپل ځای باوري مهالوېش وکاروئ؛ د سهار د محاسبې طریقې توپیر لري.",
+            "dari": "روزه با سپیده‌دم صادق آغاز و با غروب آفتاب پایان می‌یابد (بقره ۲:۱۸۷). از تقویم معتبر محل خود استفاده کنید؛ روش‌های محاسبه فجر متفاوت است."
+          }
+        },
+        {
+          "title": {
+            "arabic": "السحور",
+            "english": "Suhoor",
+            "pashto": "پېشلمی",
+            "dari": "سحری"
+          },
+          "details": {
+            "arabic": "السحور سنة مباركة، ويستحب تأخيره إلى قرب الفجر من غير تجاوز وقته. قال ﷺ: «تسحروا فإن في السحور بركة» (البخاري 1923؛ مسلم 1095).",
+            "english": "Suhoor is a blessed Sunnah and is recommended near dawn without eating beyond true dawn (Bukhari 1923; Muslim 1095).",
+            "pashto": "پېشلمی برکت لرونکی سنت دی او تر سهار نږدې کول یې مستحب دي، خو د رښتیني سهار له وخت څخه باید تېر نه شي (بخاري ۱۹۲۳؛ مسلم ۱۰۹۵).",
+            "dari": "سحری سنتی پربرکت است و تأخیر آن تا نزدیک فجر مستحب است، بدون عبور از سپیده‌دم صادق (بخاری ۱۹۲۳؛ مسلم ۱۰۹۵)."
+          }
+        },
+        {
+          "title": {
+            "arabic": "الإفطار",
+            "english": "Iftar",
+            "pashto": "افطار",
+            "dari": "افطار"
+          },
+          "details": {
+            "arabic": "يستحب تعجيل الإفطار بعد تحقق الغروب، ويستحب الإفطار على تمر أو ماء. الدعاء عند الإفطار مشروع، مع التحقق من ثبوت الأسانيد وعدم الجزم بكل صيغة متداولة.",
+            "english": "Break the fast promptly after sunset is confirmed, preferably with dates or water. Supplication at iftar is encouraged; verify chain grading rather than treating every circulated formula as equally proven.",
+            "pashto": "د لمر لوېدو له ثبوت وروسته ژر افطار مستحب دی؛ په خرما یا اوبو افطار غوره دی. د افطار پر مهال دعا مشروع ده، خو د هرې خپرې شوې صیغې سند دې وڅېړل شي.",
+            "dari": "پس از اطمینان از غروب، افطار به‌موقع مستحب است؛ با خرما یا آب. دعا هنگام افطار مشروع است و باید درجه سندی هر عبارت رایج بررسی شود."
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalidators",
+      "title": {
+        "arabic": "مفسدات الصوم وما لا يفسده",
+        "english": "Invalidators and non-invalidators",
+        "pashto": "د روژې ماتوونکي او نه ماتوونکي",
+        "dari": "مبطلات و غیرمبطلات روزه"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "المبطلات الأساسية",
+            "english": "Main invalidators",
+            "pashto": "اصلي ماتوونکي",
+            "dari": "مبطلات اصلی"
+          },
+          "details": {
+            "arabic": "من المبطلات: الأكل والشرب عمداً، والجماع في نهار الصوم، والحيض والنفاس. وتعمد القيء مفسد عند جمهور الفقهاء. تختلف أحكام القضاء والكفارة بحسب السبب والمذهب والوقائع؛ اسأل عالماً عن الحالة الشخصية.",
+            "english": "Main invalidators include deliberate eating or drinking, intercourse during the fasting day, menstruation and postnatal bleeding. Deliberate vomiting invalidates according to the majority. Make-up and expiation depend on the facts and school; ask a scholar about a personal case.",
+            "pashto": "اصلي ماتوونکي قصدي خوراک او څښاک، د روژې په ورځ جماع، حیض او نفاس دي. د ډېری فقهاؤ له نظره قصدي کانګې هم روژه ماتوي. د قضا او کفارې حکم د پېښې، واقعې او مذهب له مخې توپیر لري؛ د شخصي حالت لپاره له عالم څخه پوښتنه وکړئ.",
+            "dari": "از مبطلات اصلی خوردن و نوشیدن عمدی، رابطه جنسی در روز روزه، حیض و نفاس است. بنا بر نظر اکثریت، استفراغ عمدی نیز روزه را باطل می‌کند. حکم قضا و کفاره به واقعه و مذهب بستگی دارد؛ برای مورد شخصی از عالم بپرسید."
+          }
+        },
+        {
+          "title": {
+            "arabic": "النسيان والاحتلام والاغتسال",
+            "english": "Forgetfulness, wet dreams and bathing",
+            "pashto": "هېره، احتلام او غسل",
+            "dari": "فراموشی، احتلام و غسل"
+          },
+          "details": {
+            "arabic": "من أكل أو شرب ناسياً فليتم صومه؛ ففي الحديث أن الله أطعمه وسقاه (البخاري 1933؛ مسلم 1155). الاحتلام غير الاختياري والاغتسال لا يبطلان الصوم، لكن قد يجب الغسل للصلاة.",
+            "english": "A person who eats or drinks forgetfully should complete the fast; the hadith says Allah fed and gave drink to that person (Bukhari 1933; Muslim 1155). An involuntary wet dream and bathing do not invalidate the fast, though ghusl may be required for prayer.",
+            "pashto": "څوک چې په هېره وخوري یا وڅښي، روژه دې بشپړه کړي؛ حدیث وايي الله هغه ته خوراک او څښاک ورکړی (بخاري ۱۹۳۳؛ مسلم ۱۱۵۵). بې‌اختیاره احتلام او غسل روژه نه ماتوي، خو د لمانځه لپاره غسل لازمېدای شي.",
+            "dari": "کسی که از روی فراموشی بخورد یا بنوشد، روزه را ادامه دهد؛ حدیث می‌گوید الله به او خورانده و نوشانده است (بخاری ۱۹۳۳؛ مسلم ۱۱۵۵). احتلام غیرارادی و غسل روزه را باطل نمی‌کند، اما برای نماز ممکن است غسل لازم باشد."
+          }
+        },
+        {
+          "title": {
+            "arabic": "الأدوية والإجراءات الطبية",
+            "english": "Medicines and medical procedures",
+            "pashto": "درمل او طبي کړنلارې",
+            "dari": "داروها و اقدامات پزشکی"
+          },
+          "details": {
+            "arabic": "قطرات العين والأذن والأنف، بخاخ الربو، الحقن، التحاميل وغسيل الكلى مسائل فيها تفصيل وخلاف فقهي معاصر. اعرض اسم العلاج ومكوناته وطريقة استعماله على طبيب وعالم موثوقين. لا توقف علاجاً ضرورياً من أجل الصوم.",
+            "english": "Eye, ear and nasal drops, inhalers, injections, suppositories and dialysis involve contemporary juristic detail and disagreement. Discuss the medicine, ingredients and method with a clinician and trusted scholar. Never stop essential treatment just to fast.",
+            "pashto": "د سترګو، غوږ او پوزې څاڅکي، سپرې، پیچکارۍ، شیافونه او ډایالېز معاصر فقهي اختلاف لري. د درمل نوم، مواد او طریقه له ډاکټر او باوري عالم سره شریکه کړئ. یوازې د روژې لپاره اړین علاج مه بندوئ.",
+            "dari": "قطره چشم، گوش و بینی، اسپری، تزریق، شیاف و دیالیز اختلاف فقهی معاصر دارند. نام، ترکیب و روش دارو را با پزشک و عالم معتبر در میان بگذارید. صرفاً برای روزه درمان ضروری را قطع نکنید."
+          }
+        }
+      ]
+    },
+    {
+      "id": "excuses",
+      "title": {
+        "arabic": "الأعذار والرخص",
+        "english": "Valid excuses and concessions",
+        "pashto": "شرعي عذرونه او رخصتونه",
+        "dari": "عذرها و رخصت‌های شرعی"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "المرض والسفر",
+            "english": "Illness and travel",
+            "pashto": "ناروغي او سفر",
+            "dari": "بیماری و سفر"
+          },
+          "details": {
+            "arabic": "يجوز الفطر للمريض إذا خاف ضرراً معتبراً أو زيادة المرض أو تأخر الشفاء، وللمسافر وفق شروط السفر الشرعي. من كان عذره مؤقتاً يقضي الأيام لاحقاً. تفاصيل السفر والأفضلية بين الصوم والفطر تختلف بين المذاهب.",
+            "english": "A sick person may break the fast when harm, worsening illness or delayed recovery is credibly feared. A traveler may use the concession when legal travel criteria are met. Temporary excuses require make-up fasts later. Details differ among schools.",
+            "pashto": "ناروغ د معتبر زیان، د ناروغۍ د زیاتېدو یا د رغېدو د ځنډ د وېرې پر مهال روژه ماتولی شي. مسافر د شرعي سفر د شرطونو له مخې رخصت لري. د لنډمهاله عذر لرونکي وروسته قضا راوړي؛ د مذهبونو ترمنځ تفصیل توپیر لري.",
+            "dari": "بیمار در صورت نگرانی معتبر از زیان یا تشدید بیماری می‌تواند افطار کند. مسافر با تحقق شرایط سفر شرعی رخصت دارد. صاحبان عذر موقت بعداً قضا می‌کنند؛ جزئیات میان مذاهب متفاوت است."
+          }
+        },
+        {
+          "title": {
+            "arabic": "الحمل والرضاع والحيض والنفاس",
+            "english": "Pregnancy, nursing, menstruation and postnatal bleeding",
+            "pashto": "امیندوارۍ، شیدې ورکول، حیض او نفاس",
+            "dari": "بارداری، شیردهی، حیض و نفاس"
+          },
+          "details": {
+            "arabic": "للحامل والمرضع الفطر عند خوف الضرر وفق التفصيل الفقهي، وتختلف أحكام القضاء والفدية بين المذاهب والحالات. لا تصوم الحائض والنفساء، وتقضيان الصوم بعد رمضان ولا تقضيان الصلاة.",
+            "english": "Pregnant and nursing women may break the fast when harm is credibly feared, subject to juristic detail; make-up and fidya rules differ. A menstruating or postpartum woman does not fast; she makes up missed fasts after Ramadan but not prayers.",
+            "pashto": "امیندواره او شیدې ورکوونکې ښځه د زیان د معتبرې وېرې پر مهال روژه ماتولی شي؛ د قضا او فدیې احکام توپیر لري. حائضه او نفساء روژه نه نیسي؛ وروسته د روژو قضا راوړي، خو لمونځونه نه قضا کوي.",
+            "dari": "زن باردار و شیرده در صورت نگرانی معتبر از زیان می‌تواند افطار کند؛ احکام قضا و فدیه متفاوت است. زن در حیض و نفاس روزه نمی‌گیرد؛ روزه‌ها را بعداً قضا می‌کند اما نمازها را قضا نمی‌کند."
+          }
+        },
+        {
+          "title": {
+            "arabic": "العجز الدائم",
+            "english": "Permanent inability",
+            "pashto": "دایمي ناتواني",
+            "dari": "ناتوانی دائمی"
+          },
+          "details": {
+            "arabic": "من عجز دائماً بسبب كبر أو مرض مزمن لا يُرجى شفاؤه، فعليه الفدية عند جمهور الفقهاء: إطعام مسكين عن كل يوم. مقدارها وطريقة دفعها وهل تدفع نقداً يرجع فيها إلى المذهب والجهة الشرعية المحلية.",
+            "english": "A person permanently unable to fast because of age or an incurable chronic illness generally gives fidya: feeding a needy person for each day. Amount and whether cash is accepted depend on the school and local authority.",
+            "pashto": "هغه څوک چې د زړښت یا نه رغېدونکې ناروغۍ له امله د تل لپاره روژه نه شي نیولی، د ډېری فقهاؤ له نظره د هرې ورځې په بدل کې مسکین ته خواړه ورکوي. اندازه او نغدي ورکړه د مذهب او ځایي مرجع له مخې ټاکل کېږي.",
+            "dari": "کسی که به‌سبب پیری یا بیماری درمان‌ناپذیر برای همیشه از روزه ناتوان باشد، بنا بر نظر اکثریت برای هر روز به نیازمند غذا می‌دهد. مقدار و پرداخت نقدی تابع مذهب و مرجع محل است."
+          }
+        }
+      ]
+    },
+    {
+      "id": "qada",
+      "title": {
+        "arabic": "القضاء والفدية والكفارة",
+        "english": "Make-up fasts, fidya and kaffara",
+        "pashto": "قضا، فدیه او کفاره",
+        "dari": "قضا، فدیه و کفاره"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "القضاء",
+            "english": "Make-up fasting",
+            "pashto": "قضا",
+            "dari": "قضای روزه"
+          },
+          "details": {
+            "arabic": "من أفطر لعذر مؤقت كالسفر أو المرض الذي يُرجى شفاؤه، يقضي عدد الأيام بعد رمضان. يستحب إكمال القضاء قبل رمضان التالي. اختلف الفقهاء في أثر التأخير إلى رمضان آخر مع القدرة وهل تلزم فدية معه.",
+            "english": "A person who misses fasts for a temporary excuse makes up the same number of days after Ramadan. It is prudent to finish before the next Ramadan. Jurists differ about delaying despite ability and whether fidya is also due.",
+            "pashto": "څوک چې د لنډمهاله عذر له امله روژه پرېږدي، د رمضان وروسته د هماغو ورځو قضا راوړي. غوره ده تر راتلونکي رمضان مخکې بشپړه شي. د ځنډ او فدیې په اړه اختلاف شته.",
+            "dari": "کسی که به‌سبب عذر موقت روزه نگرفته، پس از رمضان همان تعداد را قضا می‌کند. بهتر است پیش از رمضان بعدی تکمیل شود. درباره تأخیر و فدیه اختلاف وجود دارد."
+          }
+        },
+        {
+          "title": {
+            "arabic": "الفدية",
+            "english": "Fidya",
+            "pashto": "فدیه",
+            "dari": "فدیه"
+          },
+          "details": {
+            "arabic": "الفدية إطعام مسكين عن كل يوم في حالات العجز الدائم المعترف بها شرعاً. ليست بديلاً عاماً عن القضاء لمن يُرجى أن يقدر على الصوم لاحقاً.",
+            "english": "Fidya is feeding a needy person for each missed day in recognized cases of permanent inability. It is not a general substitute for make-up fasting if ability is expected to return.",
+            "pashto": "فدیه د شرعي دایمي ناتوانۍ په حالت کې د هرې ورځې په بدل کې مسکین ته خواړه ورکول دي. د هغه چا لپاره د قضا بدیل نه دی چې وروسته د روژې توان پیدا کوي.",
+            "dari": "فدیه در ناتوانی دائمیِ مورد تأیید شرع، اطعام نیازمند برای هر روز است. برای کسی که بعداً توان روزه می‌یابد، جایگزین قضا نیست."
+          }
+        },
+        {
+          "title": {
+            "arabic": "الكفارة",
+            "english": "Kaffara",
+            "pashto": "کفاره",
+            "dari": "کفاره"
+          },
+          "details": {
+            "arabic": "الكفارة لا تجب لمجرد كل إفطار. من أشهر أسبابها الجماع المتعمد في نهار رمضان بشروطه. ورد ترتيب العتق، ثم صيام شهرين متتابعين، ثم إطعام ستين مسكيناً عند العجز. تفاصيل التطبيق فقهية؛ اسأل عالماً قبل تحديدها.",
+            "english": "Kaffara is not required for every broken fast. A well-known cause is deliberate intercourse during a Ramadan day under specified conditions. Reports describe freeing a slave, then fasting two consecutive months, then feeding sixty needy people if unable. Ask a scholar about application.",
+            "pashto": "کفاره د هرې ماتې شوې روژې لپاره نه واجبېږي. مشهور سبب یې د رمضان په ورځ په ټاکلو شرطونو قصدي جماع ده. په روایت کې د غلام آزادول، بیا دوه پرله‌پسې میاشتې روژه او د ناتوانۍ پر مهال شپېتو مسکینانو ته خواړه ورکول راغلي. له عالم څخه پوښتنه وکړئ.",
+            "dari": "کفاره برای هر روزه باطل‌شده واجب نیست. از اسباب مشهور آن رابطه جنسی عمدی در روز رمضان با شرایط مشخص است. در روایت آزادکردن برده، سپس دو ماه روزه پی‌درپی و در صورت ناتوانی اطعام شصت نیازمند آمده است. درباره تطبیق از عالم بپرسید."
+          }
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "title": {
+        "arabic": "قيام رمضان والتراويح",
+        "english": "Ramadan night prayer and Tarawih",
+        "pashto": "د رمضان قیام او تراویح",
+        "dari": "قیام رمضان و تراویح"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "فضل القيام وعدد الركعات",
+            "english": "Virtue and number of rak‘ahs",
+            "pashto": "د قیام فضیلت او رکعتونه",
+            "dari": "فضیلت قیام و شمار رکعت‌ها"
+          },
+          "details": {
+            "arabic": "قيام رمضان سنة مؤكدة ويجوز جماعة أو فرادى. عدد الركعات محل خلاف معتبر، فلا يُنكر على من اتبع قولاً معتبراً. قال ﷺ: «من قام رمضان إيماناً واحتساباً غفر له ما تقدم من ذنبه» (البخاري 2009؛ مسلم 759).",
+            "english": "Ramadan night prayer is a strongly emphasized Sunnah and may be prayed in congregation or alone. The number of rak‘ahs is a recognized disagreement; do not condemn valid positions (Bukhari 2009; Muslim 759).",
+            "pashto": "د رمضان قیام مؤکد سنت دی او په جماعت یا یوازې ادا کېدای شي. د رکعتونو شمېر معتبر اختلافي مسئله ده؛ د معتبر قول پیروان مه غندوئ (بخاري ۲۰۰۹؛ مسلم ۷۵۹).",
+            "dari": "قیام رمضان سنت مؤکد است و می‌توان آن را با جماعت یا تنها خواند. شمار رکعت‌ها محل اختلاف معتبر است؛ پیروان دیدگاه معتبر را سرزنش نکنید (بخاری ۲۰۰۹؛ مسلم ۷۵۹)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "quran",
+      "title": {
+        "arabic": "القرآن في رمضان",
+        "english": "The Qur’an in Ramadan",
+        "pashto": "په رمضان کې قرآن",
+        "dari": "قرآن در رمضان"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "التلاوة والتدبر",
+            "english": "Recitation and reflection",
+            "pashto": "تلاوت او تدبر",
+            "dari": "تلاوت و تدبر"
+          },
+          "details": {
+            "arabic": "يستحب الإكثار من تلاوة القرآن وتدبره والعمل به في رمضان وسائر العام. لا يلزم ختمه عدداً معيناً ولا ينبغي أن تؤدي السرعة إلى تحريف اللفظ أو ترك الواجبات. كان جبريل يدارس النبي ﷺ القرآن في رمضان (البخاري 4998).",
+            "english": "Increase Qur’an recitation, reflection and practice. No fixed number of completions is obligatory; speed must not cause mispronunciation or neglect of duties. Jibril reviewed the Qur’an with the Prophet ﷺ in Ramadan (Bukhari 4998).",
+            "pashto": "په رمضان او ټول کال کې د قرآن تلاوت، تدبر او عمل زیاتول مستحب دي. د ختمونو ټاکلی شمېر فرض نه دی؛ چټکتیا باید تلفظ خراب نه کړي او واجبات ضایع نه کړي. جبرائیل په رمضان کې له رسول الله ﷺ سره قرآن تکراراوه (بخاري ۴۹۹۸).",
+            "dari": "افزایش تلاوت، تدبر و عمل به قرآن مستحب است. تعداد مشخصی ختم واجب نیست؛ سرعت نباید تلفظ را خراب یا واجبات را ضایع کند. جبرئیل در رمضان قرآن را با پیامبر ﷺ مرور می‌کرد (بخاری ۴۹۹۸)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "qadr",
+      "title": {
+        "arabic": "ليلة القدر",
+        "english": "Laylat al-Qadr",
+        "pashto": "د قدر شپه",
+        "dari": "شب قدر"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "فضلها ووقتها",
+            "english": "Virtue and timing",
+            "pashto": "فضیلت او وخت",
+            "dari": "فضیلت و زمان"
+          },
+          "details": {
+            "arabic": "ليلة القدر خير من ألف شهر (القدر 97:3)، وتُذكر في سياق الليلة المباركة (الدخان 44:3-4) عند المفسرين. تُطلب في العشر الأواخر وخاصة الليالي الوترية، ولا يُجزم بليلة واحدة ثابتة كل عام. يحييها المسلم بالصلاة والقرآن والدعاء والذكر والتوبة.",
+            "english": "Laylat al-Qadr is better than a thousand months (Qur’an 97:3) and is linked by commentators to the blessed night in Qur’an 44:3–4. Seek it in the last ten nights, especially odd nights; do not claim one fixed date every year. Spend the nights in prayer, Qur’an, supplication and repentance.",
+            "pashto": "د قدر شپه له زرو میاشتو غوره ده (القدر ۹۷:۳) او مفسرین یې د الدخان ۴۴:۳–۴ له برکتي شپې سره تړي. په وروستیو لسو شپو، په ځانګړي ډول طاقو شپو کې یې ولټوئ؛ هر کال یوه شپه په یقین مه ټاکئ. په لمونځ، قرآن، دعا او توبه یې ژوندۍ وساتئ.",
+            "dari": "شب قدر بهتر از هزار ماه است (قدر ۹۷:۳) و مفسران آن را به شب مبارک در دخان ۴۴:۳–۴ پیوند می‌دهند. در ده شب پایانی، به‌ویژه شب‌های فرد، جست‌وجو کنید؛ هر سال یک شب را قطعی ندانید. با نماز، قرآن، دعا و توبه زنده بدارید."
+          }
+        },
+        {
+          "title": {
+            "arabic": "دعاء ليلة القدر",
+            "english": "Supplication for Laylat al-Qadr",
+            "pashto": "د قدر شپې دعا",
+            "dari": "دعای شب قدر"
+          },
+          "details": {
+            "arabic": "سألت عائشة رضي الله عنها النبي ﷺ ماذا تقول إن وافقت ليلة القدر، فقال: «اللهم إنك عفو تحب العفو فاعف عني» (الترمذي 3513).",
+            "english": "Aishah asked what to say on Laylat al-Qadr; the Prophet ﷺ taught: “O Allah, You are Pardoning and love to pardon, so pardon me” (Tirmidhi 3513).",
+            "pashto": "عائشې رضي الله عنها وپوښتل چې د قدر په شپه څه ووایم؟ رسول الله ﷺ وفرمایل: اې الله! ته بښونکی یې او بښنه خوښوې، نو ما وبښه (ترمذي ۳۵۱۳).",
+            "dari": "عایشه پرسید در شب قدر چه بگویم؟ پیامبر ﷺ فرمود: خدایا، تو عفوکننده‌ای و عفو را دوست داری؛ پس مرا عفو کن (ترمذی ۳۵۱۳)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "itikaf",
+      "title": {
+        "arabic": "الاعتكاف",
+        "english": "I‘tikaf",
+        "pashto": "اعتکاف",
+        "dari": "اعتکاف"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "حقيقته ووقته",
+            "english": "Meaning and timing",
+            "pashto": "مانا او وخت",
+            "dari": "معنا و زمان"
+          },
+          "details": {
+            "arabic": "الاعتكاف لزوم المسجد بنية العبادة، ويستحب في العشر الأواخر. ثبت أن النبي ﷺ اعتكف العشر الأواخر حتى توفاه الله (البخاري 2026؛ مسلم 1172). شروطه ومبطلاته وأحكام الخروج تختلف بين المذاهب.",
+            "english": "I‘tikaf is remaining in a mosque with the intention of worship, especially recommended in the last ten days. The Prophet ﷺ observed it until his death (Bukhari 2026; Muslim 1172). Conditions and invalidators differ among schools.",
+            "pashto": "اعتکاف د عبادت په نیت په جومات کې پاتې کېدل دي او په وروستیو لسو ورځو کې مستحب دی. رسول الله ﷺ تر وفات پورې اعتکاف کاوه (بخاري ۲۰۲۶؛ مسلم ۱۱۷۲). شرطونه او ماتوونکي یې د مذهبونو له مخې توپیر لري.",
+            "dari": "اعتکاف ماندن در مسجد به نیت عبادت است و در ده روز پایانی مستحب‌تر است. پیامبر ﷺ تا وفات اعتکاف می‌کرد (بخاری ۲۰۲۶؛ مسلم ۱۱۷۲). شرایط و مبطلات آن میان مذاهب تفاوت دارد."
+          }
+        }
+      ]
+    },
+    {
+      "id": "charity",
+      "title": {
+        "arabic": "الصدقة وزكاة الفطر والزكاة",
+        "english": "Charity, Zakat al-Fitr and zakat",
+        "pashto": "صدقه، زکات الفطر او زکات",
+        "dari": "صدقه، زکات فطر و زکات"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "الصدقة",
+            "english": "Voluntary charity",
+            "pashto": "نفلي صدقه",
+            "dari": "صدقه مستحب"
+          },
+          "details": {
+            "arabic": "يستحب الإكثار من الصدقة وإطعام الطعام ومساعدة المحتاجين. كان النبي ﷺ أجود الناس، وكان أجود ما يكون في رمضان (البخاري 6).",
+            "english": "Give charity, feed people and help those in need. The Prophet ﷺ was especially generous in Ramadan (Bukhari 6).",
+            "pashto": "په رمضان کې صدقه، خلکو ته خواړه ورکول او له اړمنو سره مرسته کول مستحب دي. رسول الله ﷺ په رمضان کې ډېر سخي و (بخاري ۶).",
+            "dari": "صدقه، غذا دادن و کمک به نیازمندان در رمضان پسندیده است. پیامبر ﷺ در رمضان بسیار سخاوتمند بود (بخاری ۶)."
+          }
+        },
+        {
+          "title": {
+            "arabic": "زكاة الفطر",
+            "english": "Zakat al-Fitr",
+            "pashto": "زکات الفطر",
+            "dari": "زکات فطر"
+          },
+          "details": {
+            "arabic": "زكاة الفطر صدقة واجبة في ختام رمضان، طعمة للمساكين وطهرة للصائم. ورد تقديرها بصاع من طعام. اختلف الفقهاء فيمن تجب عليه وفي إخراج القيمة نقداً. ينبغي إيصالها للمستحق قبل صلاة العيد (البخاري 1503؛ مسلم 984).",
+            "english": "Zakat al-Fitr is an obligatory charity at the end of Ramadan, food for the poor and purification for the fasting person. Reports specify a sa‘ of staple food. Jurists differ on liability and cash payment. It should reach recipients before Eid prayer (Bukhari 1503; Muslim 984).",
+            "pashto": "زکات الفطر د رمضان په پای کې واجبه صدقه ده، د مسکینانو د خوراک او د روژه‌نیونکي د پاکوالي لپاره. یو صاع خوراک یې اندازه ده؛ د نغدو پیسو په اړه اختلاف شته. د اختر له لمانځه مخکې دې مستحق ته ورسېږي (بخاري ۱۵۰۳؛ مسلم ۹۸۴).",
+            "dari": "زکات فطر صدقه واجب پایان رمضان، برای خوراک نیازمندان و پاکی روزه‌دار است. مقدار روایی آن یک صاع غذاست؛ درباره پرداخت نقدی اختلاف است. باید پیش از نماز عید به مستحق برسد (بخاری ۱۵۰۳؛ مسلم ۹۸۴)."
+          }
+        },
+        {
+          "title": {
+            "arabic": "زكاة المال",
+            "english": "Zakat on wealth",
+            "pashto": "د مال زکات",
+            "dari": "زکات مال"
+          },
+          "details": {
+            "arabic": "زكاة المال فريضة مستقلة عن زكاة الفطر، وتجب عند تحقق النصاب والحول في الأموال التي يشترط فيها الحول. تختلف التفاصيل بحسب نوع المال، ولا يلزم أن يكون موعدها رمضان.",
+            "english": "Zakat on wealth is separate from Zakat al-Fitr. It is due when nisab and, where required, a lunar year are completed. Details depend on asset type; it need not fall due in Ramadan.",
+            "pashto": "د مال زکات له زکات الفطر څخه جلا فرض دی. د نصاب او په اړوندو مالونو کې د قمري کال په پوره کېدو واجبېږي. تفصیل د مال له ډول سره تړاو لري؛ نېټه یې لازماً رمضان نه وي.",
+            "dari": "زکات مال از زکات فطر جدا است. با تحقق نصاب و گذشت سال قمری در اموالی که لازم است واجب می‌شود. جزئیات به نوع دارایی بستگی دارد و موعد آن لزوماً رمضان نیست."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ethics",
+      "title": {
+        "arabic": "آداب الصيام وأخلاقه",
+        "english": "Ethics and manners of fasting",
+        "pashto": "د روژې اخلاق او آداب",
+        "dari": "اخلاق و آداب روزه"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "حفظ اللسان والجوارح",
+            "english": "Guarding speech and conduct",
+            "pashto": "د ژبې او کړنو ساتنه",
+            "dari": "حفظ زبان و رفتار"
+          },
+          "details": {
+            "arabic": "الصوم ليس ترك الطعام والشراب فقط؛ بل يشمل ترك الكذب والغيبة والنميمة والسب والشجار وسائر المحرمات. قال ﷺ: «من لم يدع قول الزور والعمل به... فليس لله حاجة في أن يدع طعامه وشرابه» (البخاري 1903).",
+            "english": "Fasting is more than abstaining from food and drink. Avoid lies, backbiting, gossip, insults, quarrels and other sins. The Prophet ﷺ warned against persisting in false speech while fasting (Bukhari 1903).",
+            "pashto": "روژه یوازې له خوراک او څښاک ډډه نه ده؛ دروغ، غیبت، چغلي، ښکنځل او شخړې هم پرېږدئ. رسول الله ﷺ د دروغو په اړه خبرداری ورکړی (بخاري ۱۹۰۳).",
+            "dari": "روزه تنها ترک خوردن و نوشیدن نیست؛ دروغ، غیبت، سخن‌چینی، دشنام و دعوا را ترک کنید. پیامبر ﷺ درباره گفتار باطل هشدار داد (بخاری ۱۹۰۳)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "eid",
+      "title": {
+        "arabic": "عيد الفطر",
+        "english": "Eid al-Fitr",
+        "pashto": "کوچنی اختر",
+        "dari": "عید فطر"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "أحكام العيد",
+            "english": "Eid practices",
+            "pashto": "د اختر کړنې",
+            "dari": "اعمال عید"
+          },
+          "details": {
+            "arabic": "يثبت العيد بدخول شوال، ويحرم صوم يوم العيد. يشرع الغسل والتكبير وصلاة العيد وصلة الرحم والفرح المباح. وقت الصلاة وحكمها وبعض تفاصيل التكبير تختلف بين المذاهب. من السنة أكل تمرات وتراً قبل الخروج للصلاة (البخاري 953).",
+            "english": "Eid begins with Shawwal; fasting on Eid day is prohibited. Ghusl, takbir, Eid prayer, family ties and lawful celebration are prescribed. Prayer details differ among schools. Eating an odd number of dates before leaving for prayer is Sunnah (Bukhari 953).",
+            "pashto": "اختر د شوال په ثبوت پیلېږي او د اختر په ورځ روژه حرامه ده. غسل، تکبیر، د اختر لمونځ، خپلوي او روا خوښي مشروع دي. د لمانځه تفصیل د مذهبونو له مخې توپیر لري. تر وتلو مخکې طاق خرما خوړل سنت دي (بخاري ۹۵۳).",
+            "dari": "عید با ثبوت شوال آغاز می‌شود و روزه در روز عید حرام است. غسل، تکبیر، نماز عید، صله رحم و شادی مشروع است. جزئیات نماز میان مذاهب تفاوت دارد. خوردن تعداد فرد خرما پیش از رفتن سنت است (بخاری ۹۵۳)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "title": {
+        "arabic": "الصحة والسلامة",
+        "english": "Health and safety",
+        "pashto": "روغتیا او خوندیتوب",
+        "dari": "سلامت و ایمنی"
+      },
+      "topics": [
+        {
+          "title": {
+            "arabic": "عدم الإضرار بالنفس",
+            "english": "Avoiding harm",
+            "pashto": "ځان ته زیان نه رسول",
+            "dari": "پرهیز از آسیب به خود"
+          },
+          "details": {
+            "arabic": "لا يجوز تعريض النفس لهلاك أو ضرر شديد من أجل الصوم. من يتناول أدوية منتظمة أو يعاني مرضاً مزمناً كالسُّكري أو مرض الكلى، فليخطط مع طبيبه قبل رمضان وليستفت عالماً في الرخصة. لا توقف الدواء ولا تغير الجرعة من تلقاء نفسك.",
+            "english": "Do not expose yourself to death or serious harm to fast. Anyone taking regular medication or living with diabetes, kidney disease or another chronic condition should plan with a clinician and seek religious guidance. Do not stop or change medication on your own.",
+            "pashto": "د روژې لپاره ځان مرګ یا سخت زیان ته مه اچوئ. د منظم درمل، شکر یا پښتورګو ناروغۍ لرونکي دې له ډاکټر سره پلان او له عالم څخه د رخصت پوښتنه وکړي. درمل په خپله مه بندوئ یا یې مقدار مه بدلوئ.",
+            "dari": "برای روزه خود را در معرض مرگ یا آسیب جدی قرار ندهید. مصرف‌کنندگان داروی منظم یا مبتلایان به دیابت و بیماری کلیه با پزشک برنامه‌ریزی و از عالم درباره رخصت پرس‌وجو کنند. دارو را خودسرانه قطع یا تغییر ندهید."
+          }
+        },
+        {
+          "title": {
+            "arabic": "الجفاف والعمل الشاق",
+            "english": "Dehydration and strenuous work",
+            "pashto": "د اوبو کمښت او سخت کار",
+            "dari": "کم‌آبی و کار سنگین"
+          },
+          "details": {
+            "arabic": "اشرب ماءً كافياً بين الإفطار والسحور، وتجنب الإفراط في الكافيين والملح وخذ قسطاً من الراحة. عند الإغماء أو الارتباك أو الجفاف الشديد اطلب المساعدة الطبية فوراً واستعمل الرخصة عند الحاجة.",
+            "english": "Drink enough water between iftar and suhoor, avoid excessive caffeine and salt, and rest. If fainting, confusion or severe dehydration occurs, seek medical help immediately and use the concession when needed.",
+            "pashto": "د افطار او پېشلمي ترمنځ کافي اوبه وڅښئ، له ډېر کافین او مالګې ډډه وکړئ او استراحت وکړئ. د بې‌هوښۍ، ګنګسوالي یا سختې وچکالۍ پر مهال سمدستي طبي مرسته وغواړئ او رخصت وکاروئ.",
+            "dari": "میان افطار و سحری آب کافی بنوشید، از کافئین و نمک زیاد پرهیز و استراحت کنید. در صورت غش، گیجی یا کم‌آبی شدید فوراً کمک پزشکی بگیرید و از رخصت استفاده کنید."
+          }
+        }
+      ]
+    }
+  ],
+  "daily_checklist": [
+    {
+      "title": {
+        "arabic": "قبل الفجر",
+        "english": "Before dawn",
+        "pashto": "له سهار مخکې",
+        "dari": "پیش از فجر"
+      },
+      "items": [
+        {
+          "arabic": "النية وفق المذهب المتبع.",
+          "english": "Intend to fast according to the school followed.",
+          "pashto": "د خپل مذهب له مخې نیت وکړئ.",
+          "dari": "مطابق مذهب خود نیت کنید."
+        },
+        {
+          "arabic": "تناول السحور وشرب الماء باعتدال.",
+          "english": "Eat suhoor and drink water moderately.",
+          "pashto": "پېشلمی او په اعتدال اوبه وڅښئ.",
+          "dari": "سحری بخورید و به‌اندازه آب بنوشید."
+        },
+        {
+          "arabic": "التوقف عند الفجر الصادق.",
+          "english": "Stop at true dawn.",
+          "pashto": "د رښتیني سهار پر مهال درېږئ.",
+          "dari": "با سپیده‌دم صادق توقف کنید."
+        }
+      ]
+    },
+    {
+      "title": {
+        "arabic": "أثناء النهار",
+        "english": "During the day",
+        "pashto": "د ورځې په اوږدو کې",
+        "dari": "در طول روز"
+      },
+      "items": [
+        {
+          "arabic": "أداء الصلوات في أوقاتها.",
+          "english": "Pray on time.",
+          "pashto": "لمونځونه پر وخت ادا کړئ.",
+          "dari": "نمازها را به‌موقع ادا کنید."
+        },
+        {
+          "arabic": "حفظ اللسان والجوارح.",
+          "english": "Guard speech and conduct.",
+          "pashto": "ژبه او کړنې وساتئ.",
+          "dari": "زبان و رفتار را حفظ کنید."
+        },
+        {
+          "arabic": "القرآن والذكر والصدقة بحسب الاستطاعة.",
+          "english": "Qur’an, remembrance and charity as able.",
+          "pashto": "د توان مطابق قرآن، ذکر او صدقه.",
+          "dari": "به اندازه توان قرآن، ذکر و صدقه."
+        }
+      ]
+    },
+    {
+      "title": {
+        "arabic": "عند الغروب",
+        "english": "At sunset",
+        "pashto": "د لمر لوېدو پر مهال",
+        "dari": "هنگام غروب"
+      },
+      "items": [
+        {
+          "arabic": "تحقق دخول المغرب.",
+          "english": "Confirm sunset.",
+          "pashto": "د لمر لوېدل تایید کړئ.",
+          "dari": "از غروب اطمینان کنید."
+        },
+        {
+          "arabic": "تعجيل الإفطار.",
+          "english": "Break the fast promptly.",
+          "pashto": "ژر افطار وکړئ.",
+          "dari": "به‌موقع افطار کنید."
+        },
+        {
+          "arabic": "أداء صلاة المغرب.",
+          "english": "Pray Maghrib.",
+          "pashto": "د ماښام لمونځ ادا کړئ.",
+          "dari": "نماز مغرب را ادا کنید."
+        }
+      ]
+    },
+    {
+      "title": {
+        "arabic": "في الليل",
+        "english": "At night",
+        "pashto": "د شپې",
+        "dari": "در شب"
+      },
+      "items": [
+        {
+          "arabic": "العشاء والتراويح بحسب الاستطاعة.",
+          "english": "Isha and Tarawih as able.",
+          "pashto": "د ماخوستن او تراویح لمونځ.",
+          "dari": "نماز عشا و تراویح."
+        },
+        {
+          "arabic": "الدعاء والاستغفار والقرآن.",
+          "english": "Supplication, seeking forgiveness and Qur’an.",
+          "pashto": "دعا، استغفار او قرآن.",
+          "dari": "دعا، استغفار و قرآن."
+        },
+        {
+          "arabic": "الاستعداد للسحور والنوم الكافي.",
+          "english": "Prepare for suhoor and sleep adequately.",
+          "pashto": "پېشلمي ته چمتووالی او کافي خوب.",
+          "dari": "آمادگی برای سحری و خواب کافی."
+        }
+      ]
+    }
+  ],
+  "common_mistakes": [
+    {
+      "arabic": "اعتقاد أن رمضان ثلاثون يوماً دائماً؛ والصحيح أنه 29 أو 30 يوماً.",
+      "english": "Assuming Ramadan is always thirty days; it can be twenty-nine or thirty.",
+      "pashto": "دا ګومان چې رمضان تل ۳۰ ورځې وي؛ ۲۹ یا ۳۰ ورځې کېدای شي.",
+      "dari": "این تصور که رمضان همیشه سی روز است؛ ممکن است ۲۹ یا ۳۰ روز باشد."
+    },
+    {
+      "arabic": "ترك السحور ظناً أنه غير مهم.",
+      "english": "Skipping suhoor because it is thought unimportant.",
+      "pashto": "د پېشلمي پرېښودل په دې ګومان چې مهم نه دی.",
+      "dari": "ترک سحری به تصور بی‌اهمیت‌بودن آن."
+    },
+    {
+      "arabic": "تأخير الإفطار بلا سبب بعد تحقق الغروب.",
+      "english": "Needlessly delaying iftar after sunset.",
+      "pashto": "د لمر لوېدو وروسته بې‌سببه افطار ځنډول.",
+      "dari": "تأخیر بی‌دلیل افطار پس از غروب."
+    },
+    {
+      "arabic": "نسبة أحاديث أو أدعية غير ثابتة إلى النبي ﷺ.",
+      "english": "Attributing unverified hadith or supplications to the Prophet ﷺ.",
+      "pashto": "نا ثابت حدیثونه او دعاوې رسول الله ﷺ ته منسوبول.",
+      "dari": "نسبت‌دادن احادیث یا دعاهای اثبات‌نشده به پیامبر ﷺ."
+    },
+    {
+      "arabic": "الاكتفاء بالفدية لمن يرجى شفاؤه أو قدرته على القضاء.",
+      "english": "Paying fidya instead of making up missed fasts when recovery or ability is expected.",
+      "pashto": "د هغه چا لپاره د فدیې ورکول چې د رغېدو یا قضا توان لري.",
+      "dari": "پرداخت فدیه به‌جای قضا برای کسی که امکان بهبودی یا توان قضا دارد."
+    },
+    {
+      "arabic": "إيقاف الأدوية المزمنة أو تغيير جرعاتها دون إشراف طبي.",
+      "english": "Stopping chronic medications or altering doses without medical supervision.",
+      "pashto": "د ډاکټر له سلا پرته د دوامدارو درملو بندول یا د مقدار بدلول.",
+      "dari": "قطع یا تغییر دوز داروهای مزمن بدون نظارت پزشک."
+    }
+  ],
+  "quran_index": [
+    {
+      "reference": "Qur’an 2:183-187",
+      "topic": {
+        "arabic": "فرضية الصيام وأحكامه ورخصه",
+        "english": "Obligation, rules and concessions of fasting",
+        "pashto": "د روژې فرضیت، احکام او رخصتونه",
+        "dari": "وجوب، احکام و رخصت‌های روزه"
+      }
+    },
+    {
+      "reference": "Qur’an 97:1-5",
+      "topic": {
+        "arabic": "ليلة القدر",
+        "english": "Laylat al-Qadr",
+        "pashto": "د قدر شپه",
+        "dari": "شب قدر"
+      }
+    },
+    {
+      "reference": "Qur’an 44:3-6",
+      "topic": {
+        "arabic": "الليلة المباركة",
+        "english": "The blessed night",
+        "pashto": "برکتي شپه",
+        "dari": "شب مبارک"
+      }
+    },
+    {
+      "reference": "Qur’an 2:261-274",
+      "topic": {
+        "arabic": "الإنفاق والصدقة",
+        "english": "Spending and charity",
+        "pashto": "انفاق او صدقه",
+        "dari": "انفاق و صدقه"
+      }
+    }
+  ],
+  "hadith_index": [
+    {
+      "reference": "Sahih al-Bukhari 1903",
+      "topic": {
+        "arabic": "ترك قول الزور والعمل به",
+        "english": "Abandoning false speech and conduct",
+        "pashto": "د دروغو وینا او عمل پرېښودل",
+        "dari": "ترک گفتار و عمل باطل"
+      }
+    },
+    {
+      "reference": "Sahih al-Bukhari 1909; Sahih Muslim 1081",
+      "topic": {
+        "arabic": "رؤية الهلال",
+        "english": "Moon sighting",
+        "pashto": "د هلال لیدل",
+        "dari": "رؤیت هلال"
+      }
+    },
+    {
+      "reference": "Sahih al-Bukhari 1923; Sahih Muslim 1095",
+      "topic": {
+        "arabic": "بركة السحور",
+        "english": "Blessing of suhoor",
+        "pashto": "د پېشلمي برکت",
+        "dari": "برکت سحری"
+      }
+    },
+    {
+      "reference": "Sahih al-Bukhari 1933; Sahih Muslim 1155",
+      "topic": {
+        "arabic": "الأكل نسياناً",
+        "english": "Eating forgetfully",
+        "pashto": "په هېره خوراک",
+        "dari": "خوردن از روی فراموشی"
+      }
+    },
+    {
+      "reference": "Sahih al-Bukhari 2009; Sahih Muslim 759",
+      "topic": {
+        "arabic": "قيام رمضان",
+        "english": "Ramadan night prayer",
+        "pashto": "د رمضان قیام",
+        "dari": "قیام رمضان"
+      }
+    },
+    {
+      "reference": "Sahih al-Bukhari 2026; Sahih Muslim 1172",
+      "topic": {
+        "arabic": "اعتكاف العشر الأواخر",
+        "english": "I‘tikaf in the last ten days",
+        "pashto": "په وروستیو لسو ورځو کې اعتکاف",
+        "dari": "اعتکاف ده روز پایانی"
+      }
+    },
+    {
+      "reference": "Sahih al-Bukhari 1503; Sahih Muslim 984",
+      "topic": {
+        "arabic": "زكاة الفطر",
+        "english": "Zakat al-Fitr",
+        "pashto": "زکات الفطر",
+        "dari": "زکات فطر"
+      }
+    },
+    {
+      "reference": "Sahih al-Bukhari 6",
+      "topic": {
+        "arabic": "جود النبي ﷺ في رمضان",
+        "english": "Generosity of the Prophet ﷺ in Ramadan",
+        "pashto": "په رمضان کې د رسول الله ﷺ سخاوت",
+        "dari": "سخاوت پیامبر ﷺ در رمضان"
+      }
+    },
+    {
+      "reference": "Sahih al-Bukhari 953",
+      "topic": {
+        "arabic": "الأكل قبل صلاة العيد",
+        "english": "Eating before Eid prayer",
+        "pashto": "د اختر له لمانځه مخکې خوراک",
+        "dari": "خوردن پیش از نماز عید"
+      }
+    },
+    {
+      "reference": "Sahih al-Bukhari 4998",
+      "topic": {
+        "arabic": "مدارسة القرآن في رمضان",
+        "english": "Reviewing the Qur’an in Ramadan",
+        "pashto": "په رمضان کې د قرآن تکرار",
+        "dari": "مرور قرآن در رمضان"
+      }
+    },
+    {
+      "reference": "Jami‘ at-Tirmidhi 3513",
+      "topic": {
+        "arabic": "دعاء ليلة القدر",
+        "english": "Supplication for Laylat al-Qadr",
+        "pashto": "د قدر شپې دعا",
+        "dari": "دعای شب قدر"
+      }
+    }
+  ],
+  "glossary": [
+    {
+      "term": "sawm",
+      "translation": {
+        "arabic": "الصوم",
+        "english": "Fasting",
+        "pashto": "روژه",
+        "dari": "روزه"
+      }
+    },
+    {
+      "term": "taqwa",
+      "translation": {
+        "arabic": "التقوى",
+        "english": "God-consciousness / piety",
+        "pashto": "تقوا",
+        "dari": "تقوا"
+      }
+    },
+    {
+      "term": "suhur",
+      "translation": {
+        "arabic": "السحور",
+        "english": "Pre-dawn meal",
+        "pashto": "پېشلمی",
+        "dari": "سحری"
+      }
+    },
+    {
+      "term": "iftar",
+      "translation": {
+        "arabic": "الإفطار",
+        "english": "Breaking the fast",
+        "pashto": "روژه ماتول / افطار",
+        "dari": "افطار"
+      }
+    },
+    {
+      "term": "ghusl",
+      "translation": {
+        "arabic": "الغسل",
+        "english": "Ritual full bath",
+        "pashto": "غسل",
+        "dari": "غسل"
+      }
+    },
+    {
+      "term": "qada",
+      "translation": {
+        "arabic": "القضاء",
+        "english": "Making up a missed fast",
+        "pashto": "قضا",
+        "dari": "قضای روزه"
+      }
+    },
+    {
+      "term": "fidya",
+      "translation": {
+        "arabic": "الفدية",
+        "english": "Compensatory feeding",
+        "pashto": "فدیه",
+        "dari": "فدیه"
+      }
+    },
+    {
+      "term": "kaffara",
+      "translation": {
+        "arabic": "الكفارة",
+        "english": "Expiation",
+        "pashto": "کفاره",
+        "dari": "کفاره"
+      }
+    },
+    {
+      "term": "nisab",
+      "translation": {
+        "arabic": "النصاب",
+        "english": "Minimum threshold for zakat",
+        "pashto": "نصاب",
+        "dari": "نصاب"
+      }
+    },
+    {
+      "term": "sa",
+      "translation": {
+        "arabic": "الصاع",
+        "english": "Traditional measure of volume",
+        "pashto": "صاع",
+        "dari": "صاع"
+      }
+    },
+    {
+      "term": "tarawih",
+      "translation": {
+        "arabic": "التراويح",
+        "english": "Ramadan night prayer",
+        "pashto": "تراویح",
+        "dari": "تراویح"
+      }
+    },
+    {
+      "term": "itikaf",
+      "translation": {
+        "arabic": "الاعتكاف",
+        "english": "Devotional retreat",
+        "pashto": "اعتکاف",
+        "dari": "اعتکاف"
+      }
+    },
+    {
+      "term": "laylat_al_qadr",
+      "translation": {
+        "arabic": "ليلة القدر",
+        "english": "The Night of Decree",
+        "pashto": "د قدر شپه",
+        "dari": "شب قدر"
+      }
+    },
+    {
+      "term": "zakat_al_fitr",
+      "translation": {
+        "arabic": "زكاة الفطر",
+        "english": "End-of-Ramadan charity",
+        "pashto": "زکات الفطر",
+        "dari": "زکات فطر"
+      }
+    }
+  ],
+  "source_methodology": {
+    "arabic": "القرآن الكريم هو الأصل، ولا سيما البقرة 183-187 وسورة القدر. تُذكر الأحاديث مع إحالاتها؛ وينبغي مراجعة النص الكامل والدرجة عند الاستدلال التفصيلي. تُعرض المسائل الفقهية مع بيان الخلاف المعتبر.",
+    "english": "The Qur’an is the primary source, especially Al-Baqarah 2:183–187 and Surah al-Qadr. Hadith are cited by collection and number; consult full text and grading for detailed argument. Recognized juristic differences are identified.",
+    "pashto": "اصلي سرچینه قرآن کریم دی، په ځانګړي ډول البقره ۱۸۳–۱۸۷ او سورة القدر. حدیثونه په حوالو یاد شوي؛ بشپړ متن او درجه وڅېړئ. معتبر فقهي اختلافونه څرګند شوي.",
+    "dari": "منبع اصلی قرآن کریم، به‌ویژه بقره ۱۸۳ تا ۱۸۷ و سوره قدر است. احادیث با ارجاع آمده‌اند؛ متن کامل و درجه را بررسی کنید. اختلاف معتبر فقهی بیان شده است."
+  },
+  "sources": [
+    {
+      "title": "Qur’an 2:183-187",
+      "url": "https://quran.com/2/183-187",
+      "type": "quran"
+    },
+    {
+      "title": "Qur’an 2:261-274",
+      "url": "https://quran.com/2/261-274",
+      "type": "quran"
+    },
+    {
+      "title": "Qur’an 44:3-6",
+      "url": "https://quran.com/44/3-6",
+      "type": "quran"
+    },
+    {
+      "title": "Qur’an 97",
+      "url": "https://quran.com/97",
+      "type": "quran"
+    },
+    {
+      "title": "Sahih al-Bukhari, Book of Fasting",
+      "url": "https://sunnah.com/bukhari/30",
+      "type": "hadith"
+    },
+    {
+      "title": "Sahih Muslim, Book of Fasting",
+      "url": "https://sunnah.com/muslim/13",
+      "type": "hadith"
+    },
+    {
+      "title": "Sahih al-Bukhari, Virtues of Laylat al-Qadr",
+      "url": "https://sunnah.com/bukhari/32",
+      "type": "hadith"
+    },
+    {
+      "title": "Sahih al-Bukhari, I‘tikaf",
+      "url": "https://sunnah.com/bukhari/33",
+      "type": "hadith"
+    },
+    {
+      "title": "Sahih al-Bukhari 6",
+      "url": "https://sunnah.com/bukhari:6",
+      "type": "hadith"
+    },
+    {
+      "title": "Sahih al-Bukhari 953",
+      "url": "https://sunnah.com/bukhari:953",
+      "type": "hadith"
+    },
+    {
+      "title": "Sahih al-Bukhari 1503",
+      "url": "https://sunnah.com/bukhari:1503",
+      "type": "hadith"
+    },
+    {
+      "title": "Sahih Muslim 984",
+      "url": "https://sunnah.com/muslim:984",
+      "type": "hadith"
+    },
+    {
+      "title": "Sahih al-Bukhari 4998",
+      "url": "https://sunnah.com/bukhari:4998",
+      "type": "hadith"
+    },
+    {
+      "title": "Jami‘ at-Tirmidhi 3513",
+      "url": "https://sunnah.com/tirmidhi:3513",
+      "type": "hadith"
+    }
+  ],
+  "disclaimer": {
+    "arabic": "هذا مرجع تعليمي عام وليس فتوى شخصية. في الحالات الطبية أو الحمل والرضاعة أو الأدوية أو الكفارة والفدية، استشر طبيباً مؤهلاً وعالماً موثوقاً.",
+    "english": "This is a general educational reference, not a personal fatwa. For medical conditions, pregnancy, nursing, medication, kaffara or fidya, consult a qualified clinician and trusted scholar.",
+    "pashto": "دا عمومي تعلیمي مرجع دی، شخصي فتوا نه ده. د ناروغۍ، امیندوارۍ، شیدو ورکولو، درملو، کفارې او فدیې په اړه له ډاکټر او باوري عالم سره مشوره وکړئ.",
+    "dari": "این مرجع آموزشی عمومی است، نه فتوای شخصی. درباره بیماری، بارداری، شیردهی، دارو، کفاره یا فدیه با پزشک و عالم معتبر مشورت کنید."
+  },
+  "revision_metadata": {
+    "status": "Revised multilingual edition; scholarly and native-language review recommended",
+    "languages": [
+      "Arabic",
+      "English",
+      "Pashto",
+      "Dari"
+    ],
+    "notes": [
+      "Added explicit RTL/LTR text_directions metadata for UI rendering.",
+      "Completed Pashto and Dari translations where phrasing or clauses were truncated.",
+      "Expanded common_mistakes, hadith_index, glossary, and sources to cover all referenced texts.",
+      "Hadith numbering and grading can vary by edition; verify exact matn and chain before publication."
+    ]
+  }
+}

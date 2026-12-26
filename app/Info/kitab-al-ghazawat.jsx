@@ -15,6 +15,7 @@ import {
   getKitabLabel,
 } from "../../components/InfoBookPage";
 import {
+  getKitabLocalizedField,
   getKitabLocalizedText,
   hasSelectedLanguageContent,
 } from "../../components/infoBookLocalization";
@@ -41,6 +42,7 @@ const EXTRA_GHAZAWAT_FIELDS = [
   ["catalogue_scope", "Catalogue Scope"],
   ["other_major_events_scope", "Other Major Events Scope"],
   ["revision_metadata", "Revision Metadata"],
+  ["multilingual_translation_policy", "Multilingual Translation Policy"],
 ];
 const PRIMARY_EVENT_FIELDS = new Set([
   "commander",
@@ -52,10 +54,15 @@ const PRIMARY_EVENT_FIELDS = new Set([
 const HIDDEN_EVENT_FIELDS = new Set([
   "id",
   "name",
+  "name_multilingual",
   "year",
   "details",
   "outcome",
   "traditional_sequence_number",
+  "event_kind",
+  "combat_status",
+  "combat_classification",
+  "translation_review_status",
 ]);
 const MAJOR_GHAZAWAT_TITLES = {
   english: "Major Ghazawat",
@@ -73,17 +80,34 @@ const CampaignCard = React.memo(function CampaignCard({
 }) {
   const [detailsExpanded, setDetailsExpanded] = React.useState(false);
   const localizedTitle = getDisplayText(event.name, languageField);
-  const localizedYear = getDisplayText(event.year, languageField);
-  const localizedDetails = getDisplayText(event.details, languageField);
-  const localizedOutcome = getDisplayText(event.outcome, languageField);
+  const localizedYear = getDisplayText(
+    getLocalizedEventField(event, "year", languageField),
+    languageField,
+  );
+  const localizedDetails = getDisplayText(
+    getLocalizedEventField(event, "details", languageField),
+    languageField,
+  );
+  const localizedOutcome = getDisplayText(
+    getLocalizedEventField(event, "outcome", languageField),
+    languageField,
+  );
   const primaryFields = Object.fromEntries(
-    Object.entries(event).filter(([key]) => PRIMARY_EVENT_FIELDS.has(key)),
+    Object.entries(event)
+      .filter(([key]) => PRIMARY_EVENT_FIELDS.has(key))
+      .map(([key]) => [key, getLocalizedEventField(event, key, languageField)])
+      .filter(([, value]) => value !== undefined && value !== ""),
   );
   const additionalFields = Object.fromEntries(
-    Object.entries(event).filter(
-      ([key]) =>
-        !HIDDEN_EVENT_FIELDS.has(key) && !PRIMARY_EVENT_FIELDS.has(key),
-    ),
+    Object.entries(event)
+      .filter(
+        ([key]) =>
+          !HIDDEN_EVENT_FIELDS.has(key) &&
+          !key.endsWith("_translations") &&
+          !PRIMARY_EVENT_FIELDS.has(key),
+      )
+      .map(([key]) => [key, getLocalizedEventField(event, key, languageField)])
+      .filter(([, value]) => value !== undefined && value !== ""),
   );
   const hasAdditionalFields = hasSelectedLanguageContent(
     additionalFields,
@@ -201,6 +225,7 @@ const CampaignCard = React.memo(function CampaignCard({
             theme={theme}
             textAlign={textAlign}
             writingDir={writingDir}
+            selectedLanguageValue
           />
         </View>
       ) : null}
@@ -256,6 +281,7 @@ const CampaignCard = React.memo(function CampaignCard({
               theme={theme}
               textAlign={textAlign}
               writingDir={writingDir}
+              selectedLanguageValue
             />
           ) : null}
         </View>
@@ -266,6 +292,18 @@ const CampaignCard = React.memo(function CampaignCard({
 
 function getDisplayText(value, languageField) {
   return { text: getKitabLocalizedText(value, languageField) };
+}
+
+function getLocalizedEventField(event, field, languageField) {
+  const value = getKitabLocalizedField(event, field, languageField);
+  if (typeof value === "string" && value) {
+    return { [languageField]: value };
+  }
+
+  const rawValue = event[field];
+  return typeof rawValue === "boolean" || typeof rawValue === "number"
+    ? rawValue
+    : undefined;
 }
 
 export default function KitabAlGhazawatPage() {

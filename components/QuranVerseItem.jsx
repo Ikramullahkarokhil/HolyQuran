@@ -868,40 +868,55 @@ export function useSurahAudioRegistry(
       return true;
     }
 
+    const artworkUrl = lockScreenArtworkUri;
+    const nextMetadata = artworkUrl ? { ...metadata, artworkUrl } : metadata;
+    const isActivePlayer = lockScreenPlayerRef.current === player;
     try {
-      player.setActiveForLockScreen(true, metadata, {
-        showSeekBackward: false,
-        showSeekForward: false,
-      });
-      lockScreenPlayerRef.current = player;
+      if (isActivePlayer) {
+        player.updateLockScreenMetadata(nextMetadata);
+      } else {
+        player.setActiveForLockScreen(true, nextMetadata, {
+          showSeekBackward: false,
+          showSeekForward: false,
+        });
+        lockScreenPlayerRef.current = player;
+      }
       lockScreenMetadataKeyRef.current = metadataKey;
     } catch (error) {
-      console.warn("Failed to activate Quran audio media controls:", error);
+      console.warn("Failed to update Quran audio media controls:", error);
       return false;
     }
 
-    getLockScreenArtworkUri()
-      .then((artworkUrl) => {
-        if (
-          playerRef.current !== player ||
-          playingAyahRef.current !== ayah ||
-          lockScreenPlayerRef.current !== player ||
-          lockScreenMetadataKeyRef.current !== metadataKey
-        ) {
-          return;
-        }
-        try {
-          player.updateLockScreenMetadata({ ...metadata, artworkUrl });
-        } catch (error) {
-          console.warn("Failed to update Quran audio notification artwork:", error);
-        }
-      })
-      .catch((error) => {
-        console.warn(
-          "Failed to load Quran player notification artwork:",
-          error,
-        );
-      });
+    if (!artworkUrl) {
+      getLockScreenArtworkUri()
+        .then((loadedArtworkUrl) => {
+          if (
+            playerRef.current !== player ||
+            playingAyahRef.current !== ayah ||
+            lockScreenPlayerRef.current !== player ||
+            lockScreenMetadataKeyRef.current !== metadataKey
+          ) {
+            return;
+          }
+          try {
+            player.updateLockScreenMetadata({
+              ...metadata,
+              artworkUrl: loadedArtworkUrl,
+            });
+          } catch (error) {
+            console.warn(
+              "Failed to update Quran audio notification artwork:",
+              error,
+            );
+          }
+        })
+        .catch((error) => {
+          console.warn(
+            "Failed to load Quran player notification artwork:",
+            error,
+          );
+        });
+    }
     return true;
   }, [reciterId, surahId]);
 
