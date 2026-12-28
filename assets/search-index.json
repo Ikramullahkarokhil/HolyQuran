@@ -1,9 +1,18 @@
 {
-  "formatVersion": 1,
-  "indexVersion": 4,
-  "count": 40070,
+  "formatVersion": 2,
+  "indexVersion": 5,
+  "count": 133048,
+  "documentCount": 40070,
+  "translationCount": 92803,
+  "maxInputTokens": 256,
   "dimension": 256,
-  "recordBytes": 260,
-  "fingerprintHigh": 3669630769,
-  "fingerprintLow": 3458866749
+  "recordBytes": 265,
+  "languages": [
+    "arabic",
+    "english",
+    "pashto",
+    "dari"
+  ],
+  "fingerprintHigh": 3581180738,
+  "fingerprintLow": 3094921966
 }

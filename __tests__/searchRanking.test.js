@@ -1,5 +1,8 @@
 const assert = require("node:assert/strict");
-const { mergeSearchMatches } = require("../components/searchRanking");
+const {
+  mergeSearchMatches,
+  averageSearchVectors,
+} = require("../components/searchRanking");
 
 const documents = [{ id: "verse-1" }, { id: "hadith-1" }, { id: "verse-2" }];
 const matches = mergeSearchMatches(
@@ -27,6 +30,17 @@ assert.throws(
 assert.throws(
   () => mergeSearchMatches([{ documentIndex: 0, score: Number.NaN }], documents, 10),
   /invalid document reference or score/,
+);
+
+const averaged = averageSearchVectors([
+  [1, 0],
+  [0, 1],
+]);
+assert.ok(Math.abs(averaged[0] - Math.SQRT1_2) < 1e-6);
+assert.ok(Math.abs(averaged[1] - Math.SQRT1_2) < 1e-6);
+assert.throws(
+  () => averageSearchVectors([[1, 0], [1]]),
+  /invalid value/,
 );
 
 console.log("Search result merging tests passed");

@@ -23,8 +23,12 @@ import {
   getHadithCollectionIds,
   getHadithId,
 } from "./hadithData";
-import { normalizeSearchLanguage } from "./searchQueryLanguage";
-import { mergeSearchMatches } from "./searchRanking";
+import {
+  normalizeSearchLanguage,
+  normalizeSearchQuery,
+  splitSearchQuery,
+} from "./searchQueryLanguage";
+import { averageSearchVectors, mergeSearchMatches } from "./searchRanking";
 
 // ─── Tunables ───────────────────────────────────────────────────────────────
 
@@ -45,8 +49,13 @@ const LANGUAGE_INDEX_BYTES = Uint8Array.BYTES_PER_ELEMENT;
 const SCALE_BYTES = Float32Array.BYTES_PER_ELEMENT;
 const PREBUILT_INDEX_RECORD_BYTES =
   DOCUMENT_INDEX_BYTES + LANGUAGE_INDEX_BYTES + SCALE_BYTES + EMBED_DIM;
+const PREBUILT_INDEX_UPSERT_BYTES = 256 * 1024;
+const PREBUILT_INDEX_BATCH_RECORDS = Math.floor(
+  PREBUILT_INDEX_UPSERT_BYTES / PREBUILT_INDEX_RECORD_BYTES,
+);
 const PREBUILT_INDEX_METADATA = require("../assets/search-index.json");
 const PREBUILT_INDEX_ASSET = require("../assets/search-index.bin");
+const PREBUILT_INDEX_ASSET_INSTANCE = Asset.fromModule(PREBUILT_INDEX_ASSET);
 
 export const INDEX_VERSION = 5;
 const SEARCH_LANGUAGES = ["arabic", "english", "pashto", "dari"];
@@ -68,7 +77,51 @@ const normalizeEmbeddingText = (text) => {
   return text.replace(/\s+/g, " ").trim();
 };
 
-const waitForUi = (ms = 8) => new Promise((resolve) => setTimeout(resolve, ms));
+const embedSearchQuery = async (query, embedder) => {
+  const chunks = splitSearchQuery(query);
+  const inputs = chunks.map(EmbeddingTask.searchQuery);
+  let vectors;
+
+  if (inputs.length === 1) {
+    vectors = [await embedder.embed(inputs[0], EMBED_OPTIONS)];
+  } else if (typeof embedder.embedBatch === "function") {
+    vectors = await embedder.embedBatch(inputs, EMBED_OPTIONS);
+  } else {
+    vectors = await Promise.all(
+      inputs.map((input) => embedder.embed(input, EMBED_OPTIONS)),
+    );
+  }
+
+  return averageSearchVectors(vectors);
+};
+
+const waitForUi = (ms = 8) =>
+  new Promise((resolve) => {
+    if (ms === 0 && typeof globalThis.requestAnimationFrame === "function") {
+      globalThis.requestAnimationFrame(() => resolve());
+      return;
+    }
+    setTimeout(resolve, ms);
+  });
+
+const isQdrantWouldBlockError = (error) =>
+  String(error?.message || error).includes("WouldBlock");
+
+const loadPersistedShard = async (path) => {
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      return loadShard(path);
+    } catch (error) {
+      lastError = error;
+      if (!isQdrantWouldBlockError(error) || attempt === 2) {
+        throw error;
+      }
+      await waitForUi(40 * (attempt + 1));
+    }
+  }
+  throw lastError;
+};
 
 const getIndexDirectory = () =>
   new Directory(Paths.document, SEARCH_INDEX_DIRECTORY);
@@ -82,6 +135,28 @@ const getIndexMetadataFile = () =>
 let searchShard = null;
 let embeddingIndexLoaded = false;
 let embeddingIndexLoadPromise = null;
+let embeddingIndexProgressCallbacks = new Set();
+let prebuiltAssetPromise = null;
+
+export const hasPersistedSearchIndex = () =>
+  getIndexDirectory().exists && getIndexMetadataFile().exists;
+
+export const preloadSearchIndexAsset = () => {
+  if (!prebuiltAssetPromise) {
+    prebuiltAssetPromise = PREBUILT_INDEX_ASSET_INSTANCE.downloadAsync()
+      .then(() => {
+        if (!PREBUILT_INDEX_ASSET_INSTANCE.localUri) {
+          throw new Error("Prebuilt search index asset is unavailable locally");
+        }
+        return new File(PREBUILT_INDEX_ASSET_INSTANCE.localUri).bytes();
+      })
+      .catch((error) => {
+        prebuiltAssetPromise = null;
+        throw error;
+      });
+  }
+  return prebuiltAssetPromise;
+};
 
 const closeSearchShard = () => {
   if (!searchShard) return;
@@ -107,10 +182,35 @@ const getIndexMetadata = (docs) => {
   };
 };
 
+const getCorpusIndexMetadata = (corpus) => {
+  if (!corpus.indexMetadata) {
+    corpus.indexMetadata = getIndexMetadata(corpus.all);
+  }
+  return corpus.indexMetadata;
+};
+
+const getCorpusTranslationCount = (corpus) => {
+  if (!Number.isSafeInteger(corpus.translationCount)) {
+    corpus.translationCount = corpus.all.reduce(
+      (count, doc) =>
+        count +
+        SEARCH_LANGUAGES.filter((language) => doc.translations[language])
+          .length,
+      0,
+    );
+  }
+  return corpus.translationCount;
+};
+
 export const getPrebuiltIndexMetadata = (corpus) => ({
-  ...getIndexMetadata(corpus.all),
+  ...getCorpusIndexMetadata(corpus),
   vectorCount: PREBUILT_INDEX_METADATA?.count || 0,
 });
+
+export const getPrebuiltIndexVectorCount = () =>
+  Number.isSafeInteger(PREBUILT_INDEX_METADATA?.count)
+    ? PREBUILT_INDEX_METADATA.count
+    : 0;
 
 const createSearchShard = () => {
   const directory = getIndexDirectory();
@@ -338,12 +438,8 @@ const getIndexFingerprint = (docs) => {
 
 async function loadPrebuiltEmbeddingIndex(corpus, onProgress) {
   const docs = corpus.all;
-  const expectedMetadata = getIndexMetadata(docs);
-  const expectedTranslationCount = docs.reduce(
-    (count, doc) =>
-      count + SEARCH_LANGUAGES.filter((language) => doc.translations[language]).length,
-    0,
-  );
+  const expectedMetadata = getCorpusIndexMetadata(corpus);
+  const expectedTranslationCount = getCorpusTranslationCount(corpus);
   const metadata = PREBUILT_INDEX_METADATA;
   if (
     metadata?.formatVersion !== PREBUILT_INDEX_FORMAT_VERSION ||
@@ -365,13 +461,7 @@ async function loadPrebuiltEmbeddingIndex(corpus, onProgress) {
   }
 
   try {
-    const asset = Asset.fromModule(PREBUILT_INDEX_ASSET);
-    await asset.downloadAsync();
-    if (!asset.localUri) {
-      throw new Error("Prebuilt search index asset is unavailable locally");
-    }
-
-    const bytes = await new File(asset.localUri).bytes();
+    const bytes = await preloadSearchIndexAsset();
     const expectedByteLength = metadata.count * PREBUILT_INDEX_RECORD_BYTES;
     if (bytes.byteLength !== expectedByteLength) {
       throw new Error(
@@ -381,11 +471,21 @@ async function loadPrebuiltEmbeddingIndex(corpus, onProgress) {
 
     removePersistedIndex();
     searchShard = createSearchShard();
-    const dataView = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     const indexedTranslations = new Set();
-    const batchSize = 1024;
-    for (let start = 0; start < metadata.count; start += batchSize) {
-      const end = Math.min(start + batchSize, metadata.count);
+    const dataView = new DataView(
+      bytes.buffer,
+      bytes.byteOffset,
+      bytes.byteLength,
+    );
+    for (
+      let start = 0;
+      start < metadata.count;
+      start += PREBUILT_INDEX_BATCH_RECORDS
+    ) {
+      const end = Math.min(
+        start + PREBUILT_INDEX_BATCH_RECORDS,
+        metadata.count,
+      );
       const points = [];
       for (let index = start; index < end; index += 1) {
         const recordOffset = index * PREBUILT_INDEX_RECORD_BYTES;
@@ -464,15 +564,37 @@ async function loadPrebuiltEmbeddingIndex(corpus, onProgress) {
  * Throws when the bundled index is invalid; the app never embeds the corpus.
  */
 export async function loadEmbeddingIndex(corpus, onProgress) {
-  if (embeddingIndexLoaded && searchShard) return true;
-  if (embeddingIndexLoadPromise) return embeddingIndexLoadPromise;
+  if (embeddingIndexLoaded && searchShard) {
+    if (typeof onProgress === "function") {
+      const vectorCount = getPrebuiltIndexMetadata(corpus).vectorCount;
+      onProgress(vectorCount, vectorCount);
+    }
+    return true;
+  }
+  if (typeof onProgress === "function") {
+    embeddingIndexProgressCallbacks.add(onProgress);
+  }
+  if (embeddingIndexLoadPromise) {
+    return embeddingIndexLoadPromise.finally(() => {
+      if (typeof onProgress === "function") {
+        embeddingIndexProgressCallbacks.delete(onProgress);
+      }
+    });
+  }
 
-  embeddingIndexLoadPromise = loadEmbeddingIndexInternal(corpus, onProgress)
+  const reportProgress = (done, total) => {
+    for (const callback of embeddingIndexProgressCallbacks) {
+      callback(done, total);
+    }
+  };
+
+  embeddingIndexLoadPromise = loadEmbeddingIndexInternal(corpus, reportProgress)
     .then((loaded) => {
       embeddingIndexLoaded = loaded;
       return loaded;
     })
     .finally(() => {
+      embeddingIndexProgressCallbacks.clear();
       embeddingIndexLoadPromise = null;
     });
 
@@ -489,7 +611,7 @@ async function loadEmbeddingIndexInternal(corpus, onProgress) {
     }
 
     const storedMetadata = JSON.parse(await metadataFile.text());
-    const expectedMetadata = getIndexMetadata(corpus.all);
+    const expectedMetadata = getCorpusIndexMetadata(corpus);
     if (
       storedMetadata?.version !== expectedMetadata.version ||
       storedMetadata?.documentCount !== expectedMetadata.documentCount ||
@@ -503,15 +625,27 @@ async function loadEmbeddingIndexInternal(corpus, onProgress) {
     }
 
     closeSearchShard();
-    searchShard = loadShard(getNativePath(directory.uri));
+    if (typeof onProgress === "function") {
+      onProgress(0, storedMetadata.vectorCount);
+    }
+    await waitForUi(0);
+    searchShard = await loadPersistedShard(getNativePath(directory.uri));
     if (searchShard.count() !== storedMetadata.vectorCount) {
       removePersistedIndex();
       return loadPrebuiltEmbeddingIndex(corpus, onProgress);
     }
 
+    if (typeof onProgress === "function") {
+      onProgress(storedMetadata.vectorCount, storedMetadata.vectorCount);
+    }
     return true;
   } catch (error) {
-    console.warn("[Search] persisted Qdrant index could not be loaded", error);
+    if (!isQdrantWouldBlockError(error)) {
+      console.warn(
+        "[Search] persisted Qdrant index could not be loaded",
+        error,
+      );
+    }
     removePersistedIndex();
     return loadPrebuiltEmbeddingIndex(corpus, onProgress);
   }
@@ -583,7 +717,7 @@ export async function searchSemantic(
   filter,
   searchLanguage,
 ) {
-  const q = (query || "").trim();
+  const q = normalizeSearchQuery(query);
   if (!q || q.length < MIN_QUERY_LENGTH || !embedder || !embedder.isReady?.()) {
     return [];
   }
@@ -592,12 +726,7 @@ export async function searchSemantic(
     throw new Error(`Unsupported search language: ${searchLanguage}`);
   }
 
-  const queryVector = new Float32Array(
-    await embedder.embed(
-      EmbeddingTask.searchQuery(q),
-      EMBED_OPTIONS,
-    ),
-  );
+  const queryVector = await embedSearchQuery(q, embedder);
 
   const dim = queryVector.length;
   if (dim !== EMBED_DIM || !queryVector.every(Number.isFinite)) {

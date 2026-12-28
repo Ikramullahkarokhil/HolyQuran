@@ -49,13 +49,17 @@ import {
 import {
   buildSearchCorpus,
   getPrebuiltIndexMetadata,
+  getPrebuiltIndexVectorCount,
+  hasPersistedSearchIndex,
   loadEmbeddingIndex,
+  preloadSearchIndexAsset,
   searchSemantic,
   MIN_QUERY_LENGTH,
 } from "../../../components/searchEngine";
 import {
   getSearchLanguageForAppLocale,
   normalizeSearchLanguage,
+  normalizeSearchQuery,
   SEARCH_LANGUAGES,
 } from "../../../components/searchQueryLanguage";
 
@@ -76,6 +80,14 @@ const SEARCH_LANGUAGE_LABELS = {
   dari: "Dari",
   arabic: "Arabic",
 };
+const SEARCH_LANGUAGE_PLACEHOLDERS = {
+  english: "Describe what you're looking for...",
+  pashto: "هغه څه په خپلو خبرو کې بیان کړئ چې لټوئ یې...",
+  dari: "آنچه را که می‌خواهید پیدا کنید، با زبان خود توصیف کنید...",
+  arabic: "صف ما تبحث عنه...",
+};
+
+const BUNDLED_INDEX_VECTOR_COUNT = getPrebuiltIndexVectorCount();
 
 const getCachedGemmaModelTotalBytes = () => {
   try {
@@ -90,6 +102,57 @@ const getCachedGemmaModelTotalBytes = () => {
   }
   return GEMMA_MODEL_TOTAL_BYTES;
 };
+
+let gemmaEmbedder = null;
+let gemmaEmbedderLoadPromise = null;
+let gemmaEmbedderReady = false;
+
+const getGemmaEmbedder = () => {
+  if (!gemmaEmbedder) gemmaEmbedder = createEmbedder();
+  return gemmaEmbedder;
+};
+
+const loadGemmaEmbedder = (onProgress) => {
+  const embedder = getGemmaEmbedder();
+  if (gemmaEmbedderReady && embedder.isReady?.()) {
+    return Promise.resolve(embedder);
+  }
+  if (gemmaEmbedderLoadPromise) return gemmaEmbedderLoadPromise;
+
+  gemmaEmbedderLoadPromise = embedder
+    .loadModel(
+      EMBEDDING_GEMMA_2_TEXT_270M,
+      { maxInputLength: EMBEDDING_INPUT_TOKEN_LIMIT },
+      onProgress,
+    )
+    .then(() => {
+      if (gemmaEmbedder === embedder) gemmaEmbedderReady = true;
+      return embedder;
+    })
+    .finally(() => {
+      gemmaEmbedderLoadPromise = null;
+    });
+  return gemmaEmbedderLoadPromise;
+};
+
+const unloadGemmaEmbedder = async () => {
+  const embedder = gemmaEmbedder;
+  gemmaEmbedder = null;
+  gemmaEmbedderLoadPromise = null;
+  gemmaEmbedderReady = false;
+  if (!embedder) return;
+  if (typeof embedder.unload === "function") await embedder.unload();
+};
+
+try {
+  if (ModelRegistry.isCached(EMBEDDING_GEMMA_2_TEXT_270M)) {
+    loadGemmaEmbedder().catch((error) => {
+      console.warn("[Search] Gemma prewarm failed", error);
+    });
+  }
+} catch (error) {
+  console.warn("[Search] Gemma prewarm could not start", error);
+}
 
 // ─── Utils ──────────────────────────────────────────────────────────────────
 
@@ -161,20 +224,15 @@ const formatEta = (remainingBytes, bytesPerSecond) => {
 };
 
 const waitForUi = (ms = 16) =>
-  new Promise((resolve) => setTimeout(resolve, ms));
+  new Promise((resolve) => {
+    if (ms === 0 && typeof globalThis.requestAnimationFrame === "function") {
+      globalThis.requestAnimationFrame(() => resolve());
+      return;
+    }
+    setTimeout(resolve, ms);
+  });
 
 // ─── Model persistence ──────────────────────────────────────────────────────
-
-const readGemmaState = async () => {
-  try {
-    const raw = await AsyncStorage.getItem(GEMMA_STATE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? parsed : null;
-  } catch {
-    return null;
-  }
-};
 
 const writeGemmaState = async (state) => {
   try {
@@ -990,8 +1048,11 @@ const Search = () => {
 
   // Search index (corpus + embeddings)
   const [corpusReady, setCorpusReady] = useState(false);
-  const [indexStatus, setIndexStatus] = useState("idle"); // idle | loading | ready | error
-  const [indexProgress, setIndexProgress] = useState({ done: 0, total: 0 });
+  const [indexStatus, setIndexStatus] = useState("loading"); // idle | loading | ready | error
+  const [indexProgress, setIndexProgress] = useState({
+    done: 0,
+    total: BUNDLED_INDEX_VECTOR_COUNT,
+  });
   const [indexRetry, setIndexRetry] = useState(0);
 
   // Model / runtime state
@@ -1077,6 +1138,12 @@ const Search = () => {
     useCallback(() => {
       let active = true;
 
+      if (!hasPersistedSearchIndex()) {
+        preloadSearchIndexAsset().catch((err) => {
+          console.warn("[Search] prebuilt index asset preload failed", err);
+        });
+      }
+
       buildSearchCorpus()
         .then((corpus) => {
           if (!active) return;
@@ -1089,31 +1156,42 @@ const Search = () => {
 
       (async () => {
         try {
-          const embedder = createEmbedder();
+          const embedder = getGemmaEmbedder();
           embedderRef.current = embedder;
 
-          const [saved, dismissed] = await Promise.all([
-            readGemmaState(),
-            readDismissFlag(),
-          ]);
+          const cached = ModelRegistry.isCached(
+            EMBEDDING_GEMMA_2_TEXT_270M,
+          );
+          const dismissPromise = readDismissFlag();
+
+          let modelLoadPromise = null;
+          if (cached) {
+            const cachedBytes = getCachedGemmaModelTotalBytes();
+            if (gemmaEmbedderReady && embedder.isReady?.()) {
+              setModelStatus("ready");
+              setModelProgress(100);
+              setModelBytes(cachedBytes);
+              setModelTotal(cachedBytes);
+              setModelStage("Smart search ready");
+            } else {
+              setModelStatus("loading");
+              setModelStage("Loading EmbeddingGemma…");
+              setModelProgress(88);
+              setModelBytes(cachedBytes);
+            }
+            modelLoadPromise = loadGemmaEmbedder();
+          }
+
+          const dismissed = await dismissPromise;
           if (!active) return;
 
           setModelDismissed(dismissed);
           const cachedBytes = getCachedGemmaModelTotalBytes();
           setModelTotal(cachedBytes);
 
-          if (
-            saved?.ready &&
-            ModelRegistry.isCached(EMBEDDING_GEMMA_2_TEXT_270M)
-          ) {
-            setModelStatus("loading");
-            setModelStage("Loading EmbeddingGemma…");
-            setModelProgress(88);
-            setModelBytes(cachedBytes);
+          if (cached) {
             try {
-              await embedder.loadModel(EMBEDDING_GEMMA_2_TEXT_270M, {
-                maxInputLength: EMBEDDING_INPUT_TOKEN_LIMIT,
-              });
+              await modelLoadPromise;
               if (!active) return;
               setModelStatus("ready");
               setModelProgress(100);
@@ -1144,19 +1222,7 @@ const Search = () => {
       return () => {
         active = false;
         if (debounceTimer.current) clearTimeout(debounceTimer.current);
-        if (embedderRef.current) {
-          try {
-            if (typeof embedderRef.current.unload === "function") {
-              embedderRef.current.unload();
-            }
-            if (typeof embedderRef.current.close === "function") {
-              embedderRef.current.close();
-            }
-          } catch {
-            // ignore
-          }
-          embedderRef.current = null;
-        }
+        embedderRef.current = null;
       };
     }, []),
   );
@@ -1166,7 +1232,8 @@ const Search = () => {
     if (!corpusReady) return;
 
     let active = true;
-    const timer = setTimeout(() => {
+    Promise.resolve().then(async () => {
+      if (!active) return;
       setIndexStatus("loading");
       const corpus = corpusRef.current;
       if (!corpus) {
@@ -1176,28 +1243,28 @@ const Search = () => {
       const prebuiltIndex = getPrebuiltIndexMetadata(corpus);
       setIndexProgress({ done: 0, total: prebuiltIndex.vectorCount });
 
-      (async () => {
-        try {
-          await loadEmbeddingIndex(corpus, (done, total) => {
-            if (active) setIndexProgress({ done, total });
-          });
+      try {
+        await loadEmbeddingIndex(corpus, (done, total) => {
           if (!active) return;
+          setIndexProgress({ done, total });
+        });
+        if (!active) return;
 
-          setIndexProgress({
-            done: prebuiltIndex.vectorCount,
-            total: prebuiltIndex.vectorCount,
-          });
-          setIndexStatus("ready");
-        } catch (err) {
-          console.warn("[Search] prebuilt index load failed", err);
-          if (active) setIndexStatus("error");
-        }
-      })();
-    }, 0);
+        setIndexProgress({
+          done: prebuiltIndex.vectorCount,
+          total: prebuiltIndex.vectorCount,
+        });
+        await waitForUi(0);
+        if (!active) return;
+        setIndexStatus("ready");
+      } catch (err) {
+        console.warn("[Search] prebuilt index load failed", err);
+        if (active) setIndexStatus("error");
+      }
+    });
 
     return () => {
       active = false;
-      clearTimeout(timer);
     };
   }, [corpusReady, indexRetry]);
 
@@ -1205,7 +1272,7 @@ const Search = () => {
   useEffect(() => {
     if (debounceTimer.current) clearTimeout(debounceTimer.current);
     debounceTimer.current = setTimeout(() => {
-      setDebouncedQuery(query.trim());
+      setDebouncedQuery(normalizeSearchQuery(query));
     }, DEBOUNCE_MS);
     return () => {
       if (debounceTimer.current) clearTimeout(debounceTimer.current);
@@ -1310,54 +1377,50 @@ const Search = () => {
     setModelTotal(totalBytes);
 
     try {
-      const embedder = embedderRef.current || createEmbedder();
+      const embedder = getGemmaEmbedder();
       embedderRef.current = embedder;
 
-      await embedder.loadModel(
-        EMBEDDING_GEMMA_2_TEXT_270M,
-        { maxInputLength: EMBEDDING_INPUT_TOKEN_LIMIT },
-        (progress) => {
-          if (
-            gemmaPauseRef.current ||
-            sessionId !== gemmaDownloadSessionRef.current
-          ) {
-            return;
-          }
+      await loadGemmaEmbedder((progress) => {
+        if (
+          gemmaPauseRef.current ||
+          sessionId !== gemmaDownloadSessionRef.current
+        ) {
+          return;
+        }
 
-          const totalModelBytes = getCachedGemmaModelTotalBytes();
-          const ratio = Math.min(1, Math.max(0, Number(progress) || 0));
-          const now = Date.now();
-          const nextBytes = Math.min(
-            Math.round(ratio * totalModelBytes),
-            totalModelBytes,
-          );
-          const deltaBytes = Math.max(0, nextBytes - gemmaLastBytesRef.current);
-          const deltaMs = Math.max(250, now - gemmaLastSampleAtRef.current);
-          const rawSpeed = deltaBytes > 0 ? deltaBytes / (deltaMs / 1000) : 0;
-          const samples = gemmaSpeedSamplesRef.current;
-          samples.push(rawSpeed);
-          if (samples.length > 8) samples.shift();
-          const rollingSpeed = samples.length
-            ? samples.reduce(
-                (sum, speed) => sum + (Number.isFinite(speed) ? speed : 0),
-                0,
-              ) / samples.length
-            : rawSpeed;
+        const totalModelBytes = getCachedGemmaModelTotalBytes();
+        const ratio = Math.min(1, Math.max(0, Number(progress) || 0));
+        const now = Date.now();
+        const nextBytes = Math.min(
+          Math.round(ratio * totalModelBytes),
+          totalModelBytes,
+        );
+        const deltaBytes = Math.max(0, nextBytes - gemmaLastBytesRef.current);
+        const deltaMs = Math.max(250, now - gemmaLastSampleAtRef.current);
+        const rawSpeed = deltaBytes > 0 ? deltaBytes / (deltaMs / 1000) : 0;
+        const samples = gemmaSpeedSamplesRef.current;
+        samples.push(rawSpeed);
+        if (samples.length > 8) samples.shift();
+        const rollingSpeed = samples.length
+          ? samples.reduce(
+              (sum, speed) => sum + (Number.isFinite(speed) ? speed : 0),
+              0,
+            ) / samples.length
+          : rawSpeed;
 
-          gemmaLastBytesRef.current = nextBytes;
-          gemmaLastSampleAtRef.current = now;
+        gemmaLastBytesRef.current = nextBytes;
+        gemmaLastSampleAtRef.current = now;
 
-          setModelProgress(Math.round(ratio * 100));
-          setModelBytes(nextBytes);
-          setModelTotal(totalModelBytes);
-          setModelSpeed(rollingSpeed || 0);
-          setModelStage(
-            ratio >= 1
-              ? "Finalizing download…"
-              : `Downloading model (${formatBytes(totalModelBytes)})…`,
-          );
-        },
-      );
+        setModelProgress(Math.round(ratio * 100));
+        setModelBytes(nextBytes);
+        setModelTotal(totalModelBytes);
+        setModelSpeed(rollingSpeed || 0);
+        setModelStage(
+          ratio >= 1
+            ? "Finalizing download…"
+            : `Downloading model (${formatBytes(totalModelBytes)})…`,
+        );
+      });
 
       if (
         gemmaPauseRef.current ||
@@ -1417,12 +1480,8 @@ const Search = () => {
     gemmaSpeedSamplesRef.current = [];
 
     try {
-      if (
-        embedderRef.current &&
-        typeof embedderRef.current.unload === "function"
-      ) {
-        await embedderRef.current.unload();
-      }
+      await unloadGemmaEmbedder();
+      embedderRef.current = null;
     } catch {
       // ignore
     }
@@ -1443,8 +1502,8 @@ const Search = () => {
   }, []);
 
   const handleRetryIndex = useCallback(() => {
-    setIndexStatus("idle");
-    setIndexProgress({ done: 0, total: 0 });
+    setIndexStatus("loading");
+    setIndexProgress({ done: 0, total: BUNDLED_INDEX_VECTOR_COUNT });
     setIndexRetry((retry) => retry + 1);
     safeHaptic(() => Haptics.selectionAsync());
   }, []);
@@ -1543,9 +1602,7 @@ const Search = () => {
   const showEmptyState = normalizedQuery.length < MIN_QUERY_LENGTH;
   const showLoading =
     searchReady &&
-    !isQueryPending &&
-    isSearching &&
-    results.length === 0 &&
+    (isQueryPending || isSearching) &&
     normalizedQuery.length >= MIN_QUERY_LENGTH;
   const showSearchError =
     searchReady && !isQueryPending && !isSearching && !!searchError;
@@ -1558,8 +1615,7 @@ const Search = () => {
     !searchError;
   const showProgressBar =
     searchReady &&
-    !isQueryPending &&
-    isSearching &&
+    (isQueryPending || isSearching) &&
     normalizedQuery.length >= MIN_QUERY_LENGTH;
 
   const searchBarBorderColor = isFocused
@@ -1596,7 +1652,9 @@ const Search = () => {
             {
               backgroundColor: colors.surface,
               borderColor: searchBarBorderColor,
-              flexDirection: rtl ? "row-reverse" : "row",
+              flexDirection: isRTL(searchLanguage)
+                ? "row-reverse"
+                : "row",
             },
           ]}
         >
@@ -1613,8 +1671,8 @@ const Search = () => {
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             placeholder={
-              t("Describe what you're looking for...") ||
-              "Describe what you're looking for..."
+              SEARCH_LANGUAGE_PLACEHOLDERS[searchLanguage] ||
+              SEARCH_LANGUAGE_PLACEHOLDERS.english
             }
             placeholderTextColor={colors.secondary}
             style={[
@@ -1699,7 +1757,17 @@ const Search = () => {
           />
         </View>
 
-        {searchReady ? (
+        {indexStatus === "loading" || indexStatus === "error" ? (
+          <IndexingBanner
+            done={indexProgress.done}
+            total={indexProgress.total}
+            error={indexStatus === "error"}
+            onRetry={handleRetryIndex}
+            colors={colors}
+            t={t}
+            rtl={rtl}
+          />
+        ) : searchReady ? (
           <SmartSearchActivePill colors={colors} t={t} rtl={rtl} />
         ) : modelDismissed && !modelReady ? (
           <SmartSearchDismissedRow
@@ -1724,17 +1792,7 @@ const Search = () => {
             t={t}
             rtl={rtl}
           />
-        ) : (
-          <IndexingBanner
-            done={indexProgress.done}
-            total={indexProgress.total}
-            error={indexStatus === "error"}
-            onRetry={handleRetryIndex}
-            colors={colors}
-            t={t}
-            rtl={rtl}
-          />
-        )}
+        ) : null}
       </View>
 
       {showEmptyState ? (
