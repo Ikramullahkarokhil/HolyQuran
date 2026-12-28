@@ -36,39 +36,50 @@ Intel's [PyTorch GPU prerequisites](https://www.intel.com/content/www/us/en/deve
 cover supported GPUs and Linux driver installation. If you previously
 installed a different PyTorch build, pip replaces it with the XPU build.
 
-Export the ordered document inputs from the project corpus, generate vectors
-locally, and package them into the app's index assets:
+Run this from the repository root to export the corpus, create separate
+passage embeddings for every available Arabic, English, Pashto, and Dari
+translation, split long text into overlapping tokenizer-based passages, and
+package the new index:
 
 ```sh
-node scripts/build-search-index.js --export-documents /tmp/search-index-documents.json
-python3 scripts/generate-search-vectors.py \
-  --documents /tmp/search-index-documents.json \
-  --output /tmp/search-index-vectors.bin \
-  --batch-size 32 \
-  --backend hybrid \
-  --cpu-threads 4
-npm run index:search -- --vectors /tmp/search-index-vectors.bin
+bash scripts/rebuild-search-index.sh
 ```
 
-The first Python run downloads the model to the local Hugging Face cache.
-Hybrid mode uses separate CPU and Intel GPU workers and distributes batches as
-workers become available, keeping vectors in the original document order. It
-loads two copies of the model, so it needs more RAM and may not be faster on an
-integrated GPU that shares memory with the CPU. Compare CPU-only and hybrid
-throughput on the same first 256 documents before processing the entire corpus:
+The first run downloads the model to the local Hugging Face cache. Full text is
+preserved: passages use up to 192 body tokens with a 24-token overlap, within
+the app's 256-token model input. The packer verifies that every non-empty
+translation has all of its passages before replacing the bundled assets.
+Temporary export/vector files are kept outside the repository and cleaned up
+when the command finishes.
+
+The script uses the repository's `.venv-index` when present; otherwise it uses
+`python3` (or the executable in `PYTHON`). To choose a device or adjust memory
+use, pass the vector-generator options through the wrapper:
 
 ```sh
-python scripts/generate-search-vectors.py --documents /tmp/search-index-documents.json --output /tmp/cpu-test.bin --limit 256 --batch-size 32 --backend torch --device cpu
-python scripts/generate-search-vectors.py --documents /tmp/search-index-documents.json --output /tmp/hybrid-test.bin --limit 256 --batch-size 32 --backend hybrid --cpu-threads 4
+bash scripts/rebuild-search-index.sh --backend torch --device cpu --batch-size 32
 ```
 
-Only use hybrid mode for the full run if it is faster and both workers fit in
-memory. Reduce `--batch-size` or `--cpu-threads` if memory is tight. The regular
-PyTorch backend also supports `cuda` and `mps` where installed; OpenVINO is an
-alternative backend for compatible setups.
+The default `--backend auto` detects Intel XPU. When available, it runs the
+CPU and Intel GPU embedding workers concurrently. The CPU worker uses all
+logical CPU threads by default, while tokenizer-aware passage splitting uses
+up to 4 parallel CPU workers. Use `--cpu-threads`, `--tokenizer-workers`, or
+`--batch-size` to tune resource use for your machine.
 
-The Node packager validates the vector count, quantizes the vectors, and
-writes `assets/search-index.bin` and `assets/search-index.json`. Include both
-generated assets in the app build. The app checks their corpus fingerprint and
-reports an error if either asset is stale or missing; it will not fall back to
-a slow on-device corpus build.
+The wrapper prints named progress for dependency checks, corpus export,
+tokenization, model loading, embedding batches, manifest writing, validation,
+and asset publishing. It reports the failing stage and exit status on errors.
+The packer fsyncs temporary files and rolls back to the previous bundled
+assets if publishing fails.
+
+PyTorch also supports `cuda` and `mps` where installed. On a supported Intel
+GPU, `--backend hybrid --cpu-threads 4` runs CPU and XPU workers concurrently;
+it loads two model copies and may need substantially more RAM. Reduce
+`--batch-size` if memory is tight.
+
+The app searches all translation vectors and merges passage hits back into
+whole-verse/hadith results. Include the generated
+`assets/search-index.bin` and `assets/search-index.json` in the app build. The
+app validates the corpus fingerprint and index format; old persisted indexes
+are rebuilt automatically, while missing or stale bundled assets produce an
+explicit search-index error.

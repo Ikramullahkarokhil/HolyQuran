@@ -1,14 +1,11 @@
 // searchEngine.js
 //
 // Semantic (AI) search engine for the Zād al-Hudā search screen, backed by the
-// on-device EmbeddingGemma model. It builds a single, language-independent
-// corpus covering *every* Quran translation (Arabic, English, Pashto, Dari) and
-// *every* hadith (all six collections in Arabic and English, plus Jawami'
-// al-Kalim), imports bundled precomputed vectors, and persists them in an
-// on-device Qdrant Edge shard for fast nearest-neighbor search.
+// on-device EmbeddingGemma model. Each available translation is embedded
+// independently; long text is indexed as overlapping passages and collapsed
+// back to its logical document.
 //
-// Search = embed the query + HNSW vector search. No lexical fallback: every
-// search goes through the model.
+// Search = embed the query + language-filtered HNSW searches.
 
 import { EmbeddingTask } from "react-native-litert-lm";
 import {
@@ -27,6 +24,7 @@ import {
   getHadithId,
 } from "./hadithData";
 import { normalizeSearchLanguage } from "./searchQueryLanguage";
+import { mergeSearchMatches } from "./searchRanking";
 
 // ─── Tunables ───────────────────────────────────────────────────────────────
 
@@ -35,18 +33,23 @@ export const MAX_RESULTS = 60;
 
 const EMBED_OPTIONS = { normalize: true, outputSize: 256 };
 const EMBED_DIM = 256;
-const EMBEDDING_MAX_QUERY_LENGTH = 800;
-const EMBEDDING_MAX_DOC_LENGTH = 640;
+const MODEL_INPUT_TOKEN_LIMIT = 256;
 const SEMANTIC_MIN_SCORE = 0.12;
-const SEARCH_HNSW_EF = 128;
+const SEARCH_HNSW_EF = 256;
+const SEARCH_CANDIDATES_PER_LANGUAGE = MAX_RESULTS * 4;
 const SEARCH_INDEX_DIRECTORY = "zad-semantic-qdrant";
 const SEARCH_INDEX_METADATA_FILE = "zad-semantic-qdrant.json";
-const PREBUILT_INDEX_FORMAT_VERSION = 1;
-const PREBUILT_INDEX_RECORD_BYTES = Float32Array.BYTES_PER_ELEMENT + EMBED_DIM;
+const PREBUILT_INDEX_FORMAT_VERSION = 2;
+const DOCUMENT_INDEX_BYTES = Uint32Array.BYTES_PER_ELEMENT;
+const LANGUAGE_INDEX_BYTES = Uint8Array.BYTES_PER_ELEMENT;
+const SCALE_BYTES = Float32Array.BYTES_PER_ELEMENT;
+const PREBUILT_INDEX_RECORD_BYTES =
+  DOCUMENT_INDEX_BYTES + LANGUAGE_INDEX_BYTES + SCALE_BYTES + EMBED_DIM;
 const PREBUILT_INDEX_METADATA = require("../assets/search-index.json");
 const PREBUILT_INDEX_ASSET = require("../assets/search-index.bin");
 
-export const INDEX_VERSION = 4;
+export const INDEX_VERSION = 5;
+const SEARCH_LANGUAGES = ["arabic", "english", "pashto", "dari"];
 
 const HADITH_COLLECTION_NAMES = {
   bukhari: "Sahih Bukhari",
@@ -60,12 +63,9 @@ const HADITH_COLLECTION_NAMES = {
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
-const truncateForEmbedding = (text, maxLength) => {
+const normalizeEmbeddingText = (text) => {
   if (typeof text !== "string") return "";
-  const normalized = text.replace(/\s+/g, " ").trim();
-  if (!normalized) return "";
-  if (normalized.length <= maxLength) return normalized;
-  return `${normalized.slice(0, maxLength).trimEnd()}…`;
+  return text.replace(/\s+/g, " ").trim();
 };
 
 const waitForUi = (ms = 8) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -101,14 +101,16 @@ const getIndexMetadata = (docs) => {
   const [fingerprintHigh, fingerprintLow] = getIndexFingerprint(docs);
   return {
     version: INDEX_VERSION,
-    count: docs.length,
+    documentCount: docs.length,
     fingerprintHigh,
     fingerprintLow,
   };
 };
 
-export const getPrebuiltIndexMetadata = (corpus) =>
-  getIndexMetadata(corpus.all);
+export const getPrebuiltIndexMetadata = (corpus) => ({
+  ...getIndexMetadata(corpus.all),
+  vectorCount: PREBUILT_INDEX_METADATA?.count || 0,
+});
 
 const createSearchShard = () => {
   const directory = getIndexDirectory();
@@ -121,6 +123,7 @@ const createSearchShard = () => {
     max_search_threads: 2,
   });
   shard.createFieldIndex("type", "keyword");
+  shard.createFieldIndex("language", "keyword");
   return shard;
 };
 
@@ -302,19 +305,10 @@ const embedTitleFor = (doc) =>
     ? doc.surahName
     : doc.collectionName || doc.bookName || "";
 
-const embedTextFor = (doc) =>
-  doc.translations.english ||
-  doc.translations.arabic ||
-  doc.translations.pashto ||
-  doc.translations.dari ||
-  "";
-
-export const getSearchDocumentEmbeddingInput = (doc) => {
-  const title = truncateForEmbedding(embedTitleFor(doc), 48);
-  const text =
-    truncateForEmbedding(embedTextFor(doc), EMBEDDING_MAX_DOC_LENGTH) || title;
-  return { title, text };
-};
+export const getSearchDocumentEmbeddingInput = (doc, language) => ({
+  title: normalizeEmbeddingText(embedTitleFor(doc)),
+  text: normalizeEmbeddingText(doc.translations[language]),
+});
 
 const getIndexFingerprint = (docs) => {
   let first = 0x811c9dc5;
@@ -331,11 +325,12 @@ const getIndexFingerprint = (docs) => {
 
   for (const doc of docs) {
     update(doc.id);
-    update(truncateForEmbedding(embedTitleFor(doc), 48));
-    update(
-      truncateForEmbedding(embedTextFor(doc), EMBEDDING_MAX_DOC_LENGTH) ||
-        truncateForEmbedding(embedTitleFor(doc), 48),
-    );
+    update(doc.type);
+    update(normalizeEmbeddingText(embedTitleFor(doc)));
+    for (const language of SEARCH_LANGUAGES) {
+      update(language);
+      update(normalizeEmbeddingText(doc.translations[language]));
+    }
   }
 
   return [first >>> 0, second >>> 0];
@@ -344,18 +339,28 @@ const getIndexFingerprint = (docs) => {
 async function loadPrebuiltEmbeddingIndex(corpus, onProgress) {
   const docs = corpus.all;
   const expectedMetadata = getIndexMetadata(docs);
+  const expectedTranslationCount = docs.reduce(
+    (count, doc) =>
+      count + SEARCH_LANGUAGES.filter((language) => doc.translations[language]).length,
+    0,
+  );
   const metadata = PREBUILT_INDEX_METADATA;
   if (
     metadata?.formatVersion !== PREBUILT_INDEX_FORMAT_VERSION ||
     metadata?.indexVersion !== expectedMetadata.version ||
     metadata?.dimension !== EMBED_DIM ||
     metadata?.recordBytes !== PREBUILT_INDEX_RECORD_BYTES ||
-    metadata?.count !== expectedMetadata.count ||
+    metadata?.documentCount !== expectedMetadata.documentCount ||
+    metadata?.translationCount !== expectedTranslationCount ||
+    metadata?.maxInputTokens !== MODEL_INPUT_TOKEN_LIMIT ||
+    !Number.isSafeInteger(metadata?.count) ||
+    metadata.count < 1 ||
+    JSON.stringify(metadata?.languages) !== JSON.stringify(SEARCH_LANGUAGES) ||
     metadata?.fingerprintHigh !== expectedMetadata.fingerprintHigh ||
     metadata?.fingerprintLow !== expectedMetadata.fingerprintLow
   ) {
     throw new Error(
-      "Bundled search index is missing or stale. Regenerate it with scripts/build-search-index.js.",
+      "Bundled search index is missing or stale. Run bash scripts/rebuild-search-index.sh.",
     );
   }
 
@@ -367,7 +372,7 @@ async function loadPrebuiltEmbeddingIndex(corpus, onProgress) {
     }
 
     const bytes = await new File(asset.localUri).bytes();
-    const expectedByteLength = docs.length * PREBUILT_INDEX_RECORD_BYTES;
+    const expectedByteLength = metadata.count * PREBUILT_INDEX_RECORD_BYTES;
     if (bytes.byteLength !== expectedByteLength) {
       throw new Error(
         `Prebuilt search index has ${bytes.byteLength} bytes; expected ${expectedByteLength}`,
@@ -377,20 +382,39 @@ async function loadPrebuiltEmbeddingIndex(corpus, onProgress) {
     removePersistedIndex();
     searchShard = createSearchShard();
     const dataView = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const indexedTranslations = new Set();
     const batchSize = 1024;
-    for (let start = 0; start < docs.length; start += batchSize) {
-      const end = Math.min(start + batchSize, docs.length);
+    for (let start = 0; start < metadata.count; start += batchSize) {
+      const end = Math.min(start + batchSize, metadata.count);
       const points = [];
       for (let index = start; index < end; index += 1) {
         const recordOffset = index * PREBUILT_INDEX_RECORD_BYTES;
-        const scale = dataView.getFloat32(recordOffset, true);
+        const documentIndex = dataView.getUint32(recordOffset, true);
+        const languageIndex = dataView.getUint8(
+          recordOffset + DOCUMENT_INDEX_BYTES,
+        );
+        const scaleOffset =
+          recordOffset + DOCUMENT_INDEX_BYTES + LANGUAGE_INDEX_BYTES;
+        const scale = dataView.getFloat32(scaleOffset, true);
+        const language = SEARCH_LANGUAGES[languageIndex];
+        const doc = docs[documentIndex];
+        if (
+          !Number.isSafeInteger(documentIndex) ||
+          !doc ||
+          !language ||
+          !doc.translations[language]
+        ) {
+          throw new Error(
+            `Prebuilt vector ${index} has an invalid document reference`,
+          );
+        }
         if (!Number.isFinite(scale) || scale <= 0) {
           throw new Error(`Prebuilt vector ${index} has an invalid scale`);
         }
 
         const quantized = new Int8Array(
           bytes.buffer,
-          bytes.byteOffset + recordOffset + Float32Array.BYTES_PER_ELEMENT,
+          bytes.byteOffset + scaleOffset + SCALE_BYTES,
           EMBED_DIM,
         );
         const vector = new Array(EMBED_DIM);
@@ -400,16 +424,24 @@ async function loadPrebuiltEmbeddingIndex(corpus, onProgress) {
         points.push({
           id: index + 1,
           vector,
-          payload: { type: docs[index].type },
+          payload: {
+            type: doc.type,
+            documentIndex,
+            language,
+          },
         });
+        indexedTranslations.add(`${documentIndex}:${language}`);
       }
 
       searchShard.upsert(points);
-      if (typeof onProgress === "function") onProgress(end, docs.length);
+      if (typeof onProgress === "function") onProgress(end, metadata.count);
       await waitForUi(0);
     }
 
-    if (searchShard.count() !== docs.length) {
+    if (indexedTranslations.size !== expectedTranslationCount) {
+      throw new Error("Prebuilt search index is missing translation passages");
+    }
+    if (searchShard.count() !== metadata.count) {
       throw new Error("Imported prebuilt search index is incomplete");
     }
     searchShard.optimize();
@@ -417,7 +449,9 @@ async function loadPrebuiltEmbeddingIndex(corpus, onProgress) {
 
     const metadataFile = getIndexMetadataFile();
     metadataFile.create({ overwrite: true, intermediates: true });
-    await metadataFile.write(JSON.stringify(expectedMetadata));
+    await metadataFile.write(
+      JSON.stringify({ ...expectedMetadata, vectorCount: metadata.count }),
+    );
     return true;
   } catch (error) {
     removePersistedIndex();
@@ -458,7 +492,9 @@ async function loadEmbeddingIndexInternal(corpus, onProgress) {
     const expectedMetadata = getIndexMetadata(corpus.all);
     if (
       storedMetadata?.version !== expectedMetadata.version ||
-      storedMetadata?.count !== expectedMetadata.count ||
+      storedMetadata?.documentCount !== expectedMetadata.documentCount ||
+      !Number.isSafeInteger(storedMetadata?.vectorCount) ||
+      storedMetadata.vectorCount < 1 ||
       storedMetadata?.fingerprintHigh !== expectedMetadata.fingerprintHigh ||
       storedMetadata?.fingerprintLow !== expectedMetadata.fingerprintLow
     ) {
@@ -468,7 +504,7 @@ async function loadEmbeddingIndexInternal(corpus, onProgress) {
 
     closeSearchShard();
     searchShard = loadShard(getNativePath(directory.uri));
-    if (searchShard.count() !== corpus.all.length) {
+    if (searchShard.count() !== storedMetadata.vectorCount) {
       removePersistedIndex();
       return loadPrebuiltEmbeddingIndex(corpus, onProgress);
     }
@@ -558,9 +594,7 @@ export async function searchSemantic(
 
   const queryVector = new Float32Array(
     await embedder.embed(
-      EmbeddingTask.searchQuery(
-        truncateForEmbedding(q, EMBEDDING_MAX_QUERY_LENGTH),
-      ),
+      EmbeddingTask.searchQuery(q),
       EMBED_OPTIONS,
     ),
   );
@@ -574,23 +608,37 @@ export async function searchSemantic(
     throw new Error("Qdrant search index is unavailable");
   }
 
-  const request = {
-    vector: Array.from(queryVector),
-    limit: MAX_RESULTS,
-    with_payload: false,
-    score_threshold: SEMANTIC_MIN_SCORE,
-    params: { hnsw_ef: SEARCH_HNSW_EF },
-    ...(filter === "quran" || filter === "hadith"
-      ? { filter: { must: [{ key: "type", match: { value: filter } }] } }
-      : {}),
-  };
-  const scored = searchShard.search(request).map(({ id, score }) => {
-    const docIndex = Number(id) - 1;
-    const doc = corpus.all[docIndex];
-    if (!Number.isSafeInteger(docIndex) || !doc) {
-      throw new Error(`Qdrant returned an unknown document ID: ${id}`);
+  const vector = Array.from(queryVector);
+  const allMatches = [];
+  for (const language of SEARCH_LANGUAGES) {
+    const must = [{ key: "language", match: { value: language } }];
+    if (filter === "quran" || filter === "hadith") {
+      must.push({ key: "type", match: { value: filter } });
     }
-    return { doc, score };
-  });
+    const matches = searchShard.search({
+      vector,
+      limit: SEARCH_CANDIDATES_PER_LANGUAGE,
+      with_payload: true,
+      score_threshold: SEMANTIC_MIN_SCORE,
+      params: { hnsw_ef: SEARCH_HNSW_EF },
+      filter: { must },
+    });
+
+    for (const match of matches) {
+      const documentIndex = match.payload?.documentIndex;
+      if (
+        !Number.isSafeInteger(documentIndex) ||
+        match.payload?.language !== language ||
+        !Number.isFinite(match.score)
+      ) {
+        throw new Error(
+          `Qdrant returned an invalid ${language} document reference`,
+        );
+      }
+      allMatches.push({ documentIndex, score: match.score });
+    }
+  }
+
+  const scored = mergeSearchMatches(allMatches, corpus.all, MAX_RESULTS);
   return toResultViewModels(scored, resultLanguage);
 }

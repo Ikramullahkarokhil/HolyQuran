@@ -48,6 +48,7 @@ import {
 } from "../../../components/utils/rtlUtils";
 import {
   buildSearchCorpus,
+  getPrebuiltIndexMetadata,
   loadEmbeddingIndex,
   searchSemantic,
   MIN_QUERY_LENGTH,
@@ -65,6 +66,7 @@ const GEMMA_STATE_KEY = "holyquran:embeddinggemma-v2-state";
 const MODEL_DISMISS_KEY = "holyquran:smartsearch-banner-dismissed";
 const SEARCH_LANGUAGE_KEY = "holyquran:search-language";
 const GEMMA_MODEL_TOTAL_BYTES = 165 * 1024 * 1024; // ~165 MB
+const EMBEDDING_INPUT_TOKEN_LIMIT = 256;
 const DEBOUNCE_MS = 160;
 const SEARCH_TIMEOUT_MS = 12000;
 const CHIP_TIMING = { duration: 140, easing: Easing.out(Easing.quad) };
@@ -1110,7 +1112,7 @@ const Search = () => {
             setModelBytes(cachedBytes);
             try {
               await embedder.loadModel(EMBEDDING_GEMMA_2_TEXT_270M, {
-                maxInputLength: 256,
+                maxInputLength: EMBEDDING_INPUT_TOKEN_LIMIT,
               });
               if (!active) return;
               setModelStatus("ready");
@@ -1171,7 +1173,8 @@ const Search = () => {
         setIndexStatus("error");
         return;
       }
-      setIndexProgress({ done: 0, total: corpus.all.length });
+      const prebuiltIndex = getPrebuiltIndexMetadata(corpus);
+      setIndexProgress({ done: 0, total: prebuiltIndex.vectorCount });
 
       (async () => {
         try {
@@ -1181,8 +1184,8 @@ const Search = () => {
           if (!active) return;
 
           setIndexProgress({
-            done: corpus.all.length,
-            total: corpus.all.length,
+            done: prebuiltIndex.vectorCount,
+            total: prebuiltIndex.vectorCount,
           });
           setIndexStatus("ready");
         } catch (err) {
@@ -1312,7 +1315,7 @@ const Search = () => {
 
       await embedder.loadModel(
         EMBEDDING_GEMMA_2_TEXT_270M,
-        { maxInputLength: 256 },
+        { maxInputLength: EMBEDDING_INPUT_TOKEN_LIMIT },
         (progress) => {
           if (
             gemmaPauseRef.current ||
