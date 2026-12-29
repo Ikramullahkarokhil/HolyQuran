@@ -1,5 +1,11 @@
-import { Link } from "expo-router";
-import React, { useMemo, useCallback, memo, useState } from "react";
+import { Link, useFocusEffect } from "expo-router";
+import React, {
+  useMemo,
+  useCallback,
+  memo,
+  useState,
+  useRef,
+} from "react";
 import {
   FlatList,
   ScrollView,
@@ -29,6 +35,7 @@ import {
   getLocalizedInfoText,
   INFO_BOOKS,
 } from "../../../components/infoBooks";
+import useToolsStore from "../../../components/store/useToolsStore";
 
 const CATEGORIES = [
   { id: "all", label: "All topics" },
@@ -44,6 +51,16 @@ const CATEGORY_LABEL_MAP = CATEGORIES.reduce((acc, item) => {
 }, {});
 
 const RAW_TOOLS = [
+  {
+    id: "khatam",
+    category: "practice",
+    titleKey: "Khatam Plan",
+    descriptionKey: "Complete the Quran with a simple Para-by-Para plan",
+    icon: "book-check-outline",
+    href: { pathname: "Khatam" },
+    accent: "#0f766e",
+    accentBackground: "rgba(15, 118, 110, 0.12)",
+  },
   {
     id: "hadith",
     category: "study",
@@ -214,7 +231,18 @@ const FilterChip = memo(({ category, active, onSelect, theme, writingDir }) => {
 FilterChip.displayName = "FilterChip";
 
 const ToolCard = memo(
-  ({ card, isRtl, flexDir, textAlign, writingDir, theme, index }) => {
+  ({
+    card,
+    isRtl,
+    flexDir,
+    textAlign,
+    writingDir,
+    theme,
+    index,
+    isFavorite,
+    onFavorite,
+    onOpen,
+  }) => {
     const scale = useSharedValue(1);
 
     const animatedStyle = useAnimatedStyle(() => ({
@@ -222,6 +250,8 @@ const ToolCard = memo(
     }));
 
     const onPressIn = useCallback(() => {
+      // Reanimated shared values are intentionally mutated on the UI thread.
+      // eslint-disable-next-line react-hooks/immutability
       scale.value = withSpring(0.975, {
         damping: 20,
         stiffness: 340,
@@ -229,6 +259,8 @@ const ToolCard = memo(
     }, [scale]);
 
     const onPressOut = useCallback(() => {
+      // Reanimated shared values are intentionally mutated on the UI thread.
+      // eslint-disable-next-line react-hooks/immutability
       scale.value = withSpring(1, {
         damping: 16,
         stiffness: 290,
@@ -248,6 +280,7 @@ const ToolCard = memo(
         accessibilityLabel={`${card.title}. ${card.description}`}
       >
         <Pressable
+          onPress={() => onOpen(card.id)}
           onPressIn={onPressIn}
           onPressOut={onPressOut}
           android_ripple={{
@@ -335,7 +368,24 @@ const ToolCard = memo(
                 </View>
               </View>
 
-              <View style={styles.chevronWrap}>
+              <View style={styles.actionsWrap}>
+                <Pressable
+                  onPress={(event) => {
+                    event?.stopPropagation?.();
+                    onFavorite(card.id);
+                  }}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: isFavorite }}
+                  accessibilityLabel={`${isFavorite ? "Remove" : "Add"} ${card.title} favorite`}
+                  style={styles.favoriteButton}
+                >
+                  <Icon
+                    source={isFavorite ? "star" : "star-outline"}
+                    size={21}
+                    color={isFavorite ? card.accent : theme.colors.onSurfaceVariant}
+                  />
+                </Pressable>
                 <Icon
                   source={isRtl ? "chevron-left" : "chevron-right"}
                   size={22}
@@ -355,7 +405,10 @@ const ToolCard = memo(
     prev.textAlign === next.textAlign &&
     prev.writingDir === next.writingDir &&
     prev.theme === next.theme &&
-    prev.index === next.index,
+    prev.index === next.index &&
+    prev.isFavorite === next.isFavorite &&
+    prev.onFavorite === next.onFavorite &&
+    prev.onOpen === next.onOpen,
 );
 ToolCard.displayName = "ToolCard";
 
@@ -439,6 +492,30 @@ const Tools = () => {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const favorites = useToolsStore((state) => state.favorites);
+  const recent = useToolsStore((state) => state.recent);
+  const usageCounts = useToolsStore((state) => state.usageCounts);
+  const toggleFavorite = useToolsStore((state) => state.toggleFavorite);
+  const markRecent = useToolsStore((state) => state.markRecent);
+  const pendingRecentRef = useRef(null);
+  const toolsListRef = useRef(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      const pendingId = pendingRecentRef.current;
+      if (pendingId) {
+        pendingRecentRef.current = null;
+        markRecent(pendingId);
+        requestAnimationFrame(() => {
+          toolsListRef.current?.scrollToOffset({
+            offset: 0,
+            animated: true,
+          });
+        });
+      }
+      return () => {};
+    }, [markRecent]),
+  );
 
   const flexDir = getFlexDirection(language);
   const textAlign = getTextAlignment(language);
@@ -458,14 +535,35 @@ const Tools = () => {
 
   const filteredCards = useMemo(() => {
     const query = searchQuery.trim().toLocaleLowerCase();
-    return cards.filter((card) => {
+    const matches = cards.filter((card) => {
       if (selectedCategory !== "all" && card.category !== selectedCategory) {
         return false;
       }
       if (!query) return true;
       return card.searchBlob.includes(query);
     });
-  }, [cards, searchQuery, selectedCategory]);
+    return [...matches].sort((a, b) => {
+      const usageDiff =
+        (usageCounts?.[b.id] || 0) - (usageCounts?.[a.id] || 0);
+      if (usageDiff !== 0) return usageDiff;
+      const recentA = recent.indexOf(a.id);
+      const recentB = recent.indexOf(b.id);
+      const favoriteDiff =
+        Number(favorites.includes(b.id)) - Number(favorites.includes(a.id));
+      if (favoriteDiff !== 0) return favoriteDiff;
+      if (recentA === -1 && recentB === -1) return 0;
+      if (recentA === -1) return 1;
+      if (recentB === -1) return -1;
+      return recentA - recentB;
+    });
+  }, [
+    cards,
+    favorites,
+    recent,
+    searchQuery,
+    selectedCategory,
+    usageCounts,
+  ]);
 
   const handleClearSearch = useCallback(() => {
     setSearchQuery("");
@@ -480,6 +578,10 @@ const Tools = () => {
     setSelectedCategory(categoryId);
   }, []);
 
+  const handleOpenTool = useCallback((id) => {
+    pendingRecentRef.current = id;
+  }, []);
+
   const renderItem = useCallback(
     ({ item, index }) => (
       <ToolCard
@@ -490,9 +592,21 @@ const Tools = () => {
         writingDir={writingDir}
         theme={theme}
         index={index}
+        isFavorite={favorites.includes(item.id)}
+        onFavorite={toggleFavorite}
+        onOpen={handleOpenTool}
       />
     ),
-    [flexDir, isRtl, textAlign, theme, writingDir],
+    [
+      favorites,
+      flexDir,
+      isRtl,
+      handleOpenTool,
+      textAlign,
+      theme,
+      toggleFavorite,
+      writingDir,
+    ],
   );
 
   const listHeader = useMemo(
@@ -679,6 +793,7 @@ const Tools = () => {
 
   return (
     <FlatList
+      ref={toolsListRef}
       data={filteredCards}
       renderItem={renderItem}
       keyExtractor={keyExtractor}
@@ -866,8 +981,16 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: "700",
   },
-  chevronWrap: {
-    opacity: 0.8,
+  actionsWrap: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  favoriteButton: {
+    width: 36,
+    height: 36,
+    alignItems: "center",
+    justifyContent: "center",
   },
   emptyState: {
     flex: 1,

@@ -15,6 +15,8 @@ import {
   StatusBar,
   Keyboard,
   ActivityIndicator,
+  ScrollView,
+  Alert,
 } from "react-native";
 import Animated, {
   useSharedValue,
@@ -69,6 +71,7 @@ const GEMMA_MODEL_LABEL = "EmbeddingGemma 2 Text (270M)";
 const GEMMA_STATE_KEY = "holyquran:embeddinggemma-v2-state";
 const MODEL_DISMISS_KEY = "holyquran:smartsearch-banner-dismissed";
 const SEARCH_LANGUAGE_KEY = "holyquran:search-language";
+const RECENT_SEARCHES_KEY = "holyquran:recent-searches";
 const GEMMA_MODEL_TOTAL_BYTES = 165 * 1024 * 1024; // ~165 MB
 const EMBEDDING_INPUT_TOKEN_LIMIT = 256;
 const DEBOUNCE_MS = 160;
@@ -81,10 +84,10 @@ const SEARCH_LANGUAGE_LABELS = {
   arabic: "Arabic",
 };
 const SEARCH_LANGUAGE_PLACEHOLDERS = {
-  english: "Describe what you're looking for...",
-  pashto: "هغه څه په خپلو خبرو کې بیان کړئ چې لټوئ یې...",
-  dari: "آنچه را که می‌خواهید پیدا کنید، با زبان خود توصیف کنید...",
-  arabic: "صف ما تبحث عنه...",
+  english: "Search Quran or Hadith",
+  pashto: "د قرآن او حدیث لټون",
+  dari: "جستجوی قرآن یا حدیث",
+  arabic: "ابحث في القرآن والحديث",
 };
 
 const BUNDLED_INDEX_VECTOR_COUNT = getPrebuiltIndexVectorCount();
@@ -1041,10 +1044,12 @@ const Search = () => {
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [filter, setFilter] = useState("all");
+  const [sortMode, setSortMode] = useState("relevance");
   const [isSearching, setIsSearching] = useState(false);
   const [results, setResults] = useState([]);
   const [searchError, setSearchError] = useState(null);
   const [isFocused, setIsFocused] = useState(false);
+  const [recentSearches, setRecentSearches] = useState([]);
 
   // Search index (corpus + embeddings)
   const [corpusReady, setCorpusReady] = useState(false);
@@ -1097,6 +1102,41 @@ const Search = () => {
     };
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    AsyncStorage.getItem(RECENT_SEARCHES_KEY)
+      .then((raw) => {
+        if (!active) return;
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) {
+          setRecentSearches([]);
+          return;
+        }
+        const seen = new Set();
+        const cleaned = parsed
+          .filter((item) => typeof item === "string")
+          .map((item) => item.trim().replace(/\s+/g, " ").slice(0, 120))
+          .filter((item) => {
+            if (
+              item.length < MIN_QUERY_LENGTH ||
+              seen.has(item.toLocaleLowerCase())
+            ) {
+              return false;
+            }
+            seen.add(item.toLocaleLowerCase());
+            return true;
+          })
+          .slice(0, 8);
+        setRecentSearches(cleaned);
+      })
+      .catch(() => {
+        if (active) setRecentSearches([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const handleSearchLanguageChange = useCallback((nextLanguage) => {
     if (!normalizeSearchLanguage(nextLanguage)) return;
     searchLanguageChanged.current = true;
@@ -1131,6 +1171,36 @@ const Search = () => {
     setResults([]);
     setIsSearching(false);
     setSearchError(null);
+  }, []);
+
+  const rememberSearch = useCallback((value) => {
+    const displayValue = String(value || "")
+      .trim()
+      .replace(/\s+/g, " ")
+      .slice(0, 120);
+    const normalizedValue = normalizeSearchQuery(displayValue);
+    if (
+      !displayValue ||
+      !normalizedValue ||
+      normalizedValue.length < MIN_QUERY_LENGTH
+    ) {
+      return;
+    }
+    setRecentSearches((current) => {
+      const key = displayValue.toLocaleLowerCase();
+      const next = [
+        displayValue,
+        ...current.filter(
+          (item) => item.toLocaleLowerCase() !== key,
+        ),
+      ].slice(0, 8);
+      AsyncStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(next)).catch(
+        (error) => {
+          console.warn("[Search] failed to save recent searches", error);
+        },
+      );
+      return next;
+    });
   }, []);
 
   // Build the corpus independently so model initialization cannot delay index loading.
@@ -1343,7 +1413,13 @@ const Search = () => {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [debouncedQuery, filter, searchLanguage, searchReady, clearSearchState]);
+  }, [
+    debouncedQuery,
+    filter,
+    searchLanguage,
+    searchReady,
+    clearSearchState,
+  ]);
 
   const handleClear = useCallback(() => {
     safeHaptic(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
@@ -1600,6 +1676,18 @@ const Search = () => {
   );
 
   const showEmptyState = normalizedQuery.length < MIN_QUERY_LENGTH;
+  const sortedResults = useMemo(() => {
+    if (sortMode !== "source") return results;
+    return [...results].sort((a, b) => {
+      const aSource = a.type === "quran" ? 0 : 1;
+      const bSource = b.type === "quran" ? 0 : 1;
+      if (aSource !== bSource) return aSource - bSource;
+      if (a.type === "quran") {
+        return (a.surahId || 0) - (b.surahId || 0) || (a.ayah || 0) - (b.ayah || 0);
+      }
+      return String(a.hadithId || "").localeCompare(String(b.hadithId || ""));
+    });
+  }, [results, sortMode]);
   const showLoading =
     searchReady &&
     (isQueryPending || isSearching) &&
@@ -1611,7 +1699,7 @@ const Search = () => {
     !isQueryPending &&
     !isSearching &&
     debouncedQuery.length >= MIN_QUERY_LENGTH &&
-    results.length === 0 &&
+    sortedResults.length === 0 &&
     !searchError;
   const showProgressBar =
     searchReady &&
@@ -1670,11 +1758,12 @@ const Search = () => {
             onChangeText={setQuery}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
+            onSubmitEditing={() => rememberSearch(query)}
             placeholder={
               SEARCH_LANGUAGE_PLACEHOLDERS[searchLanguage] ||
               SEARCH_LANGUAGE_PLACEHOLDERS.english
             }
-            placeholderTextColor={colors.secondary}
+            placeholderTextColor={withAlpha(colors.secondary, 0.72)}
             style={[
               styles.searchInput,
               {
@@ -1728,11 +1817,15 @@ const Search = () => {
 
         <SearchProgressBar visible={showProgressBar} colors={colors} />
 
-        <View
-          style={[
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={[
             styles.chipRow,
             { flexDirection: rtl ? "row-reverse" : "row" },
           ]}
+          style={styles.chipRowScroll}
+          keyboardShouldPersistTaps="handled"
         >
           <FilterChip
             label={t("All") || "All"}
@@ -1755,7 +1848,21 @@ const Search = () => {
             colors={colors}
             icon="message-text"
           />
-        </View>
+          <FilterChip
+            label={t("Relevance") || "Relevance"}
+            active={sortMode === "relevance"}
+            onPress={() => setSortMode("relevance")}
+            colors={colors}
+            icon="sort"
+          />
+          <FilterChip
+            label={t("Source") || "Source"}
+            active={sortMode === "source"}
+            onPress={() => setSortMode("source")}
+            colors={colors}
+            icon="sort-alphabetical-ascending"
+          />
+        </ScrollView>
 
         {indexStatus === "loading" || indexStatus === "error" ? (
           <IndexingBanner
@@ -1796,7 +1903,107 @@ const Search = () => {
       </View>
 
       {showEmptyState ? (
-        <EmptyState colors={colors} t={t} />
+        recentSearches.length > 0 ? (
+          <View style={[styles.recentWrap, { paddingBottom: insets.bottom + 28 }]}>
+            <View
+              style={[
+                styles.recentHeader,
+                { flexDirection: rtl ? "row-reverse" : "row" },
+              ]}
+            >
+              <Text style={[styles.recentTitle, { color: colors.text }]}>
+                {t("Recent searches") || "Recent searches"}
+              </Text>
+              <Pressable
+                onPress={() => {
+                  Alert.alert(
+                    t("Clear recent searches") || "Clear recent searches",
+                    t("Remove all saved search history?") ||
+                      "Remove all saved search history?",
+                    [
+                      { text: t("Cancel") || "Cancel", style: "cancel" },
+                      {
+                        text: t("Clear") || "Clear",
+                        style: "destructive",
+                        onPress: () => {
+                          setRecentSearches([]);
+                          AsyncStorage.removeItem(
+                            RECENT_SEARCHES_KEY,
+                          ).catch(() => {});
+                        },
+                      },
+                    ],
+                  );
+                }}
+                accessibilityRole="button"
+              >
+                <Text style={[styles.recentClear, { color: colors.accent }]}>
+                  {t("Clear") || "Clear"}
+                </Text>
+              </Pressable>
+            </View>
+            {recentSearches.map((item) => (
+              <Pressable
+                key={item}
+                onPress={() => {
+                  setQuery(item);
+                  setDebouncedQuery(normalizeSearchQuery(item));
+                }}
+                style={[
+                  styles.recentItem,
+                  {
+                    backgroundColor: colors.surface,
+                    borderColor: colors.border,
+                    flexDirection: rtl ? "row-reverse" : "row",
+                  },
+                ]}
+                accessibilityRole="button"
+              >
+                <Icon source="history" size={19} color={colors.secondary} />
+                <Text
+                  style={[
+                    styles.recentText,
+                    {
+                      color: colors.text,
+                      textAlign: rtl ? "right" : "left",
+                    },
+                  ]}
+                  numberOfLines={1}
+                >
+                  {item}
+                </Text>
+                <Pressable
+                  onPress={(event) => {
+                    event?.stopPropagation?.();
+                    setRecentSearches((current) => {
+                      const next = current.filter(
+                        (candidate) => candidate !== item,
+                      );
+                      AsyncStorage.setItem(
+                        RECENT_SEARCHES_KEY,
+                        JSON.stringify(next),
+                      ).catch((error) => {
+                        console.warn(
+                          "[Search] failed to remove a recent search",
+                          error,
+                        );
+                      });
+                      return next;
+                    });
+                  }}
+                  hitSlop={10}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${t("Remove")} ${item}`}
+                  style={styles.recentRemove}
+                >
+                  <Icon source="close" size={17} color={colors.secondary} />
+                </Pressable>
+              </Pressable>
+            ))}
+          </View>
+        ) : (
+          <EmptyState colors={colors} t={t} />
+        )
       ) : !modelReady ? (
         <ModelRequiredState colors={colors} t={t} />
       ) : !searchReady ? (
@@ -1809,7 +2016,7 @@ const Search = () => {
         <NoResultsState colors={colors} t={t} />
       ) : (
         <LegendList
-          data={results}
+          data={sortedResults}
           renderItem={renderItem}
           keyExtractor={keyExtractor}
           getItemType={getItemType}
@@ -1826,7 +2033,7 @@ const Search = () => {
           ListHeaderComponent={
             <Animated.View entering={FadeInUp.duration(90)}>
               <Text style={[styles.resultCount, { color: colors.secondary }]}>
-                {`${results.length} ${t("results") || "results"}`}
+                {`${sortedResults.length} ${t("results") || "results"}`}
               </Text>
             </Animated.View>
           }
@@ -1888,7 +2095,10 @@ const styles = StyleSheet.create({
   chipRow: {
     flexDirection: "row",
     gap: 10,
+  },
+  chipRowScroll: {
     marginTop: 14,
+    width: "100%",
   },
   searchLanguageSection: {
     gap: 6,
@@ -2190,5 +2400,44 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: "700",
     letterSpacing: 0.15,
+  },
+  recentWrap: {
+    flex: 1,
+    paddingHorizontal: 16,
+    paddingTop: 18,
+  },
+  recentHeader: {
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 10,
+  },
+  recentTitle: {
+    fontSize: 16,
+    fontWeight: "800",
+  },
+  recentClear: {
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  recentItem: {
+    minHeight: 50,
+    borderRadius: 14,
+    borderWidth: 1,
+    alignItems: "center",
+    paddingHorizontal: 12,
+    gap: 10,
+    marginBottom: 8,
+  },
+  recentText: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  recentRemove: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });

@@ -5,7 +5,6 @@ import {
   Pressable,
   StyleSheet,
   useColorScheme,
-  ScrollView,
   Platform,
 } from "react-native";
 import { Icon, useTheme } from "react-native-paper";
@@ -24,6 +23,10 @@ import {
   getFlexDirection,
 } from "../../../components/utils/rtlUtils";
 import { useRouter } from "expo-router";
+import Animated, { FadeInDown } from "react-native-reanimated";
+import useReadingPreferencesStore from "../../../components/store/useReadingPreferencesStore";
+import useQuranProgressStore from "../../../components/store/useQuranProgressStore";
+import AnimatedSwitch from "../../../components/AnimatedSwitch";
 
 // ─── Shared alpha helper ────────────────────────────────────────────────────
 
@@ -263,6 +266,22 @@ const Settings = () => {
   const { themeMode, setThemeMode } = useThemeStore();
   const { language, setLanguage } = useAppLanguageStore();
   const { reciterId } = useReciterStore();
+  const {
+    arabicFontSize,
+    translationFontSize,
+    lineHeight,
+    showArabic,
+    showTranslation,
+    showTafseer,
+    setArabicFontSize,
+    setTranslationFontSize,
+    setLineHeight,
+    setShowArabic,
+    setShowTranslation,
+    setShowTafseer,
+    reset,
+  } = useReadingPreferencesStore();
+  const { goalVerses } = useQuranProgressStore();
 
   const currentReciter = useMemo(() => getReciterById(reciterId), [reciterId]);
 
@@ -397,11 +416,12 @@ const Settings = () => {
   );
 
   return (
-    <ScrollView
+    <Animated.ScrollView
       style={[styles.root, { backgroundColor }]}
       contentContainerStyle={styles.container}
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
+      entering={FadeInDown.duration(260)}
     >
       {/* Audio Settings */}
       <View style={styles.section}>
@@ -552,7 +572,281 @@ const Settings = () => {
           />
         </SettingCard>
       </View>
-    </ScrollView>
+
+      {/* Reading & Goals */}
+      <View style={styles.section}>
+        <SectionHeader
+          icon="book-open-page-variant"
+          title={t("Reading & Goals")}
+          progressColor={progressColor}
+          flexDir={flexDir}
+          textAlign={textAlign}
+          writingDir={writingDir}
+        />
+
+        <SettingCard
+          icon="format-size"
+          title={t("Quran Reader")}
+          {...sharedCardProps}
+        >
+          <View style={styles.readerPresetRow}>
+            {[
+              {
+                label: t("Compact"),
+                arabicFontSize: 18,
+                translationFontSize: 12,
+                lineHeight: 20,
+              },
+              {
+                label: t("Comfortable"),
+                arabicFontSize: 22,
+                translationFontSize: 15,
+                lineHeight: 24,
+              },
+              {
+                label: t("Relaxed"),
+                arabicFontSize: 26,
+                translationFontSize: 18,
+                lineHeight: 30,
+              },
+            ].map((preset) => {
+              const active =
+                arabicFontSize === preset.arabicFontSize &&
+                translationFontSize === preset.translationFontSize &&
+                lineHeight === preset.lineHeight;
+              return (
+                <Pressable
+                  key={preset.label}
+                  onPress={() => {
+                    setArabicFontSize(preset.arabicFontSize);
+                    setTranslationFontSize(preset.translationFontSize);
+                    setLineHeight(preset.lineHeight);
+                  }}
+                  style={[
+                    styles.readerPresetChip,
+                    {
+                      backgroundColor: active
+                        ? withAlpha(progressColor, 0.14)
+                        : withAlpha(outlineColor, 0.08),
+                      borderColor: active
+                        ? progressColor
+                        : withAlpha(outlineColor, 0.12),
+                    },
+                  ]}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: active }}
+                >
+                  <Text
+                    style={[
+                      styles.readerPresetText,
+                      { color: active ? progressColor : textColor },
+                    ]}
+                  >
+                    {preset.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+          {[
+            {
+              label: t("Arabic text"),
+              value: arabicFontSize,
+              step: 1,
+              onChange: setArabicFontSize,
+              min: 18,
+              max: 32,
+            },
+            {
+              label: t("Translation text"),
+              value: translationFontSize,
+              step: 1,
+              onChange: setTranslationFontSize,
+              min: 12,
+              max: 22,
+            },
+            {
+              label: t("Line height"),
+              value: lineHeight,
+              step: 1,
+              onChange: setLineHeight,
+              min: 20,
+              max: 36,
+            },
+          ].map((control) => (
+            <View
+              key={control.label}
+              style={[styles.stepperRow, { flexDirection: flexDir }]}
+            >
+              <Text
+                style={[
+                  styles.stepperLabel,
+                  {
+                    color: textColor,
+                    textAlign,
+                    writingDirection: writingDir,
+                  },
+                ]}
+              >
+                {control.label}
+              </Text>
+              <View style={styles.stepper}>
+                <Pressable
+                  onPress={() =>
+                    control.onChange(control.value - control.step)
+                  }
+                  disabled={control.value <= control.min}
+                  style={[
+                    styles.stepperButton,
+                    {
+                      backgroundColor: withAlpha(outlineColor, 0.08),
+                      opacity: control.value <= control.min ? 0.45 : 1,
+                    },
+                  ]}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Decrease ${control.label}`}
+                >
+                  <Icon source="minus" size={18} color={textColor} />
+                </Pressable>
+                <Text style={[styles.stepperValue, { color: textColor }]}>
+                  {control.value}
+                </Text>
+                <Pressable
+                  onPress={() =>
+                    control.onChange(control.value + control.step)
+                  }
+                  disabled={control.value >= control.max}
+                  style={[
+                    styles.stepperButton,
+                    {
+                      backgroundColor: withAlpha(progressColor, 0.12),
+                      opacity: control.value >= control.max ? 0.45 : 1,
+                    },
+                  ]}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Increase ${control.label}`}
+                >
+                  <Icon source="plus" size={18} color={progressColor} />
+                </Pressable>
+              </View>
+            </View>
+          ))}
+
+          {[
+            {
+              label: t("Show Arabic text"),
+              value: showArabic,
+              onChange: setShowArabic,
+              icon: "text",
+            },
+            {
+              label: t("Show translation"),
+              value: showTranslation,
+              onChange: setShowTranslation,
+              icon: "translate",
+            },
+            {
+              label: t("Show tafsir"),
+              value: showTafseer,
+              onChange: setShowTafseer,
+              icon: "text-box-search-outline",
+            },
+          ].map((toggle) => (
+            <Pressable
+              key={toggle.label}
+              onPress={() => toggle.onChange(!toggle.value)}
+              style={[styles.readerToggleRow, { flexDirection: flexDir }]}
+              accessibilityRole="switch"
+              accessibilityState={{ checked: toggle.value }}
+            >
+              <View
+                style={[
+                  styles.readerToggleIcon,
+                  { backgroundColor: withAlpha(progressColor, 0.12) },
+                ]}
+              >
+                <Icon source={toggle.icon} size={18} color={progressColor} />
+              </View>
+              <Text
+                style={[
+                  styles.readerToggleLabel,
+                  {
+                    color: textColor,
+                    textAlign,
+                    writingDirection: writingDir,
+                  },
+                ]}
+              >
+                {toggle.label}
+              </Text>
+              <AnimatedSwitch
+                value={toggle.value}
+                onChange={toggle.onChange}
+                activeColor={progressColor}
+                inactiveColor={withAlpha(outlineColor, 0.18)}
+                accessibilityLabel={toggle.label}
+                disabled
+              />
+            </Pressable>
+          ))}
+
+          <Pressable
+            onPress={reset}
+            style={[
+              styles.resetPreferences,
+              { backgroundColor: withAlpha(progressColor, 0.1) },
+            ]}
+          >
+            <Icon source="restore" size={17} color={progressColor} />
+            <Text style={[styles.resetPreferencesText, { color: progressColor }]}>
+              {t("Reset reader settings")}
+            </Text>
+          </Pressable>
+        </SettingCard>
+
+        <SettingCard
+          icon="target"
+          title={t("Daily listening goal")}
+          {...sharedCardProps}
+        >
+          <Pressable
+            onPress={() => router.push("/DailyListening")}
+            style={[
+              styles.navRow,
+              {
+                flexDirection: flexDir,
+                backgroundColor: withAlpha(outlineColor || "#000", 0.06),
+              },
+            ]}
+            accessibilityRole="button"
+          >
+            <View style={styles.navRowContent}>
+              <Text
+                style={[
+                  styles.navRowTitle,
+                  { color: textColor, textAlign, writingDirection: writingDir },
+                ]}
+              >
+                {goalVerses} {t("Verses")}
+              </Text>
+              <Text
+                style={[
+                  styles.navRowSubtitle,
+                  { color: inactiveTextColor, textAlign, writingDirection: writingDir },
+                ]}
+              >
+                {t("Change target and view listening progress")}
+              </Text>
+            </View>
+            <Icon
+              source={flexDir === "row-reverse" ? "chevron-left" : "chevron-right"}
+              size={22}
+              color={withAlpha(textColor, 0.5)}
+            />
+          </Pressable>
+        </SettingCard>
+      </View>
+    </Animated.ScrollView>
   );
 };
 
@@ -663,5 +957,117 @@ const styles = StyleSheet.create({
   },
   navRowSubtitle: {
     fontSize: 12,
+  },
+  stepperRow: {
+    minHeight: 48,
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  stepperLabel: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  stepper: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  stepperButton: {
+    width: 38,
+    height: 38,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  stepperValue: {
+    minWidth: 28,
+    textAlign: "center",
+    fontSize: 14,
+    fontWeight: "800",
+  },
+  resetPreferences: {
+    marginTop: 8,
+    height: 42,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    gap: 8,
+  },
+  resetPreferencesText: {
+    fontSize: 13,
+    fontWeight: "800",
+  },
+  readerToggleRow: {
+    minHeight: 52,
+    alignItems: "center",
+  },
+  readerToggleIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  readerToggleLabel: {
+    flex: 1,
+    marginHorizontal: 10,
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  readerSwitch: {
+    width: 44,
+    height: 26,
+    borderRadius: 13,
+    justifyContent: "center",
+  },
+  readerSwitchThumb: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: "#ffffff",
+  },
+  readerSwitchThumbOn: {
+    alignSelf: "flex-end",
+    marginRight: 3,
+  },
+  readerSwitchThumbOff: {
+    alignSelf: "flex-start",
+    marginLeft: 3,
+  },
+  goalChips: {
+    gap: 8,
+    paddingRight: 4,
+  },
+  goalChip: {
+    minWidth: 82,
+    height: 44,
+    borderRadius: 12,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 12,
+  },
+  goalChipText: {
+    fontSize: 13,
+    fontWeight: "800",
+  },
+  readerPresetRow: {
+    flexDirection: "row",
+    gap: 8,
+    marginBottom: 10,
+  },
+  readerPresetChip: {
+    flex: 1,
+    height: 42,
+    borderRadius: 12,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  readerPresetText: {
+    fontSize: 12,
+    fontWeight: "800",
   },
 });

@@ -351,6 +351,9 @@ const AppStack = React.memo(({ bookName }) => {
   const screenOptions = useMemo(
     () => ({
       headerTitleAlign: "center",
+      contentStyle: {
+        backgroundColor: theme.colors.background,
+      },
       headerStyle: {
         backgroundColor: theme.colors.surface,
       },
@@ -415,6 +418,22 @@ const AppStack = React.memo(({ bookName }) => {
           headerTitle: "",
           headerTitleStyle: { color: theme.colors.textColor },
           headerShown: true,
+        }}
+      />
+      <Stack.Screen
+        name="Khatam/index"
+        options={{
+          headerTitle: t("Khatam Plan"),
+          headerShown: true,
+          headerShadowVisible: false,
+        }}
+      />
+      <Stack.Screen
+        name="DailyListening/index"
+        options={{
+          headerTitle: t("Daily listening goal"),
+          headerShown: true,
+          headerShadowVisible: false,
         }}
       />
       <Stack.Screen

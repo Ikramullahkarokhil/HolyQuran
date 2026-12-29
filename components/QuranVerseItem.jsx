@@ -1895,6 +1895,12 @@ export const VerseItem = memo(
   ({
     item,
     index,
+    arabicFontSize = 22,
+    translationFontSize = 15,
+    translationLineHeight = 24,
+    showArabic = true,
+    showTranslation = true,
+    showTafseer = true,
     translationVerse,
     isFallbackTranslation,
     tafseerText,
@@ -2063,9 +2069,17 @@ export const VerseItem = memo(
               />
             </View>
 
+            {showArabic ? (
             <View style={styles.arabicRow}>
               <Text
-                style={[styles.arabicText, { color: colors.text }]}
+                style={[
+                  styles.arabicText,
+                  {
+                    color: colors.text,
+                    fontSize: arabicFontSize,
+                    lineHeight: arabicFontSize * 1.72,
+                  },
+                ]}
                 selectable
               >
                 <Text
@@ -2097,6 +2111,7 @@ export const VerseItem = memo(
                 })}
               </Text>
             </View>
+            ) : null}
 
             {showTajweed && tajweedRuleHighlights.length > 0 ? (
               <View style={styles.tajweedRuleRow}>
@@ -2134,22 +2149,26 @@ export const VerseItem = memo(
               </View>
             ) : null}
 
-            <Text
-              style={[
-                styles.translationText,
-                {
-                  color: colors.secondary,
-                  textAlign: isRtlText ? "right" : "left",
-                  writingDirection: isRtlText ? "rtl" : "ltr",
-                },
-                isFallbackTranslation && styles.translationTextFallback,
-              ]}
-              selectable
-            >
-              {translationVerse}
-            </Text>
+            {showTranslation ? (
+              <Text
+                style={[
+                  styles.translationText,
+                  {
+                    color: colors.secondary,
+                    textAlign: isRtlText ? "right" : "left",
+                    writingDirection: isRtlText ? "rtl" : "ltr",
+                    fontSize: translationFontSize,
+                    lineHeight: translationLineHeight,
+                  },
+                  isFallbackTranslation && styles.translationTextFallback,
+                ]}
+                selectable
+              >
+                {translationVerse}
+              </Text>
+            ) : null}
 
-            {isPashtoTranslation ? (
+            {showTafseer && isPashtoTranslation ? (
               <Pressable
                 onPress={() => onToggleTafseer(item.id)}
                 style={({ pressed }) => [
@@ -2202,6 +2221,12 @@ export const VerseItem = memo(
     prev.item.id === next.item.id &&
     prev.item.verse === next.item.verse &&
     prev.item.ayah === next.item.ayah &&
+    prev.arabicFontSize === next.arabicFontSize &&
+    prev.translationFontSize === next.translationFontSize &&
+    prev.translationLineHeight === next.translationLineHeight &&
+    prev.showArabic === next.showArabic &&
+    prev.showTranslation === next.showTranslation &&
+    prev.showTafseer === next.showTafseer &&
     prev.translationVerse === next.translationVerse &&
     prev.isFallbackTranslation === next.isFallbackTranslation &&
     prev.tafseerText === next.tafseerText &&

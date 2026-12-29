@@ -918,7 +918,6 @@ function useClock(intervalMs) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (!active) return undefined;
-    setNow(Date.now());
     const id = setInterval(() => setNow(Date.now()), intervalMs);
     return () => clearInterval(id);
   }, [active, intervalMs]);
@@ -949,7 +948,6 @@ function useTimeStamp(active) {
           ? prev
           : next;
       });
-    refresh();
     const id = setInterval(refresh, 30_000);
     return () => clearInterval(id);
   }, [active]);
@@ -964,10 +962,6 @@ function usePrayerPhase(schedule, active) {
     [schedule, nowMs],
   );
   const boundary = phase?.nextTimeMs ?? null;
-
-  useEffect(() => {
-    if (active) setNowMs(Date.now());
-  }, [active]);
 
   useEffect(() => {
     if (!active || boundary == null) return undefined;
@@ -1237,6 +1231,8 @@ function useQiblaSensors({ store, headingSV, targetSV, snapSV, qiblaSV }) {
         if (noHeadingTimer) clearTimeout(noHeadingTimer);
         pipeline.stop();
       };
+    // retryToken intentionally recreates this focus effect to recover sensors.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [retryToken]),
   );
 

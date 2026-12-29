@@ -299,10 +299,10 @@ const ensureDailyReminderChannel = async () => {
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync(DAILY_REMINDER_CHANNEL_ID, {
       name: "Daily wisdom reminders",
-      importance: Notifications.AndroidImportance.HIGH,
+      importance: 4,
       enableVibrate: true,
       vibrationPattern: [0, 250, 250, 250],
-      lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+      lockscreenVisibility: 1,
       showBadge: true,
     });
   }

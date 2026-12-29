@@ -83,6 +83,9 @@ import {
   LAST_PLAYED_AUDIO_KEY,
   useAudioPlayer,
 } from "../../components/AudioPlayerProvider";
+import useReadingPreferencesStore from "../../components/store/useReadingPreferencesStore";
+import useQuranProgressStore from "../../components/store/useQuranProgressStore";
+import QuranReaderSettingsModal from "../../components/QuranReaderSettingsModal";
 
 // ─── Utils ──────────────────────────────────────────────────────────────────
 
@@ -621,8 +624,7 @@ const FloatingPillHeader = memo(
     onNext,
     onPins,
     onTranslate,
-    onToggleTajweed,
-    showTajweed,
+    onReaderSettings,
     onBack,
     colors,
     labels,
@@ -838,11 +840,11 @@ const FloatingPillHeader = memo(
                 titleStyle={{ color: colors.text }}
               />
               <Menu.Item
-                leadingIcon="format-color-highlight"
-                title={showTajweed ? labels.hideTajweed : labels.showTajweed}
+                leadingIcon="tune-variant"
+                title={labels.readerSettings || "Reader settings"}
                 onPress={() => {
                   setMenuVisible(false);
-                  onToggleTajweed();
+                  onReaderSettings();
                 }}
                 titleStyle={{ color: colors.text }}
               />
@@ -885,6 +887,28 @@ const SurahDetails = () => {
   const { showAlert, showToast } = useAppAlert();
   const { translationLanguage, setTranslationLanguage } =
     useQuranTranslationStore();
+  const arabicFontSize = useReadingPreferencesStore(
+    (state) => state.arabicFontSize,
+  );
+  const translationFontSize = useReadingPreferencesStore(
+    (state) => state.translationFontSize,
+  );
+  const translationLineHeight = useReadingPreferencesStore(
+    (state) => state.lineHeight,
+  );
+  const showArabic = useReadingPreferencesStore(
+    (state) => state.showArabic,
+  );
+  const showTranslation = useReadingPreferencesStore(
+    (state) => state.showTranslation,
+  );
+  const showTafseer = useReadingPreferencesStore(
+    (state) => state.showTafseer,
+  );
+  const markVerseRead = useQuranProgressStore((state) => state.markVerseRead);
+  const markVersePlayed = useQuranProgressStore(
+    (state) => state.markVersePlayed,
+  );
 
   const listRef = useRef(null);
   const isMounted = useRef(true);
@@ -931,6 +955,7 @@ const SurahDetails = () => {
   }, []);
   const [pickerVisible, setPickerVisible] = useState(false);
   const [headerMenuVisible, setHeaderMenuVisible] = useState(false);
+  const [readerSettingsVisible, setReaderSettingsVisible] = useState(false);
   const [actionVerse, setActionVerse] = useState(null);
   const [actionIsBookmarked, setActionIsBookmarked] = useState(false);
   const [pins, setPins] = useState([]);
@@ -1051,6 +1076,7 @@ const SurahDetails = () => {
       pins: t("Pinned locations"),
       translate: t("Translation language"),
       menu: t("More options") || "More options",
+      readerSettings: t("Reader settings") || "Reader settings",
       showTajweed: t("Show Tajweed") || "Show Tajweed",
       hideTajweed: t("Hide Tajweed") || "Hide Tajweed",
       tajweed: t("Tajweed") || "Tajweed",
@@ -2152,8 +2178,14 @@ const SurahDetails = () => {
       const downloadItem = (ayah) =>
         downloadReaderVerse(item.surah, ayah);
       const playItem = para
-        ? (ayah) => audioPlayer.playVerseForSurah(item.surah, ayah)
-        : playVerse;
+        ? (ayah) => {
+            markVersePlayed(item.surah, ayah);
+            return audioPlayer.playVerseForSurah(item.surah, ayah);
+          }
+        : (ayah) => {
+            markVersePlayed(surahId, ayah);
+            return playVerse(ayah);
+          };
 
       return (
         <>
@@ -2184,6 +2216,12 @@ const SurahDetails = () => {
           <VerseItem
             item={item}
             index={index}
+            arabicFontSize={arabicFontSize}
+            translationFontSize={translationFontSize}
+            translationLineHeight={translationLineHeight}
+            showArabic={showArabic}
+            showTranslation={showTranslation}
+            showTafseer={showTafseer}
             translationVerse={translationVerse}
             isFallbackTranslation={isFallbackTranslation}
             tafseerText={tafseerByAyah.get(`${item.surah}:${item.ayah}`)}
@@ -2252,6 +2290,14 @@ const SurahDetails = () => {
       playVerse,
       pauseVerse,
       openTajweedRuleInfo,
+      arabicFontSize,
+      translationFontSize,
+      translationLineHeight,
+      showArabic,
+      showTranslation,
+      showTafseer,
+      markVersePlayed,
+      surahId,
     ],
   );
 
@@ -2296,6 +2342,9 @@ const SurahDetails = () => {
 
       currentTopIndexRef.current = topIndex;
       const topVerse = verses[topIndex];
+      if (topVerse?.surah && topVerse?.ayah) {
+        markVerseRead(topVerse.surah, topVerse.ayah);
+      }
       if (
         para &&
         topVerse &&
@@ -2326,7 +2375,7 @@ const SurahDetails = () => {
         } catch {}
       }, 450);
     },
-    [getScrollStorageKey, para, registerSurah, verses],
+    [getScrollStorageKey, markVerseRead, para, registerSurah, verses],
   );
 
   const scrollToTop = useCallback(() => {
@@ -2370,6 +2419,10 @@ const SurahDetails = () => {
   const playLastPlayedAyah = useCallback(() => {
     const ayahToPlay = displayedLastPlayedAyah;
     if (ayahToPlay == null) return;
+    markVersePlayed(
+      para ? displayedLastPlayedSurah : surahId,
+      ayahToPlay,
+    );
     safeHaptic(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
     if (para && displayedLastPlayedSurah != null) {
       audioPlayer.playVerseForSurah(displayedLastPlayedSurah, ayahToPlay);
@@ -2380,8 +2433,10 @@ const SurahDetails = () => {
     audioPlayer,
     displayedLastPlayedAyah,
     displayedLastPlayedSurah,
+    markVersePlayed,
     para,
     playVerse,
+    surahId,
   ]);
 
   const listTopPadding = insets.top + 8 + HEADER_EXPANDED + 14;
@@ -2402,7 +2457,7 @@ const SurahDetails = () => {
 
   const listExtraData = useMemo(
     () =>
-      `${readerKey}|${audioPlayer.registeredSurahId}|${paraBulkDownload.progress.toFixed(2)}|${translationLanguage}|${highlightedAyahId ?? ""}|${pins.length}|${expandedTafseerIds.size}|${readerDownloadedCount}|${playingId ?? ""}|${expandedId ?? ""}|${downloadingId ?? ""}|${bulkProgress.toFixed(2)}|${singleDownloadMetrics?.bytesWritten ?? ""}|${bulkDownloadedBytes}|${showTajweed ? 1 : 0}`,
+      `${readerKey}|${audioPlayer.registeredSurahId}|${paraBulkDownload.progress.toFixed(2)}|${translationLanguage}|${highlightedAyahId ?? ""}|${pins.length}|${expandedTafseerIds.size}|${readerDownloadedCount}|${playingId ?? ""}|${expandedId ?? ""}|${downloadingId ?? ""}|${bulkProgress.toFixed(2)}|${singleDownloadMetrics?.bytesWritten ?? ""}|${bulkDownloadedBytes}|${showTajweed ? 1 : 0}|${showArabic ? 1 : 0}|${showTranslation ? 1 : 0}|${showTafseer ? 1 : 0}|${arabicFontSize}|${translationFontSize}|${translationLineHeight}`,
     [
       readerKey,
       audioPlayer.registeredSurahId,
@@ -2419,6 +2474,12 @@ const SurahDetails = () => {
       singleDownloadMetrics?.bytesWritten,
       bulkDownloadedBytes,
       showTajweed,
+      showArabic,
+      showTranslation,
+      showTafseer,
+      arabicFontSize,
+      translationFontSize,
+      translationLineHeight,
     ],
   );
 
@@ -2620,8 +2681,7 @@ const SurahDetails = () => {
         onNext={handleNext}
         onPins={handlePins}
         onTranslate={handleTranslate}
-        onToggleTajweed={toggleTajweed}
-        showTajweed={showTajweed}
+        onReaderSettings={() => setReaderSettingsVisible(true)}
         onBack={handleBack}
         colors={colors}
         labels={labels}
@@ -2758,6 +2818,14 @@ const SurahDetails = () => {
           </View>
         </Animated.View>
       ) : null}
+
+      <QuranReaderSettingsModal
+        key={readerSettingsVisible ? "reader-settings-open" : "reader-settings-closed"}
+        visible={readerSettingsVisible}
+        onClose={() => setReaderSettingsVisible(false)}
+        showTajweed={showTajweed}
+        onToggleTajweed={toggleTajweed}
+      />
 
       <FloatingLanguagePickerModal
         visible={pickerVisible}

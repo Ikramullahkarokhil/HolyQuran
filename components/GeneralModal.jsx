@@ -187,6 +187,7 @@ const styles = StyleSheet.create({
     maxHeight: "85%",
     borderRadius: 20,
     padding: 16,
+    paddingBottom: 24,
     elevation: 12,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 8 },

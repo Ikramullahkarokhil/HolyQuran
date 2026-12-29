@@ -39,6 +39,9 @@ import {
   LAST_PLAYED_AUDIO_KEY,
   useAudioPlayer,
 } from "../../../components/AudioPlayerProvider";
+import useQuranProgressStore from "../../../components/store/useQuranProgressStore";
+import OnboardingModal from "../../../components/OnboardingModal";
+import { useAppLanguageStore } from "../../../components/store/store";
 
 const JUZ_LIST = require("../../../assets/QuranData/QuranMetaData/juz.json");
 const HOME_VIEW_MODE_KEY = "home_quran_list_view_mode";
@@ -603,6 +606,76 @@ const LoadingState = memo(({ colors, rtl }) => {
 });
 LoadingState.displayName = "LoadingState";
 
+const ReadingGoalCard = memo(({ todayCount, goalVerses, colors, isRtl, t }) => {
+  const router = useRouter();
+  const progress = Math.min(1, todayCount / Math.max(1, goalVerses));
+
+  return (
+    <Pressable
+      onPress={() => router.push("/DailyListening")}
+      style={[
+        styles.readingGoalCard,
+        {
+          backgroundColor: colors.card,
+          borderColor: colors.border,
+          flexDirection: isRtl ? "row-reverse" : "row",
+        },
+      ]}
+      accessibilityRole="button"
+      accessibilityLabel={`${todayCount} of ${goalVerses} ${t("Verses")}`}
+    >
+      <View
+        style={[
+          styles.readingGoalIcon,
+          { backgroundColor: withAlpha(colors.accent, 0.12) },
+        ]}
+      >
+        <Icon source="target" size={22} color={colors.accent} />
+      </View>
+      <View style={styles.readingGoalText}>
+        <Text
+          style={[
+            styles.readingGoalTitle,
+            { color: colors.text, textAlign: isRtl ? "right" : "left" },
+          ]}
+        >
+          {t("Daily listening goal")}
+        </Text>
+        <Text
+          style={[
+            styles.readingGoalSubtitle,
+            { color: colors.secondary, textAlign: isRtl ? "right" : "left" },
+          ]}
+        >
+          {todayCount} / {goalVerses} {t("Verses")}
+        </Text>
+        <View
+          style={[
+            styles.readingGoalTrack,
+            { backgroundColor: withAlpha(colors.accent, 0.12) },
+          ]}
+        >
+          <View
+            style={[
+              styles.readingGoalFill,
+              {
+                width: `${progress * 100}%`,
+                backgroundColor: colors.accent,
+              },
+            ]}
+          />
+        </View>
+      </View>
+      <Icon
+        source={isRtl ? "chevron-left" : "chevron-right"}
+        size={20}
+        color={colors.secondary}
+      />
+    </Pressable>
+  );
+});
+ReadingGoalCard.displayName = "ReadingGoalCard";
+
 const LastPlayedCard = memo(({ lastPlayed, colors, isRtl, t }) => {
   const router = useRouter();
   const { playVerseForSurah } = useAudioPlayer();
@@ -785,6 +858,23 @@ const Home = () => {
 
   const isDarkTheme = useThemeStore((s) => s.isDarkTheme);
   const theme = isDarkTheme ? darkTheme : lightTheme;
+  const appLanguage = useAppLanguageStore((state) => state.language);
+  const appIsRtl = appLanguage === "pa" || appLanguage === "da";
+  const goalVerses = useQuranProgressStore((state) => state.goalVerses);
+  const todayPlayedDate = useQuranProgressStore(
+    (state) => state.todayPlayedDate,
+  );
+  const playedVerseIds = useQuranProgressStore(
+    (state) => state.playedVerseIds,
+  );
+  const todayCount =
+    todayPlayedDate ===
+    `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(
+      2,
+      "0",
+    )}-${String(new Date().getDate()).padStart(2, "0")}`
+      ? playedVerseIds?.length || 0
+      : 0;
   const { t, i18n } = useTranslation();
   const router = useRouter();
 
@@ -1011,6 +1101,13 @@ const Home = () => {
   const ListHeader = useMemo(
     () => (
       <View style={styles.headerContainer}>
+        <ReadingGoalCard
+          todayCount={todayCount}
+          goalVerses={goalVerses}
+          colors={colors}
+          isRtl={appIsRtl}
+          t={t}
+        />
         {lastPlayed ? (
           <LastPlayedCard
             lastPlayed={lastPlayed}
@@ -1041,12 +1138,15 @@ const Home = () => {
     ),
     [
       colors,
+      appIsRtl,
+      goalVerses,
       handleViewModeChange,
       isRtl,
       lastPlayed,
       searchInputIsRtl,
       searchQuery,
       t,
+      todayCount,
       viewMode,
     ],
   );
@@ -1065,6 +1165,7 @@ const Home = () => {
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
+      <OnboardingModal />
       <Animated.View
         style={animatedContainerStyle}
       >
@@ -1139,6 +1240,43 @@ const styles = StyleSheet.create({
   headerContainer: {
     marginBottom: 14,
     paddingTop: 4,
+  },
+  readingGoalCard: {
+    alignItems: "center",
+    minHeight: 72,
+    padding: 10,
+    marginBottom: 12,
+    borderRadius: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  readingGoalIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  readingGoalText: {
+    flex: 1,
+    marginHorizontal: 10,
+  },
+  readingGoalTitle: {
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  readingGoalSubtitle: {
+    fontSize: 12,
+    marginTop: 2,
+  },
+  readingGoalTrack: {
+    height: 5,
+    borderRadius: 999,
+    marginTop: 7,
+    overflow: "hidden",
+  },
+  readingGoalFill: {
+    height: "100%",
+    borderRadius: 999,
   },
   lastPlayedCard: {
     flexDirection: "row",
