@@ -7,6 +7,7 @@ import * as Notifications from "expo-notifications";
 import AndroidDownloadNotification from "../modules/quran-download-notification";
 
 const DOWNLOAD_NOTIFICATION_CHANNEL = "quran_bulk_download_silent";
+const DOWNLOAD_COMPLETE_NOTIFICATION_CHANNEL = "quran_download_complete";
 const DOWNLOAD_NOTIFICATION_IDENTIFIER = "quran_bulk_audio_download_v2";
 const LEGACY_DOWNLOAD_NOTIFICATION_IDENTIFIERS = [
   "quran_bulk_audio_download",
@@ -29,6 +30,17 @@ const formatBytes = (bytes) => {
 
 export const prepareDownloadNotification = async () => {
   if (Platform.OS === "android") {
+    await Notifications.setNotificationChannelAsync(
+      DOWNLOAD_COMPLETE_NOTIFICATION_CHANNEL,
+      {
+        name: "Quran download completion",
+        importance: AndroidImportance.DEFAULT,
+        sound: null,
+        enableVibrate: false,
+        vibrationPattern: [],
+        showBadge: false,
+      },
+    );
     if (!AndroidDownloadNotification) {
       await Notifications.setNotificationChannelAsync(
         DOWNLOAD_NOTIFICATION_CHANNEL,
@@ -99,9 +111,7 @@ export const updateDownloadNotification = async ({
       ? `${formatBytes(downloadedBytes)} / ${totalBytesApproximate ? "~" : ""}${formatBytes(totalBytes)}`
       : `${formatBytes(downloadedBytes)} / total size unknown`;
   const body = finished
-    ? failed
-      ? `${safePercent}% · ${sizeLabel} · ${failed} files failed`
-      : `Download complete · ${safePercent}% · ${sizeLabel}`
+    ? ""
     : cancelled
       ? `Download cancelled · ${safePercent}% · ${sizeLabel}`
       : paused
@@ -110,12 +120,59 @@ export const updateDownloadNotification = async ({
 
   notificationUpdateQueue = notificationUpdateQueue.then(async () => {
     try {
+      if (finished || cancelled) {
+        if (Platform.OS === "android" && hasAndroidProgressNotification) {
+          try {
+            await AndroidDownloadNotification.dismiss();
+          } catch (error) {
+            console.warn("Unable to dismiss native Quran download notification:", error);
+          }
+        }
+        try {
+          await Notifications.dismissNotificationAsync(
+            DOWNLOAD_NOTIFICATION_IDENTIFIER,
+          );
+        } catch (error) {
+          console.warn("Unable to dismiss Quran download progress notification:", error);
+        }
+        expoFallbackNotificationPosted = false;
+        if (finished) {
+          const subject = title.replace(/^Downloading\s+/i, "") || "Quran audio";
+          const completionTitle = failed
+            ? "Quran download finished with errors"
+            : "Quran download completed";
+          const completionBody = failed
+            ? `${subject} · ${failed} files failed · ${completed}/${total} files · ${sizeLabel}`
+            : `${subject} · ${sizeLabel} · ${completed}/${total} files`;
+          await Notifications.scheduleNotificationAsync({
+            content: {
+              title: completionTitle,
+              body: completionBody,
+              data: { screen: "ReciterSelect" },
+              sound: false,
+              vibrate: [],
+              sticky: false,
+              channelId:
+                Platform.OS === "android"
+                  ? DOWNLOAD_COMPLETE_NOTIFICATION_CHANNEL
+                  : undefined,
+              priority:
+                Platform.OS === "android"
+                  ? AndroidNotificationPriority.DEFAULT
+                  : undefined,
+            },
+            trigger: null,
+          });
+        }
+        return;
+      }
+
       if (hasAndroidProgressNotification) {
         await AndroidDownloadNotification.update(
           title,
           body,
           safePercent,
-          !finished && !cancelled && !paused,
+          !paused,
         );
       } else {
         await Notifications.scheduleNotificationAsync({
@@ -126,13 +183,12 @@ export const updateDownloadNotification = async ({
             data: { screen: "ReciterSelect" },
             sound: false,
             vibrate: [],
-            sticky:
-              Platform.OS === "android" && !finished && !cancelled && !paused,
+            sticky: Platform.OS === "android" && !paused,
             channelId:
               Platform.OS === "android"
                 ? DOWNLOAD_NOTIFICATION_CHANNEL
                 : undefined,
-            autoDismiss: finished || cancelled,
+            autoDismiss: false,
             priority:
               Platform.OS === "android"
                 ? AndroidNotificationPriority.LOW
