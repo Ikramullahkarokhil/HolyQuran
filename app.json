@@ -11,7 +11,10 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.zadalhuda.app",
       "infoPlist": {
-        "UIBackgroundModes": ["audio", "playback"]
+        "UIBackgroundModes": [
+          "audio",
+          "playback"
+        ]
       }
     },
     "android": {
@@ -66,7 +69,8 @@
       "expo-asset",
       "expo-status-bar",
       "react-native-litert-lm",
-      "react-native-qdrant-edge"
+      "react-native-qdrant-edge",
+      "expo-sharing"
     ],
     "experiments": {
       "reactCompiler": true

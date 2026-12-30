@@ -1036,6 +1036,58 @@ const Settings = () => {
           </Pressable>
         </SettingCard>
       </View>
+
+      <View style={styles.section}>
+        <SectionHeader
+          icon="shield-lock-outline"
+          title={t("Data & Privacy")}
+          progressColor={progressColor}
+          flexDir={flexDir}
+          textAlign={textAlign}
+          writingDir={writingDir}
+        />
+        <SettingCard
+          icon="backup-restore"
+          title={t("Backup & Restore")}
+          {...sharedCardProps}
+        >
+          <Pressable
+            onPress={() => router.push("/BackupRestore")}
+            style={[
+              styles.navRow,
+              {
+                flexDirection: flexDir,
+                backgroundColor: withAlpha(outlineColor || "#000", 0.06),
+              },
+            ]}
+            accessibilityRole="button"
+          >
+            <View style={styles.navRowContent}>
+              <Text
+                style={[
+                  styles.navRowTitle,
+                  { color: textColor, textAlign, writingDirection: writingDir },
+                ]}
+              >
+                {t("Manage app backups")}
+              </Text>
+              <Text
+                style={[
+                  styles.navRowSubtitle,
+                  { color: inactiveTextColor, textAlign, writingDirection: writingDir },
+                ]}
+              >
+                {t("Save or restore preferences, bookmarks, progress, and audio")}
+              </Text>
+            </View>
+            <Icon
+              source={flexDir === "row-reverse" ? "chevron-left" : "chevron-right"}
+              size={22}
+              color={withAlpha(textColor, 0.5)}
+            />
+          </Pressable>
+        </SettingCard>
+      </View>
     </Animated.ScrollView>
   );
 };

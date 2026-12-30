@@ -129,12 +129,10 @@ export const AppAlertProvider = ({ children }) => {
             borderWidth: 1,
           },
         ]}
-        contentStyle={[
-          styles.toastContent,
-          { color: textColor },
-        ]}
       >
-        {toast?.message}
+        <Text style={[styles.toastText, { color: textColor }]}>
+          {toast?.message}
+        </Text>
       </Snackbar>
     </AppAlertContext.Provider>
   );
@@ -215,7 +213,7 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     elevation: 4,
   },
-  toastContent: {
+  toastText: {
     fontSize: 14,
     fontWeight: "600",
   },

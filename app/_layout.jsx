@@ -428,6 +428,14 @@ const AppStack = React.memo(({ bookName }) => {
         }}
       />
       <Stack.Screen
+        name="BackupRestore/index"
+        options={{
+          headerTitle: t("Backup & Restore"),
+          headerShadowVisible: false,
+          headerShown: true,
+        }}
+      />
+      <Stack.Screen
         name="Tazbih/index"
         options={{
           headerTitle: "",
