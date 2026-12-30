@@ -28,15 +28,13 @@ const AnimatedSwitch = ({
     () => ({
       backgroundColor:
         progress.value > 0.5 ? activeColor : inactiveColor,
-    }),
-    [activeColor, inactiveColor],
+    })
   );
 
   const thumbStyle = useAnimatedStyle(
     () => ({
       transform: [{ translateX: progress.value * 18 }],
-    }),
-    [],
+    })
   );
 
   return (

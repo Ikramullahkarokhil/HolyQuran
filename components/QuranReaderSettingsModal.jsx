@@ -6,6 +6,7 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 import GeneralModal from "./GeneralModal";
 import AnimatedSwitch from "./AnimatedSwitch";
 import useReadingPreferencesStore from "./store/useReadingPreferencesStore";
+import { getTextAlignment, getWritingDirection } from "./utils/rtlUtils";
 
 const withAlpha = (color, alpha) => {
   if (typeof color !== "string" || !color.startsWith("#")) {
@@ -44,25 +45,33 @@ const Stepper = ({
       { flexDirection: rtl ? "row-reverse" : "row" },
     ]}
   >
-    <Text
+    <View style={styles.stepperLabelBlock}>
+      <Text
+        numberOfLines={1}
+        style={[
+          styles.stepperLabel,
+          { color: colors.text, textAlign: rtl ? "right" : "left" },
+        ]}
+      >
+        {label}
+      </Text>
+      <Text style={[styles.stepperRange, { color: colors.secondary }]}>
+        {min}–{max}
+      </Text>
+    </View>
+    <View
       style={[
-        styles.stepperLabel,
-        {
-          color: colors.text,
-          textAlign: rtl ? "right" : "left",
-        },
+        styles.stepperControls,
+        { flexDirection: rtl ? "row-reverse" : "row" },
       ]}
     >
-      {label}
-    </Text>
-    <View style={styles.stepperControls}>
       <Pressable
         onPress={() => onChange(value - step)}
         disabled={value <= min}
         style={[
           styles.stepperButton,
           {
-            backgroundColor: withAlpha(colors.outline, 0.08),
+            backgroundColor: colors.control,
             opacity: value <= min ? 0.42 : 1,
           },
         ]}
@@ -98,7 +107,10 @@ const QuranReaderSettingsModal = ({
   onToggleTajweed,
 }) => {
   const theme = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const writingDirection = getWritingDirection(i18n.language);
+  const rtl = writingDirection === "rtl";
+  const textAlign = getTextAlignment(i18n.language);
   const {
     arabicFontSize,
     translationFontSize,
@@ -124,7 +136,6 @@ const QuranReaderSettingsModal = ({
   });
   const [draftTajweed, setDraftTajweed] = useState(showTajweed);
 
-
   const colors = useMemo(
     () => ({
       accent: theme.colors.progressColor || theme.colors.primary,
@@ -132,6 +143,12 @@ const QuranReaderSettingsModal = ({
       secondary: theme.colors.onSurfaceVariant,
       surface: theme.colors.surface,
       outline: theme.colors.outline || "#dfe3e8",
+      control: theme.dark
+        ? "rgba(255,255,255,0.07)"
+        : "rgba(17,17,17,0.045)",
+      preview: theme.dark
+        ? "rgba(255,255,255,0.045)"
+        : "rgba(37,135,216,0.045)",
     }),
     [theme],
   );
@@ -147,6 +164,19 @@ const QuranReaderSettingsModal = ({
     onClose();
   };
 
+  const discardAndClose = () => {
+    setDraft({
+      arabicFontSize,
+      translationFontSize,
+      lineHeight,
+      showArabic,
+      showTranslation,
+      showTafseer,
+    });
+    setDraftTajweed(showTajweed);
+    onClose();
+  };
+
   const resetDraft = () => {
     setDraft({
       arabicFontSize: 22,
@@ -156,6 +186,7 @@ const QuranReaderSettingsModal = ({
       showTranslation: true,
       showTafseer: true,
     });
+    setDraftTajweed(true);
   };
 
   const toggles = [
@@ -193,7 +224,8 @@ const QuranReaderSettingsModal = ({
       visible={visible}
       title={t("Reader settings")}
       description={t("Personalize text size, spacing, and display")}
-      onClose={applyAndClose}
+      onClose={discardAndClose}
+      writingDirection={writingDirection}
     >
       <Animated.ScrollView
         entering={FadeInDown.duration(220)}
@@ -201,68 +233,59 @@ const QuranReaderSettingsModal = ({
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
       >
-        <View style={[styles.section, { borderColor: colors.outline }]}>
-          <Text style={[styles.sectionTitle, { color: colors.accent }]}>
-            {t("Text")}
-          </Text>
-          <Stepper
-            label={t("Arabic text")}
-            value={draft.arabicFontSize}
-            min={18}
-            max={32}
-            step={1}
-            onChange={(value) =>
-              setDraft((current) => ({ ...current, arabicFontSize: value }))
-            }
-            colors={colors}
-          />
-          <Stepper
-            label={t("Translation text")}
-            value={draft.translationFontSize}
-            min={12}
-            max={22}
-            step={1}
-            onChange={(value) =>
-              setDraft((current) => ({
-                ...current,
-                translationFontSize: value,
-              }))
-            }
-            colors={colors}
-          />
-          <Stepper
-            label={t("Line height")}
-            value={draft.lineHeight}
-            min={20}
-            max={36}
-            step={1}
-            onChange={(value) =>
-              setDraft((current) => ({ ...current, lineHeight: value }))
-            }
-            colors={colors}
-          />
+        <View
+          style={[
+            styles.previewCard,
+            {
+              backgroundColor: colors.preview,
+              borderColor: withAlpha(colors.accent, 0.12),
+            },
+          ]}
+        >
+          {draft.showArabic ? (
+            <Text
+              style={[
+                styles.previewArabic,
+                {
+                  color: colors.text,
+                  fontSize: draft.arabicFontSize,
+                  lineHeight: draft.lineHeight + 8,
+                  writingDirection: "rtl",
+                  textAlign: "right",
+                },
+              ]}
+            >
+              بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
+            </Text>
+          ) : null}
+          {draft.showTranslation ? (
+            <Text
+              style={[
+                styles.previewTranslation,
+                {
+                  color: colors.secondary,
+                  fontSize: draft.translationFontSize,
+                  lineHeight: draft.lineHeight,
+                  textAlign,
+                  writingDirection,
+                },
+              ]}
+            >
+              {t("Translation")}
+            </Text>
+          ) : null}
         </View>
 
-        <View style={styles.presetsRow}>
+        <View
+          style={[
+            styles.presetContainer,
+            { backgroundColor: colors.control, flexDirection: rtl ? "row-reverse" : "row" },
+          ]}
+        >
           {[
-            {
-              label: t("Compact"),
-              arabicFontSize: 18,
-              translationFontSize: 12,
-              lineHeight: 20,
-            },
-            {
-              label: t("Comfortable"),
-              arabicFontSize: 22,
-              translationFontSize: 15,
-              lineHeight: 24,
-            },
-            {
-              label: t("Relaxed"),
-              arabicFontSize: 26,
-              translationFontSize: 18,
-              lineHeight: 30,
-            },
+            { label: t("Compact"), arabicFontSize: 18, translationFontSize: 12, lineHeight: 20 },
+            { label: t("Comfortable"), arabicFontSize: 22, translationFontSize: 15, lineHeight: 24 },
+            { label: t("Relaxed"), arabicFontSize: 26, translationFontSize: 18, lineHeight: 30 },
           ].map((preset) => {
             const active =
               draft.arabicFontSize === preset.arabicFontSize &&
@@ -281,17 +304,16 @@ const QuranReaderSettingsModal = ({
                 }
                 style={[
                   styles.presetChip,
-                  {
-                    backgroundColor: active
-                      ? withAlpha(colors.accent, 0.14)
-                      : colors.surface,
-                    borderColor: active ? colors.accent : colors.outline,
+                  active && {
+                    backgroundColor: colors.surface,
+                    borderColor: withAlpha(colors.accent, 0.28),
                   },
                 ]}
                 accessibilityRole="radio"
                 accessibilityState={{ selected: active }}
               >
                 <Text
+                  numberOfLines={1}
                   style={[
                     styles.presetText,
                     { color: active ? colors.accent : colors.secondary },
@@ -304,8 +326,63 @@ const QuranReaderSettingsModal = ({
           })}
         </View>
 
-        <View style={[styles.section, { borderColor: colors.outline }]}>
-          <Text style={[styles.sectionTitle, { color: colors.accent }]}>
+        <View style={[styles.section, { backgroundColor: colors.surface, borderColor: colors.outline }]}>
+          <Text
+            style={[
+              styles.sectionTitle,
+              { color: colors.secondary, textAlign, writingDirection },
+            ]}
+          >
+            {t("Text")}
+          </Text>
+          <Stepper
+            label={t("Arabic text")}
+            value={draft.arabicFontSize}
+            min={18}
+            max={32}
+            step={1}
+            onChange={(value) =>
+              setDraft((current) => ({ ...current, arabicFontSize: value }))
+            }
+            colors={colors}
+            rtl={rtl}
+          />
+          <Stepper
+            label={t("Translation text")}
+            value={draft.translationFontSize}
+            min={12}
+            max={22}
+            step={1}
+            onChange={(value) =>
+              setDraft((current) => ({
+                ...current,
+                translationFontSize: value,
+              }))
+            }
+            colors={colors}
+            rtl={rtl}
+          />
+          <Stepper
+            label={t("Line height")}
+            value={draft.lineHeight}
+            min={20}
+            max={36}
+            step={1}
+            onChange={(value) =>
+              setDraft((current) => ({ ...current, lineHeight: value }))
+            }
+            colors={colors}
+            rtl={rtl}
+          />
+        </View>
+
+        <View style={[styles.section, { backgroundColor: colors.surface, borderColor: colors.outline }]}>
+          <Text
+            style={[
+              styles.sectionTitle,
+              { color: colors.secondary, textAlign, writingDirection },
+            ]}
+          >
             {t("Display")}
           </Text>
           {toggles.map((toggle) => (
@@ -314,7 +391,10 @@ const QuranReaderSettingsModal = ({
               onPress={() => toggle.onChange(!toggle.value)}
               style={[
                 styles.toggleRow,
-                { borderColor: colors.outline },
+                {
+                  borderColor: colors.outline,
+                  flexDirection: rtl ? "row-reverse" : "row",
+                },
               ]}
               accessibilityRole="switch"
               accessibilityState={{ checked: toggle.value }}
@@ -327,7 +407,12 @@ const QuranReaderSettingsModal = ({
               >
                 <Icon source={toggle.icon} size={18} color={colors.accent} />
               </View>
-              <Text style={[styles.toggleLabel, { color: colors.text }]}>
+              <Text
+                style={[
+                  styles.toggleLabel,
+                  { color: colors.text, textAlign, writingDirection },
+                ]}
+              >
                 {toggle.label}
               </Text>
               <AnimatedSwitch
@@ -374,29 +459,71 @@ export default QuranReaderSettingsModal;
 
 const styles = StyleSheet.create({
   content: {
-    gap: 12,
-    paddingBottom: 24,
+    gap: 10,
+    paddingTop: 12,
+    paddingBottom: 18,
+  },
+  previewCard: {
+    minHeight: 112,
+    borderRadius: 18,
+    borderWidth: 1,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    justifyContent: "center",
+  },
+  previewArabic: {
+    fontWeight: "700",
+  },
+  previewTranslation: {
+    marginTop: 6,
+    fontWeight: "500",
+  },
+  presetContainer: {
+    minHeight: 48,
+    borderRadius: 14,
+    padding: 4,
+  },
+  presetChip: {
+    flex: 1,
+    height: 40,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: "transparent",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  presetText: {
+    fontSize: 12,
+    fontWeight: "800",
   },
   section: {
     borderRadius: 16,
     borderWidth: 1,
-    padding: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
   },
   sectionTitle: {
     fontSize: 12,
-    fontWeight: "800",
+    fontWeight: "700",
     textTransform: "uppercase",
-    letterSpacing: 0.5,
-    marginBottom: 6,
+    letterSpacing: 0.6,
+    marginBottom: 2,
   },
   stepperRow: {
-    minHeight: 50,
+    minHeight: 58,
     alignItems: "center",
     justifyContent: "space-between",
   },
-  stepperLabel: {
+  stepperLabelBlock: {
     flex: 1,
+  },
+  stepperLabel: {
     fontSize: 14,
+    fontWeight: "700",
+  },
+  stepperRange: {
+    marginTop: 2,
+    fontSize: 11,
     fontWeight: "600",
   },
   stepperControls: {
@@ -412,29 +539,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   stepperValue: {
-    minWidth: 28,
+    minWidth: 34,
     textAlign: "center",
     fontSize: 14,
     fontWeight: "800",
   },
-  presetsRow: {
-    flexDirection: "row",
-    gap: 8,
-  },
-  presetChip: {
-    flex: 1,
-    height: 42,
-    borderRadius: 12,
-    borderWidth: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  presetText: {
-    fontSize: 12,
-    fontWeight: "700",
-  },
   toggleRow: {
-    minHeight: 52,
+    minHeight: 54,
     borderTopWidth: StyleSheet.hairlineWidth,
     flexDirection: "row",
     alignItems: "center",
@@ -450,27 +561,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginHorizontal: 10,
     fontSize: 14,
-    fontWeight: "600",
-  },
-  switch: {
-    width: 44,
-    height: 26,
-    borderRadius: 13,
-    justifyContent: "center",
-  },
-  switchThumb: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: "#fff",
-  },
-  switchThumbOn: {
-    alignSelf: "flex-end",
-    marginRight: 3,
-  },
-  switchThumbOff: {
-    alignSelf: "flex-start",
-    marginLeft: 3,
+    fontWeight: "700",
   },
   actionRow: {
     flexDirection: "row",
