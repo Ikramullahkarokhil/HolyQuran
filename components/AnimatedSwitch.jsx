@@ -1,10 +1,9 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Pressable, StyleSheet } from "react-native";
 import Animated, {
   useAnimatedStyle,
-  useSharedValue,
-  withSpring,
 } from "react-native-reanimated";
+import { useProgressMotion } from "./AnimationEngine";
 
 const AnimatedSwitch = ({
   value,
@@ -14,15 +13,7 @@ const AnimatedSwitch = ({
   disabled = false,
   accessibilityLabel,
 }) => {
-  const progress = useSharedValue(value ? 1 : 0);
-
-  useEffect(() => {
-    progress.value = withSpring(value ? 1 : 0, {
-      damping: 18,
-      stiffness: 260,
-      mass: 0.5,
-    });
-  }, [progress, value]);
+  const progress = useProgressMotion(value);
 
   const trackStyle = useAnimatedStyle(
     () => ({

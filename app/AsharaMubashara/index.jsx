@@ -10,6 +10,7 @@ import { useRouter } from "expo-router";
 import { Icon, useTheme } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { motionEntering } from "../../components/AnimationEngine";
 import FloatingLanguagePickerModal from "../../components/FloatingLanguagePickerModal";
 import companionsData from "../../assets/suhaba/ashara_mubashara_individual.json";
 import englishStrings from "../../locales/en.json";
@@ -132,7 +133,8 @@ const AsharaMubashara = () => {
   };
 
   return (
-    <View
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
       <ScrollView
@@ -649,7 +651,7 @@ const AsharaMubashara = () => {
         onSelect={handleLanguageSelect}
         onClose={() => setPickerVisible(false)}
       />
-    </View>
+    </Animated.View>
   );
 };
 

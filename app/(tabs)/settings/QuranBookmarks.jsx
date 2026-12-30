@@ -11,6 +11,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { useAppAlert } from "../../../components/AppAlertProvider";
 import BookmarkCard from "../../../components/BookmarkCard";
+import Animated from "react-native-reanimated";
+import { motionEntering } from "../../../components/AnimationEngine";
 import { useRouter } from "expo-router";
 import {
   getArabicVerseById,
@@ -109,7 +111,8 @@ const QuranBookmark = () => {
   );
 
   return (
-    <View
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
       {bookmarks.length === 0 ? (
@@ -144,7 +147,7 @@ const QuranBookmark = () => {
           showsVerticalScrollIndicator={false}
         />
       )}
-    </View>
+    </Animated.View>
   );
 };
 

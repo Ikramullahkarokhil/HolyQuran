@@ -2,7 +2,8 @@ import React, { useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Icon, useTheme } from "react-native-paper";
 import { useTranslation } from "react-i18next";
-import Animated, { FadeInDown } from "react-native-reanimated";
+import Animated from "react-native-reanimated";
+import { motionEntering } from "./AnimationEngine";
 import GeneralModal from "./GeneralModal";
 import AnimatedSwitch from "./AnimatedSwitch";
 import useReadingPreferencesStore from "./store/useReadingPreferencesStore";
@@ -115,12 +116,16 @@ const QuranReaderSettingsModal = ({
     arabicFontSize,
     translationFontSize,
     lineHeight,
+    arabicFontFamily,
+    translationFontFamily,
     showArabic,
     showTranslation,
     showTafseer,
     setArabicFontSize,
     setTranslationFontSize,
     setLineHeight,
+    setArabicFontFamily,
+    setTranslationFontFamily,
     setShowArabic,
     setShowTranslation,
     setShowTafseer,
@@ -130,6 +135,8 @@ const QuranReaderSettingsModal = ({
     arabicFontSize,
     translationFontSize,
     lineHeight,
+    arabicFontFamily,
+    translationFontFamily,
     showArabic,
     showTranslation,
     showTafseer,
@@ -157,6 +164,8 @@ const QuranReaderSettingsModal = ({
     setArabicFontSize(draft.arabicFontSize);
     setTranslationFontSize(draft.translationFontSize);
     setLineHeight(draft.lineHeight);
+    setArabicFontFamily(draft.arabicFontFamily);
+    setTranslationFontFamily(draft.translationFontFamily);
     setShowArabic(draft.showArabic);
     setShowTranslation(draft.showTranslation);
     setShowTafseer(draft.showTafseer);
@@ -182,6 +191,8 @@ const QuranReaderSettingsModal = ({
       arabicFontSize: 22,
       translationFontSize: 15,
       lineHeight: 24,
+      arabicFontFamily: "KFGQPC Uthmanic Script HAFS Regular",
+      translationFontFamily: "System",
       showArabic: true,
       showTranslation: true,
       showTafseer: true,
@@ -228,7 +239,7 @@ const QuranReaderSettingsModal = ({
       writingDirection={writingDirection}
     >
       <Animated.ScrollView
-        entering={FadeInDown.duration(220)}
+        entering={motionEntering("fadeDown", 0)}
         bounces={false}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
@@ -250,6 +261,10 @@ const QuranReaderSettingsModal = ({
                   color: colors.text,
                   fontSize: draft.arabicFontSize,
                   lineHeight: draft.lineHeight + 8,
+                  fontFamily:
+                    draft.arabicFontFamily === "System"
+                      ? undefined
+                      : draft.arabicFontFamily,
                   writingDirection: "rtl",
                   textAlign: "right",
                 },
@@ -266,6 +281,10 @@ const QuranReaderSettingsModal = ({
                   color: colors.secondary,
                   fontSize: draft.translationFontSize,
                   lineHeight: draft.lineHeight,
+                  fontFamily:
+                    draft.translationFontFamily === "System"
+                      ? undefined
+                      : draft.translationFontFamily,
                   textAlign,
                   writingDirection,
                 },
@@ -374,6 +393,106 @@ const QuranReaderSettingsModal = ({
             colors={colors}
             rtl={rtl}
           />
+          <View style={styles.fontBlock}>
+            <Text
+              style={[
+                styles.fontLabel,
+                { color: colors.text, textAlign, writingDirection },
+              ]}
+            >
+              {t("Arabic font")}
+            </Text>
+            <View style={[styles.fontOptions, { flexDirection: rtl ? "row-reverse" : "row" }]}>
+              {[
+                { label: t("Uthmanic Hafs"), value: "KFGQPC Uthmanic Script HAFS Regular" },
+                { label: t("Traditional Arabic"), value: "Traditional Arabic Regular" },
+                { label: t("Traditional Naskh"), value: "Traditional Naskh Regular" },
+              ].map((font) => {
+                const active = draft.arabicFontFamily === font.value;
+                return (
+                  <Pressable
+                    key={font.value}
+                    onPress={() =>
+                      setDraft((current) => ({
+                        ...current,
+                        arabicFontFamily: font.value,
+                      }))
+                    }
+                    style={[
+                      styles.fontOption,
+                      {
+                        borderColor: active
+                          ? colors.accent
+                          : colors.outline,
+                        backgroundColor: active
+                          ? withAlpha(colors.accent, 0.12)
+                          : colors.control,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.fontOptionText,
+                        { color: active ? colors.accent : colors.secondary },
+                      ]}
+                    >
+                      {font.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+          <View style={styles.fontBlock}>
+            <Text
+              style={[
+                styles.fontLabel,
+                { color: colors.text, textAlign, writingDirection },
+              ]}
+            >
+              {t("Translation font")}
+            </Text>
+            <View style={[styles.fontOptions, { flexDirection: rtl ? "row-reverse" : "row" }]}>
+              {[
+                { label: t("System"), value: "System" },
+                { label: t("Serif"), value: "serif" },
+                { label: t("Sans serif"), value: "sans-serif" },
+              ].map((font) => {
+                const active = draft.translationFontFamily === font.value;
+                return (
+                  <Pressable
+                    key={font.value}
+                    onPress={() =>
+                      setDraft((current) => ({
+                        ...current,
+                        translationFontFamily: font.value,
+                      }))
+                    }
+                    style={[
+                      styles.fontOption,
+                      {
+                        borderColor: active
+                          ? colors.accent
+                          : colors.outline,
+                        backgroundColor: active
+                          ? withAlpha(colors.accent, 0.12)
+                          : colors.control,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.fontOptionText,
+                        { color: active ? colors.accent : colors.secondary },
+                      ]}
+                    >
+                      {font.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
         </View>
 
         <View style={[styles.section, { backgroundColor: colors.surface, borderColor: colors.outline }]}>
@@ -543,6 +662,30 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 14,
     fontWeight: "800",
+  },
+  fontBlock: {
+    paddingTop: 8,
+    paddingBottom: 4,
+  },
+  fontLabel: {
+    fontSize: 13,
+    fontWeight: "700",
+    marginBottom: 8,
+  },
+  fontOptions: {
+    gap: 8,
+  },
+  fontOption: {
+    flex: 1,
+    height: 38,
+    borderRadius: 10,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  fontOptionText: {
+    fontSize: 12,
+    fontWeight: "700",
   },
   toggleRow: {
     minHeight: 54,

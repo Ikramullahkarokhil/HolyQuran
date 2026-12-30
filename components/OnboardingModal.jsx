@@ -14,6 +14,7 @@ import useThemeStore from "./store/useThemeStore";
 import { useAppLanguageStore } from "./store/store";
 import useQuranProgressStore from "./store/useQuranProgressStore";
 import useOnboardingStore from "./store/useOnboardingStore";
+import { AnimatedModalSheet } from "./AnimationEngine";
 
 const withAlpha = (color, alpha) => {
   if (typeof color !== "string" || !color.startsWith("#")) {
@@ -83,11 +84,12 @@ const OnboardingModal = () => {
       onRequestClose={() => {}}
     >
       <View style={styles.overlay}>
-        <View
+        <AnimatedModalSheet
           style={[
             styles.card,
             { backgroundColor: colors.surface, borderColor: colors.border },
           ]}
+          entering="fadeUp"
         >
           <View style={styles.progress}>
             {[0, 1, 2, 3].map((item) => (
@@ -442,7 +444,7 @@ const OnboardingModal = () => {
               </Text>
             </Pressable>
           </View>
-        </View>
+        </AnimatedModalSheet>
       </View>
     </Modal>
   );

@@ -13,6 +13,8 @@ import { useRouter } from "expo-router";
 import { useAppAlert } from "../../components/AppAlertProvider";
 import BookmarkCard from "../../components/BookmarkCard";
 import { useQuranTranslationStore } from "../../components/store/store";
+import Animated from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 import {
   getArabicVerseById,
   getSurahNames,
@@ -113,7 +115,8 @@ const QuranBookmark = () => {
   );
 
   return (
-    <View
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
       {bookmarks.length === 0 ? (
@@ -148,7 +151,7 @@ const QuranBookmark = () => {
           showsVerticalScrollIndicator={false}
         />
       )}
-    </View>
+    </Animated.View>
   );
 };
 

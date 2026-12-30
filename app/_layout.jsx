@@ -35,6 +35,7 @@ import {
 } from "../components/AudioPlayerProvider";
 import GlobalAudioPlayer from "../components/GlobalAudioPlayer";
 import { getSurahByIndex } from "../components/quranData";
+import { useFonts } from "expo-font";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -54,6 +55,14 @@ const RootLayout = () => {
   const [appIsReady, setAppIsReady] = useState(false);
   const [error, setError] = useState(null);
   const [rootViewLaidOut, setRootViewLaidOut] = useState(false);
+  const [fontsLoaded, fontsError] = useFonts({
+    "Traditional Arabic Regular":
+      require("../fonts/Traditional Arabic Regular.ttf"),
+    "Traditional Naskh Regular":
+      require("../fonts/Traditional Naskh Regular.ttf"),
+    "KFGQPC Uthmanic Script HAFS Regular":
+      require("../fonts/KFGQPC Uthmanic Script HAFS Regular.otf"),
+  });
   const [pendingNotificationResponse, setPendingNotificationResponse] =
     useState(() => Notifications.getLastNotificationResponse());
   const handledNotificationResponse = useRef(null);
@@ -146,6 +155,8 @@ const RootLayout = () => {
 
     if (data?.type === "daily-wisdom") {
       router.push("/IslamicHistory");
+    } else if (data?.screen === "ReciterSelect") {
+      router.push("/ReciterSelect");
     } else if (data?.screen === "SurahDetails" && data.surahId) {
       router.push({
         pathname: "/SurahDetails",
@@ -198,7 +209,7 @@ const RootLayout = () => {
   ]);
 
   // Still loading
-  if (!appIsReady) {
+  if (!appIsReady || (!fontsLoaded && !fontsError)) {
     return null;
   }
 
@@ -351,6 +362,10 @@ const AppStack = React.memo(({ bookName }) => {
   const screenOptions = useMemo(
     () => ({
       headerTitleAlign: "center",
+      animation: "fade_from_bottom",
+      animationDuration: 260,
+      presentation: "card",
+      gestureEnabled: true,
       contentStyle: {
         backgroundColor: theme.colors.background,
       },

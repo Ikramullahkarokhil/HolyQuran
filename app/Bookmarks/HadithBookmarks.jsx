@@ -13,6 +13,8 @@ import { useRouter } from "expo-router";
 import { useHadithTranslationStore } from "../../components/store/store";
 import { useAppAlert } from "../../components/AppAlertProvider";
 import BookmarkCard from "../../components/BookmarkCard";
+import Animated from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 
 const getHadithBookmarkKey = (item, index = 0) => {
   const collection = item?.collection || "hadith";
@@ -130,7 +132,8 @@ const HadithBookmark = () => {
   );
 
   return (
-    <View
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
       {bookmarks.length === 0 ? (
@@ -165,7 +168,7 @@ const HadithBookmark = () => {
           showsVerticalScrollIndicator={false}
         />
       )}
-    </View>
+    </Animated.View>
   );
 };
 

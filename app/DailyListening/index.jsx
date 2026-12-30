@@ -7,6 +7,7 @@ import {
   View,
 } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 import { Icon, useTheme } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
@@ -86,7 +87,8 @@ const DailyListening = () => {
   }, [activeDays]);
 
   return (
-    <ScrollView
+    <Animated.ScrollView
+      entering={motionEntering("fadeUp", 0)}
       style={[styles.root, { backgroundColor: colors.background }]}
       contentContainerStyle={[
         styles.content,
@@ -290,7 +292,7 @@ const DailyListening = () => {
           {t("Continue listening")}
         </Text>
       </Pressable>
-    </ScrollView>
+    </Animated.ScrollView>
   );
 };
 

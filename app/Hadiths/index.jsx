@@ -32,6 +32,7 @@ import Animated, {
   useAnimatedReaction,
   cancelAnimation,
 } from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
@@ -1357,7 +1358,10 @@ const HadithsScreen = () => {
 
   return (
     <GestureHandlerRootView style={styles.root}>
-      <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <Animated.View
+        entering={motionEntering("fadeUp", 0)}
+        style={[styles.container, { backgroundColor: colors.background }]}
+      >
         <StatusBar
           barStyle={theme.dark ? "light-content" : "dark-content"}
           backgroundColor="transparent"
@@ -1495,7 +1499,7 @@ const HadithsScreen = () => {
           options={pinOptions}
           onClose={() => setPinsVisible(false)}
         />
-      </View>
+      </Animated.View>
     </GestureHandlerRootView>
   );
 };

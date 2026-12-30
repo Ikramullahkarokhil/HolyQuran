@@ -7,7 +7,6 @@ import React, {
   useRef,
 } from "react";
 import {
-  FlatList,
   ScrollView,
   TextInput,
   StyleSheet,
@@ -25,6 +24,7 @@ import Animated, {
 import { useTheme, Icon } from "react-native-paper";
 import { useTranslation } from "react-i18next";
 import { useAppLanguageStore } from "../../../components/store/store";
+import { motionEntering } from "../../../components/AnimationEngine";
 import {
   getTextAlignment,
   getWritingDirection,
@@ -792,7 +792,8 @@ const Tools = () => {
   );
 
   return (
-    <FlatList
+    <Animated.FlatList
+      entering={motionEntering("fadeUp", 0)}
       ref={toolsListRef}
       data={filteredCards}
       renderItem={renderItem}

@@ -8,6 +8,8 @@ const useReadingPreferencesStore = create(
       arabicFontSize: 22,
       translationFontSize: 15,
       lineHeight: 24,
+      arabicFontFamily: "KFGQPC Uthmanic Script HAFS Regular",
+      translationFontFamily: "System",
       showArabic: true,
       showTranslation: true,
       showTafseer: true,
@@ -19,6 +21,13 @@ const useReadingPreferencesStore = create(
         }),
       setLineHeight: (size) =>
         set({ lineHeight: Math.max(20, Math.min(36, Number(size) || 24)) }),
+      setArabicFontFamily: (family) =>
+        set({
+          arabicFontFamily:
+            family || "KFGQPC Uthmanic Script HAFS Regular",
+        }),
+      setTranslationFontFamily: (family) =>
+        set({ translationFontFamily: family || "System" }),
       setShowTranslation: (show) => set({ showTranslation: Boolean(show) }),
       setShowTafseer: (show) => set({ showTafseer: Boolean(show) }),
       setShowArabic: (show) => set({ showArabic: Boolean(show) }),
@@ -27,6 +36,8 @@ const useReadingPreferencesStore = create(
           arabicFontSize: 22,
           translationFontSize: 15,
           lineHeight: 24,
+          arabicFontFamily: "KFGQPC Uthmanic Script HAFS Regular",
+          translationFontFamily: "System",
           showArabic: true,
           showTranslation: true,
           showTafseer: true,

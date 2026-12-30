@@ -8,6 +8,8 @@ import { useTranslation } from "react-i18next";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Clipboard from "expo-clipboard";
 import { useAppAlert } from "../../components/AppAlertProvider";
+import Animated from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 
 const renderScene = SceneMap({
   quran: QuranBookmark,
@@ -98,7 +100,10 @@ const BookmarksTabs = () => {
   );
 
   return (
-    <View style={styles.container}>
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
+      style={styles.container}
+    >
       <View
         style={[
           styles.backupBar,
@@ -143,7 +148,7 @@ const BookmarksTabs = () => {
           backgroundColor: theme.colors.background,
         }}
       />
-    </View>
+    </Animated.View>
   );
 };
 

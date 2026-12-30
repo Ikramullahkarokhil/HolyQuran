@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, memo } from "react";
+import React, { useCallback, useEffect, useMemo, useState, memo } from "react";
 import {
   View,
   Text,
@@ -23,10 +23,12 @@ import {
   getFlexDirection,
 } from "../../../components/utils/rtlUtils";
 import { useRouter } from "expo-router";
-import Animated, { FadeInDown } from "react-native-reanimated";
+import Animated from "react-native-reanimated";
 import useReadingPreferencesStore from "../../../components/store/useReadingPreferencesStore";
 import useQuranProgressStore from "../../../components/store/useQuranProgressStore";
+import { motionEntering } from "../../../components/AnimationEngine";
 import AnimatedSwitch from "../../../components/AnimatedSwitch";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // ─── Shared alpha helper ────────────────────────────────────────────────────
 
@@ -57,6 +59,27 @@ const withAlpha = (color, alpha) => {
   if (lower === "black") return `rgba(0,0,0,${alpha})`;
   if (lower === "white") return `rgba(255,255,255,${alpha})`;
   return `rgba(37, 135, 216, ${alpha})`;
+};
+
+const resolveReaderFontFamily = (value) => {
+  if (!value || value === "System") return undefined;
+  if (
+    value === "Traditional Arabic Regular" ||
+    value === "Traditional Naskh Regular" ||
+    value === "KFGQPC Uthmanic Script HAFS Regular" ||
+    value === "Amiri-Regular"
+  ) {
+    return value === "Amiri-Regular"
+      ? "KFGQPC Uthmanic Script HAFS Regular"
+      : value;
+  }
+  if (value === "serif") {
+    return Platform.select({ ios: "Georgia", android: "serif" });
+  }
+  if (value === "sans-serif") {
+    return Platform.select({ ios: "Avenir Next", android: "sans-serif" });
+  }
+  return value;
 };
 
 // ─── Radio chip group ───────────────────────────────────────────────────────
@@ -270,20 +293,59 @@ const Settings = () => {
     arabicFontSize,
     translationFontSize,
     lineHeight,
+    arabicFontFamily,
+    translationFontFamily,
     showArabic,
     showTranslation,
     showTafseer,
     setArabicFontSize,
     setTranslationFontSize,
     setLineHeight,
+    setArabicFontFamily,
+    setTranslationFontFamily,
     setShowArabic,
     setShowTranslation,
     setShowTafseer,
     reset,
   } = useReadingPreferencesStore();
   const { goalVerses } = useQuranProgressStore();
+  const [showTajweed, setShowTajweed] = useState(false);
 
   const currentReciter = useMemo(() => getReciterById(reciterId), [reciterId]);
+
+  useEffect(() => {
+    let active = true;
+    AsyncStorage.getItem("surah_details_tajweed_visibility")
+      .then((stored) => {
+        if (active) setShowTajweed(stored === "true");
+      })
+      .catch(() => {
+        if (active) setShowTajweed(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleToggleTajweed = useCallback(() => {
+    setShowTajweed((current) => {
+      const next = !current;
+      AsyncStorage.setItem(
+        "surah_details_tajweed_visibility",
+        String(next),
+      ).catch(() => {});
+      return next;
+    });
+  }, []);
+
+  const handleResetReader = useCallback(() => {
+    reset();
+    setShowTajweed(true);
+    AsyncStorage.setItem(
+      "surah_details_tajweed_visibility",
+      "true",
+    ).catch(() => {});
+  }, [reset]);
 
   const colorScheme = useColorScheme();
   const progressColor = theme.colors.progressColor;
@@ -417,11 +479,11 @@ const Settings = () => {
 
   return (
     <Animated.ScrollView
-      style={[styles.root, { backgroundColor }]}
+        style={[styles.root, { backgroundColor }]}
       contentContainerStyle={styles.container}
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
-      entering={FadeInDown.duration(260)}
+      entering={motionEntering("fadeDown", 0)}
     >
       {/* Audio Settings */}
       <View style={styles.section}>
@@ -589,26 +651,52 @@ const Settings = () => {
           title={t("Quran Reader")}
           {...sharedCardProps}
         >
+          <View
+            style={[
+              styles.readerFontPreview,
+              {
+                backgroundColor: withAlpha(progressColor, 0.055),
+                borderColor: withAlpha(progressColor, 0.16),
+              },
+            ]}
+          >
+            <Text
+              style={[
+                styles.readerFontPreviewArabic,
+                {
+                  color: textColor,
+                  fontSize: arabicFontSize,
+                  lineHeight: arabicFontSize * 1.72,
+                  fontFamily: resolveReaderFontFamily(arabicFontFamily),
+                },
+              ]}
+            >
+              بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
+            </Text>
+            {showTranslation ? (
+              <Text
+                style={[
+                  styles.readerFontPreviewTranslation,
+                  {
+                    color: inactiveTextColor,
+                    fontSize: translationFontSize,
+                    lineHeight,
+                    textAlign,
+                    writingDirection: writingDir,
+                    fontFamily: resolveReaderFontFamily(translationFontFamily),
+                  },
+                ]}
+              >
+                In the name of Allah, the Most Merciful
+              </Text>
+            ) : null}
+          </View>
+
           <View style={styles.readerPresetRow}>
             {[
-              {
-                label: t("Compact"),
-                arabicFontSize: 18,
-                translationFontSize: 12,
-                lineHeight: 20,
-              },
-              {
-                label: t("Comfortable"),
-                arabicFontSize: 22,
-                translationFontSize: 15,
-                lineHeight: 24,
-              },
-              {
-                label: t("Relaxed"),
-                arabicFontSize: 26,
-                translationFontSize: 18,
-                lineHeight: 30,
-              },
+              { label: t("Compact"), arabicFontSize: 18, translationFontSize: 12, lineHeight: 20 },
+              { label: t("Comfortable"), arabicFontSize: 22, translationFontSize: 15, lineHeight: 24 },
+              { label: t("Relaxed"), arabicFontSize: 26, translationFontSize: 18, lineHeight: 30 },
             ].map((preset) => {
               const active =
                 arabicFontSize === preset.arabicFontSize &&
@@ -648,31 +736,11 @@ const Settings = () => {
               );
             })}
           </View>
+
           {[
-            {
-              label: t("Arabic text"),
-              value: arabicFontSize,
-              step: 1,
-              onChange: setArabicFontSize,
-              min: 18,
-              max: 32,
-            },
-            {
-              label: t("Translation text"),
-              value: translationFontSize,
-              step: 1,
-              onChange: setTranslationFontSize,
-              min: 12,
-              max: 22,
-            },
-            {
-              label: t("Line height"),
-              value: lineHeight,
-              step: 1,
-              onChange: setLineHeight,
-              min: 20,
-              max: 36,
-            },
+            { label: t("Arabic text"), value: arabicFontSize, step: 1, onChange: setArabicFontSize, min: 18, max: 32 },
+            { label: t("Translation text"), value: translationFontSize, step: 1, onChange: setTranslationFontSize, min: 12, max: 22 },
+            { label: t("Line height"), value: lineHeight, step: 1, onChange: setLineHeight, min: 20, max: 36 },
           ].map((control) => (
             <View
               key={control.label}
@@ -692,9 +760,7 @@ const Settings = () => {
               </Text>
               <View style={styles.stepper}>
                 <Pressable
-                  onPress={() =>
-                    control.onChange(control.value - control.step)
-                  }
+                  onPress={() => control.onChange(control.value - control.step)}
                   disabled={control.value <= control.min}
                   style={[
                     styles.stepperButton,
@@ -712,9 +778,7 @@ const Settings = () => {
                   {control.value}
                 </Text>
                 <Pressable
-                  onPress={() =>
-                    control.onChange(control.value + control.step)
-                  }
+                  onPress={() => control.onChange(control.value + control.step)}
                   disabled={control.value >= control.max}
                   style={[
                     styles.stepperButton,
@@ -732,25 +796,150 @@ const Settings = () => {
             </View>
           ))}
 
+          <View style={styles.readerFontSection}>
+            <Text
+              style={[
+                styles.readerFontLabel,
+                { color: textColor, textAlign, writingDirection: writingDir },
+              ]}
+            >
+              {t("Arabic font")}
+            </Text>
+            <View style={styles.readerFontGrid}>
+              {[
+                { label: "Uthmanic Hafs", value: "KFGQPC Uthmanic Script HAFS Regular", sample: "بِسْمِ الله" },
+                { label: "Traditional Arabic", value: "Traditional Arabic Regular", sample: "بِسْمِ الله" },
+                { label: "Traditional Naskh", value: "Traditional Naskh Regular", sample: "بِسْمِ الله" },
+              ].map((font) => {
+                const active = arabicFontFamily === font.value;
+                return (
+                  <Pressable
+                    key={font.value}
+                    onPress={() => setArabicFontFamily(font.value)}
+                    style={[
+                      styles.readerFontChoice,
+                      {
+                        backgroundColor: active
+                          ? withAlpha(progressColor, 0.14)
+                          : withAlpha(outlineColor, 0.06),
+                        borderColor: active
+                          ? progressColor
+                          : withAlpha(outlineColor, 0.12),
+                      },
+                    ]}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: active }}
+                  >
+                    <Text
+                      style={[
+                        styles.readerArabicFontSample,
+                        {
+                          color: textColor,
+                          fontFamily: resolveReaderFontFamily(font.value),
+                          fontWeight:
+                            font.value === "KFGQPC Uthmanic Script HAFS Regular"
+                              ? "700"
+                              : font.value === "Traditional Naskh Regular"
+                                ? "600"
+                                : "500",
+                          letterSpacing:
+                            font.value === "KFGQPC Uthmanic Script HAFS Regular"
+                              ? 0.2
+                              : 0,
+                        },
+                      ]}
+                    >
+                      {font.sample}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.readerFontChoiceLabel,
+                        { color: active ? progressColor : inactiveTextColor },
+                      ]}
+                    >
+                      {font.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
+          <View style={styles.readerFontSection}>
+            <Text
+              style={[
+                styles.readerFontLabel,
+                { color: textColor, textAlign, writingDirection: writingDir },
+              ]}
+            >
+              {t("Translation font")}
+            </Text>
+            <View style={styles.readerFontGrid}>
+              {[
+                { label: "System", value: "System", sample: "In the name of Allah" },
+                { label: "Noto Serif", value: "serif", sample: "In the name of Allah" },
+                { label: "Sans", value: "sans-serif", sample: "In the name of Allah" },
+              ].map((font) => {
+                const active = translationFontFamily === font.value;
+                return (
+                  <Pressable
+                    key={font.value}
+                    onPress={() => setTranslationFontFamily(font.value)}
+                    style={[
+                      styles.readerFontChoice,
+                      {
+                        backgroundColor: active
+                          ? withAlpha(progressColor, 0.14)
+                          : withAlpha(outlineColor, 0.06),
+                        borderColor: active
+                          ? progressColor
+                          : withAlpha(outlineColor, 0.12),
+                      },
+                    ]}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: active }}
+                  >
+                    <Text
+                      numberOfLines={2}
+                      style={[
+                        styles.readerTranslationFontSample,
+                        {
+                          color: textColor,
+                          fontFamily: resolveReaderFontFamily(font.value),
+                          fontWeight:
+                            font.value === "System"
+                              ? "700"
+                              : font.value === "serif"
+                                ? "500"
+                                : "400",
+                          letterSpacing:
+                            font.value === "sans-serif" ? 0.15 : 0,
+                          writingDirection: "ltr",
+                          textAlign: "center",
+                        },
+                      ]}
+                    >
+                      {font.sample}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.readerFontChoiceLabel,
+                        { color: active ? progressColor : inactiveTextColor },
+                      ]}
+                    >
+                      {font.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
           {[
-            {
-              label: t("Show Arabic text"),
-              value: showArabic,
-              onChange: setShowArabic,
-              icon: "text",
-            },
-            {
-              label: t("Show translation"),
-              value: showTranslation,
-              onChange: setShowTranslation,
-              icon: "translate",
-            },
-            {
-              label: t("Show tafsir"),
-              value: showTafseer,
-              onChange: setShowTafseer,
-              icon: "text-box-search-outline",
-            },
+            { label: t("Show Arabic text"), value: showArabic, onChange: setShowArabic, icon: "text" },
+            { label: t("Show translation"), value: showTranslation, onChange: setShowTranslation, icon: "translate" },
+            { label: t("Show tafsir"), value: showTafseer, onChange: setShowTafseer, icon: "text-box-search-outline" },
+            { label: t("Tajweed highlights"), value: showTajweed, onChange: handleToggleTajweed, icon: "format-color-highlight" },
           ].map((toggle) => (
             <Pressable
               key={toggle.label}
@@ -791,11 +980,12 @@ const Settings = () => {
           ))}
 
           <Pressable
-            onPress={reset}
+            onPress={handleResetReader}
             style={[
               styles.resetPreferences,
               { backgroundColor: withAlpha(progressColor, 0.1) },
             ]}
+            accessibilityRole="button"
           >
             <Icon source="restore" size={17} color={progressColor} />
             <Text style={[styles.resetPreferencesText, { color: progressColor }]}>
@@ -1051,6 +1241,59 @@ const styles = StyleSheet.create({
   },
   goalChipText: {
     fontSize: 13,
+    fontWeight: "800",
+  },
+  readerFontSection: {
+    marginTop: 8,
+    marginBottom: 12,
+  },
+  readerFontLabel: {
+    width: "100%",
+    marginBottom: 10,
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  readerFontPreview: {
+    minHeight: 128,
+    borderRadius: 16,
+    borderWidth: 1,
+    justifyContent: "center",
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    marginBottom: 12,
+  },
+  readerFontPreviewArabic: {
+    textAlign: "right",
+    writingDirection: "rtl",
+  },
+  readerFontPreviewTranslation: {
+    marginTop: 8,
+  },
+  readerFontGrid: {
+    flexDirection: "column",
+    gap: 8,
+  },
+  readerFontChoice: {
+    width: "100%",
+    minHeight: 104,
+    borderRadius: 12,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 6,
+    paddingVertical: 8,
+  },
+  readerArabicFontSample: {
+    fontSize: 24,
+    lineHeight: 36,
+  },
+  readerTranslationFontSample: {
+    fontSize: 15,
+    lineHeight: 22,
+  },
+  readerFontChoiceLabel: {
+    marginTop: 6,
+    fontSize: 11,
     fontWeight: "800",
   },
   readerPresetRow: {

@@ -24,6 +24,7 @@ import Animated, {
   FadeOutDown,
   Layout,
 } from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { useRouter } from "expo-router";
@@ -683,7 +684,8 @@ const IslamicHistory = () => {
   }, []);
 
   return (
-    <View
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
       <Animated.View
@@ -1056,7 +1058,7 @@ const IslamicHistory = () => {
           insets={insets}
         />
       )}
-    </View>
+    </Animated.View>
   );
 };
 

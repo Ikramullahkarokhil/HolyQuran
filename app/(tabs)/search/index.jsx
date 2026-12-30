@@ -33,6 +33,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { motionEntering } from "../../../components/AnimationEngine";
 import * as Haptics from "expo-haptics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -1722,7 +1723,10 @@ const Search = () => {
       : t("Loading prebuilt search index") || "Loading prebuilt search index…";
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
+      style={[styles.container, { backgroundColor: colors.background }]}
+    >
       <StatusBar barStyle={theme.dark ? "light-content" : "dark-content"} />
 
       <View
@@ -2039,7 +2043,7 @@ const Search = () => {
           }
         />
       )}
-    </View>
+    </Animated.View>
   );
 };
 

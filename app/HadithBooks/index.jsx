@@ -6,6 +6,7 @@ import Animated, {
   withTiming,
   Easing,
 } from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 import { LegendList } from "@legendapp/list/react-native";
 import { useTheme, Text, ActivityIndicator } from "react-native-paper";
 import { useTranslation } from "react-i18next";
@@ -301,19 +302,21 @@ const HadithsScreen = () => {
 
   if (loading) {
     return (
-      <View
+      <Animated.View
+        entering={motionEntering("fadeUp", 0)}
         style={[
           styles.loadingContainer,
           { backgroundColor: theme.colors.background },
         ]}
       >
         <ActivityIndicator size="large" color={theme.colors.progressColor} />
-      </View>
+      </Animated.View>
     );
   }
 
   return (
-    <View
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
       {/* Search */}
@@ -357,7 +360,7 @@ const HadithsScreen = () => {
           keyboardShouldPersistTaps="handled"
         />
       </Animated.View>
-    </View>
+    </Animated.View>
   );
 };
 

@@ -14,6 +14,8 @@ import { useRouter } from "expo-router";
 import { useTheme } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import seerat from "../../assets/Info/seerat_un_nabi.json";
+import Animated from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 import FloatingLanguagePickerModal from "../../components/FloatingLanguagePickerModal";
 import {
   useAppLanguageStore,
@@ -1481,19 +1483,21 @@ export default function SeeratUnNabiPage() {
 
   if (!initialized) {
     return (
-      <View
+      <Animated.View
+        entering={motionEntering("fadeUp", 0)}
         style={[
           styles.loading,
           { backgroundColor: theme.colors.background },
         ]}
       >
         <ActivityIndicator color={theme.colors.primary} />
-      </View>
+      </Animated.View>
     );
   }
 
   return (
-    <View
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
       style={[
         styles.container,
         { backgroundColor: theme.colors.background },
@@ -1604,7 +1608,7 @@ export default function SeeratUnNabiPage() {
         writingDirection={interfaceWritingDir}
         textAlign={getTextAlignment(appLanguage)}
       />
-    </View>
+    </Animated.View>
   );
 }
 

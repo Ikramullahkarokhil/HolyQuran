@@ -7,6 +7,7 @@ import {
   View,
 } from "react-native";
 import { Icon, IconButton, Text, useTheme } from "react-native-paper";
+import { AnimatedModalSheet } from "./AnimationEngine";
 
 const GeneralModal = ({
   visible,
@@ -49,15 +50,16 @@ const GeneralModal = ({
       onRequestClose={onClose}
       statusBarTranslucent
     >
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Close modal"
-        style={styles.backdrop}
-        onPress={onClose}
-      >
+      <View style={styles.backdrop}>
         <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Close modal"
+          style={styles.backdropPressable}
+          onPress={onClose}
+        />
+        <AnimatedModalSheet
           style={[styles.sheet, { backgroundColor: surfaceColor }]}
-          onPress={(event) => event.stopPropagation()}
+          entering="fadeUp"
         >
           <View
             style={[
@@ -167,8 +169,8 @@ const GeneralModal = ({
               })}
             </ScrollView>
           ) : null}
-        </Pressable>
-      </Pressable>
+        </AnimatedModalSheet>
+      </View>
     </Modal>
   );
 };
@@ -180,6 +182,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 16,
     backgroundColor: "rgba(0,0,0,0.4)",
+  },
+  backdropPressable: {
+    ...StyleSheet.absoluteFillObject,
   },
   sheet: {
     width: "100%",

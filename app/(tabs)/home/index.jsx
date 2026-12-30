@@ -35,6 +35,7 @@ import { useTranslation } from "react-i18next";
 import useThemeStore from "../../../components/store/useThemeStore";
 import { darkTheme, lightTheme } from "../../../components/Theme";
 import { isRTL } from "../../../components/utils/rtlUtils";
+import { motionEntering } from "../../../components/AnimationEngine";
 import {
   LAST_PLAYED_AUDIO_KEY,
   useAudioPlayer,
@@ -1153,16 +1154,18 @@ const Home = () => {
 
   if (loading) {
     return (
-      <View
+      <Animated.View
+        entering={motionEntering("fade", 0)}
         style={[styles.container, { backgroundColor: theme.colors.background }]}
       >
         <LoadingState colors={colors} rtl={isRtl} />
-      </View>
+      </Animated.View>
     );
   }
 
   return (
-    <View
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
       <OnboardingModal />
@@ -1213,7 +1216,7 @@ const Home = () => {
       >
         <Icon source="bookmark" size={24} color="#FFFFFF" />
       </Pressable>
-    </View>
+    </Animated.View>
   );
 };
 
@@ -1484,7 +1487,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: "600",
     lineHeight: 28,
-    fontFamily: "Amiri-Regular",
+    fontFamily: "KFGQPC Uthmanic Script HAFS Regular",
     textAlign: "right",
     writingDirection: "rtl",
     marginBottom: 1,

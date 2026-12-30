@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { Modal, Pressable, StyleSheet, View } from "react-native";
 import { Icon, IconButton, Snackbar, Text, useTheme } from "react-native-paper";
+import { AnimatedModalSheet } from "./AnimationEngine";
 
 const AppAlertContext = createContext(null);
 
@@ -52,7 +53,10 @@ export const AppAlertProvider = ({ children }) => {
         statusBarTranslucent
       >
         <View style={styles.backdrop}>
-          <View style={[styles.dialog, { backgroundColor: surfaceColor }]}>
+          <AnimatedModalSheet
+            entering="fadeUp"
+            style={[styles.dialog, { backgroundColor: surfaceColor }]}
+          >
             <View style={styles.headerRow}>
               <View style={styles.titleBlock}>
                 <Icon source="information-outline" size={22} color={accentColor} />
@@ -109,7 +113,7 @@ export const AppAlertProvider = ({ children }) => {
                 </Pressable>
               ))}
             </View>
-          </View>
+          </AnimatedModalSheet>
         </View>
       </Modal>
 

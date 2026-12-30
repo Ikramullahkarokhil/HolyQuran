@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useMemo } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Surface, Text, useTheme } from "react-native-paper";
@@ -8,6 +8,7 @@ import Animated, {
   FadeInUp,
   Layout,
 } from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 import { useTranslation } from "react-i18next";
 import { useAppLanguageStore } from "../../components/store/store";
 import {
@@ -353,7 +354,8 @@ const HadithCollections = () => {
   );
 
   return (
-    <ScrollView
+    <Animated.ScrollView
+      entering={motionEntering("fadeUp", 0)}
       style={[styles.container, { backgroundColor: colors.background }]}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
@@ -507,7 +509,7 @@ const HadithCollections = () => {
           </Animated.View>
         ))}
       </View>
-    </ScrollView>
+    </Animated.ScrollView>
   );
 };
 

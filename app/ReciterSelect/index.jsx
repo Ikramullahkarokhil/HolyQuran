@@ -4,9 +4,12 @@ import React, {
   useMemo,
   useCallback,
   useRef,
+  useDeferredValue,
   memo,
 } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import Animated from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 import {
   View,
   Text,
@@ -19,8 +22,12 @@ import {
 } from "react-native";
 import { Icon, useTheme } from "react-native-paper";
 import { createAudioPlayer } from "expo-audio";
-import { File, Directory, Paths } from "expo-file-system";
+import { DownloadTask, File, Directory, Paths } from "expo-file-system";
 import { useTranslation } from "react-i18next";
+import {
+  prepareDownloadNotification,
+  updateDownloadNotification,
+} from "../../components/downloadNotification";
 import {
   AYAH_COUNT,
   RECITERS,
@@ -29,6 +36,7 @@ import {
   getAyahFileName,
 } from "../../components/reciters.js";
 import { useReciterStore } from "../../components/store/useReciterStore";
+import { useReciterDownloadStore } from "../../components/store/useReciterDownloadStore";
 import { useAppLanguageStore } from "../../components/store/store";
 import { useAppAlert } from "../../components/AppAlertProvider";
 import {
@@ -93,7 +101,7 @@ const ensureAudioReachable = async (url, timeoutMs = 15000) => {
 const BULK_DOWNLOAD_CONCURRENCY = 4;
 const AUDIO_SIZE_INDEX_CACHE_TTL = 30 * 24 * 60 * 60 * 1000;
 const AUDIO_DOWNLOAD_TIMEOUT_MS = 45000;
-const DOWNLOAD_PROGRESS_RENDER_INTERVAL_MS = 150;
+const DOWNLOAD_PROGRESS_RENDER_INTERVAL_MS = 300;
 
 const formatDownloadBytes = (bytes) => {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
@@ -255,7 +263,7 @@ const prepareReciterDownloads = async (reciterId, onProgress, signal) => {
       }
       scanned += 1;
     }
-    if (surah % 2 === 0 || surah === 114) {
+    if (surah % 1 === 0) {
       onProgress?.({
         stage: "scanning",
         scanned,
@@ -306,7 +314,7 @@ const prepareReciterDownloads = async (reciterId, onProgress, signal) => {
           tasks.push({ surah, ayah });
         }
       }
-      if (surah % 2 === 0 || surah === 114) {
+      if (surah % 1 === 0) {
         await new Promise((resolve) => setTimeout(resolve, 0));
       }
     }
@@ -320,7 +328,7 @@ const prepareReciterDownloads = async (reciterId, onProgress, signal) => {
       for (let ayah = 1; ayah <= getAyahCountForSurah(surah); ayah += 1) {
         totalBytes += sizes.get(getAyahFileName(surah, ayah));
       }
-      if (surah % 2 === 0 || surah === 114) {
+      if (surah % 1 === 0) {
         await new Promise((resolve) => setTimeout(resolve, 0));
       }
     }
@@ -657,19 +665,24 @@ const ReciterSelectScreen = ({ navigation }) => {
   const { language } = useAppLanguageStore();
   const { reciterId, setReciterId } = useReciterStore();
   const { showAlert } = useAppAlert();
+  const bulkDownload = useReciterDownloadStore((state) => state.bulkDownload);
+  const setBulkDownload = useReciterDownloadStore(
+    (state) => state.setBulkDownload,
+  );
+  const activeDownloads = useReciterDownloadStore(
+    (state) => state.activeDownloads,
+  );
+  const setActiveDownloads = useReciterDownloadStore(
+    (state) => state.setActiveDownloads,
+  );
+  const setDownloadControls = useReciterDownloadStore(
+    (state) => state.setControls,
+  );
 
   const [search, setSearch] = useState("");
+  const deferredSearch = useDeferredValue(search);
   const [playingId, setPlayingId] = useState(null);
   const [loadingId, setLoadingId] = useState(null);
-  const [bulkDownload, setBulkDownload] = useState({
-    status: "idle",
-    total: 0,
-    completed: 0,
-    failed: 0,
-    transferredBytes: 0,
-    totalBytes: null,
-    speed: 0,
-  });
   const [downloadEstimate, setDownloadEstimate] = useState({
     reciterId,
     status: "idle",
@@ -680,8 +693,6 @@ const ReciterSelectScreen = ({ navigation }) => {
     existingBytes: 0,
     totalBytes: null,
   });
-  const [activeDownloads, setActiveDownloads] = useState([]);
-
   const playerRef = useRef(null);
   const listenerRef = useRef(null);
   const previewRequestRef = useRef(0);
@@ -697,9 +708,15 @@ const ReciterSelectScreen = ({ navigation }) => {
   const downloadStartTimeRef = useRef(0);
   const lastProgressRenderRef = useRef(0);
   const isScreenMountedRef = useRef(true);
+  const downloadOwnerRef = useRef(false);
+  const downloadOwnerIdRef = useRef({});
   const preflightRef = useRef(null);
   const preflightRunRef = useRef(0);
   const preflightAbortRef = useRef(null);
+  const downloadNotificationTitleRef = useRef("Quran audio download");
+  const notificationCompletedRef = useRef(0);
+  const notificationTotalRef = useRef(0);
+  const downloadControlActionsRef = useRef(null);
 
   const flexDir = getFlexDirection(language);
   const textAlign = getTextAlignment(language);
@@ -846,22 +863,23 @@ const ReciterSelectScreen = ({ navigation }) => {
 
   useEffect(() => {
     isScreenMountedRef.current = true;
-    const downloadControl = downloadControlRef.current;
-    const downloadControllers = downloadControllersRef.current;
     return () => {
       isScreenMountedRef.current = false;
-      downloadControl.cancelled = true;
       preflightRunRef.current += 1;
       preflightAbortRef.current?.abort();
-      for (const controller of downloadControllers.values()) {
-        controller.abort();
+      if (
+        useReciterDownloadStore.getState().bulkDownload.status === "preparing"
+      ) {
+        setBulkDownload((current) => ({ ...current, status: "idle" }));
       }
       stopAudio();
     };
-  }, [stopAudio]);
+  }, [setBulkDownload, stopAudio]);
 
   const prepareDownloads = useCallback(async () => {
     if (preflightAbortRef.current || !isScreenMountedRef.current) return null;
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    if (!isScreenMountedRef.current) return null;
     const runId = ++preflightRunRef.current;
     const controller = new AbortController();
     preflightAbortRef.current = controller;
@@ -977,7 +995,24 @@ const ReciterSelectScreen = ({ navigation }) => {
         preflightAbortRef.current = null;
       }
     }
-  }, [reciterId]);
+  }, [reciterId, setBulkDownload]);
+
+  const getDownloadNotificationPercent = useCallback(() => {
+    const totalBytes = preflightRef.current?.totalBytes;
+    if (totalBytes > 0) {
+      return (downloadBytesRef.current / totalBytes) * 100;
+    }
+
+    const activeProgress = Array.from(activeDownloadsRef.current.values()).reduce(
+      (sum, task) => sum + (task.progress || 0),
+      0,
+    );
+    return (
+      ((notificationCompletedRef.current + activeProgress) /
+        Math.max(1, notificationTotalRef.current)) *
+      100
+    );
+  }, []);
 
   const updateDownloadProgress = useCallback(
     (task, bytesWritten, totalBytes, forceRender = false) => {
@@ -1016,6 +1051,14 @@ const ReciterSelectScreen = ({ navigation }) => {
             ? Math.min(1, written / totalBytes)
             : previous?.progress || 0,
       });
+      updateDownloadNotification({
+        title: downloadNotificationTitleRef.current,
+        percent: getDownloadNotificationPercent(),
+        completed: notificationCompletedRef.current,
+        total: notificationTotalRef.current,
+        downloadedBytes: downloadBytesRef.current,
+        totalBytes: preflightRef.current?.totalBytes,
+      });
       if (
         !forceRender &&
         now - lastProgressRenderRef.current <
@@ -1025,16 +1068,18 @@ const ReciterSelectScreen = ({ navigation }) => {
       }
       lastProgressRenderRef.current = now;
       const downloads = Array.from(activeDownloadsRef.current.values());
-      if (isScreenMountedRef.current) {
-        setActiveDownloads(downloads);
-        setBulkDownload((current) => ({
-          ...current,
-          transferredBytes: downloadBytesRef.current,
-          speed: currentSpeed,
-        }));
-      }
+      setActiveDownloads(downloads);
+      setBulkDownload((current) => ({
+        ...current,
+        transferredBytes: downloadBytesRef.current,
+        speed: currentSpeed,
+      }));
     },
-    [],
+    [
+      getDownloadNotificationPercent,
+      setActiveDownloads,
+      setBulkDownload,
+    ],
   );
 
   const runBulkDownloads = useCallback(async () => {
@@ -1044,9 +1089,15 @@ const ReciterSelectScreen = ({ navigation }) => {
     downloadStartTimeRef.current = Date.now();
     sessionBytesRef.current = 0;
     speedSamplesRef.current = [];
-    if (isScreenMountedRef.current) {
-      setBulkDownload((current) => ({ ...current, status: "downloading" }));
-    }
+    setBulkDownload((current) => ({ ...current, status: "downloading" }));
+    await updateDownloadNotification({
+      title: downloadNotificationTitleRef.current,
+      percent: getDownloadNotificationPercent(),
+      completed: notificationCompletedRef.current,
+      total: notificationTotalRef.current,
+      downloadedBytes: downloadBytesRef.current,
+      totalBytes: preflightRef.current?.totalBytes,
+    });
 
     const worker = async () => {
       while (!control.paused && !control.cancelled) {
@@ -1060,6 +1111,7 @@ const ReciterSelectScreen = ({ navigation }) => {
           getAyahFileName(task.surah, task.ayah),
         );
         let controller;
+        let downloadTask;
         let timeout;
         let timedOut = false;
 
@@ -1072,12 +1124,20 @@ const ReciterSelectScreen = ({ navigation }) => {
             (expectedSize == null || existingSize === expectedSize)
           ) {
             updateDownloadProgress(task, existingSize, existingSize);
-            if (isScreenMountedRef.current) {
-              setBulkDownload((current) => ({
-                ...current,
-                completed: Math.min(current.total, current.completed + 1),
-              }));
-            }
+            setBulkDownload((current) => ({
+              ...current,
+              completed: Math.min(current.total, current.completed + 1),
+            }));
+            notificationCompletedRef.current += 1;
+            activeDownloadsRef.current.delete(taskKey);
+            updateDownloadNotification({
+              title: downloadNotificationTitleRef.current,
+              percent: getDownloadNotificationPercent(),
+              completed: notificationCompletedRef.current,
+              total: notificationTotalRef.current,
+              downloadedBytes: downloadBytesRef.current,
+              totalBytes: preflightRef.current?.totalBytes,
+            });
             continue;
           }
           if (destination.exists) destination.delete();
@@ -1094,12 +1154,10 @@ const ReciterSelectScreen = ({ navigation }) => {
             bytesWritten: 0,
             totalBytes: 0,
           });
-          if (isScreenMountedRef.current) {
-            setActiveDownloads(Array.from(activeDownloadsRef.current.values()));
-          }
+          setActiveDownloads(Array.from(activeDownloadsRef.current.values()));
 
-          const result = await File.downloadFileAsync(url, directory, {
-            idempotent: true,
+          downloadTask = new DownloadTask(url, destination, {
+            sessionType: "background",
             signal: controller.signal,
             onProgress: (progress) =>
               updateDownloadProgress(
@@ -1108,7 +1166,8 @@ const ReciterSelectScreen = ({ navigation }) => {
                 progress?.totalBytes,
               ),
           });
-          const downloadedFile = new File(result.uri);
+          const downloadedFile = await downloadTask.downloadAsync();
+          if (!downloadedFile) throw new Error("Audio download was paused");
           const finalSize = downloadedFile.size ?? 0;
           if (
             !downloadedFile.exists ||
@@ -1122,12 +1181,20 @@ const ReciterSelectScreen = ({ navigation }) => {
             if (destination.exists) destination.delete();
             downloadedFile.move(destination);
           }
-          if (isScreenMountedRef.current) {
-            setBulkDownload((current) => ({
-              ...current,
-              completed: Math.min(current.total, current.completed + 1),
-            }));
-          }
+          setBulkDownload((current) => ({
+            ...current,
+            completed: Math.min(current.total, current.completed + 1),
+          }));
+          notificationCompletedRef.current += 1;
+          activeDownloadsRef.current.delete(taskKey);
+          updateDownloadNotification({
+            title: downloadNotificationTitleRef.current,
+            percent: getDownloadNotificationPercent(),
+            completed: notificationCompletedRef.current,
+            total: notificationTotalRef.current,
+            downloadedBytes: downloadBytesRef.current,
+            totalBytes: preflightRef.current?.totalBytes,
+          });
         } catch {
           const wasAborted = controller?.signal.aborted;
           if (destination.exists) {
@@ -1142,31 +1209,26 @@ const ReciterSelectScreen = ({ navigation }) => {
               preflightRef.current?.existingBytes || 0,
               downloadBytesRef.current - incompleteBytes,
             );
-            if (isScreenMountedRef.current) {
-              setBulkDownload((current) => ({
-                ...current,
-                transferredBytes: downloadBytesRef.current,
-              }));
-            }
+            setBulkDownload((current) => ({
+              ...current,
+              transferredBytes: downloadBytesRef.current,
+            }));
           }
           if (wasAborted && control.paused && !control.cancelled) {
             downloadQueueRef.current.unshift(task);
           } else if ((!wasAborted || timedOut) && !control.cancelled) {
             failedDownloadsRef.current.push(task);
-            if (isScreenMountedRef.current) {
-              setBulkDownload((current) => ({
-                ...current,
-                failed: failedDownloadsRef.current.length,
-              }));
-            }
+            setBulkDownload((current) => ({
+              ...current,
+              failed: failedDownloadsRef.current.length,
+            }));
           }
         } finally {
           if (timeout) clearTimeout(timeout);
+          downloadTask?.release();
           downloadControllersRef.current.delete(taskKey);
           activeDownloadsRef.current.delete(taskKey);
-          if (isScreenMountedRef.current) {
-            setActiveDownloads(Array.from(activeDownloadsRef.current.values()));
-          }
+          setActiveDownloads(Array.from(activeDownloadsRef.current.values()));
         }
       }
     };
@@ -1174,25 +1236,87 @@ const ReciterSelectScreen = ({ navigation }) => {
     await Promise.all(
       Array.from({ length: BULK_DOWNLOAD_CONCURRENCY }, () => worker()),
     );
-    if (!isScreenMountedRef.current) return;
-    setActiveDownloads([]);
     if (control.cancelled) {
+      await updateDownloadNotification({
+        title: downloadNotificationTitleRef.current,
+        percent: getDownloadNotificationPercent(),
+        completed: notificationCompletedRef.current,
+        total: notificationTotalRef.current,
+        downloadedBytes: downloadBytesRef.current,
+        totalBytes: preflightRef.current?.totalBytes,
+        cancelled: true,
+      });
       setBulkDownload((current) => ({ ...current, status: "cancelled" }));
+      if (
+        useReciterDownloadStore.getState().controls?.ownerId ===
+        downloadOwnerIdRef.current
+      ) {
+        setDownloadControls(null);
+      }
     } else if (control.paused) {
+      await updateDownloadNotification({
+        title: downloadNotificationTitleRef.current,
+        percent: getDownloadNotificationPercent(),
+        completed: notificationCompletedRef.current,
+        total: notificationTotalRef.current,
+        downloadedBytes: downloadBytesRef.current,
+        totalBytes: preflightRef.current?.totalBytes,
+        paused: true,
+      });
       setBulkDownload((current) => ({ ...current, status: "paused" }));
     } else {
+      const hadFailures = failedDownloadsRef.current.length > 0;
+      await updateDownloadNotification({
+        title: hadFailures
+          ? "Quran audio download finished with errors"
+          : downloadNotificationTitleRef.current,
+        percent: 100,
+        completed: notificationCompletedRef.current,
+        total: notificationTotalRef.current,
+        downloadedBytes: downloadBytesRef.current,
+        totalBytes: preflightRef.current?.totalBytes,
+        finished: true,
+        failed: failedDownloadsRef.current.length,
+      });
       setBulkDownload((current) => ({
         ...current,
-        status: failedDownloadsRef.current.length ? "error" : "complete",
+        status: hadFailures ? "error" : "complete",
         failed: failedDownloadsRef.current.length,
       }));
+      if (
+        !hadFailures &&
+        useReciterDownloadStore.getState().controls?.ownerId ===
+          downloadOwnerIdRef.current
+      ) {
+        setDownloadControls(null);
+      }
     }
-  }, [reciterId, updateDownloadProgress]);
+    setActiveDownloads([]);
+  }, [
+    getDownloadNotificationPercent,
+    reciterId,
+    setBulkDownload,
+    setActiveDownloads,
+    setDownloadControls,
+    updateDownloadProgress,
+  ]);
 
   const startBulkDownload = useCallback(async () => {
     if (bulkDownload.status === "downloading") return;
     if (bulkDownload.status === "paused") {
-      runBulkDownloads();
+      const controls = useReciterDownloadStore.getState().controls;
+      if (controls?.ownerId && controls.ownerId !== downloadOwnerIdRef.current) {
+        controls.resume?.();
+      } else {
+        downloadOwnerRef.current = true;
+        if (downloadControlActionsRef.current) {
+          setDownloadControls({
+            ownerId: downloadOwnerIdRef.current,
+            ...downloadControlActionsRef.current,
+          });
+        }
+        runBulkDownloads();
+      }
       return;
     }
     if (bulkDownload.status === "preparing") return;
@@ -1209,6 +1333,13 @@ const ReciterSelectScreen = ({ navigation }) => {
       return;
     }
 
+    downloadOwnerRef.current = true;
+    if (downloadControlActionsRef.current) {
+      setDownloadControls({
+        ownerId: downloadOwnerIdRef.current,
+        ...downloadControlActionsRef.current,
+      });
+    }
     setBulkDownload((current) => ({
       ...current,
       status: "preparing",
@@ -1219,6 +1350,35 @@ const ReciterSelectScreen = ({ navigation }) => {
     }));
     await new Promise((resolve) => requestAnimationFrame(resolve));
     if (!isScreenMountedRef.current) return;
+
+    let canNotify = false;
+    try {
+      canNotify = await prepareDownloadNotification();
+    } catch (error) {
+      console.warn("Unable to enable Quran audio download notifications:", error);
+    }
+    if (!canNotify) {
+      showAlert(
+        t("Notifications disabled") || "Notifications disabled",
+        t("Enable notifications to see Quran audio download progress.") ||
+          "Enable notifications to see Quran audio download progress.",
+      );
+    }
+    downloadNotificationTitleRef.current = `Downloading ${selectedVariant?.name || "Quran audio"}`;
+    notificationCompletedRef.current = prepared.existingCount;
+    notificationTotalRef.current = prepared.total;
+    activeDownloadsRef.current.clear();
+    downloadBytesRef.current = prepared.existingBytes;
+    if (canNotify) {
+      updateDownloadNotification({
+        title: downloadNotificationTitleRef.current,
+        percent: getDownloadNotificationPercent(),
+        completed: prepared.existingCount,
+        total: prepared.total,
+        downloadedBytes: prepared.existingBytes,
+        totalBytes: prepared.totalBytes,
+      });
+    }
 
     failedDownloadsRef.current = [];
     activeDownloadsRef.current.clear();
@@ -1235,10 +1395,38 @@ const ReciterSelectScreen = ({ navigation }) => {
       totalBytes: prepared.totalBytes,
       speed: 0,
     });
-    if (prepared.tasks.length) await runBulkDownloads();
-  }, [bulkDownload.status, prepareDownloads, reciterId, runBulkDownloads]);
+    if (prepared.tasks.length) {
+      await runBulkDownloads();
+    } else {
+      await updateDownloadNotification({
+        title: downloadNotificationTitleRef.current,
+        percent: 100,
+        completed: prepared.total,
+        total: prepared.total,
+        downloadedBytes: prepared.totalBytes ?? prepared.existingBytes,
+        totalBytes: prepared.totalBytes,
+        finished: true,
+      });
+    }
+  }, [
+    bulkDownload.status,
+    getDownloadNotificationPercent,
+    prepareDownloads,
+    reciterId,
+    runBulkDownloads,
+    setBulkDownload,
+    setDownloadControls,
+    selectedVariant?.name,
+    showAlert,
+    t,
+  ]);
 
   const pauseBulkDownload = useCallback(() => {
+    const controls = useReciterDownloadStore.getState().controls;
+    if (controls?.ownerId && controls.ownerId !== downloadOwnerIdRef.current) {
+      controls.pause?.();
+      return;
+    }
     downloadControlRef.current.paused = true;
     for (const controller of downloadControllersRef.current.values()) {
       controller.abort();
@@ -1246,6 +1434,11 @@ const ReciterSelectScreen = ({ navigation }) => {
   }, []);
 
   const cancelBulkDownload = useCallback(() => {
+    const controls = useReciterDownloadStore.getState().controls;
+    if (controls?.ownerId && controls.ownerId !== downloadOwnerIdRef.current) {
+      controls.cancel?.();
+      return;
+    }
     downloadControlRef.current.cancelled = true;
     downloadControlRef.current.paused = false;
     downloadQueueRef.current = [];
@@ -1255,11 +1448,49 @@ const ReciterSelectScreen = ({ navigation }) => {
   }, []);
 
   const retryFailedDownloads = useCallback(() => {
+    const controls = useReciterDownloadStore.getState().controls;
+    if (controls?.ownerId && controls.ownerId !== downloadOwnerIdRef.current) {
+      controls.retry?.();
+      return;
+    }
+    downloadOwnerRef.current = true;
+    setDownloadControls({
+      ownerId: downloadOwnerIdRef.current,
+      ...downloadControlActionsRef.current,
+    });
     downloadQueueRef.current = failedDownloadsRef.current;
     failedDownloadsRef.current = [];
     setBulkDownload((current) => ({ ...current, failed: 0 }));
     runBulkDownloads();
-  }, [runBulkDownloads]);
+  }, [runBulkDownloads, setBulkDownload, setDownloadControls]);
+
+  useEffect(() => {
+    downloadControlActionsRef.current = {
+      pause: pauseBulkDownload,
+      resume: runBulkDownloads,
+      cancel: cancelBulkDownload,
+      retry: retryFailedDownloads,
+    };
+    if (
+      !downloadOwnerRef.current ||
+      !["preparing", "downloading", "paused", "error"].includes(
+        bulkDownload.status,
+      )
+    ) {
+      return;
+    }
+    setDownloadControls({
+      ownerId: downloadOwnerIdRef.current,
+      ...downloadControlActionsRef.current,
+    });
+  }, [
+    bulkDownload.status,
+    cancelBulkDownload,
+    pauseBulkDownload,
+    retryFailedDownloads,
+    runBulkDownloads,
+    setDownloadControls,
+  ]);
 
   const handleTogglePreview = useCallback(
     async (id) => {
@@ -1340,14 +1571,15 @@ const ReciterSelectScreen = ({ navigation }) => {
   );
 
   const filteredReciters = useMemo(() => {
-    if (!search.trim()) return groupedReciters;
-    const query = search.toLowerCase();
+    const normalizedSearch = deferredSearch.trim();
+    if (!normalizedSearch) return groupedReciters;
+    const query = normalizedSearch.toLowerCase();
     return groupedReciters.filter(
       (group) =>
         group.name.toLowerCase().includes(query) ||
         group.variants.some((v) => v.bitrate.toLowerCase().includes(query)),
     );
-  }, [search, groupedReciters]);
+  }, [deferredSearch, groupedReciters]);
 
   const renderItem = useCallback(
     ({ item }) => (
@@ -1375,15 +1607,6 @@ const ReciterSelectScreen = ({ navigation }) => {
       textAlign,
       writingDir,
     ],
-  );
-
-  const getItemLayout = useCallback(
-    (_, index) => ({
-      length: 88,
-      offset: 88 * index,
-      index,
-    }),
-    [],
   );
 
   const visibleDownloadEstimate =
@@ -1428,7 +1651,8 @@ const ReciterSelectScreen = ({ navigation }) => {
   const hasNoResults = isSearching && filteredReciters.length === 0;
 
   return (
-    <View
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
       style={[styles.root, { backgroundColor: themeColors.backgroundColor }]}
     >
       {/* Search Bar */}
@@ -1981,15 +2205,14 @@ const ReciterSelectScreen = ({ navigation }) => {
             />
           ) : null
         }
-        initialNumToRender={12}
-        maxToRenderPerBatch={10}
-        windowSize={8}
-        getItemLayout={getItemLayout}
+        initialNumToRender={8}
+        maxToRenderPerBatch={6}
+        windowSize={5}
         removeClippedSubviews={Platform.OS !== "web"}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       />
-    </View>
+    </Animated.View>
   );
 };
 

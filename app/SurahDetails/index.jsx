@@ -33,6 +33,7 @@ import Animated, {
   useAnimatedReaction,
   cancelAnimation,
 } from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import {
   getArabicVersesForSurah,
@@ -71,6 +72,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import FloatingLanguagePickerModal from "../../components/FloatingLanguagePickerModal";
 import GeneralModal from "../../components/GeneralModal";
 import { useAppAlert } from "../../components/AppAlertProvider";
+import {
+  prepareDownloadNotification,
+  updateDownloadNotification,
+} from "../../components/downloadNotification";
 import { getPashtoTafseerForSurah } from "../../components/tafseerData";
 import { isRTL } from "../../components/utils/rtlUtils";
 import {
@@ -896,6 +901,12 @@ const SurahDetails = () => {
   const translationLineHeight = useReadingPreferencesStore(
     (state) => state.lineHeight,
   );
+  const arabicFontFamily = useReadingPreferencesStore(
+    (state) => state.arabicFontFamily,
+  );
+  const translationFontFamily = useReadingPreferencesStore(
+    (state) => state.translationFontFamily,
+  );
   const showArabic = useReadingPreferencesStore(
     (state) => state.showArabic,
   );
@@ -978,6 +989,17 @@ const SurahDetails = () => {
     cancelled: false,
     running: false,
   });
+  const paraDownloadNotificationRef = useRef({
+    active: false,
+    title: "",
+    percent: 0,
+    completed: 0,
+    total: 0,
+    downloadedBytes: 0,
+    totalBytes: null,
+    paused: false,
+  });
+  const surahDownloadNotificationRef = useRef({ active: false, title: "" });
   const [highlightedAyahId, setHighlightedAyahId] = useState(null);
   const [expandedTafseerIds, setExpandedTafseerIds] = useState(() => new Set());
 
@@ -1128,7 +1150,6 @@ const SurahDetails = () => {
     isMounted.current = true;
     return () => {
       isMounted.current = false;
-      paraBulkControlRef.current.cancelled = true;
       paraBulkControlRef.current.paused = false;
       if (indexSaveTimer.current) clearTimeout(indexSaveTimer.current);
       if (scrollRetryTimer.current) clearTimeout(scrollRetryTimer.current);
@@ -1319,6 +1340,42 @@ const SurahDetails = () => {
   } = audioPlayer;
   const reciterId = reciter?.id;
   const readerAudioKey = `${readerKey}:${reciterId ?? "none"}`;
+  const readerDownloadNotificationTitle = para
+    ? `Downloading Para ${para.name_en || para.juz}`
+    : `Downloading ${surah?.tname || "Surah"}`;
+
+  useEffect(() => {
+    const notification = surahDownloadNotificationRef.current;
+    if (para || !notification.active) return;
+
+    const finished = !isDownloadingAll && !bulkPaused && bulkProgress >= 1;
+    const cancelled = !isDownloadingAll && !bulkPaused && !finished;
+    const percent = Math.min(100, Math.round((bulkProgress || 0) * 100));
+    if (!isDownloadingAll && !bulkPaused) notification.active = false;
+
+    updateDownloadNotification({
+      title: notification.title,
+      percent,
+      completed: Math.round((bulkProgress || 0) * verses.length),
+      total: verses.length,
+      downloadedBytes: bulkDownloadedBytes,
+      totalBytes: bulkTotalBytes,
+      totalBytesApproximate: bulkTotalBytes != null,
+      finished,
+      cancelled,
+      paused: bulkPaused,
+      failed: bulkFailedCount,
+    });
+  }, [
+    bulkDownloadedBytes,
+    bulkFailedCount,
+    bulkPaused,
+    bulkProgress,
+    bulkTotalBytes,
+    isDownloadingAll,
+    para,
+    verses.length,
+  ]);
 
   useFocusEffect(
     useCallback(() => {
@@ -1430,6 +1487,35 @@ const SurahDetails = () => {
 
   const downloadAllForReader = useCallback(async () => {
     if (!para) {
+      if (isDownloadingAll) return;
+      let canNotify = false;
+      try {
+        canNotify = await prepareDownloadNotification();
+      } catch (error) {
+        console.warn("Unable to enable Quran audio download notifications:", error);
+      }
+      if (!canNotify) {
+        showAlert(
+          t("Notifications disabled") || "Notifications disabled",
+          t("Enable notifications to see Quran audio download progress.") ||
+            "Enable notifications to see Quran audio download progress.",
+        );
+      }
+      surahDownloadNotificationRef.current = {
+        active: canNotify,
+        title: readerDownloadNotificationTitle,
+      };
+      if (canNotify) {
+        updateDownloadNotification({
+          title: readerDownloadNotificationTitle,
+          percent: Math.min(100, Math.round((bulkProgress || 0) * 100)),
+          completed: Math.round((bulkProgress || 0) * verses.length),
+          total: verses.length,
+          downloadedBytes: bulkDownloadedBytes,
+          totalBytes: bulkTotalBytes,
+          totalBytesApproximate: bulkTotalBytes != null,
+        });
+      }
       await downloadAll();
       try {
         const downloadedIds = await getDownloadedAyahIds(reciterId, verses);
@@ -1475,6 +1561,7 @@ const SurahDetails = () => {
 
     const progressByVerse = new Map();
     const bytesByVerse = new Map();
+    const totalBytesByVerse = new Map();
     let completed = downloadedIds.size;
     let failedCount = 0;
     let completedBytes = 0;
@@ -1498,16 +1585,91 @@ const SurahDetails = () => {
         (sum, value) => sum + value,
         0,
       );
-      setParaBulkDownload((current) => ({
-        ...current,
-        progress: Math.min(1, (completed + activeProgress) / verses.length),
-        activeDownloads: Array.from(progressByVerse, ([verseId, progress]) => {
-          const verse = verses.find((item) => item.id === verseId);
-          return { ayah: verse?.ayah ?? 0, progress };
-        }),
-        downloadedBytes: completedBytes + activeBytes,
-      }));
+      const knownFileSizes = Array.from(totalBytesByVerse.values());
+      const estimatedTotalBytes =
+        knownFileSizes.length > 0
+          ? (knownFileSizes.reduce((sum, size) => sum + size, 0) /
+              knownFileSizes.length) *
+            pendingVerses.length
+          : null;
+      const downloadedBytes = completedBytes + activeBytes;
+      const progress = Math.min(1, (completed + activeProgress) / verses.length);
+      const allAttempted = completed + failedCount >= verses.length;
+      const notificationPercent = allAttempted
+        ? 100
+        : Math.min(
+            99,
+            estimatedTotalBytes > 0
+              ? (downloadedBytes / estimatedTotalBytes) * 100
+              : progress * 100,
+          );
+      if (isMounted.current) {
+        setParaBulkDownload((current) => ({
+          ...current,
+          progress,
+          activeDownloads: Array.from(
+            progressByVerse,
+            ([verseId, progress]) => {
+              const verse = verses.find((item) => item.id === verseId);
+              return { ayah: verse?.ayah ?? 0, progress };
+            },
+          ),
+          downloadedBytes,
+        }));
+      }
+      const notification = paraDownloadNotificationRef.current;
+      notification.percent = Math.min(100, notificationPercent);
+      notification.completed = completed;
+      notification.total = verses.length;
+      notification.downloadedBytes = downloadedBytes;
+      notification.totalBytes = estimatedTotalBytes;
+      if (notification.active) {
+        updateDownloadNotification({
+          title: notification.title,
+          percent: notification.percent,
+          completed,
+          total: verses.length,
+          downloadedBytes,
+          totalBytes: estimatedTotalBytes,
+          totalBytesApproximate: estimatedTotalBytes != null,
+          paused: notification.paused,
+        });
+      }
     };
+
+    let canNotify = false;
+    try {
+      canNotify = await prepareDownloadNotification();
+    } catch (error) {
+      console.warn("Unable to enable Quran audio download notifications:", error);
+    }
+    if (!canNotify) {
+      showAlert(
+        t("Notifications disabled") || "Notifications disabled",
+        t("Enable notifications to see Quran audio download progress.") ||
+          "Enable notifications to see Quran audio download progress.",
+      );
+    }
+    paraDownloadNotificationRef.current = {
+      active: canNotify,
+      title: readerDownloadNotificationTitle,
+      percent: Math.min(100, Math.round((completed / verses.length) * 100)),
+      completed,
+      total: verses.length,
+      downloadedBytes: 0,
+      totalBytes: null,
+      paused: false,
+    };
+    if (canNotify) {
+      updateDownloadNotification({
+        title: readerDownloadNotificationTitle,
+        percent: paraDownloadNotificationRef.current.percent,
+        completed,
+        total: verses.length,
+        downloadedBytes: 0,
+        totalBytes: null,
+      });
+    }
 
     const worker = async () => {
       while (!control.cancelled) {
@@ -1534,34 +1696,42 @@ const SurahDetails = () => {
               progressByVerse.set(verse.id, progress);
               updateProgress();
             },
-            onBytesProgress: ({ bytesWritten }) => {
+            onBytesProgress: ({ bytesWritten, totalBytes }) => {
               bytesByVerse.set(verse.id, bytesWritten || 0);
+              if (Number.isFinite(totalBytes) && totalBytes > 0) {
+                totalBytesByVerse.set(verse.id, totalBytes);
+              }
               updateProgress();
             },
           },
         );
 
         progressByVerse.delete(verse.id);
-        completedBytes += bytesByVerse.get(verse.id) || 0;
+        const verseBytes = bytesByVerse.get(verse.id) || 0;
         bytesByVerse.delete(verse.id);
         if (downloaded) {
+          completedBytes += verseBytes;
           completed += 1;
-          setReaderDownloadedAudio((current) => {
-            const ids =
-              current.key === readerAudioKey ? current.ids : new Set();
-            if (ids.has(verse.id)) return current;
-            const next = new Set(ids);
-            next.add(verse.id);
-            return { key: readerAudioKey, ids: next };
-          });
+          if (isMounted.current) {
+            setReaderDownloadedAudio((current) => {
+              const ids =
+                current.key === readerAudioKey ? current.ids : new Set();
+              if (ids.has(verse.id)) return current;
+              const next = new Set(ids);
+              next.add(verse.id);
+              return { key: readerAudioKey, ids: next };
+            });
+          }
         } else {
           failedCount += 1;
         }
-        setParaBulkDownload((current) => ({
-          ...current,
-          completed,
-          failedCount,
-        }));
+        if (isMounted.current) {
+          setParaBulkDownload((current) => ({
+            ...current,
+            completed,
+            failedCount,
+          }));
+        }
         updateProgress();
       }
     };
@@ -1574,20 +1744,43 @@ const SurahDetails = () => {
         ),
       );
     } finally {
-      setParaBulkDownload((current) => ({
-        ...current,
-        isDownloading: false,
-        isPaused: false,
-        activeDownloads: [],
-      }));
+      const notification = paraDownloadNotificationRef.current;
+      if (notification.active) {
+        await updateDownloadNotification({
+          title: notification.title,
+          percent: notification.percent,
+          completed: notification.completed,
+          total: notification.total,
+          downloadedBytes: notification.downloadedBytes,
+          totalBytes: notification.totalBytes,
+          totalBytesApproximate: notification.totalBytes != null,
+          cancelled: control.cancelled,
+          finished: !control.cancelled,
+          failed: failedCount,
+        });
+        notification.active = false;
+      }
+      if (isMounted.current) {
+        setParaBulkDownload((current) => ({
+          ...current,
+          isDownloading: false,
+          isPaused: false,
+          activeDownloads: [],
+        }));
+      }
       control.paused = false;
       control.running = false;
     }
   }, [
+    bulkDownloadedBytes,
+    bulkProgress,
+    bulkTotalBytes,
     downloadAudioFileForSurah,
     downloadAll,
+    isDownloadingAll,
     para,
     paraBulkDownload.isDownloading,
+    readerDownloadNotificationTitle,
     readerAudioKey,
     reciterId,
     showAlert,
@@ -1599,12 +1792,39 @@ const SurahDetails = () => {
     if (!para) return pauseDownloadAll();
     paraBulkControlRef.current.paused = true;
     setParaBulkDownload((current) => ({ ...current, isPaused: true }));
+    const notification = paraDownloadNotificationRef.current;
+    notification.paused = true;
+    if (notification.active) {
+      updateDownloadNotification({
+        title: notification.title,
+        percent: notification.percent,
+        completed: notification.completed,
+        total: notification.total,
+        downloadedBytes: notification.downloadedBytes,
+        totalBytes: notification.totalBytes,
+        totalBytesApproximate: notification.totalBytes != null,
+        paused: true,
+      });
+    }
   }, [para, pauseDownloadAll]);
 
   const resumeReaderDownloadAll = useCallback(() => {
     if (!para) return resumeDownloadAll();
     paraBulkControlRef.current.paused = false;
     setParaBulkDownload((current) => ({ ...current, isPaused: false }));
+    const notification = paraDownloadNotificationRef.current;
+    notification.paused = false;
+    if (notification.active) {
+      updateDownloadNotification({
+        title: notification.title,
+        percent: notification.percent,
+        completed: notification.completed,
+        total: notification.total,
+        downloadedBytes: notification.downloadedBytes,
+        totalBytes: notification.totalBytes,
+        totalBytesApproximate: notification.totalBytes != null,
+      });
+    }
   }, [para, resumeDownloadAll]);
 
   const cancelReaderDownloadAll = useCallback(() => {
@@ -1615,6 +1835,20 @@ const SurahDetails = () => {
       ...current,
       isPaused: false,
     }));
+    const notification = paraDownloadNotificationRef.current;
+    if (notification.active) {
+      notification.active = false;
+      updateDownloadNotification({
+        title: notification.title,
+        percent: notification.percent,
+        completed: notification.completed,
+        total: notification.total,
+        downloadedBytes: notification.downloadedBytes,
+        totalBytes: notification.totalBytes,
+        totalBytesApproximate: notification.totalBytes != null,
+        cancelled: true,
+      });
+    }
   }, [cancelDownloadAll, para]);
 
   const audioResumeKey = useMemo(
@@ -2217,7 +2451,9 @@ const SurahDetails = () => {
             item={item}
             index={index}
             arabicFontSize={arabicFontSize}
+            arabicFontFamily={arabicFontFamily}
             translationFontSize={translationFontSize}
+            translationFontFamily={translationFontFamily}
             translationLineHeight={translationLineHeight}
             showArabic={showArabic}
             showTranslation={showTranslation}
@@ -2291,7 +2527,9 @@ const SurahDetails = () => {
       pauseVerse,
       openTajweedRuleInfo,
       arabicFontSize,
+      arabicFontFamily,
       translationFontSize,
+      translationFontFamily,
       translationLineHeight,
       showArabic,
       showTranslation,
@@ -2457,7 +2695,7 @@ const SurahDetails = () => {
 
   const listExtraData = useMemo(
     () =>
-      `${readerKey}|${audioPlayer.registeredSurahId}|${paraBulkDownload.progress.toFixed(2)}|${translationLanguage}|${highlightedAyahId ?? ""}|${pins.length}|${expandedTafseerIds.size}|${readerDownloadedCount}|${playingId ?? ""}|${expandedId ?? ""}|${downloadingId ?? ""}|${bulkProgress.toFixed(2)}|${singleDownloadMetrics?.bytesWritten ?? ""}|${bulkDownloadedBytes}|${showTajweed ? 1 : 0}|${showArabic ? 1 : 0}|${showTranslation ? 1 : 0}|${showTafseer ? 1 : 0}|${arabicFontSize}|${translationFontSize}|${translationLineHeight}`,
+      `${readerKey}|${audioPlayer.registeredSurahId}|${paraBulkDownload.progress.toFixed(2)}|${translationLanguage}|${highlightedAyahId ?? ""}|${pins.length}|${expandedTafseerIds.size}|${readerDownloadedCount}|${playingId ?? ""}|${expandedId ?? ""}|${downloadingId ?? ""}|${bulkProgress.toFixed(2)}|${singleDownloadMetrics?.bytesWritten ?? ""}|${bulkDownloadedBytes}|${showTajweed ? 1 : 0}|${showArabic ? 1 : 0}|${showTranslation ? 1 : 0}|${showTafseer ? 1 : 0}|${arabicFontSize}|${arabicFontFamily}|${translationFontSize}|${translationFontFamily}|${translationLineHeight}`,
     [
       readerKey,
       audioPlayer.registeredSurahId,
@@ -2478,7 +2716,9 @@ const SurahDetails = () => {
       showTranslation,
       showTafseer,
       arabicFontSize,
+      arabicFontFamily,
       translationFontSize,
+      translationFontFamily,
       translationLineHeight,
     ],
   );
@@ -2666,7 +2906,10 @@ const SurahDetails = () => {
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
+      style={[styles.container, { backgroundColor: colors.background }]}
+    >
       <StatusBar
         barStyle={theme.dark ? "light-content" : "dark-content"}
         backgroundColor="transparent"
@@ -2901,7 +3144,7 @@ const SurahDetails = () => {
         options={pinOptions}
         onClose={() => setPinsVisible(false)}
       />
-    </View>
+    </Animated.View>
   );
 };
 
@@ -3024,7 +3267,7 @@ const styles = StyleSheet.create({
   pillArabic: {
     fontSize: 16.5,
     fontWeight: "700",
-    fontFamily: "Amiri-Regular",
+    fontFamily: "KFGQPC Uthmanic Script HAFS Regular",
     flexShrink: 1,
     textAlign: "center",
     letterSpacing: 0.12,
@@ -3286,7 +3529,7 @@ const styles = StyleSheet.create({
   },
   paraSurahArabic: {
     fontSize: 20,
-    fontFamily: "Amiri-Regular",
+    fontFamily: "KFGQPC Uthmanic Script HAFS Regular",
     writingDirection: "rtl",
     textAlign: "center",
   },

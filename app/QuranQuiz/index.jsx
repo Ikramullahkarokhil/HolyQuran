@@ -19,6 +19,7 @@ import Animated, {
   withTiming,
   withSequence,
 } from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 import { useFocusEffect, useNavigation, useRouter } from "expo-router";
 import { Icon, useTheme } from "react-native-paper";
 import { useTranslation } from "react-i18next";
@@ -747,7 +748,8 @@ const QuranQuiz = () => {
 
   if (finished) {
     return (
-      <View
+      <Animated.View
+        entering={motionEntering("fadeUp", 0)}
         style={[styles.container, { backgroundColor: theme.colors.background }]}
       >
         <Animated.View
@@ -837,12 +839,13 @@ const QuranQuiz = () => {
             </Text>
           </Pressable>
         </Animated.View>
-      </View>
+      </Animated.View>
     );
   }
 
   return (
-    <View
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
       <View style={[styles.floatingHeader, { paddingTop: insets.top + 8 }]}>
@@ -1105,7 +1108,7 @@ const QuranQuiz = () => {
         onSelect={handleLanguageSelect}
         onClose={() => setPickerVisible(false)}
       />
-    </View>
+    </Animated.View>
   );
 };
 

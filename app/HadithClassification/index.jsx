@@ -13,6 +13,7 @@ import Animated, {
   FadeOut,
   Layout,
 } from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 import { Icon, useTheme } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
@@ -171,7 +172,10 @@ const HadithClassificationScreen = () => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
+      style={[styles.container, { backgroundColor: colors.background }]}
+    >
       <StatusBar
         barStyle={theme.dark ? "light-content" : "dark-content"}
         backgroundColor="transparent"
@@ -662,7 +666,7 @@ const HadithClassificationScreen = () => {
         onSelect={handleLanguageSelect}
         onClose={() => setPickerVisible(false)}
       />
-    </View>
+    </Animated.View>
   );
 };
 

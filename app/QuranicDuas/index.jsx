@@ -21,6 +21,8 @@ import {
   useQuranTranslationStore,
 } from "../../components/store/store";
 import FloatingLanguagePickerModal from "../../components/FloatingLanguagePickerModal";
+import Animated from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 import {
   getTextAlignment,
   getWritingDirection,
@@ -353,7 +355,8 @@ const QuranicDuas = () => {
   );
 
   return (
-    <View
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
       style={[
         styles.container,
         { backgroundColor: theme.colors.background },
@@ -478,7 +481,7 @@ const QuranicDuas = () => {
           </Text>
         </ScrollView>
       </GeneralModal>
-    </View>
+    </Animated.View>
   );
 };
 

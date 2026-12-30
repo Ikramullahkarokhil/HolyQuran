@@ -2,8 +2,6 @@ import React, { memo, useCallback, useEffect } from "react";
 import { View, Text, StyleSheet, Pressable } from "react-native";
 import Animated, {
   Easing,
-  FadeInDown,
-  FadeOutUp,
   runOnJS,
   useAnimatedStyle,
   useSharedValue,
@@ -11,6 +9,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { Icon } from "react-native-paper";
+import { motionEntering, motionExiting } from "./AnimationEngine";
 
 const withAlpha = (color, alpha) => {
   if (!color || typeof color !== "string")
@@ -156,8 +155,8 @@ const GlobalAudioPlayer = memo(
     return (
       <GestureDetector gesture={swipe}>
         <Animated.View
-          entering={FadeInDown.duration(220).easing(Easing.out(Easing.cubic))}
-          exiting={FadeOutUp.duration(160).easing(Easing.in(Easing.quad))}
+          entering={motionEntering("fadeDown", 0)}
+          exiting={motionExiting("fade")}
           style={[
             styles.container,
             {

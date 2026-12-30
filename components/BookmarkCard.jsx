@@ -1,6 +1,7 @@
 import React, { memo } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { Icon, Text } from "react-native-paper";
+import { AnimatedPressable } from "./AnimationEngine";
 
 const BookmarkCard = ({
   item,
@@ -30,7 +31,7 @@ const BookmarkCard = ({
   const isRTLLayout = !isEnglish;
 
   return (
-    <Pressable
+    <AnimatedPressable
       accessibilityRole="button"
       accessibilityLabel={t("Open bookmark")}
       onPress={() => onNavigate(item)}
@@ -136,7 +137,7 @@ const BookmarkCard = ({
         </Text>
       </View>
       
-    </Pressable>
+    </AnimatedPressable>
   );
 };
 

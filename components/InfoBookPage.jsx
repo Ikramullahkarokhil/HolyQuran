@@ -14,6 +14,8 @@ import { useTheme } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import FloatingLanguagePickerModal from "./FloatingLanguagePickerModal";
 import GeneralModal from "./GeneralModal";
+import Animated from "react-native-reanimated";
+import { motionEntering } from "./AnimationEngine";
 import {
   useAppLanguageStore,
   useInfoBookLanguageStore,
@@ -625,19 +627,21 @@ export function InfoBookPage({ title, description, children }) {
 
   if (!initialized) {
     return (
-      <View
+      <Animated.View
+        entering={motionEntering("fadeUp", 0)}
         style={[
           styles.loading,
           { backgroundColor: theme.colors.background },
         ]}
       >
         <ActivityIndicator color={theme.colors.primary} />
-      </View>
+      </Animated.View>
     );
   }
 
   return (
-    <View
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
       <View
@@ -809,7 +813,7 @@ export function InfoBookPage({ title, description, children }) {
           {localizedDescription}
         </Text>
       </GeneralModal>
-    </View>
+    </Animated.View>
   );
 }
 

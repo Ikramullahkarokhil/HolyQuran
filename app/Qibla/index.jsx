@@ -61,6 +61,7 @@ import Svg, {
   Stop,
   Text as SvgText,
 } from "react-native-svg";
+import { motionEntering } from "../../components/AnimationEngine";
 import { Icon, Menu, useTheme } from "react-native-paper";
 import { useTranslation } from "react-i18next";
 import * as Haptics from "expo-haptics";
@@ -2641,7 +2642,10 @@ const Qibla = () => {
 
   return (
     <ActiveContext.Provider value={active}>
-      <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <Animated.View
+        entering={motionEntering("fadeUp", 0)}
+        style={[styles.container, { backgroundColor: colors.background }]}
+      >
         <FloatingHeader
           topInset={insets.top}
           title={t("Qibla Compass")}
@@ -2815,7 +2819,7 @@ const Qibla = () => {
             />
           </Animated.View>
         </ScrollView>
-      </View>
+      </Animated.View>
     </ActiveContext.Provider>
   );
 };

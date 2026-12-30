@@ -1,7 +1,6 @@
 import React, { useMemo } from "react";
 import {
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -10,6 +9,8 @@ import { Icon, useTheme } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import useKhatamStore from "../../components/store/useKhatamStore";
+import Animated from "react-native-reanimated";
+import { motionEntering } from "../../components/AnimationEngine";
 
 const DURATIONS = [7, 15, 30, 60, 90];
 
@@ -43,7 +44,8 @@ const Khatam = () => {
   const targetPerDay = durationDays ? (30 / durationDays).toFixed(1) : "0";
 
   return (
-    <ScrollView
+    <Animated.ScrollView
+      entering={motionEntering("fadeUp", 0)}
       style={[styles.root, { backgroundColor: theme.colors.background }]}
       contentContainerStyle={[
         styles.content,
@@ -208,7 +210,7 @@ const Khatam = () => {
           );
         })}
       </View>
-    </ScrollView>
+    </Animated.ScrollView>
   );
 };
 

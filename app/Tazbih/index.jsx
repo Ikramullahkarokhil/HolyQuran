@@ -28,6 +28,7 @@ import { Button, useTheme, IconButton } from "react-native-paper";
 import { useTranslation } from "react-i18next";
 import { AnimatedCircularProgress } from "react-native-circular-progress";
 import { useAudioPlayer } from "expo-audio";
+import { motionEntering } from "../../components/AnimationEngine";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import recitations from "../../assets/recitations.json";
 
@@ -400,7 +401,10 @@ const Tazbih = () => {
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: palette.background }]}>
+    <Animated.View
+      entering={motionEntering("fadeUp", 0)}
+      style={[styles.container, { backgroundColor: palette.background }]}
+    >
       {showMaxCountModal && (
         <Animated.View style={[styles.modalOverlay, modalAnimatedStyle]}>
           <View
@@ -560,7 +564,7 @@ const Tazbih = () => {
           {t("Tap to count")}
         </Text>
       </Pressable>
-    </View>
+    </Animated.View>
   );
 };
 

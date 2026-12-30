@@ -15,7 +15,8 @@ import {
   ActivityIndicator,
   AppState,
 } from "react-native";
-import Animated, { useAnimatedStyle, FadeIn } from "react-native-reanimated";
+import Animated, { useAnimatedStyle } from "react-native-reanimated";
+import { motionEntering } from "./AnimationEngine";
 import { LongPressGestureHandler, State } from "react-native-gesture-handler";
 import { Icon } from "react-native-paper";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -1896,7 +1897,9 @@ export const VerseItem = memo(
     item,
     index,
     arabicFontSize = 22,
+    arabicFontFamily = "KFGQPC Uthmanic Script HAFS Regular",
     translationFontSize = 15,
+    translationFontFamily = "System",
     translationLineHeight = 24,
     showArabic = true,
     showTranslation = true,
@@ -2078,6 +2081,10 @@ export const VerseItem = memo(
                     color: colors.text,
                     fontSize: arabicFontSize,
                     lineHeight: arabicFontSize * 1.72,
+                    fontFamily:
+                      arabicFontFamily === "System"
+                        ? undefined
+                        : arabicFontFamily,
                   },
                 ]}
                 selectable
@@ -2159,6 +2166,10 @@ export const VerseItem = memo(
                     writingDirection: isRtlText ? "rtl" : "ltr",
                     fontSize: translationFontSize,
                     lineHeight: translationLineHeight,
+                    fontFamily:
+                      translationFontFamily === "System"
+                        ? undefined
+                        : translationFontFamily,
                   },
                   isFallbackTranslation && styles.translationTextFallback,
                 ]}
@@ -2198,7 +2209,7 @@ export const VerseItem = memo(
                   </Text>
                 </View>
                 {isTafseerExpanded && tafseerText ? (
-                  <Animated.View entering={FadeIn.duration(140)}>
+                  <Animated.View entering={motionEntering("fade", 0)}>
                     <Text
                       selectable
                       style={[
@@ -2222,7 +2233,9 @@ export const VerseItem = memo(
     prev.item.verse === next.item.verse &&
     prev.item.ayah === next.item.ayah &&
     prev.arabicFontSize === next.arabicFontSize &&
+    prev.arabicFontFamily === next.arabicFontFamily &&
     prev.translationFontSize === next.translationFontSize &&
+    prev.translationFontFamily === next.translationFontFamily &&
     prev.translationLineHeight === next.translationLineHeight &&
     prev.showArabic === next.showArabic &&
     prev.showTranslation === next.showTranslation &&
