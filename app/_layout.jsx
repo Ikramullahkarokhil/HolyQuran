@@ -58,12 +58,9 @@ const RootLayout = () => {
   const [error, setError] = useState(null);
   const [rootViewLaidOut, setRootViewLaidOut] = useState(false);
   const [fontsLoaded, fontsError] = useFonts({
-    "Traditional Arabic Regular":
-      require("../fonts/Traditional Arabic Regular.ttf"),
-    "Traditional Naskh Regular":
-      require("../fonts/Traditional Naskh Regular.ttf"),
-    "KFGQPC Uthmanic Script HAFS Regular":
-      require("../fonts/KFGQPC Uthmanic Script HAFS Regular.otf"),
+    "Traditional Arabic Regular": require("../fonts/Traditional Arabic Regular.ttf"),
+    "Traditional Naskh Regular": require("../fonts/Traditional Naskh Regular.ttf"),
+    "KFGQPC Uthmanic Script HAFS Regular": require("../fonts/KFGQPC Uthmanic Script HAFS Regular.otf"),
   });
   const [pendingNotificationResponse, setPendingNotificationResponse] =
     useState(() => Notifications.getLastNotificationResponse());
@@ -145,7 +142,10 @@ const RootLayout = () => {
         if (url) handleDownloadActionUrl(url);
       })
       .catch((linkError) => {
-        console.warn("Unable to read the initial Quran download action URL:", linkError);
+        console.warn(
+          "Unable to read the initial Quran download action URL:",
+          linkError,
+        );
       });
 
     return () => subscription.remove();
@@ -395,7 +395,7 @@ const AppStack = React.memo(({ bookName }) => {
   const screenOptions = useMemo(
     () => ({
       headerTitleAlign: "center",
-      animation: "fade_from_bottom",
+      animation: "simple_push",
       animationDuration: 260,
       presentation: "card",
       gestureEnabled: true,

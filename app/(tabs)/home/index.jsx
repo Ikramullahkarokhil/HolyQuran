@@ -609,11 +609,24 @@ LoadingState.displayName = "LoadingState";
 
 const ReadingGoalCard = memo(({ todayCount, goalVerses, colors, isRtl, t }) => {
   const router = useRouter();
+  const navigationPending = useRef(false);
   const progress = Math.min(1, todayCount / Math.max(1, goalVerses));
+
+  useFocusEffect(
+    useCallback(() => {
+      navigationPending.current = false;
+    }, []),
+  );
+
+  const openDailyGoal = useCallback(() => {
+    if (navigationPending.current) return;
+    navigationPending.current = true;
+    router.navigate("/DailyListening");
+  }, [router]);
 
   return (
     <Pressable
-      onPress={() => router.push("/DailyListening")}
+      onPress={openDailyGoal}
       style={[
         styles.readingGoalCard,
         {

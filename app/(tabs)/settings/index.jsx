@@ -1000,7 +1000,7 @@ const Settings = () => {
           {...sharedCardProps}
         >
           <Pressable
-            onPress={() => router.push("/DailyListening")}
+            onPress={() => router.navigate("/DailyListening")}
             style={[
               styles.navRow,
               {
