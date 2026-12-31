@@ -1,0 +1,42 @@
+[
+    {
+        "merged": "expo.modules.qurandownloadnotification.quran-download-notification-release-10:/drawable/ic_call_answer_video.xml",
+        "source": "expo.modules.qurandownloadnotification.quran-download-notification-core-1.17.0-5:/drawable/ic_call_answer_video.xml"
+    },
+    {
+        "merged": "expo.modules.qurandownloadnotification.quran-download-notification-release-10:/drawable/ic_call_decline_low.xml",
+        "source": "expo.modules.qurandownloadnotification.quran-download-notification-core-1.17.0-5:/drawable/ic_call_decline_low.xml"
+    },
+    {
+        "merged": "expo.modules.qurandownloadnotification.quran-download-notification-release-10:/drawable/notification_bg.xml",
+        "source": "expo.modules.qurandownloadnotification.quran-download-notification-core-1.17.0-5:/drawable/notification_bg.xml"
+    },
+    {
+        "merged": "expo.modules.qurandownloadnotification.quran-download-notification-release-10:/drawable/ic_call_answer.xml",
+        "source": "expo.modules.qurandownloadnotification.quran-download-notification-core-1.17.0-5:/drawable/ic_call_answer.xml"
+    },
+    {
+        "merged": "expo.modules.qurandownloadnotification.quran-download-notification-release-10:/drawable/notification_tile_bg.xml",
+        "source": "expo.modules.qurandownloadnotification.quran-download-notification-core-1.17.0-5:/drawable/notification_tile_bg.xml"
+    },
+    {
+        "merged": "expo.modules.qurandownloadnotification.quran-download-notification-release-10:/drawable/ic_call_answer_video_low.xml",
+        "source": "expo.modules.qurandownloadnotification.quran-download-notification-core-1.17.0-5:/drawable/ic_call_answer_video_low.xml"
+    },
+    {
+        "merged": "expo.modules.qurandownloadnotification.quran-download-notification-release-10:/drawable/ic_call_answer_low.xml",
+        "source": "expo.modules.qurandownloadnotification.quran-download-notification-core-1.17.0-5:/drawable/ic_call_answer_low.xml"
+    },
+    {
+        "merged": "expo.modules.qurandownloadnotification.quran-download-notification-release-10:/drawable/notification_icon_background.xml",
+        "source": "expo.modules.qurandownloadnotification.quran-download-notification-core-1.17.0-5:/drawable/notification_icon_background.xml"
+    },
+    {
+        "merged": "expo.modules.qurandownloadnotification.quran-download-notification-release-10:/drawable/notification_bg_low.xml",
+        "source": "expo.modules.qurandownloadnotification.quran-download-notification-core-1.17.0-5:/drawable/notification_bg_low.xml"
+    },
+    {
+        "merged": "expo.modules.qurandownloadnotification.quran-download-notification-release-10:/drawable/ic_call_decline.xml",
+        "source": "expo.modules.qurandownloadnotification.quran-download-notification-core-1.17.0-5:/drawable/ic_call_decline.xml"
+    }
+]

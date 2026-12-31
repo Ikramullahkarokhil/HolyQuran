@@ -13,475 +13,554 @@
       "id": 1,
       "subfolder": "Abdul_Basit_Murattal_64kbps",
       "name": "Abdul Basit Murattal",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 903568387
     },
     {
       "id": 2,
       "subfolder": "Abdul_Basit_Murattal_192kbps",
       "name": "Abdul Basit Murattal",
-      "bitrate": "192kbps"
+      "bitrate": "192kbps",
+      "downloadSizeBytes": 2679668090
     },
     {
       "id": 3,
       "subfolder": "Abdul_Basit_Mujawwad_128kbps",
       "name": "Abdul Basit Mujawwad",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 3376627363
     },
     {
       "id": 4,
       "subfolder": "Abdullah_Basfar_32kbps",
       "name": "Abdullah Basfar",
-      "bitrate": "32kbps"
+      "bitrate": "32kbps",
+      "downloadSizeBytes": 454900336
     },
     {
       "id": 5,
       "subfolder": "Abdullah_Basfar_64kbps",
       "name": "Abdullah Basfar",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 860386379
     },
     {
       "id": 6,
       "subfolder": "Abdullah_Basfar_192kbps",
       "name": "Abdullah Basfar",
-      "bitrate": "192kbps"
+      "bitrate": "192kbps",
+      "downloadSizeBytes": 2566894171
     },
     {
       "id": 7,
       "subfolder": "Abdurrahmaan_As-Sudais_64kbps",
       "name": "Abdurrahmaan As-Sudais",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 607272395
     },
     {
       "id": 8,
       "subfolder": "Abdurrahmaan_As-Sudais_192kbps",
       "name": "Abdurrahmaan As-Sudais",
-      "bitrate": "192kbps"
+      "bitrate": "192kbps",
+      "downloadSizeBytes": 1813519256
     },
     {
       "id": 9,
       "subfolder": "AbdulSamad_64kbps_QuranExplorer.Com",
       "name": "AbdulSamad QuranExplorer.Com",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 1721635345
     },
     {
       "id": 10,
       "subfolder": "Abu_Bakr_Ash-Shaatree_64kbps",
       "name": "Abu Bakr Ash-Shaatree",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 748184480
     },
     {
       "id": 11,
       "subfolder": "Abu_Bakr_Ash-Shaatree_128kbps",
       "name": "Abu Bakr Ash-Shaatree",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1413989963
     },
     {
       "id": 12,
       "subfolder": "Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com",
       "name": "Ahmed ibn Ali al-Ajamy QuranExplorer.Com",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 759095253
     },
     {
       "id": 13,
       "subfolder": "Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net",
       "name": "Ahmed ibn Ali al-Ajamy KetabAllah.Net",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1551292971
     },
     {
       "id": 14,
       "subfolder": "Alafasy_64kbps",
       "name": "Alafasy",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 858362253
     },
     {
       "id": 15,
       "subfolder": "Alafasy_128kbps",
       "name": "Alafasy",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1706672026
     },
     {
       "id": 16,
       "subfolder": "Ghamadi_40kbps",
       "name": "Ghamadi",
-      "bitrate": "40kbps"
+      "bitrate": "40kbps",
+      "downloadSizeBytes": 443859880
     },
     {
       "id": 17,
       "subfolder": "Hani_Rifai_64kbps",
       "name": "Hani Rifai",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 735930320
     },
     {
       "id": 18,
       "subfolder": "Hani_Rifai_192kbps",
       "name": "Hani Rifai",
-      "bitrate": "192kbps"
+      "bitrate": "192kbps",
+      "downloadSizeBytes": 2153177243
     },
     {
       "id": 19,
       "subfolder": "Husary_64kbps",
       "name": "Husary",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 1229657563
     },
     {
       "id": 20,
       "subfolder": "Husary_128kbps",
       "name": "Husary",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 2471643510
     },
     {
       "id": 21,
       "subfolder": "Husary_Mujawwad_64kbps",
       "name": "Husary Mujawwad",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 1769905169
     },
     {
       "id": 22,
       "subfolder": "Husary_128kbps_Mujawwad",
       "name": "Husary Mujawwad",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 3465856612
     },
     {
       "id": 23,
       "subfolder": "Hudhaify_32kbps",
       "name": "Hudhaify",
-      "bitrate": "32kbps"
+      "bitrate": "32kbps",
+      "downloadSizeBytes": 330052852
     },
     {
       "id": 24,
       "subfolder": "Hudhaify_64kbps",
       "name": "Hudhaify",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 854663199
     },
     {
       "id": 25,
       "subfolder": "Hudhaify_128kbps",
       "name": "Hudhaify",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1721365728
     },
     {
       "id": 26,
       "subfolder": "Ibrahim_Akhdar_32kbps",
       "name": "Ibrahim Akhdar",
-      "bitrate": "32kbps"
+      "bitrate": "32kbps",
+      "downloadSizeBytes": 485857024
     },
     {
       "id": 27,
       "subfolder": "Ibrahim_Akhdar_64kbps",
       "name": "Ibrahim Akhdar",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": null
     },
     {
       "id": 28,
       "subfolder": "Maher_AlMuaiqly_64kbps",
       "name": "Maher Al Muaiqly",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 613933427
     },
     {
       "id": 29,
       "subfolder": "MaherAlMuaiqly128kbps",
       "name": "Maher Al Muaiqly",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1204312492
     },
     {
       "id": 30,
       "subfolder": "Menshawi_16kbps",
       "name": "Menshawi",
-      "bitrate": "16kbps"
+      "bitrate": "16kbps",
+      "downloadSizeBytes": 202735729
     },
     {
       "id": 31,
       "subfolder": "Menshawi_32kbps",
       "name": "Menshawi",
-      "bitrate": "32kbps"
+      "bitrate": "32kbps",
+      "downloadSizeBytes": null
     },
     {
       "id": 32,
       "subfolder": "Minshawy_Mujawwad_64kbps",
       "name": "Minshawy Mujawwad",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 1722542261
     },
     {
       "id": 33,
       "subfolder": "Minshawy_Mujawwad_192kbps",
       "name": "Minshawy Mujawwad",
-      "bitrate": "192kbps"
+      "bitrate": "192kbps",
+      "downloadSizeBytes": 4910240455
     },
     {
       "id": 34,
       "subfolder": "Minshawy_Murattal_128kbps",
       "name": "Minshawy Murattal",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1656713666
     },
     {
       "id": 35,
       "subfolder": "Mohammad_al_Tablaway_64kbps",
       "name": "Mohammad al Tablaway",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 854317956
     },
     {
       "id": 36,
       "subfolder": "Mohammad_al_Tablaway_128kbps",
       "name": "Mohammad al Tablaway",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1704669793
     },
     {
       "id": 37,
       "subfolder": "Muhammad_Ayyoub_128kbps",
       "name": "Muhammad Ayyoub",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1845026186
     },
     {
       "id": 38,
       "subfolder": "Muhammad_Ayyoub_64kbps",
       "name": "Muhammad Ayyoub",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 926159795
     },
     {
       "id": 39,
       "subfolder": "Muhammad_Ayyoub_32kbps",
       "name": "Muhammad Ayyoub",
-      "bitrate": "32kbps"
+      "bitrate": "32kbps",
+      "downloadSizeBytes": 1382671811
     },
     {
       "id": 40,
       "subfolder": "Muhammad_Jibreel_64kbps",
       "name": "Muhammad Jibreel",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 753365386
     },
     {
       "id": 41,
       "subfolder": "Muhammad_Jibreel_128kbps",
       "name": "Muhammad Jibreel",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1490988862
     },
     {
       "id": 42,
       "subfolder": "Mustafa_Ismail_48kbps",
       "name": "Mustafa Ismail",
-      "bitrate": "48kbps"
+      "bitrate": "48kbps",
+      "downloadSizeBytes": null
     },
     {
       "id": 43,
       "subfolder": "Saood_ash-Shuraym_64kbps",
       "name": "Saood bin Ibraaheem Ash-Shuraym",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 529942267
     },
     {
       "id": 44,
       "subfolder": "Saood_ash-Shuraym_128kbps",
       "name": "Saood bin Ibraaheem Ash-Shuraym",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1046245477
     },
     {
       "id": 45,
       "subfolder": "English/Sahih_Intnl_Ibrahim_Walk_192kbps",
       "name": "(English) Sahih International – Ibrahim Walk",
-      "bitrate": "192kbps"
+      "bitrate": "192kbps",
+      "downloadSizeBytes": 1554188394
     },
     {
       "id": 46,
       "subfolder": "MultiLanguage/Basfar_Walk_192kbps",
       "name": "MultiLanguage / Basfar Walk",
-      "bitrate": "192kbps"
+      "bitrate": "192kbps",
+      "downloadSizeBytes": 4123803720
     },
     {
       "id": 47,
       "subfolder": "translations/Makarem_Kabiri_16Kbps",
       "name": "(Persian) Makarem – Kabiri",
-      "bitrate": "16kbps"
+      "bitrate": "16kbps",
+      "downloadSizeBytes": 246243328
     },
     {
       "id": 48,
       "subfolder": "translations/Fooladvand_Hedayatfar_40Kbps",
       "name": "(Persian) Fooladvand – Hedayatfar",
-      "bitrate": "40kbps"
+      "bitrate": "40kbps",
+      "downloadSizeBytes": 474498048
     },
     {
       "id": 49,
       "subfolder": "Parhizgar_48kbps",
       "name": "Parhizgar",
-      "bitrate": "48kbps"
+      "bitrate": "48kbps",
+      "downloadSizeBytes": 598655872
     },
     {
       "id": 50,
       "subfolder": "translations/azerbaijani/balayev",
       "name": "Balayev (Azerbaijani)",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 1199522445
     },
     {
       "id": 51,
       "subfolder": "Salaah_AbdulRahman_Bukhatir_128kbps",
       "name": "Salaah AbdulRahman Bukhatir",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1378130847
     },
     {
       "id": 52,
       "subfolder": "Muhsin_Al_Qasim_192kbps",
       "name": "Muhsin Al Qasim",
-      "bitrate": "192kbps"
+      "bitrate": "192kbps",
+      "downloadSizeBytes": 1758179515
     },
     {
       "id": 53,
       "subfolder": "Abdullaah_3awwaad_Al-Juhaynee_128kbps",
       "name": "Abdullaah 3awwaad Al-Juhaynee",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1177015868
     },
     {
       "id": 54,
       "subfolder": "Salah_Al_Budair_128kbps",
       "name": "Salah Al Budair",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1304189284
     },
     {
       "id": 55,
       "subfolder": "Abdullah_Matroud_128kbps",
       "name": "Abdullah Matroud",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1613355087
     },
     {
       "id": 56,
       "subfolder": "Ahmed_Neana_128kbps",
       "name": "Ahmed Neana",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1739802777
     },
     {
       "id": 57,
       "subfolder": "Muhammad_AbdulKareem_128kbps",
       "name": "Muhammad AbdulKareem",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1343984503
     },
     {
       "id": 58,
       "subfolder": "khalefa_al_tunaiji_64kbps",
       "name": "Khalefa Al-Tunaiji",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 792626170
     },
     {
       "id": 59,
       "subfolder": "mahmoud_ali_al_banna_32kbps",
       "name": "Mahmoud Ali Al-Banna",
-      "bitrate": "32kbps"
+      "bitrate": "32kbps",
+      "downloadSizeBytes": 383583607
     },
     {
       "id": 60,
       "subfolder": "warsh/warsh_ibrahim_aldosary_128kbps",
       "name": "(Warsh) Ibrahim Al-Dosary",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 2176540982
     },
     {
       "id": 61,
       "subfolder": "warsh/warsh_yassin_al_jazaery_64kbps",
       "name": "(Warsh) Yassin Al-Jazaery",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 666609571
     },
     {
       "id": 62,
       "subfolder": "warsh/warsh_Abdul_Basit_128kbps",
       "name": "(Warsh) Abdul Basit",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": null
     },
     {
       "id": 63,
       "subfolder": "translations/urdu_shamshad_ali_khan_46kbps",
       "name": "(Urdu) Shamshad Ali Khan",
-      "bitrate": "46kbps"
+      "bitrate": "46kbps",
+      "downloadSizeBytes": 508230006
     },
     {
       "id": 64,
       "subfolder": "Karim_Mansoori_40kbps",
       "name": "Karim Mansoori (Iran)",
-      "bitrate": "40kbps"
+      "bitrate": "40kbps",
+      "downloadSizeBytes": 1052913291
     },
     {
       "id": 65,
       "subfolder": "Husary_Muallim_128kbps",
       "name": "Husary (Muallim)",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 2752910232
     },
     {
       "id": 66,
       "subfolder": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
       "name": "Khalid Abdullah al-Qahtanee",
-      "bitrate": "192kbps"
+      "bitrate": "192kbps",
+      "downloadSizeBytes": 2322110255
     },
     {
       "id": 67,
       "subfolder": "Yasser_Ad-Dussary_128kbps",
       "name": "Yasser Ad-Dussary",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1495802496
     },
     {
       "id": 68,
       "subfolder": "Nasser_Alqatami_128kbps",
       "name": "Nasser Alqatami",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1175429446
     },
     {
       "id": 69,
       "subfolder": "Ali_Hajjaj_AlSuesy_128kbps",
       "name": "Ali Hajjaj AlSuesy",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1771464020
     },
     {
       "id": 70,
       "subfolder": "Sahl_Yassin_128kbps",
       "name": "Sahl Yassin",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1405354623
     },
     {
       "id": 71,
       "subfolder": "ahmed_ibn_ali_al_ajamy_128kbps",
       "name": "Ahmed Ibn Ali Al Ajamy",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1499142326
     },
     {
       "id": 72,
       "subfolder": "translations/besim_korkut_ajet_po_ajet",
       "name": "Besim Korkut (Bosnian)",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1315608515
     },
     {
       "id": 73,
       "subfolder": "aziz_alili_128kbps",
       "name": "Aziz Alili",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1476037256
     },
     {
       "id": 74,
       "subfolder": "Yaser_Salamah_128kbps",
       "name": "Yaser Salamah",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1552740208
     },
     {
       "id": 75,
       "subfolder": "Akram_AlAlaqimy_128kbps",
       "name": "Akram Al Alaqimy",
-      "bitrate": "128kbps"
+      "bitrate": "128kbps",
+      "downloadSizeBytes": 1616738631
     },
     {
       "id": 76,
       "subfolder": "Ali_Jaber_64kbps",
       "name": "Ali Jaber",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 727400695
     },
     {
       "id": 77,
       "subfolder": "Fares_Abbad_64kbps",
       "name": "Fares Abbad",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 616976338
     },
     {
       "id": 78,
       "subfolder": "translations/urdu_farhat_hashmi",
       "name": "Farhat Hashmi (Urdu word-for-word)",
-      "bitrate": "32kbps"
+      "bitrate": "32kbps",
+      "downloadSizeBytes": 1446640595
     },
     {
       "id": 79,
       "subfolder": "Ayman_Sowaid_64kbps",
       "name": "Ayman Sowaid",
-      "bitrate": "64kbps"
+      "bitrate": "64kbps",
+      "downloadSizeBytes": 1190120408
     }
   ]
 }

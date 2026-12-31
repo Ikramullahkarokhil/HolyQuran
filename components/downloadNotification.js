@@ -9,6 +9,10 @@ import AndroidDownloadNotification from "../modules/quran-download-notification"
 const DOWNLOAD_NOTIFICATION_CHANNEL = "quran_bulk_download_silent";
 const DOWNLOAD_COMPLETE_NOTIFICATION_CHANNEL = "quran_download_complete";
 const DOWNLOAD_NOTIFICATION_IDENTIFIER = "quran_bulk_audio_download_v2";
+const DOWNLOAD_ACTIVE_CATEGORY = "quran_download_active";
+const DOWNLOAD_PAUSED_CATEGORY = "quran_download_paused";
+const DOWNLOAD_PAUSE_ACTION = "quran_download_pause";
+const DOWNLOAD_RESUME_ACTION = "quran_download_resume";
 const LEGACY_DOWNLOAD_NOTIFICATION_IDENTIFIERS = [
   "quran_bulk_audio_download",
   DOWNLOAD_NOTIFICATION_IDENTIFIER,
@@ -29,6 +33,25 @@ const formatBytes = (bytes) => {
 };
 
 export const prepareDownloadNotification = async () => {
+  if (Platform.OS === "ios") {
+    await Promise.all([
+      Notifications.setNotificationCategoryAsync(DOWNLOAD_ACTIVE_CATEGORY, [
+        {
+          identifier: DOWNLOAD_PAUSE_ACTION,
+          buttonTitle: "Pause",
+          options: { opensAppToForeground: false },
+        },
+      ]),
+      Notifications.setNotificationCategoryAsync(DOWNLOAD_PAUSED_CATEGORY, [
+        {
+          identifier: DOWNLOAD_RESUME_ACTION,
+          buttonTitle: "Resume",
+          options: { opensAppToForeground: false },
+        },
+      ]),
+    ]);
+  }
+
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync(
       DOWNLOAD_COMPLETE_NOTIFICATION_CHANNEL,
@@ -79,10 +102,10 @@ export const updateDownloadNotification = async ({
   paused = false,
   failed = 0,
 }) => {
-  if (!notificationPermissionGranted) return;
-
   const hasAndroidProgressNotification =
     Platform.OS === "android" && AndroidDownloadNotification != null;
+  if (!notificationPermissionGranted && !hasAndroidProgressNotification) return;
+
   if (
     Platform.OS === "android" &&
     !hasAndroidProgressNotification &&
@@ -128,15 +151,17 @@ export const updateDownloadNotification = async ({
             console.warn("Unable to dismiss native Quran download notification:", error);
           }
         }
-        try {
-          await Notifications.dismissNotificationAsync(
-            DOWNLOAD_NOTIFICATION_IDENTIFIER,
-          );
-        } catch (error) {
-          console.warn("Unable to dismiss Quran download progress notification:", error);
+        if (notificationPermissionGranted) {
+          try {
+            await Notifications.dismissNotificationAsync(
+              DOWNLOAD_NOTIFICATION_IDENTIFIER,
+            );
+          } catch (error) {
+            console.warn("Unable to dismiss Quran download progress notification:", error);
+          }
         }
         expoFallbackNotificationPosted = false;
-        if (finished) {
+        if (finished && notificationPermissionGranted) {
           const subject = title.replace(/^Downloading\s+/i, "") || "Quran audio";
           const completionTitle = failed
             ? "Quran download finished with errors"
@@ -181,6 +206,12 @@ export const updateDownloadNotification = async ({
             title,
             body,
             data: { screen: "ReciterSelect" },
+            categoryIdentifier:
+              Platform.OS === "ios"
+                ? paused
+                  ? DOWNLOAD_PAUSED_CATEGORY
+                  : DOWNLOAD_ACTIVE_CATEGORY
+                : undefined,
             sound: false,
             vibrate: [],
             sticky: Platform.OS === "android" && !paused,

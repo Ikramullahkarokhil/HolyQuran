@@ -16,9 +16,11 @@ import { I18nextProvider, useTranslation } from "react-i18next";
 import { StatusBar } from "expo-status-bar";
 import { View, useColorScheme, Text, StyleSheet } from "react-native";
 import * as Notifications from "expo-notifications";
+import * as Linking from "expo-linking";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import useThemeStore from "../components/store/useThemeStore";
+import { useReciterDownloadStore } from "../components/store/useReciterDownloadStore";
 import { darkTheme, lightTheme } from "../components/Theme";
 import { PaperProvider } from "react-native-paper";
 import {
@@ -129,6 +131,27 @@ const RootLayout = () => {
   }, []);
 
   useEffect(() => {
+    const handleDownloadActionUrl = (url) => {
+      const action = Linking.parse(url).queryParams?.downloadAction;
+      if (action !== "pause" && action !== "resume") return;
+      const handler = useReciterDownloadStore.getState().controls?.[action];
+      if (typeof handler === "function") handler();
+    };
+    const subscription = Linking.addEventListener("url", ({ url }) => {
+      handleDownloadActionUrl(url);
+    });
+    Linking.getInitialURL()
+      .then((url) => {
+        if (url) handleDownloadActionUrl(url);
+      })
+      .catch((linkError) => {
+        console.warn("Unable to read the initial Quran download action URL:", linkError);
+      });
+
+    return () => subscription.remove();
+  }, []);
+
+  useEffect(() => {
     if (
       !appIsReady ||
       error ||
@@ -153,7 +176,17 @@ const RootLayout = () => {
       handledNotificationResponse.current = responseKey;
     }
 
-    if (data?.type === "daily-wisdom") {
+    if (
+      pendingNotificationResponse.actionIdentifier === "quran_download_pause" ||
+      pendingNotificationResponse.actionIdentifier === "quran_download_resume"
+    ) {
+      const action =
+        pendingNotificationResponse.actionIdentifier === "quran_download_pause"
+          ? "pause"
+          : "resume";
+      const handler = useReciterDownloadStore.getState().controls?.[action];
+      if (typeof handler === "function") handler();
+    } else if (data?.type === "daily-wisdom") {
       router.push("/IslamicHistory");
     } else if (data?.screen === "ReciterSelect") {
       router.push("/ReciterSelect");

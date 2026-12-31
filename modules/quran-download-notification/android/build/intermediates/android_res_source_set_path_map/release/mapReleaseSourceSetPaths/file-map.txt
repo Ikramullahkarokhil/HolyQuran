@@ -1,0 +1,9 @@
+expo.modules.qurandownloadnotification.quran-download-notification-pngs-0 /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/generated/res/pngs/release
+expo.modules.qurandownloadnotification.quran-download-notification-updated_navigation_xml-1 /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/generated/updated_navigation_xml/release
+expo.modules.qurandownloadnotification.quran-download-notification-mergeReleaseResources-2 /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/intermediates/incremental/release/mergeReleaseResources/merged.dir
+expo.modules.qurandownloadnotification.quran-download-notification-mergeReleaseResources-3 /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/intermediates/incremental/release/mergeReleaseResources/stripped.dir
+expo.modules.qurandownloadnotification.quran-download-notification-release-4 /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/intermediates/merged_res/release/mergeReleaseResources
+expo.modules.qurandownloadnotification.quran-download-notification-release-5 /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/intermediates/packaged_res/release/packageReleaseResources
+expo.modules.qurandownloadnotification.quran-download-notification-main-6 /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/src/main/res
+expo.modules.qurandownloadnotification.quran-download-notification-release-7 /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/src/release/res
+gradleHome-0 /home/ikramullah_karokhail/.gradle

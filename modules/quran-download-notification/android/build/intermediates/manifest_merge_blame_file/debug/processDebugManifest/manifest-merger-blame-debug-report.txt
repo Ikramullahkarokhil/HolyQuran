@@ -6,4 +6,23 @@
 5-->INJECTED
 5-->INJECTED
 6
-7</manifest>
+7    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+7-->/home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/src/main/AndroidManifest.xml:2:3-75
+7-->/home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/src/main/AndroidManifest.xml:2:20-72
+8    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+8-->/home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/src/main/AndroidManifest.xml:3:3-85
+8-->/home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/src/main/AndroidManifest.xml:3:20-82
+9
+10    <application>
+10-->/home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/src/main/AndroidManifest.xml:5:3-10:17
+11        <service
+11-->/home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/src/main/AndroidManifest.xml:6:5-9:50
+12            android:name="expo.modules.qurandownloadnotification.QuranAudioDownloadService"
+12-->/home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/src/main/AndroidManifest.xml:7:7-86
+13            android:exported="false"
+13-->/home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/src/main/AndroidManifest.xml:8:7-31
+14            android:foregroundServiceType="dataSync" />
+14-->/home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/src/main/AndroidManifest.xml:9:7-47
+15    </application>
+16
+17</manifest>

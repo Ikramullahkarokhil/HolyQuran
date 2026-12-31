@@ -1,0 +1,19 @@
+<lint-module
+    format="1"
+    dir="/home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android"
+    name=":quran-download-notification"
+    type="LIBRARY"
+    maven="expo.modules.qurandownloadnotification:quran-download-notification:1.0.0"
+    agpVersion="9.2.1"
+    buildFolder="build"
+    bootClassPath="/home/ikramullah_karokhail/Android/Sdk/platforms/android-37.0/android.jar:/home/ikramullah_karokhail/Android/Sdk/build-tools/36.0.0/core-lambda-stubs.jar"
+    javaSourceLevel="17"
+    compileTarget="android-37.0"
+    neverShrinking="true"
+    highlightGradualR8Api="false">
+  <lintOptions
+      absolutePaths="true"
+      checkReleaseBuilds="true"
+      explainIssues="true"/>
+  <variant name="release"/>
+</lint-module>

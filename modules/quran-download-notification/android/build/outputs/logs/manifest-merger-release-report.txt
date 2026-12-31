@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest3154855398028489054.xml:2:13-83
+INJECTED from /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest3154855398028489054.xml:2:13-83
+	package
+		INJECTED from /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest3154855398028489054.xml
+	xmlns:android
+		ADDED from /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest3154855398028489054.xml:2:23-81
+uses-sdk
+INJECTED from /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest3154855398028489054.xml reason: use-sdk injection requested
+INJECTED from /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest3154855398028489054.xml
+INJECTED from /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest3154855398028489054.xml
+	android:targetSdkVersion
+		INJECTED from /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest3154855398028489054.xml
+	android:minSdkVersion
+		INJECTED from /home/ikramullah_karokhail/HolyQuran/modules/quran-download-notification/android/build/intermediates/tmp/ProcessLibraryManifest/release/tempAndroidManifest3154855398028489054.xml

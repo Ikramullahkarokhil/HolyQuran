@@ -1,0 +1,6 @@
+[
+    {
+        "merged": "expo.modules.qurandownloadnotification.quran-download-notification-release-10:/drawable-v21/notification_action_background.xml",
+        "source": "expo.modules.qurandownloadnotification.quran-download-notification-core-1.17.0-5:/drawable-v21/notification_action_background.xml"
+    }
+]
