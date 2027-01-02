@@ -25,6 +25,7 @@ export const AudioPlayerProvider = ({ children }) => {
   const activeSessionSurahId = sessionSurahId || routeSurahId;
   const playbackSequenceRef = useRef(null);
   const runAudioActionRef = useRef(null);
+  const pendingAudioActionRef = useRef(null);
   const advancePlaybackSequence = useCallback(
     (currentSurahId, currentAyah, playCurrentSurahVerse) => {
       const sequence = playbackSequenceRef.current;
@@ -63,6 +64,32 @@ export const AudioPlayerProvider = ({ children }) => {
   );
   const registryRef = useRef(registry);
   const activeSessionSurahIdRef = useRef(activeSessionSurahId);
+  const dispatchAudioAction = useCallback(
+    (actionName, args, resolve) => {
+      const action = registryRef.current?.[actionName];
+      if (typeof action !== "function") {
+        const error = new Error(
+          `Quran audio action is unavailable: ${actionName}`,
+        );
+        console.error(error);
+        resolve(false);
+        return;
+      }
+
+      try {
+        Promise.resolve(action(...args))
+          .then(resolve)
+          .catch((error) => {
+            console.error("Failed to run Quran audio action:", error);
+            resolve(false);
+          });
+      } catch (error) {
+        console.error("Failed to run Quran audio action:", error);
+        resolve(false);
+      }
+    },
+    [],
+  );
   const setPlaybackSequence = useCallback((sequence) => {
     playbackSequenceRef.current =
       Array.isArray(sequence) && sequence.length > 0 ? sequence : null;
@@ -71,7 +98,17 @@ export const AudioPlayerProvider = ({ children }) => {
   useLayoutEffect(() => {
     registryRef.current = registry;
     activeSessionSurahIdRef.current = activeSessionSurahId;
-  }, [activeSessionSurahId, registry]);
+
+    const pendingAction = pendingAudioActionRef.current;
+    if (pendingAction?.surahId === activeSessionSurahId) {
+      pendingAudioActionRef.current = null;
+      dispatchAudioAction(
+        pendingAction.actionName,
+        pendingAction.args,
+        pendingAction.resolve,
+      );
+    }
+  }, [activeSessionSurahId, dispatchAudioAction, registry]);
 
   useEffect(() => {
     setAudioModeAsync({
@@ -120,50 +157,27 @@ export const AudioPlayerProvider = ({ children }) => {
         return Promise.resolve(false);
       }
 
-      setRouteSurahId(id);
-      setSessionSurahId(id);
-      updateAyahListForSurah(id);
-      if (actionName === "playVerse") setIsVisible(true);
-
       return new Promise((resolve) => {
-        const deadline = Date.now() + 2000;
-        const dispatch = () => {
-          if (activeSessionSurahIdRef.current === id) {
-            const action = registryRef.current?.[actionName];
-            if (typeof action !== "function") {
-              const error = new Error(
-                `Quran audio action is unavailable: ${actionName}`,
-              );
-              console.error(error);
-              resolve(false);
-              return;
-            }
+        setRouteSurahId(id);
+        setSessionSurahId(id);
+        updateAyahListForSurah(id);
+        if (actionName === "playVerse") setIsVisible(true);
 
-            Promise.resolve(action(...args))
-              .then(resolve)
-              .catch((error) => {
-                console.error("Failed to run Quran audio action:", error);
-                resolve(false);
-              });
-            return;
-          }
+        if (activeSessionSurahIdRef.current === id) {
+          dispatchAudioAction(actionName, args, resolve);
+          return;
+        }
 
-          if (Date.now() >= deadline) {
-            const error = new Error(
-              "Timed out switching Surah for Quran audio.",
-            );
-            console.error(error);
-            resolve(false);
-            return;
-          }
-
-          requestAnimationFrame(dispatch);
+        pendingAudioActionRef.current?.resolve(false);
+        pendingAudioActionRef.current = {
+          surahId: id,
+          actionName,
+          args,
+          resolve,
         };
-
-        requestAnimationFrame(dispatch);
       });
     },
-    [updateAyahListForSurah],
+    [dispatchAudioAction, updateAyahListForSurah],
   );
   useLayoutEffect(() => {
     runAudioActionRef.current = runAudioActionForSurah;

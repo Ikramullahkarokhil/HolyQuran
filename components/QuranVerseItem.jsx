@@ -1577,12 +1577,17 @@ export function useSurahAudioRegistry(
   }, [playVerse]);
 
   const pauseVerse = useCallback(async () => {
-    sessionIdRef.current += 1;
+    const hasActivePlaybackSession =
+      playingAyahRef.current != null &&
+      playingSessionRef.current === sessionIdRef.current;
+    if (!hasActivePlaybackSession) {
+      sessionIdRef.current += 1;
+      playingAyahRef.current = null;
+      playingSessionRef.current = null;
+    }
     userPausedRef.current = true;
     wasPlayingBeforeBackgroundRef.current = false;
     wasActivelyPlayingRef.current = false;
-    autoAdvanceRef.current = false;
-    playingSessionRef.current = null;
     setDownloadingId(null);
     try {
       if (playerRef.current) {
@@ -1590,8 +1595,6 @@ export function useSurahAudioRegistry(
       }
     } catch {}
     const activeAyah = playingAyahRef.current ?? lastActiveAyah;
-    playingAyahRef.current = null;
-    playingSessionRef.current = null;
     setPlayingId(null);
     setPlayingSurahId((current) =>
       current != null ? current : lastActiveSurahId,
