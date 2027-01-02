@@ -7,6 +7,7 @@ import React, {
   memo,
 } from "react";
 import {
+  AppState,
   StyleSheet,
   Text,
   View,
@@ -41,6 +42,7 @@ import {
   useAudioPlayer,
 } from "../../../components/AudioPlayerProvider";
 import useQuranProgressStore from "../../../components/store/useQuranProgressStore";
+import useDailyListeningStore from "../../../components/store/useDailyListeningStore";
 import OnboardingModal from "../../../components/OnboardingModal";
 import { useAppLanguageStore } from "../../../components/store/store";
 
@@ -875,22 +877,34 @@ const Home = () => {
   const appLanguage = useAppLanguageStore((state) => state.language);
   const appIsRtl = appLanguage === "pa" || appLanguage === "da";
   const goalVerses = useQuranProgressStore((state) => state.goalVerses);
-  const todayPlayedDate = useQuranProgressStore(
-    (state) => state.todayPlayedDate,
+  const todayCount = useDailyListeningStore((state) => state.todayCount);
+  const initializeDailyListening = useDailyListeningStore(
+    (state) => state.initialize,
   );
-  const playedVerseIds = useQuranProgressStore(
-    (state) => state.playedVerseIds,
-  );
-  const todayCount =
-    todayPlayedDate ===
-    `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(
-      2,
-      "0",
-    )}-${String(new Date().getDate()).padStart(2, "0")}`
-      ? playedVerseIds?.length || 0
-      : 0;
   const { t, i18n } = useTranslation();
   const router = useRouter();
+
+  useFocusEffect(
+    useCallback(() => {
+      initializeDailyListening(goalVerses).catch((error) =>
+        console.error("Failed to initialize the daily listening goal:", error),
+      );
+    }, [goalVerses, initializeDailyListening]),
+  );
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", (nextState) => {
+      if (nextState === "active") {
+        initializeDailyListening(goalVerses).catch((error) =>
+          console.error(
+            "Failed to refresh the daily listening goal:",
+            error,
+          ),
+        );
+      }
+    });
+    return () => subscription.remove();
+  }, [goalVerses, initializeDailyListening]);
 
   const isRtl = true;
   const searchInputIsRtl = isRTL(i18n.language);

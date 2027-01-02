@@ -917,10 +917,6 @@ const SurahDetails = () => {
     (state) => state.showTafseer,
   );
   const markVerseRead = useQuranProgressStore((state) => state.markVerseRead);
-  const markVersePlayed = useQuranProgressStore(
-    (state) => state.markVersePlayed,
-  );
-
   const listRef = useRef(null);
   const isMounted = useRef(true);
   const showScrollTopRef = useRef(false);
@@ -2412,14 +2408,8 @@ const SurahDetails = () => {
       const downloadItem = (ayah) =>
         downloadReaderVerse(item.surah, ayah);
       const playItem = para
-        ? (ayah) => {
-            markVersePlayed(item.surah, ayah);
-            return audioPlayer.playVerseForSurah(item.surah, ayah);
-          }
-        : (ayah) => {
-            markVersePlayed(surahId, ayah);
-            return playVerse(ayah);
-          };
+        ? (ayah) => audioPlayer.playVerseForSurah(item.surah, ayah)
+        : (ayah) => playVerse(ayah);
 
       return (
         <>
@@ -2534,8 +2524,6 @@ const SurahDetails = () => {
       showArabic,
       showTranslation,
       showTafseer,
-      markVersePlayed,
-      surahId,
     ],
   );
 
@@ -2657,10 +2645,6 @@ const SurahDetails = () => {
   const playLastPlayedAyah = useCallback(() => {
     const ayahToPlay = displayedLastPlayedAyah;
     if (ayahToPlay == null) return;
-    markVersePlayed(
-      para ? displayedLastPlayedSurah : surahId,
-      ayahToPlay,
-    );
     safeHaptic(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
     if (para && displayedLastPlayedSurah != null) {
       audioPlayer.playVerseForSurah(displayedLastPlayedSurah, ayahToPlay);
@@ -2671,10 +2655,8 @@ const SurahDetails = () => {
     audioPlayer,
     displayedLastPlayedAyah,
     displayedLastPlayedSurah,
-    markVersePlayed,
     para,
     playVerse,
-    surahId,
   ]);
 
   const listTopPadding = insets.top + 8 + HEADER_EXPANDED + 14;

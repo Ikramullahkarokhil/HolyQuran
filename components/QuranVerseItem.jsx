@@ -31,6 +31,7 @@ import {
   getReciterById,
 } from "../components/reciters";
 import { getSurahByIndex } from "./quranData";
+import useQuranProgressStore from "./store/useQuranProgressStore";
 import {
   getTajweedAnnotationsForAyah,
   buildTajweedSegments,
@@ -593,6 +594,9 @@ export function useSurahAudioRegistry(
   onSequenceAdvance,
 ) {
   const storeReciterId = useReciterStore((state) => state.reciterId);
+  const markVersePlayed = useQuranProgressStore(
+    (state) => state.markVersePlayed,
+  );
 
   // Use customReciterId if explicitly provided, otherwise fall back to store value
   const reciterId = customReciterId ?? storeReciterId;
@@ -1222,6 +1226,7 @@ export function useSurahAudioRegistry(
         return;
       }
       finishedSessionRef.current = activeSession;
+      markVersePlayed(surahId, ayah);
       if (statusIntervalRef.current) {
         clearInterval(statusIntervalRef.current);
         statusIntervalRef.current = null;
@@ -1238,7 +1243,7 @@ export function useSurahAudioRegistry(
         advanceToNext(ayah);
       }
     },
-    [advanceToNext],
+    [advanceToNext, markVersePlayed, surahId],
   );
 
   const downloadVerse = useCallback(

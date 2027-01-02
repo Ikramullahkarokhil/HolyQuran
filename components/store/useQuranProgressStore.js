@@ -1,11 +1,11 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-
-const getDateKey = (date = new Date()) =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(
-    date.getDate(),
-  ).padStart(2, "0")}`;
+import {
+  getDateKey,
+  recordDailyListeningVerse,
+  updateDailyListeningGoal,
+} from "./useDailyListeningStore";
 
 const useQuranProgressStore = create(
   persist(
@@ -16,12 +16,16 @@ const useQuranProgressStore = create(
       goalVerses: 10,
       todayDate: getDateKey(),
       readVerseIds: [],
-      todayPlayedDate: getDateKey(),
-      playedVerseIds: [],
-      activeDays: [],
 
-      setGoalVerses: (goal) =>
-        set({ goalVerses: Math.max(1, Math.min(100, Number(goal) || 10)) }),
+      setGoalVerses: (goal) => {
+        const goalVerses = Math.max(1, Math.min(100, Number(goal) || 10));
+        if (goalVerses !== get().goalVerses) {
+          updateDailyListeningGoal(goalVerses).catch((error) =>
+            console.error("Failed to save the daily listening goal:", error),
+          );
+        }
+        set({ goalVerses });
+      },
 
       markVerseRead: (surah, ayah) => {
         const today = getDateKey();
@@ -34,37 +38,21 @@ const useQuranProgressStore = create(
           ? readVerseIds
           : [...readVerseIds, verseId];
 
-        const activeDays = isNewDay ? [] : state.activeDays || [];
-        const nextActiveDays = activeDays.includes(today)
-          ? activeDays
-          : [...activeDays, today].slice(-365);
-
         set({
           lastSurah: Number(surah),
           lastAyah: Number(ayah),
           lastReadAt: new Date().toISOString(),
           todayDate: today,
           readVerseIds: nextReadVerseIds,
-          activeDays: nextActiveDays,
         });
       },
 
       markVersePlayed: (surah, ayah) => {
-        const today = getDateKey();
-        const verseId = `${surah}:${ayah}`;
         const state = get();
-        const isNewDay = state.todayPlayedDate !== today;
-        const playedVerseIds = isNewDay ? [] : state.playedVerseIds || [];
-        if (playedVerseIds.includes(verseId)) return;
-        const activeDays = state.activeDays || [];
-        const nextActiveDays = activeDays.includes(today)
-          ? activeDays
-          : [...activeDays, today].slice(-365);
-        set({
-          todayPlayedDate: today,
-          playedVerseIds: [...playedVerseIds, verseId],
-          activeDays: nextActiveDays,
-        });
+        recordDailyListeningVerse(surah, ayah, state.goalVerses).catch(
+          (error) =>
+            console.error("Failed to record a completed Quran verse:", error),
+        );
       },
 
       getTodayCount: () => {
@@ -73,15 +61,18 @@ const useQuranProgressStore = create(
         return state.readVerseIds?.length || 0;
       },
 
-      getTodayPlayedCount: () => {
-        const state = get();
-        if (state.todayPlayedDate !== getDateKey()) return 0;
-        return state.playedVerseIds?.length || 0;
-      },
     }),
     {
       name: "quran-reading-progress",
       storage: createJSONStorage(() => AsyncStorage),
+      partialize: (state) => ({
+        lastSurah: state.lastSurah,
+        lastAyah: state.lastAyah,
+        lastReadAt: state.lastReadAt,
+        goalVerses: state.goalVerses,
+        todayDate: state.todayDate,
+        readVerseIds: state.readVerseIds,
+      }),
     },
   ),
 );
